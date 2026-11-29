@@ -14,8 +14,9 @@ $hasDiag = has_diagnostic($uid);
 $context = !$recent ? 'dashboard' : ((float)$recent[0]['percent'] < $r['weak'] ? 'low_score' : ((float)$recent[0]['percent'] >= $r['strong'] ? 'high_score' : ((int)$user['streak_days'] >= 2 ? 'streak' : 'dashboard')));
 $first = explode(' ', trim($user['full_name']))[0];
 $statusText = ['Ready' => 'Exam Ready!', 'Almost Ready' => 'On Track!', 'Not Ready' => 'Keep Going!'][$ready['label']];
-$startBtn = fn(string $kind, string $class, string $ic, string $label, string $sub = '') => '<form method="post" action="/start" class="tile-form">' . csrf_field()
-    . '<input type="hidden" name="kind" value="' . $kind . '"><button class="tile ' . $class . '">' . icon($ic, 30) . e($label) . ($sub ? '<small>' . e($sub) . '</small>' : '') . icon('arrow-right', 18) . '</button></form>';
+// Quick-action tile art: Codex 3D icon when present, line icon otherwise.
+$qa = fn(string $img, string $ic) => is_file(ROOT . "/assets/img/$img.webp")
+    ? '<img class="tile-art" src="' . asset("img/$img.webp") . '" width="64" height="64" alt="">' : icon($ic, 30);
 ?>
 <?= heading('home', 'Dashboard', 'Your review overview, progress, and exam readiness at a glance.') ?>
 <div class="grid grid-wide">
@@ -30,8 +31,13 @@ $startBtn = fn(string $kind, string $class, string $ic, string $label, string $s
       <?php endif; ?>
       <?php if ($daysLeft !== null && $daysLeft >= 0): ?><span class="status status-blue" style="background:rgba(255,255,255,.18);color:#fff"><?= $daysLeft ?> days to exam</span><?php endif; ?>
     </div>
-    <?= flag_waves() ?>
-    <?= mascot_img('fox-wave', 220, 'banner-fox') ?>
+    <svg class="banner-ribbon" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 150C120 90 240 170 400 70" stroke="#fff" stroke-width="22" fill="none" vector-effect="non-scaling-stroke"/>
+      <path d="M0 178C120 118 240 198 400 98" stroke="#e8394a" stroke-width="22" fill="none" vector-effect="non-scaling-stroke"/>
+      <path d="M0 200C120 140 240 220 400 120" stroke="#ffc933" stroke-width="6" fill="none" vector-effect="non-scaling-stroke"/>
+    </svg>
+    <span class="banner-spark" aria-hidden="true"><?= icon('sparkle', 34) ?></span>
+    <?= mascot_img('fox-coach', 220, 'banner-fox') ?>
   </section>
   <section class="card">
     <h2><?= icon('award') ?>Examination Level</h2>
@@ -49,22 +55,22 @@ $startBtn = fn(string $kind, string $class, string $ic, string $label, string $s
 <div class="grid grid-split">
   <section class="card">
     <h2><?= icon('shield') ?>Exam Readiness</h2>
-    <div class="actions" style="gap:20px;flex-wrap:nowrap">
+    <div class="actions" style="gap:20px">
       <?= ring($ready['index'], 'Ready', band_tone($ready['label']) === 'gray' ? 'blue' : ['green' => 'green', 'amber' => 'blue', 'red' => 'amber'][band_tone($ready['label'])]) ?>
-      <div>
+      <div style="flex:1 1 180px">
         <h3 style="font-size:20px"><?= e($statusText) ?></h3>
         <p style="margin:4px 0 12px">You're <?= $ready['index'] ?>% ready for the Civil Service Examination.</p>
-        <a class="button button-secondary button-small" href="/readiness">View details<?= icon('arrow-right', 16) ?></a>
+        <a class="button button-secondary button-small" href="/readiness">View Readiness Details<?= icon('arrow-right', 16) ?></a>
       </div>
     </div>
   </section>
   <section class="card">
     <h2><?= icon('zap') ?>Quick Actions</h2>
     <div class="tiles">
-      <a class="tile tile-blue" href="/materials"><?= icon('book', 30) ?>Continue Review<?= icon('arrow-right', 18) ?></a>
-      <a class="tile tile-red" href="/exams"><?= icon('clipboard', 30) ?>Take a Practice Test<?= icon('arrow-right', 18) ?></a>
-      <a class="tile tile-amber" href="/mock"><?= icon('clock', 30) ?>Start Mock Exam<?= icon('arrow-right', 18) ?></a>
-      <?= $startBtn('adaptive', 'tile-orange', 'cpu', 'Adaptive Learning') ?>
+      <a class="tile tile-blue" href="/materials"><?= $qa('qa-review', 'book') ?>Continue Review<?= icon('arrow-right', 18) ?></a>
+      <a class="tile tile-red" href="/exams"><?= $qa('qa-practice', 'clipboard') ?>Take a Practice Test<?= icon('arrow-right', 18) ?></a>
+      <a class="tile tile-amber" href="/mock"><?= $qa('qa-mock', 'clock') ?>Start Mock Exam<?= icon('arrow-right', 18) ?></a>
+      <form method="post" action="/start" class="tile-form"><?= csrf_field() ?><input type="hidden" name="kind" value="adaptive"><button class="tile tile-orange"><?= $qa('qa-adaptive', 'cpu') ?>Adaptive Learning<?= icon('arrow-right', 18) ?></button></form>
     </div>
   </section>
 </div>
@@ -89,9 +95,9 @@ $startBtn = fn(string $kind, string $class, string $ic, string $label, string $s
   </section>
   <div class="stack">
     <section class="card">
-      <div class="card-head"><h2><?= icon('bell') ?>Notifications</h2><a href="/notifications">View all</a></div>
+      <div class="card-head"><h2><?= icon('bell') ?>Notifications <?= count($notes) ? '<b class="count" style="margin:0">' . count($notes) . '</b>' : '' ?></h2><a href="/notifications">View all</a></div>
       <ul class="list dots"><?php foreach ($notes as $n): ?>
-        <li class="d-<?= e($n[0]) ?>"><div><?= $n[3] ? '<a href="' . e($n[3]) . '" style="color:var(--navy)">' . e($n[2]) . '</a>' : e($n[2]) ?></div></li>
+        <li class="d-<?= e($n[0]) ?>"><div><?= $n[3] ? '<a href="' . e($n[3]) . '" style="color:var(--navy)">' . e($n[2]) . '</a>' : e($n[2]) ?></div><small style="white-space:nowrap"><?= isset($n[4]) ? e(ago($n[4])) : 'Today' ?></small></li>
       <?php endforeach; ?></ul>
     </section>
     <section class="help-card">

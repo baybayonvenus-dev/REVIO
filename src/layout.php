@@ -6,54 +6,66 @@ declare(strict_types=1);
 function portal_nav(string $role): array
 {
     // group => [path => [label, tab label, icon]]. The first 4 items form the phone tab bar.
+    // Related pages share one sidebar item and appear as tabs at the top of the page (see subnav_groups).
     return $role === 'admin' ? [
         'Overview' => [
             '/admin' => ['Dashboard', 'Home', 'grid'],
             '/admin/users' => ['Users', 'Users', 'users'],
-            '/admin/questions' => ['Question bank', 'Questions', 'help'],
             '/admin/reports' => ['Reports', 'Reports', 'chart'],
+            '/admin/questions' => ['Question Bank', 'Questions', 'help'],
         ],
-        'Content' => [
-            '/admin/categories' => ['Categories', 'Categories', 'layers'],
-            '/admin/topics' => ['Topics', 'Topics', 'tag'],
-            '/admin/materials' => ['Review materials', 'Materials', 'book'],
-            '/admin/announcements' => ['Announcements', 'News', 'megaphone'],
-            '/admin/achievements' => ['Achievements', 'Badges', 'award'],
-            '/admin/mascot' => ['Mascot messages', 'Mascot', 'smile'],
-        ],
-        'Exams' => [
-            '/admin/exam-settings' => ['Exam settings', 'Exams', 'sliders'],
-            '/admin/rules' => ['Smart rules', 'Rules', 'cpu'],
-            '/admin/attempts' => ['Exam records', 'Records', 'clock'],
-            '/admin/feedback' => ['Feedback', 'Feedback', 'flag'],
-        ],
-        'System' => [
-            '/admin/audit' => ['Audit logs', 'Audit', 'list'],
-            '/admin/settings' => ['Settings', 'Settings', 'settings'],
-            '/admin/backup' => ['Backup', 'Backup', 'database'],
+        'Manage' => [
+            '/admin/materials' => ['Content', 'Content', 'book'],
+            '/admin/exam-settings' => ['Exams', 'Exams', 'sliders'],
+            '/admin/settings' => ['System', 'System', 'settings'],
         ],
     ] : [
-        'Study' => [
+        'Menu' => [
             '/dashboard' => ['Dashboard', 'Home', 'home'],
             '/materials' => ['Review Materials', 'Materials', 'book'],
-            '/exams' => ['Practice Tests', 'Tests', 'target'],
-            '/analytics' => ['Performance Analytics', 'Analytics', 'chart'],
-            '/mock' => ['Mock Examination', 'Mock', 'monitor'],
+            '/exams' => ['Practice & Exams', 'Practice', 'target'],
+            '/analytics' => ['My Progress', 'Progress', 'chart'],
             '/study-plan' => ['Study Plan', 'Plan', 'calendar'],
-            '/readiness' => ['Exam Readiness', 'Readiness', 'shield'],
-        ],
-        'Review' => [
-            '/history' => ['Examination History', 'History', 'clock'],
-            '/mistakes' => ['Mistake Review', 'Mistakes', 'x-circle'],
-            '/bookmarks' => ['Saved Questions', 'Saved', 'bookmark'],
-            '/achievements' => ['Achievements', 'Badges', 'award'],
         ],
         'Account' => [
-            '/notifications' => ['Notifications', 'Alerts', 'bell'],
-            '/feedback' => ['Feedback', 'Feedback', 'flag'],
             '/profile' => ['My Account', 'Account', 'user'],
         ],
     ];
+}
+
+/** Pages grouped under one sidebar item, shown as tabs at the top of each page. Key = sidebar path. */
+function subnav_groups(): array
+{
+    return [
+        '/exams' => ['/exams' => ['Practice Tests', 'target'], '/mock' => ['Mock Exam', 'monitor'], '/mistakes' => ['Mistakes', 'x-circle'], '/bookmarks' => ['Saved', 'bookmark']],
+        '/analytics' => ['/analytics' => ['Analytics', 'chart'], '/readiness' => ['Readiness', 'shield'], '/history' => ['History', 'clock'], '/achievements' => ['Badges', 'award']],
+        '/profile' => ['/profile' => ['Profile', 'user'], '/notifications' => ['Notifications', 'bell'], '/feedback' => ['Feedback', 'flag']],
+        '/admin/users' => ['/admin/users' => ['Users', 'users'], '/admin/attempts' => ['Exam records', 'clock']],
+        '/admin/reports' => ['/admin/reports' => ['Reports', 'chart'], '/admin/feedback' => ['Feedback', 'flag'], '/admin/audit' => ['Audit logs', 'list']],
+        '/admin/questions' => ['/admin/questions' => ['Questions', 'help'], '/admin/categories' => ['Categories', 'layers'], '/admin/topics' => ['Topics', 'tag']],
+        '/admin/materials' => ['/admin/materials' => ['Materials', 'book'], '/admin/announcements' => ['Announcements', 'megaphone'], '/admin/achievements' => ['Badges', 'award'], '/admin/mascot' => ['Mascot', 'smile']],
+        '/admin/exam-settings' => ['/admin/exam-settings' => ['Exam settings', 'sliders'], '/admin/rules' => ['Smart rules', 'cpu']],
+        '/admin/settings' => ['/admin/settings' => ['Settings', 'settings'], '/admin/backup' => ['Backup', 'database']],
+    ];
+}
+
+/** Sidebar path that owns $path (itself, a tab in its group, or a detail page). */
+function nav_owner(string $path): string
+{
+    foreach (subnav_groups() as $owner => $tabs) if (isset($tabs[$path])) return $owner;
+    return ['/material' => '/materials', '/exam' => '/exams', '/result' => '/exams', '/admin/user' => '/admin/users', '/level' => '/profile'][$path] ?? $path;
+}
+
+function subnav(string $path, array $badge = []): string
+{
+    $tabs = subnav_groups()[nav_owner($path)] ?? null;
+    if (!$tabs || !isset($tabs[$path])) return '';
+    $out = '<nav class="subnav" aria-label="Section">';
+    foreach ($tabs as $href => [$label, $ic]) {
+        $out .= '<a href="' . $href . '" class="' . ($href === $path ? 'active' : '') . '">' . icon($ic, 18) . e($label)
+            . (!empty($badge[$href]) ? '<b class="count">' . $badge[$href] . '</b>' : '') . '</a>';
+    }
+    return $out . '</nav>';
 }
 
 // ---------- UI helpers ----------
@@ -262,9 +274,10 @@ function render_layout(string $layout, string $title, string $content): void
         $flat = array_merge(...array_values($nav));
         $badge = [];
         try {
-            if ($isAdmin) $badge['/admin/feedback'] = (int)val("select count(*) from feedback where status = 'open'");
-            else $badge['/notifications'] = (int)val('select count(*) from announcements where is_published and created_at > now() - interval \'7 days\'');
+            if ($isAdmin) $badge['/admin/feedback'] = $badge['/admin/reports'] = (int)val("select count(*) from feedback where status = 'open'");
+            else $badge['/notifications'] = $badge['/profile'] = (int)val('select count(*) from announcements where is_published and created_at > now() - interval \'7 days\'');
         } catch (Throwable) {}
+        $owner = nav_owner($path);
         $bell = $isAdmin ? '/admin/feedback' : '/notifications';
         $initials = strtoupper(implode('', array_map(fn($w) => mb_substr($w, 0, 1), array_slice(preg_split('/\s+/', trim($user['full_name'])), 0, 2))));
         $home = $isAdmin ? '/admin' : '/dashboard';
@@ -277,12 +290,12 @@ function render_layout(string $layout, string $title, string $content): void
   <?php foreach ($nav as $group => $items): ?>
     <p class="sidebar-label"><?= e($group) ?></p>
     <?php foreach ($items as $href => [$label, , $ic]): ?>
-      <a href="<?= $href ?>" class="<?= $path === $href ? 'active' : '' ?>"><?= icon($ic) ?><span><?= e($label) ?></span><?= !empty($badge[$href]) ? '<b class="count">' . $badge[$href] . '</b>' : '' ?></a>
+      <a href="<?= $href ?>" class="<?= $owner === $href ? 'active' : '' ?>"><?= icon($ic) ?><span><?= e($label) ?></span><?= !empty($badge[$href]) ? '<b class="count">' . $badge[$href] . '</b>' : '' ?></a>
     <?php endforeach; ?>
   <?php endforeach; ?>
   </nav>
   <form method="post" action="/logout" data-confirm="Log out of REVIO?" class="sidebar-logout"><?= csrf_field() ?><button><?= icon('logout') ?><span>Log out</span></button></form>
-  <?= flag_waves() ?>
+  <?= is_file(ROOT . '/assets/img/sidebar-sun.webp') ? '<img class="sidebar-art" src="' . asset('img/sidebar-sun.webp') . '" width="264" height="165" alt="">' : flag_waves() ?>
 </aside>
 <label for="nav-toggle" class="nav-overlay" aria-hidden="true"></label>
 <div class="shell">
@@ -297,16 +310,16 @@ function render_layout(string $layout, string $title, string $content): void
     <details class="menu">
       <summary class="user-pill"><span class="avatar"><?= e($initials) ?></span><span class="user-name"><strong><?= e($user['full_name']) ?></strong><small><?= $isAdmin ? 'Administrator' : e(LEVELS[$user['level']] ?? 'Examinee') ?></small></span><?= icon('chevron', 18) ?></summary>
       <div class="menu-panel">
-        <?php if (!$isAdmin): ?><a href="/profile"><?= icon('user', 18) ?>My Account</a><a href="/achievements"><?= icon('award', 18) ?>Achievements</a><?php else: ?><a href="/admin/settings"><?= icon('settings', 18) ?>Settings</a><?php endif; ?>
+        <?php if (!$isAdmin): ?><a href="/profile"><?= icon('user', 18) ?>My Account</a><a href="/achievements"><?= icon('award', 18) ?>Badges</a><a href="/notifications"><?= icon('bell', 18) ?>Notifications</a><a href="/feedback"><?= icon('flag', 18) ?>Feedback</a><?php else: ?><a href="/admin/settings"><?= icon('settings', 18) ?>System</a><a href="/admin/feedback"><?= icon('flag', 18) ?>Feedback</a><?php endif; ?>
         <form method="post" action="/logout" data-confirm="Log out of REVIO?"><?= csrf_field() ?><button class="menu-logout"><?= icon('logout', 18) ?>Log out</button></form>
       </div>
     </details>
   </header>
-  <main class="app"><?= $content ?></main>
+  <main class="app"><?= subnav($path, $badge) . $content ?></main>
 </div>
 <nav class="tabbar" aria-label="Quick">
   <?php foreach (array_slice($flat, 0, 4, true) as $href => [, $short, $ic]): ?>
-    <a href="<?= $href ?>" class="<?= $path === $href ? 'active' : '' ?>"><?= icon($ic) ?><span><?= e($short) ?></span></a>
+    <a href="<?= $href ?>" class="<?= $owner === $href ? 'active' : '' ?>"><?= icon($ic) ?><span><?= e($short) ?></span></a>
   <?php endforeach; ?>
   <label for="nav-toggle"><?= icon('more') ?><span>More</span></label>
 </nav>
@@ -397,6 +410,7 @@ code{padding:2px 6px;border-radius:6px;background:var(--gray-soft);font-size:13p
 .icon-button{position:relative;display:grid;place-items:center;width:42px;height:42px;border:0;border-radius:var(--radius-sm);background:transparent;color:var(--navy);cursor:pointer}
 .icon-button:hover{background:var(--primary-soft);text-decoration:none}
 .actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.actions>div{min-width:0}
 /* Status pills */
 .status{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;font-size:12.5px;font-weight:800;white-space:nowrap}
 .status::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
@@ -886,6 +900,23 @@ fieldset.question{min-width:0;margin-left:0;margin-right:0}
 .lh-fox{left:4%;bottom:10px;width:min(54%,260px)}
 .lh-cards{margin:16px 0 0}}
 @media (max-width:400px){.lh-copy h1{font-size:34px}.lh-actions .button{padding:0 14px;font-size:14px}}
+/* In-page section tabs (related pages under one sidebar item) */
+.subnav{display:flex;gap:8px;margin:-4px 0 20px;padding:6px;overflow-x:auto;border:1px solid var(--line);border-radius:999px;background:#fff;box-shadow:var(--shadow-soft);width:max-content;max-width:100%;scrollbar-width:none}
+.subnav::-webkit-scrollbar{display:none}
+.subnav a{display:flex;align-items:center;gap:8px;flex:none;padding:8px 16px;border-radius:999px;color:var(--text);font-size:14.5px;font-weight:800;white-space:nowrap}
+.subnav a:hover{background:var(--primary-soft);color:var(--primary);text-decoration:none}
+.subnav a.active{background:linear-gradient(180deg,#3a74ff,#1f5af0);color:#fff;box-shadow:0 6px 14px -8px rgba(31,90,240,.8)}
+.subnav .count{margin-left:2px}
+.sidebar-art{flex:none;display:block;width:calc(100% + 24px);height:auto;margin:16px -12px 0}
+.sidebar-nav a{padding:11px 14px;font-size:15.5px}
+@media (max-width:720px){.subnav{width:auto;border-radius:16px}.subnav a{padding:8px 12px;font-size:13.5px}}
+/* Dashboard banner ribbon and quick-action art */
+.banner .banner-ribbon{position:absolute;right:0;bottom:0;width:62%;height:70%}
+.banner .banner-spark{position:absolute;right:236px;top:28px;z-index:2;color:var(--yellow)}
+.banner .banner-fox{z-index:3}
+.tile .tile-art{width:clamp(44px,4vw,60px);height:auto;margin-bottom:2px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.18))}
+@media (max-width:1023px){.banner .banner-spark{right:150px}}
+@media (max-width:720px){.banner .banner-ribbon{width:100%;height:45%}.banner .banner-spark{right:140px;top:auto;bottom:120px}}
 @media print{.sidebar,.appbar,.tabbar,.toolbar,.button,.toast,form{display:none!important}.shell{margin:0}.app{padding:0}.card{box-shadow:none;break-inside:avoid}body{background:#fff}}
 CSS;
 }

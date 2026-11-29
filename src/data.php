@@ -300,9 +300,13 @@ function send_code(array $user, string $purpose): string
             if ($try === 1) sleep(1);
         }
     }
+    if (env('APP_DEBUG') === '1') {
+        // Local testing without email: keep the code and show it.
+        flash("Email failed (debug): {$e->getMessage()} Code: $code", 'error');
+        return 'failed';
+    }
     // Remove the unsent code so "Resend code" works right away instead of hitting the 60-second cooldown.
     q('delete from email_codes where user_id = ? and purpose = ?', [$user['id'], $purpose]);
-    if (env('APP_DEBUG') === '1') flash("Email failed (debug): {$e->getMessage()}", 'error');
     return 'failed';
 }
 
