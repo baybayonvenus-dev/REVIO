@@ -12,19 +12,15 @@ $star = fn($x, $y) => '<path transform="translate(' . $x . ' ' . $y . ') scale(1
 $stars = $star(-88, -70) . $star(0, -94) . $star(88, -70);
 ?>
 <section class="lh">
-  <div class="lh-copy">
-    <h1><span class="t-navy">Prepare Smarter.</span><span class="t-red">Achieve More.</span></h1>
-    <svg class="swoosh" viewBox="0 0 280 22" aria-hidden="true"><path d="M5 16C80 3 200 2 275 11" stroke="#ffc933" stroke-width="7" fill="none" stroke-linecap="round"/></svg>
-    <p>An Adaptive Web-Based Civil Service Examination Review and Self-Assessment Platform.</p>
-  </div>
+  <div class="lh-main">
   <div class="lh-art" aria-hidden="true">
     <div class="lh-bg" style="background-image:url(<?= asset('img/hero-student.webp') ?>)"></div>
     <svg class="lh-corner" viewBox="0 0 320 180"><path d="M-10 78C90 40 200 48 320 118" stroke="#ffc933" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M0 180V118C100 84 210 98 300 160C200 128 100 134 0 180Z" fill="#1f5af0"/></svg>
     <svg class="lh-ribbon" viewBox="0 0 1000 300" preserveAspectRatio="none">
-      <path d="M0 150C260 40 520 250 1000 110" stroke="#1f5af0" stroke-width="42" fill="none" vector-effect="non-scaling-stroke"/>
-      <path d="M0 192C260 82 520 292 1000 152" stroke="#ffffff" stroke-width="30" fill="none" vector-effect="non-scaling-stroke"/>
-      <path d="M0 228C260 118 520 328 1000 188" stroke="#e8394a" stroke-width="34" fill="none" vector-effect="non-scaling-stroke"/>
-      <path d="M0 256C260 146 520 356 1000 216" stroke="#ffc933" stroke-width="8" fill="none" vector-effect="non-scaling-stroke"/>
+      <path d="M0 150C260 40 520 250 1080 90" stroke="#1f5af0" stroke-width="42" fill="none" vector-effect="non-scaling-stroke"/>
+      <path d="M0 192C260 82 520 292 1080 132" stroke="#ffffff" stroke-width="30" fill="none" vector-effect="non-scaling-stroke"/>
+      <path d="M0 228C260 118 520 328 1080 168" stroke="#e8394a" stroke-width="34" fill="none" vector-effect="non-scaling-stroke"/>
+      <path d="M0 256C260 146 520 356 1080 196" stroke="#ffc933" stroke-width="8" fill="none" vector-effect="non-scaling-stroke"/>
     </svg>
     <div class="lh-fox">
       <svg class="lh-sun" viewBox="-110 -110 220 220"><g fill="#ffc933"><circle r="34"/><?= $rays ?></g><g fill="#ffc933"><?= $stars ?></g></svg>
@@ -32,15 +28,22 @@ $stars = $star(-88, -70) . $star(0, -94) . $star(88, -70);
       <img src="<?= asset('img/fox-coach.webp') ?>" width="480" height="480" alt="" fetchpriority="high">
     </div>
   </div>
-  <div class="lh-actions"><a class="button button-lg" href="/register"><?= icon('play', 22) ?>Start Reviewing</a><a class="button button-outline button-lg" href="/features"><?= icon('grid', 22) ?>Explore Features</a></div>
-</section>
 
-<div class="container">
-  <section class="feature-cards">
+  <div class="lh-copy">
+    <h1><span class="t-navy">Prepare Smarter.</span><span class="t-red">Achieve More.</span></h1>
+    <svg class="swoosh" viewBox="0 0 280 22" aria-hidden="true"><path d="M5 16C80 3 200 2 275 11" stroke="#ffc933" stroke-width="7" fill="none" stroke-linecap="round"/></svg>
+    <p>An Adaptive Web-Based Civil Service Examination Review and Self-Assessment Platform.</p>
+  </div>
+  <div class="lh-actions"><a class="button button-lg" href="/register"><?= icon('play', 22) ?>Start Reviewing</a><a class="button button-outline button-lg" href="/features"><?= icon('grid', 22) ?>Explore Features</a></div>
+  </div>
+  <div class="lh-cards feature-cards">
     <a class="feature-card" href="/features#adaptive" style="--c:#1f5af0"><?= art('feat-adaptive', 'Adaptive learning') ?><h3>Adaptive <br>Learning</h3><span class="feature-go"><?= icon('arrow-right', 18) ?></span></a>
     <a class="feature-card" href="/features#plan" style="--c:#e8394a"><?= art('feat-plan', 'Personalized study plan') ?><h3>Personalized <br>Study Plan</h3><span class="feature-go"><?= icon('arrow-right', 18) ?></span></a>
     <a class="feature-card" href="/features#readiness" style="--c:#ffc933"><?= art('feat-readiness', 'Exam readiness') ?><h3>Exam <br>Readiness</h3><span class="feature-go"><?= icon('arrow-right', 18) ?></span></a>
-  </section>
+  </div>
+</section>
+
+<div class="container">
 
   <section class="landing-section">
     <div class="section-head"><span class="eyebrow">Why REVIO</span><h2>A reviewer that knows what you need</h2><p>Most reviewers give everyone the same questions. REVIO studies your answers and builds the review around you.</p></div>
