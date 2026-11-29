@@ -16,60 +16,73 @@ General Information has four topics: Philippine Constitution, RA 6713, Peace and
 
 ## Examinee portal (22 features)
 
-| # | Feature | Where |
-|---|---|---|
-| 1 | Registration and login | `/register`, `/login`, 6-digit email verification at `/verify`, password reset at `/forgot` and `/reset` |
-| 2 | Dashboard | `/dashboard` |
-| 3 | Profile management | `/profile` (details, level, exam date, password) |
-| 4 | Examination level selection | `/level` (first sign-in) and the switch on the dashboard |
-| 5 | Diagnostic assessment | Diagnostic tile on `/exams`; uses questions marked "Use in diagnostic test" first |
-| 6 | Review materials | `/materials`, `/material?id=` |
-| 7 | Category-based practice tests | `/exams`: category cards with difficulty and item count |
-| 8 | Timed mock examination | `/mock` and `/exam?id=`, with a countdown that submits at zero |
-| 9 | Adaptive learning | Adaptive tile; `pick_adaptive()` in `src/data.php` |
-| 10 | Automated scoring | `submit_attempt()` in `src/data.php` |
-| 11 | Answer explanations | `/result?id=` |
-| 12 | Performance analytics | `/analytics` |
-| 13 | Examination history | `/history` |
-| 14 | Personalized study plan | `/study-plan`; `study_plan()` in `src/engine.php` |
-| 15 | Exam readiness assessment | `/readiness`; `readiness()` in `src/engine.php` |
-| 16 | Bookmark questions | Bookmark button on results; `/bookmarks` |
-| 17 | Mistake review | `/mistakes` and the "Fix my mistakes" set |
-| 18 | Notifications and reminders | `/notifications` and the dashboard panel |
-| 19 | Gamification and achievements | `/achievements`; streak and badges update after every set |
-| 20 | Feedback and question reporting | `/feedback`, plus the Report button on results |
-| 21 | REVIO mascot assistant | Revi cards on dashboard, results, practice, materials, and mock pages |
-| 22 | Logout | Sidebar and account menu (asks to confirm) |
+The sidebar has 6 items. Related pages appear as tabs at the top of the page, so every feature is at most two clicks away.
+
+| # | Feature | Where to find it | Page |
+|---|---|---|---|
+| 1 | Registration and login | Home page > Login / Create Account, then the 6-digit email code | `/register`, `/login`, `/verify`, `/forgot`, `/reset` |
+| 2 | Dashboard | Sidebar > Dashboard | `/dashboard` |
+| 3 | Profile management | Sidebar > My Account > Profile | `/profile` |
+| 4 | Examination level selection | First sign-in, the level switch on the Dashboard, or My Account > Profile | `/level` |
+| 5 | Diagnostic assessment | Practice & Exams > Diagnostic Test tile | `/exams` |
+| 6 | Review materials | Sidebar > Review Materials | `/materials`, `/material?id=` |
+| 7 | Category-based practice tests | Practice & Exams > Practice Tests | `/exams` |
+| 8 | Timed mock examination | Practice & Exams > Mock Exam | `/mock`, `/exam?id=` |
+| 9 | Adaptive learning | Dashboard > Adaptive Learning tile, or Practice & Exams > Adaptive Set | `pick_adaptive()` in `src/data.php` |
+| 10 | Automated scoring | Runs when any test is submitted | `submit_attempt()` in `src/data.php` |
+| 11 | Answer explanations | Result page after every test | `/result?id=` |
+| 12 | Performance analytics | Sidebar > My Progress > Analytics | `/analytics` |
+| 13 | Examination history | My Progress > History | `/history` |
+| 14 | Personalized study plan | Sidebar > Study Plan | `/study-plan` |
+| 15 | Exam readiness assessment | My Progress > Readiness, and the Dashboard ring | `/readiness` |
+| 16 | Bookmark questions | Bookmark button on results; Practice & Exams > Saved | `/bookmarks` |
+| 17 | Mistake review | Practice & Exams > Mistakes | `/mistakes` |
+| 18 | Notifications and reminders | Bell in the top bar; My Account > Notifications | `/notifications` |
+| 19 | Gamification and achievements | My Progress > Badges; streak on the Dashboard | `/achievements` |
+| 20 | Feedback and question reporting | My Account > Feedback; Report button on results | `/feedback` |
+| 21 | REVIO mascot assistant | Revi on the Dashboard, results, practice, materials, and mock pages | `mascot()` in `src/data.php` |
+| 22 | Logout | Sidebar > Log out, or the account menu | `/logout` |
 
 ## Admin portal (25 features)
 
-| # | Feature | Where |
-|---|---|---|
-| 1 | Administrator login | `/admin/login` (separate page; examinees are sent to `/login`) |
-| 2 | Admin dashboard | `/admin` |
-| 3 | User management | `/admin/users`: search, filter, activate, deactivate |
-| 4 | Examination level management | `/admin/exam-settings` and category coverage |
-| 5 | Subject category management | `/admin/categories`, `/admin/topics` |
-| 6 | Question bank management | `/admin/questions` |
-| 7 | Difficulty level management | Difficulty field on each question (easy, moderate, difficult) |
-| 8 | Review material management | `/admin/materials`, with PDF or image upload to Supabase Storage |
-| 9 | Answer and explanation management | Correct answer and explanation fields on each question |
-| 10 | Mock examination management | `/admin/exam-settings`: items, time limit, passing score |
-| 11 | Diagnostic assessment management | `/admin/exam-settings` and the diagnostic flag on questions |
-| 12 | Adaptive learning configuration | `/admin/rules` |
-| 13 | Readiness assessment configuration | `/admin/rules` |
-| 14 | Examinee performance monitoring | `/admin/user?id=` |
-| 15 | Examination record management | `/admin/attempts` |
-| 16 | Announcement management | `/admin/announcements` |
-| 17 | Feedback management | `/admin/feedback` |
-| 18 | Reports and analytics | `/admin/reports` |
-| 19 | Report export | CSV from `/admin/export`; PDF through the browser's "Save as PDF" |
-| 20 | Achievement management | `/admin/achievements` |
-| 21 | Mascot message management | `/admin/mascot` |
-| 22 | Audit logs | `/admin/audit`; every admin change is written by `audit()` |
-| 23 | System settings | `/admin/settings` |
-| 24 | Database backup and recovery | `/admin/backup` and `scripts/restore.php` |
-| 25 | Logout | Sidebar and account menu |
+The admin sidebar has 7 items: Dashboard, Users, Reports, Question Bank, Content, Exams, and System.
+
+| # | Feature | Where to find it | Page |
+|---|---|---|---|
+| 1 | Administrator login | Separate admin sign-in page | `/admin/login` |
+| 2 | Admin dashboard | Sidebar > Dashboard | `/admin` |
+| 3 | User management | Sidebar > Users | `/admin/users` |
+| 4 | Examination level management | Exams > Exam settings, plus level coverage in Question Bank > Categories | `/admin/exam-settings` |
+| 5 | Subject category management | Question Bank > Categories and Topics | `/admin/categories`, `/admin/topics` |
+| 6 | Question bank management | Sidebar > Question Bank | `/admin/questions` |
+| 7 | Difficulty level management | Difficulty field on each question | `/admin/questions` |
+| 8 | Review material management | Sidebar > Content > Materials | `/admin/materials` |
+| 9 | Answer and explanation management | Correct answer and explanation fields on each question | `/admin/questions` |
+| 10 | Mock examination management | Exams > Exam settings | `/admin/exam-settings` |
+| 11 | Diagnostic assessment management | Exams > Exam settings, plus the diagnostic flag on questions | `/admin/exam-settings` |
+| 12 | Adaptive learning configuration | Exams > Smart rules | `/admin/rules` |
+| 13 | Readiness assessment configuration | Exams > Smart rules | `/admin/rules` |
+| 14 | Examinee performance monitoring | Users > chart button on a user | `/admin/user?id=` |
+| 15 | Examination record management | Users > Exam records | `/admin/attempts` |
+| 16 | Announcement management | Content > Announcements | `/admin/announcements` |
+| 17 | Feedback management | Reports > Feedback (red count in the sidebar) | `/admin/feedback` |
+| 18 | Reports and analytics | Sidebar > Reports | `/admin/reports` |
+| 19 | Report export | Reports > CSV buttons and "Save as PDF" | `/admin/export` |
+| 20 | Achievement management | Content > Badges | `/admin/achievements` |
+| 21 | Mascot message management | Content > Mascot | `/admin/mascot` |
+| 22 | Audit logs | Reports > Audit logs | `/admin/audit` |
+| 23 | System settings | Sidebar > System > Settings | `/admin/settings` |
+| 24 | Database backup and recovery | System > Backup; restore with `scripts/restore.php` | `/admin/backup` |
+| 25 | Logout | Sidebar > Log out, or the account menu | `/logout` |
+
+## Extra features added during the build
+
+| Feature | Where |
+|---|---|
+| 6-digit email verification and password reset (PHPMailer) | `/verify`, `/forgot`, `/reset` |
+| Public site pages | Home, Features, How It Works, About |
+| HTTPS mode for networks that block database ports | `DB_MODE=https`, `supabase/https-bridge.sql` |
+| One-click local start | `start.bat` |
 
 ## How the intelligent features work
 
