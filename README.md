@@ -31,6 +31,20 @@ scripts/restore.php  Restores a backup into an empty database
 tests/engine_test.php
 ```
 
+## Quick start on Windows
+
+Double-click **`start.bat`**. It:
+
+1. checks PHP and creates `.env` from `.env.example` if it is missing (fill it in, save, and run `start.bat` again)
+2. installs PHPMailer with Composer if needed
+3. checks the Supabase connection and explains any problem
+4. on the first run, creates the tables and sample data and asks for an admin email and password
+5. starts REVIO at http://localhost:8000 and opens your browser
+
+Keep the window open while you use REVIO. Close it to stop.
+
+If the check says the connection timed out, your network is blocking database ports 5432 and 6543. School and office Wi-Fi often do this. Use a phone hotspot or another network.
+
 ## 1. Set up Supabase
 
 1. Create a project. Pick the **Southeast Asia (Singapore)** region, which matches `"regions": ["sin1"]` in `vercel.json`.

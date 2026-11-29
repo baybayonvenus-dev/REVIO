@@ -49,6 +49,7 @@ function db(): PDO
     $pdo = new PDO($dsn, urldecode($u['user'] ?? ''), urldecode($u['pass'] ?? ''), [
         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+        PDO::ATTR_TIMEOUT => 10,   // seconds per address; pdo_pgsql passes this to libpq as connect_timeout
         // Supabase's transaction pooler (port 6543) cannot keep server-side prepared statements.
         PDO::ATTR_EMULATE_PREPARES => true,
     ]);

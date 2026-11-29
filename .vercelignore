@@ -6,3 +6,4 @@ scripts
 supabase
 *.md
 /vendor
+*.bat
