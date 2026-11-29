@@ -161,6 +161,27 @@ function mascot_img(string $name, int $size = 160, string $class = 'mascot-img')
     return '<img class="' . $class . '" src="' . asset($file) . '" width="' . $size . '" height="' . $size . '" alt="" loading="lazy" decoding="async">';
 }
 
+/** Generated artwork (3D icon) from assets/img, falling back to a fox pose until the file exists. */
+function art(string $name, string $alt = '', int $size = 120): string
+{
+    return is_file(ROOT . "/assets/img/$name.webp")
+        ? '<img src="' . asset("img/$name.webp") . '" width="' . $size . '" height="' . $size . '" alt="' . e($alt) . '" loading="lazy" decoding="async">'
+        : mascot_img('fox-tip', $size);
+}
+
+/** Closing sign-up banner shared by the public pages. */
+function cta_band(): string
+{
+    return '<section class="cta-band">' . mascot_img('fox-cheer', 180) . '<div><h2>Ready to start your review?</h2><p>Create a free account and get your personalized study plan today.</p>'
+        . '<a class="button button-yellow button-lg" href="/register">' . icon('play', 22) . 'Start Reviewing</a></div></section>';
+}
+
+/** Photo URL from assets/img, or a fallback photo until the generated one exists. */
+function photo(string $name, string $fallback = 'hero-student'): string
+{
+    return asset('img/' . (is_file(ROOT . "/assets/img/$name.webp") ? $name : $fallback) . '.webp');
+}
+
 function mascot_for(string $context): string
 {
     return ['dashboard' => 'fox-wave', 'low_score' => 'fox-study', 'high_score' => 'fox-cheer', 'streak' => 'fox-coach', 'tip' => 'fox-tip'][$context] ?? 'fox-coach';
@@ -172,12 +193,12 @@ function mascot_card(string $message, string $context = 'tip'): string
 }
 
 /** Decorative Philippine sun, stars, and flag waves. */
-function flag_waves(string $class = 'flag-waves', bool $sun = true): string
+function flag_waves(string $class = 'flag-waves', bool $sun = true, bool $stretch = false): string
 {
     $rays = '';
     for ($i = 0; $i < 8; $i++) $rays .= '<path d="M-4 -19 0 -36 4 -19z" transform="rotate(' . ($i * 45) . ')"/>';
     $star = fn($x, $y, $s) => '<path transform="translate(' . $x . ' ' . $y . ') scale(' . $s . ')" d="m0-10 2.4 6.9h7.1l-5.8 4.3 2.2 6.9L0 3.9l-5.9 4.2 2.2-6.9-5.8-4.3h7.1z"/>';
-    return '<svg class="' . $class . '" viewBox="0 0 300 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">'
+    return '<svg class="' . $class . '" viewBox="0 0 300 150" preserveAspectRatio="' . ($stretch ? 'none' : 'xMidYMax slice') . '" aria-hidden="true">'
         . ($sun ? '<g transform="translate(70 70)" fill="#ffc933"><circle r="15"/>' . $rays . '</g><g fill="#ffc933">' . $star(22, 30, .9) . $star(130, 34, .8) . $star(70, 8, .7) . '</g>' : '')
         . '<path d="M0 104C70 78 150 122 300 80V150H0z" fill="#fff"/><path d="M0 116C80 92 160 134 300 98V150H0z" fill="#e8394a"/><path d="M0 130C90 110 170 146 300 118V150H0z" fill="#1238b4"/></svg>';
 }
@@ -186,7 +207,7 @@ function flag_waves(string $class = 'flag-waves', bool $sun = true): string
 function site_nav(string $path, string $variant = 'light'): string
 {
     $logo = '<img src="' . asset('img/logo.webp') . '" width="190" height="73" alt="REVIO">';
-    $links = ['/' => ['Home', 'home'], '/#features' => ['Features', 'grid'], '/#how' => ['How It Works', 'list'], '/#about' => ['About', 'help']];
+    $links = ['/' => ['Home', 'home'], '/features' => ['Features', 'grid'], '/how-it-works' => ['How It Works', 'list'], '/about' => ['About', 'help']];
     $nav = '';
     foreach ($links as $href => [$label, $ic]) {
         $nav .= '<a href="' . $href . '" class="' . ($href === $path ? 'active' : '') . '">' . icon($ic, 18) . e($label) . '</a>';
@@ -293,7 +314,7 @@ function render_layout(string $layout, string $title, string $content): void
 <header class="focusbar"><a class="appbar-logo" href="/exams"><?= $logo ?></a><a class="button button-secondary button-small" href="/exams"><?= icon('back', 18) ?>Exit</a></header>
 <main class="focus"><?= $content ?></main>
 <?php elseif ($layout === 'auth'): ?>
-<?= site_nav($path, 'blue') ?>
+<?= site_nav($path, 'light') ?>
 <main class="auth">
   <section class="auth-hero" style="background-image:url(<?= asset('img/login-student.webp') ?>)">
     <div class="auth-hero-text">
@@ -314,7 +335,7 @@ function render_layout(string $layout, string $title, string $content): void
 <?php else: ?>
 <?= site_nav($path, 'light') ?>
 <main class="public"><?= $content ?></main>
-<footer class="public-foot"><?= flag_waves('flag-waves foot-waves') ?><div class="foot-inner"><img src="<?= asset('img/logo.webp') ?>" width="160" height="62" alt="REVIO"><p>An Adaptive Web-Based Civil Service Examination Review and Self-Assessment Platform</p><small>© <?= date('Y') ?> <?= e($site) ?></small></div></footer>
+<footer class="public-foot"><?= flag_waves('flag-waves foot-waves', false, true) ?><div class="foot-inner"><img src="<?= asset('img/logo.webp') ?>" width="160" height="62" alt="REVIO"><p>An Adaptive Web-Based Civil Service Examination Review and Self-Assessment Platform</p><nav class="foot-links"><a href="/">Home</a><a href="/features">Features</a><a href="/how-it-works">How It Works</a><a href="/about">About</a><a href="/login">Login</a><a href="/register">Create Account</a></nav><small>© <?= date('Y') ?> <?= e($site) ?></small></div></footer>
 <?php endif; ?>
 <?php if ($flash): ?>
 <div class="toast toast-<?= e($flash[0]) ?>" role="status"><?= icon($flash[0] === 'error' ? 'alert' : 'check') ?><span><?= e($flash[1]) ?></span><button class="toast-close" aria-label="Close">×</button></div>
@@ -607,7 +628,7 @@ fieldset.question{min-width:0;margin-left:0;margin-right:0}
 .button-lg{min-height:56px;padding:0 28px;font-size:18px}
 /* Auth pages */
 .auth{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);min-height:calc(100vh - 77px)}
-.auth-hero{position:relative;overflow:hidden;display:flex;align-items:flex-start;padding:64px 48px;background:#1238b4 65% 70%/cover no-repeat}
+.auth-hero{position:relative;overflow:hidden;display:flex;align-items:flex-start;padding:64px 48px 64px max(48px,calc((100vw - 1240px)/2 + 24px));background:#1238b4 65% 70%/cover no-repeat}
 .auth-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(13,31,92,.72) 0%,rgba(13,31,92,.35) 45%,rgba(13,31,92,0) 75%)}
 .auth-hero-text{position:relative;z-index:2;max-width:440px}
 .auth-hero h1{color:#fff;font-size:44px;font-weight:900;line-height:1.1;text-shadow:0 2px 12px rgba(0,0,0,.25)}
@@ -731,6 +752,101 @@ fieldset.question{min-width:0;margin-left:0;margin-right:0}
 @media (max-width:720px){h1,.page-heading h1{font-size:23px}.page-heading{flex-wrap:wrap}.page-heading>.button,.page-heading>form{width:100%}.page-heading>form .button{width:100%}.card{padding:18px}.public{padding:16px 16px 48px}.public-top .button-secondary{display:none}
 .banner{padding:20px 20px 150px}.banner .banner-fox{width:140px}.coach{flex-direction:column;text-align:center}.coach-bubble::before{display:none}.tiles{gap:8px}.tile{min-height:104px;font-size:13.5px}}
 @media (max-width:400px){.metrics{grid-template-columns:1fr}.auth-card{padding:24px 16px}.appbar-logo img{width:104px}}
+/* Landing hero grid: copy + actions left, art right (mobile: copy, art, actions) */
+.landing-hero{grid-template-areas:"copy art" "actions art";grid-template-rows:auto auto;align-content:center;column-gap:24px;row-gap:0}
+.landing-copy{grid-area:copy;align-self:end}
+.landing-art{grid-area:art}
+.landing-actions{grid-area:actions;align-self:start;position:relative;z-index:3}
+.feature-go{display:none}
+/* Subpage hero */
+.page-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center;padding:40px 0 16px}
+.page-hero h1{font-size:52px;font-weight:900;line-height:1.05;letter-spacing:-.02em}
+.page-hero h1 em{font-style:italic;color:#e3202f}
+.lead-lg{margin:16px 0 24px;color:var(--navy);font-size:19px;font-weight:600}
+.hero-img{position:relative;padding:0 0 24px 24px}
+.hero-img>img:first-child{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:32px 32px 32px 160px;box-shadow:var(--shadow)}
+.hero-img .flag-waves{position:absolute;left:0;right:-24px;bottom:0;z-index:-1;height:120px}
+.hero-img .mascot-img{position:absolute;left:-24px;bottom:-8px;width:180px;height:auto;filter:drop-shadow(0 14px 20px rgba(13,31,92,.25))}
+/* Alternating feature sections */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;padding:64px 0 0;scroll-margin-top:90px}
+.split.reverse>.split-art{order:2}
+.split-art{position:relative;display:grid;place-items:center;min-height:320px;padding:32px;overflow:hidden;border-radius:36px;background:linear-gradient(160deg,#eef3ff,#d9e5ff)}
+.split-art::after{content:"";position:absolute;right:-60px;bottom:-90px;width:300px;height:160px;border-radius:50%;transform:rotate(-16deg);background:var(--c,#1f5af0);opacity:.85}
+.split-art img{position:relative;z-index:1;width:min(270px,72%);height:auto;filter:drop-shadow(0 18px 24px rgba(13,31,92,.2))}
+.split h2{font-size:34px;font-weight:900;margin:8px 0 12px}
+.split p{font-size:17px;font-weight:600}
+.split .checks{margin-top:20px}
+.split .checks li{font-size:16px}
+/* Steps timeline */
+.steps-line{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;position:relative}
+.steps-line::before{content:"";position:absolute;left:12%;right:12%;top:64px;height:4px;border-radius:4px;background:repeating-linear-gradient(90deg,#c9d8ff 0 12px,transparent 12px 22px)}
+.step-card{position:relative;display:grid;justify-items:center;gap:8px;padding:24px 20px;text-align:center;border:1px solid var(--line);border-radius:28px;background:#fff;box-shadow:var(--shadow-soft)}
+.step-card img{width:110px;height:110px;object-fit:contain}
+.step-card .step-num{position:absolute;top:16px;left:16px}
+.step-card h3{font-size:19px}
+/* Bands, FAQ, facts */
+.band-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.band-card{padding:24px;border-radius:24px;color:#fff;box-shadow:var(--shadow-soft)}
+.band-card h3{color:#fff;font-size:22px}.band-card strong{display:block;margin:4px 0 8px;font-size:30px;font-weight:900}
+.band-red{background:linear-gradient(150deg,#ff6b7a,#e8394a)}.band-amber{background:linear-gradient(150deg,#ffcf4a,#f5a000)}.band-green{background:linear-gradient(150deg,#3fd38b,#12a15e)}
+.faq{max-width:840px;margin:0 auto}
+.faq details{margin-bottom:12px;padding:0 20px;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:var(--shadow-soft)}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0;color:var(--navy);font-size:17px;font-weight:800;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .icon{color:var(--primary);transition:transform .2s}
+.faq details[open] summary .icon{transform:rotate(180deg)}
+.faq details p{padding:0 0 18px;font-size:16px;font-weight:600}
+.facts-band{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:48px;padding:28px;border-radius:28px;background:linear-gradient(120deg,#3b78ff,#1f5af0 55%,#1238b4);color:#fff;text-align:center;box-shadow:var(--shadow)}
+.facts-band strong{display:block;font-size:40px;font-weight:900;line-height:1}
+.facts-band span{font-weight:700;opacity:.9}
+.foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 24px;margin:4px 0}
+.foot-links a{color:#fff;font-weight:700}
+@media (max-width:1100px){.site-cta{display:block;margin-left:auto}.site-menu{margin-left:0}.site-cta .button{min-height:40px;padding:0 16px;font-size:14px}.steps-line{grid-template-columns:repeat(2,minmax(0,1fr))}.steps-line::before{display:none}.page-hero h1{font-size:44px}}
+@media (max-width:900px){
+.landing-hero{grid-template-columns:1fr;grid-template-areas:"copy" "art" "actions";row-gap:20px;padding:8px 0 0}
+.landing-copy h1{font-size:40px}.swoosh{margin:4px 0 12px 48px;width:210px}.landing-copy p{font-size:17px;margin-bottom:0}
+.landing-art{height:auto;aspect-ratio:1/0.82;margin:0}
+.landing-photo{inset:0 0 auto auto;right:0;width:84%;height:86%;border-radius:28px 28px 28px 120px}
+.landing-art .sun{left:0;top:2%;width:46%;height:auto}
+.landing-fox{left:-2%;bottom:0;width:50%}
+.landing-waves{left:-16px;right:-16px;bottom:6%;height:90px}
+.landing-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.landing-actions .button{min-height:52px;padding:0 10px;font-size:15px}
+.feature-cards{gap:12px}
+.feature-card{min-height:0;padding:14px 16px;border-radius:20px}
+.feature-card img{width:72px;height:72px}
+.feature-card h3{flex:1;font-size:19px}.feature-card h3 br{display:none}.feature-card h3::after{width:40px;height:4px;margin-top:8px}
+.feature-card::after{width:130px;height:70px;right:-40px;bottom:-50px}
+.feature-go{position:relative;z-index:1;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--primary-soft);color:var(--primary)}
+.page-hero,.split,.band-cards{grid-template-columns:1fr}.page-hero{gap:24px;padding-top:16px}.page-hero h1{font-size:36px}
+.split{gap:24px;padding-top:48px}.split.reverse>.split-art{order:0}.split-art{min-height:220px}.split h2{font-size:28px}
+.hero-img{padding:0 0 16px 12px}.hero-img .mascot-img{width:120px;left:-8px}.hero-img>img:first-child{border-radius:24px 24px 24px 90px}
+.facts-band{grid-template-columns:repeat(2,minmax(0,1fr));padding:20px}.facts-band strong{font-size:32px}
+.section-head h2{font-size:30px}}
+@media (max-width:600px){.steps-line{grid-template-columns:1fr}.landing-copy h1{font-size:36px}}
+@media (max-width:400px){.landing-actions{grid-template-columns:1fr}.site-cta .button{padding:0 12px}.site-logo img{width:130px}}
+/* Full-width public pages: hero sections bleed to the right edge, content stays in a container */
+.public{max-width:none;margin:0;padding:0 0 64px;overflow-x:clip}
+.container{max-width:1240px;margin:0 auto;padding:0 24px}
+.site-nav{padding-left:max(24px,calc((100% - 1240px)/2 + 24px));padding-right:max(24px,calc((100% - 1240px)/2 + 24px))}
+.landing-hero{min-height:calc(100vh - 77px);padding:24px 0 72px max(24px,calc((100% - 1240px)/2 + 24px))}
+.landing-art{height:min(660px,calc(100vh - 150px))}
+.landing-photo{right:0;width:100%;border-radius:50% 0 0 50% / 64% 0 0 64%}
+.landing-waves{right:0;width:auto;height:120px;bottom:2%}
+.feature-cards{margin-top:-64px}
+.page-hero{min-height:min(620px,calc(100vh - 77px));padding:32px 0 32px max(24px,calc((100% - 1240px)/2 + 24px))}
+.page-hero .hero-img{padding:0 0 28px 28px}
+.page-hero .hero-img>img:first-child{aspect-ratio:auto;height:min(520px,calc(100vh - 160px));object-position:65% center;border-radius:48px 0 0 220px}
+.page-hero .hero-img .flag-waves{right:0}
+@media (max-width:900px){
+.landing-hero{min-height:0;padding:20px 16px 32px}
+.landing-art{height:auto}
+.landing-photo{border-radius:28px 28px 28px 120px}
+.feature-cards{margin-top:0}
+.page-hero{min-height:0;padding:16px 16px 8px}
+.page-hero .hero-img{padding:0 0 16px 12px}
+.page-hero .hero-img>img:first-child{height:auto;aspect-ratio:3/2;border-radius:24px 24px 24px 90px}
+.container{padding:0 16px}}
 @media print{.sidebar,.appbar,.tabbar,.toolbar,.button,.toast,form{display:none!important}.shell{margin:0}.app{padding:0}.card{box-shadow:none;break-inside:avoid}body{background:#fff}}
 CSS;
 }

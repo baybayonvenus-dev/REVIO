@@ -9,6 +9,9 @@ require __DIR__ . '/../src/layout.php';
 // path => [page file under src/pages, access, extra]. Access: public | guest | examinee | admin | user.
 const ROUTES = [
     '/' => ['home', 'public'],
+    '/features' => ['site/features', 'public'],
+    '/how-it-works' => ['site/how', 'public'],
+    '/about' => ['site/about', 'public'],
     '/register' => ['register', 'guest'],
     '/login' => ['login', 'guest'],
     '/admin/login' => ['login', 'guest'],
