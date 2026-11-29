@@ -987,6 +987,23 @@ fieldset.question{min-width:0;margin-left:0;margin-right:0}
 .busy-dots{display:flex;gap:6px;margin-top:6px}.busy-dots i{width:10px;height:10px;border-radius:50%;background:var(--primary);animation:busy-dot 1s infinite}
 .busy-dots i:nth-child(2){animation-delay:.15s}.busy-dots i:nth-child(3){animation-delay:.3s}
 @keyframes busy-bob{50%{transform:translateY(-8px)}}@keyframes busy-dot{50%{opacity:.25;transform:scale(.7)}}
+/* Mock exam page: compact hero */
+.mock-hero{position:relative;display:flex;align-items:center;gap:32px;padding:28px 220px 28px 32px;overflow:hidden;border-radius:28px;background:linear-gradient(120deg,#3b78ff,#1f5af0 55%,#1238b4);color:#fff;box-shadow:var(--shadow)}
+.mock-hero::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.08)}
+.mock-hero-copy{flex:1;display:grid;gap:16px;min-width:0}
+.mock-hero h2{color:#fff;font-size:30px;font-weight:900}
+.mock-chips{display:flex;flex-wrap:wrap;gap:8px}
+.mock-chips span{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.16);font-weight:800;font-size:14.5px}
+.mock-hero .countdown{flex:none;margin:0}
+.mock-hero .button-secondary{background:rgba(255,255,255,.14);color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)}
+.mock-fox{position:absolute;right:16px;bottom:-12px;z-index:1;width:190px;height:auto;filter:drop-shadow(0 14px 18px rgba(0,0,0,.25))}
+.rule-list{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.rule-list li{display:flex;align-items:center;gap:12px;color:var(--navy);font-weight:800}
+.rule-list .tone-tile{width:38px;height:38px;border-radius:12px}
+.mock-best{display:flex;align-items:baseline;gap:8px;margin-bottom:4px}
+.mock-best span{color:var(--muted);font-weight:800}.mock-best strong{color:var(--green);font-size:30px;font-weight:900}
+@media (max-width:1180px){.mock-hero{flex-wrap:wrap;padding-right:32px}.mock-fox{display:none}}
+@media (max-width:720px){.mock-hero{padding:22px 18px}.mock-hero h2{font-size:24px}.mock-hero .countdown{width:100%}.mock-hero .actions .button,.mock-hero .actions form{flex:1}.mock-hero .actions form .button{width:100%}}
 @media print{.sidebar,.appbar,.tabbar,.toolbar,.button,.toast,form{display:none!important}.shell{margin:0}.app{padding:0}.card{box-shadow:none;break-inside:avoid}body{background:#fff}}
 CSS;
 }
