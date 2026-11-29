@@ -3,22 +3,36 @@
 if ($user) redirect($user['role'] === 'admin' ? '/admin' : '/dashboard');
 $layout = 'public';
 $title = 'Prepare Smarter. Achieve More.';
+// Philippine-flag sun: 8 rays of 3 beams each, plus 3 stars.
 $rays = '';
-for ($i = 0; $i < 12; $i++) $rays .= '<path d="M-7 -60 0 -118 7 -60z" transform="rotate(' . ($i * 30) . ')"/>';
+for ($i = 0; $i < 8; $i++) {
+    foreach ([-9 => 70, 0 => 84, 9 => 70] as $tilt => $len) $rays .= '<path d="M-4 -40 0 -' . $len . ' 4 -40z" transform="rotate(' . ($i * 45 + $tilt) . ')"/>';
+}
+$star = fn($x, $y) => '<path transform="translate(' . $x . ' ' . $y . ') scale(1.3)" d="m0-10 2.4 6.9h7.1l-5.8 4.3 2.2 6.9L0 3.9l-5.9 4.2 2.2-6.9-5.8-4.3h7.1z"/>';
+$stars = $star(-88, -70) . $star(0, -94) . $star(88, -70);
 ?>
-<section class="landing-hero">
-  <div class="landing-copy">
+<section class="lh">
+  <div class="lh-copy">
     <h1><span class="t-navy">Prepare Smarter.</span><span class="t-red">Achieve More.</span></h1>
     <svg class="swoosh" viewBox="0 0 280 22" aria-hidden="true"><path d="M5 16C80 3 200 2 275 11" stroke="#ffc933" stroke-width="7" fill="none" stroke-linecap="round"/></svg>
     <p>An Adaptive Web-Based Civil Service Examination Review and Self-Assessment Platform.</p>
   </div>
-  <div class="landing-art" aria-hidden="true">
-    <img class="landing-photo" src="<?= asset('img/hero-student.webp') ?>" width="1200" height="800" alt="" fetchpriority="high">
-    <svg class="sun" viewBox="-130 -130 260 260"><g fill="#ffc933" opacity=".95"><circle r="50"/><?= $rays ?></g></svg>
-    <?= flag_waves('flag-waves landing-waves', false) ?>
-    <img class="landing-fox" src="<?= asset('img/fox-coach.webp') ?>" width="400" height="400" alt="">
+  <div class="lh-art" aria-hidden="true">
+    <div class="lh-bg" style="background-image:url(<?= asset('img/hero-student.webp') ?>)"></div>
+    <svg class="lh-corner" viewBox="0 0 320 180"><path d="M-10 78C90 40 200 48 320 118" stroke="#ffc933" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M0 180V118C100 84 210 98 300 160C200 128 100 134 0 180Z" fill="#1f5af0"/></svg>
+    <svg class="lh-ribbon" viewBox="0 0 1000 300" preserveAspectRatio="none">
+      <path d="M0 150C260 40 520 250 1000 110" stroke="#1f5af0" stroke-width="42" fill="none" vector-effect="non-scaling-stroke"/>
+      <path d="M0 192C260 82 520 292 1000 152" stroke="#ffffff" stroke-width="30" fill="none" vector-effect="non-scaling-stroke"/>
+      <path d="M0 228C260 118 520 328 1000 188" stroke="#e8394a" stroke-width="34" fill="none" vector-effect="non-scaling-stroke"/>
+      <path d="M0 256C260 146 520 356 1000 216" stroke="#ffc933" stroke-width="8" fill="none" vector-effect="non-scaling-stroke"/>
+    </svg>
+    <div class="lh-fox">
+      <svg class="lh-sun" viewBox="-110 -110 220 220"><g fill="#ffc933"><circle r="34"/><?= $rays ?></g><g fill="#ffc933"><?= $stars ?></g></svg>
+      <svg class="lh-spark" viewBox="0 0 100 100"><g stroke="#ffc933" stroke-width="10" stroke-linecap="round"><path d="M50 8v26"/><path d="M14 30l18 16"/><path d="M84 26 68 44"/></g></svg>
+      <img src="<?= asset('img/fox-coach.webp') ?>" width="480" height="480" alt="" fetchpriority="high">
+    </div>
   </div>
-  <div class="landing-actions actions"><a class="button button-lg" href="/register"><?= icon('play', 22) ?>Start Reviewing</a><a class="button button-outline button-lg" href="/features"><?= icon('grid', 22) ?>Explore Features</a></div>
+  <div class="lh-actions"><a class="button button-lg" href="/register"><?= icon('play', 22) ?>Start Reviewing</a><a class="button button-outline button-lg" href="/features"><?= icon('grid', 22) ?>Explore Features</a></div>
 </section>
 
 <div class="container">

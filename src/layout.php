@@ -847,6 +847,37 @@ fieldset.question{min-width:0;margin-left:0;margin-right:0}
 .page-hero .hero-img{padding:0 0 16px 12px}
 .page-hero .hero-img>img:first-child{height:auto;aspect-ratio:3/2;border-radius:24px 24px 24px 90px}
 .container{padding:0 16px}}
+/* Landing hero v2: full-screen, photo fades in from the right, big fox with sun, flag ribbon */
+.lh{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:calc(100vh - 77px);padding:48px 0 170px max(24px,calc((100% - 1240px)/2 + 24px));overflow:hidden;background:radial-gradient(circle at 18% 35%,#fff 0,rgba(255,255,255,0) 50%),linear-gradient(180deg,#f6f9ff,#eef3fd)}
+.lh-copy,.lh-actions{position:relative;z-index:4;max-width:min(660px,46%)}
+.lh-copy h1{display:grid;font-size:clamp(44px,3.8vw,72px);font-weight:900;font-style:italic;line-height:1.02;letter-spacing:-.02em}
+.lh-copy .t-navy{color:#0f2a7a}.lh-copy .t-red{color:#e3202f}
+.lh-copy .swoosh{margin:8px 0 16px 18%}
+.lh-copy p{max-width:560px;margin-bottom:28px;color:var(--navy);font-size:clamp(18px,1.2vw,22px);font-weight:600}
+.lh-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px}
+.lh-art{position:absolute;inset:0;z-index:1;pointer-events:none}
+.lh-bg{position:absolute;top:0;right:0;bottom:0;width:58%;background:right center/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 40%);mask-image:linear-gradient(90deg,transparent 0,#000 40%)}
+.lh-ribbon{position:absolute;left:57%;right:0;bottom:96px;width:auto;height:250px}
+.lh-corner{position:absolute;left:0;bottom:110px;width:320px;height:180px}
+.lh-fox{position:absolute;left:53%;bottom:84px;width:clamp(300px,24vw,470px);aspect-ratio:1}
+.lh-fox>img{position:relative;z-index:3;display:block;width:100%;height:auto;filter:drop-shadow(0 20px 26px rgba(13,31,92,.28))}
+.lh-sun{position:absolute;z-index:1;left:34%;top:-34%;width:62%;height:auto}
+.lh-spark{position:absolute;z-index:2;left:-4%;top:-8%;width:24%;height:auto}
+.lh+.container .feature-cards{margin-top:-120px}
+@media (max-width:1100px){.lh-copy,.lh-actions{max-width:50%}.lh-fox{left:52%;width:clamp(260px,30vw,360px)}.lh-ribbon{left:56%}}
+@media (max-width:900px){
+.lh{display:grid;min-height:0;padding:20px 16px 8px;background:var(--canvas)}
+.lh-copy,.lh-actions{max-width:none}
+.lh-copy h1{font-size:40px}.lh-copy p{font-size:17px;margin-bottom:0}.lh-copy .swoosh{margin-left:48px;width:210px}
+.lh-art{position:relative;inset:auto;height:380px;margin:12px -16px 0}
+.lh-bg{width:80%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 30%)}
+.lh-ribbon{left:30%;bottom:28px;height:150px}
+.lh-corner{display:none}
+.lh-fox{left:0;bottom:12px;width:62%}
+.lh-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.lh-actions .button{min-height:52px;padding:0 10px;font-size:15px}
+.lh+.container .feature-cards{margin-top:20px}}
+@media (max-width:400px){.lh-actions{grid-template-columns:1fr}.lh-copy h1{font-size:34px}}
 @media print{.sidebar,.appbar,.tabbar,.toolbar,.button,.toast,form{display:none!important}.shell{margin:0}.app{padding:0}.card{box-shadow:none;break-inside:avoid}body{background:#fff}}
 CSS;
 }
