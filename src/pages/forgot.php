@@ -13,7 +13,7 @@ if (is_post()) {
 <div class="actions" style="justify-content:center;margin-bottom:8px"><span class="tone-tile tone-amber" style="width:56px;height:56px"><?= icon('key', 26) ?></span></div>
 <h1>Forgot your password?</h1>
 <p class="lead">Enter your account email. We'll send you a 6-digit code to set a new password.</p>
-<form method="post" novalidate>
+<form method="post" novalidate data-busy="Sending your code…">
   <?= csrf_field() ?>
   <?= field('email', 'email', 'Email Address', 'mail', '', 'autocomplete="email" required autofocus') ?>
   <button class="button"><?= icon('mail') ?>Send Reset Code</button>

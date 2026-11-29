@@ -28,7 +28,7 @@ $err = fn($k) => $errors[$k] ?? '';
 <?php if (!$open): ?>
   <div class="errors">Registration is closed right now. Please check back later.</div>
 <?php else: ?>
-<form method="post" novalidate>
+<form method="post" novalidate data-busy="Sending your code…">
   <?= csrf_field() ?>
   <?= field('text', 'full_name', 'Full Name', 'user', post('full_name'), 'autocomplete="name" required', $err('full_name')) ?>
   <?= field('email', 'email', 'Email Address', 'mail', post('email'), 'autocomplete="email" required', $err('email')) ?>

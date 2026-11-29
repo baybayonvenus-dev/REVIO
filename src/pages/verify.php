@@ -31,6 +31,6 @@ if (is_post()) {
   <label class="field"><span class="sr-only">6-digit code</span><input class="code-input" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="\d{6}" maxlength="6" placeholder="••••••" required autofocus></label>
   <button class="button"><?= icon('check') ?>Verify Email</button>
 </form>
-<form method="post" style="margin-top:12px"><?= csrf_field() ?><input type="hidden" name="action" value="resend"><button class="button button-outline"><?= icon('mail') ?>Resend code</button></form>
+<form method="post" style="margin-top:12px" data-busy="Sending a new code…"><?= csrf_field() ?><input type="hidden" name="action" value="resend"><button class="button button-outline"><?= icon('mail') ?>Resend code</button></form>
 <p style="margin-top:16px;text-align:center;font-size:14px"><small>The code expires in 10 minutes. Check your spam folder too.</small></p>
 <div class="auth-links"><form method="post" action="/logout"><?= csrf_field() ?><button class="button button-secondary button-small"><?= icon('logout', 16) ?>Use a different email</button></form></div>

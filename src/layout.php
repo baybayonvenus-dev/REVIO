@@ -903,6 +903,8 @@ document.querySelectorAll('form[data-confirm]').forEach(f=>f.addEventListener('s
   if(f.dataset.ok)return;ev.preventDefault();dlg.querySelector('p').textContent=f.dataset.confirm;dlg.showModal();
   dlg.querySelectorAll('button').forEach(b=>b.onclick=()=>{dlg.close();if(b.value==='ok'){f.dataset.ok=1;f.requestSubmit?f.requestSubmit():f.submit();}});
 }));
+// Slow actions (sending email): disable the button and show progress so it is not clicked twice.
+document.querySelectorAll('form[data-busy]').forEach(f=>f.addEventListener('submit',e=>{if(e.defaultPrevented)return;const b=f.querySelector('button:not([type=button])');if(b){setTimeout(()=>{b.disabled=true;b.textContent=f.dataset.busy;},0);}}));
 // Password show/hide.
 document.querySelectorAll('.pw-toggle').forEach(b=>b.addEventListener('click',()=>{const i=b.previousElementSibling;i.type=i.type==='password'?'text':'password';b.setAttribute('aria-pressed',i.type==='text');}));
 // Close the menu drawer after choosing a link.

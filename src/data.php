@@ -248,11 +248,11 @@ function send_mail(string $to, string $name, string $subject, string $html, stri
     $m->Username = env('SMTP_USER');
     $m->Password = env('SMTP_PASS');
     $m->SMTPSecure = $m->Port === 465 ? \PHPMailer\PHPMailer\PHPMailer::ENCRYPTION_SMTPS : \PHPMailer\PHPMailer\PHPMailer::ENCRYPTION_STARTTLS;
-    $m->Timeout = 15;
+    $m->Timeout = 20;
     $m->CharSet = 'UTF-8';
     $m->setFrom(env('SMTP_USER'), env('SMTP_FROM_NAME', 'REVIO'));
     $m->addAddress($to, $name);
-    $m->addEmbeddedImage(ROOT . '/assets/img/apple-touch-icon.png', 'revio-logo', 'revio.png');
+    $m->addEmbeddedImage(ROOT . '/assets/img/email-logo.png', 'revio-logo', 'revio.png');   // 3 KB, keeps the email small on slow uploads
     $m->isHTML(true);
     $m->Subject = $subject;
     $m->Body = $html;
@@ -288,15 +288,22 @@ function send_code(array $user, string $purpose): string
     $code = str_pad((string)random_int(0, 999999), 6, '0', STR_PAD_LEFT);
     q('delete from email_codes where user_id = ? and purpose = ?', [$user['id'], $purpose]);
     q("insert into email_codes (user_id, purpose, code_hash, expires_at) values (?, ?, ?, now() + interval '10 minutes')", [$user['id'], $purpose, sign("code:$purpose:$code")]);
-    try {
-        send_mail($user['email'], $user['full_name'], ($purpose === 'reset' ? 'Your REVIO password reset code: ' : 'Your REVIO verification code: ') . $code,
-            code_email($user['full_name'], $code, $purpose), "Your REVIO code is $code. It expires in 10 minutes.");
-        return 'sent';
-    } catch (Throwable $e) {
-        error_log('Email failed: ' . $e->getMessage());
-        if (env('APP_DEBUG') === '1') flash("Email failed (debug): {$e->getMessage()} Code: $code", 'error');
-        return 'failed';
+    $subject = ($purpose === 'reset' ? 'Your REVIO password reset code: ' : 'Your REVIO verification code: ') . $code;
+    // Gmail sometimes drops the first connection on a cold or slow network, so try twice.
+    for ($try = 1; $try <= 2; $try++) {
+        try {
+            send_mail($user['email'], $user['full_name'], $subject, code_email($user['full_name'], $code, $purpose), "Your REVIO code is $code. It expires in 10 minutes.");
+            return 'sent';
+        } catch (Throwable $e) {
+            error_log("Email attempt $try failed: " . $e->getMessage());
+            if (stripos($e->getMessage(), 'authenticate') !== false) break;   // wrong SMTP password: retrying will not help
+            if ($try === 1) sleep(1);
+        }
     }
+    // Remove the unsent code so "Resend code" works right away instead of hitting the 60-second cooldown.
+    q('delete from email_codes where user_id = ? and purpose = ?', [$user['id'], $purpose]);
+    if (env('APP_DEBUG') === '1') flash("Email failed (debug): {$e->getMessage()}", 'error');
+    return 'failed';
 }
 
 /** Checks a code. Returns 'ok', 'wrong', 'expired', or 'locked'. A correct code is used up. */
