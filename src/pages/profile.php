@@ -28,25 +28,51 @@ if (is_post() && post('form') === 'password') {
         redirect('/profile');
     }
 }
-$err = fn($k) => isset($errors[$k]) ? '<span class="field-error">' . e($errors[$k]) . '</span>' : '';
-$v = fn($k) => e(is_post() && post('form') === 'details' ? post($k) : ($user[$k] ?? ''));
+$err = fn($k) => $errors[$k] ?? '';
+$v = fn($k) => is_post() && post('form') === 'details' ? post($k) : (string)($user[$k] ?? '');
+$st = row("select (select count(*) from attempts where user_id = :u and submitted_at is not null) as sets,
+    (select count(*) from user_achievements where user_id = :u) as badges", ['u' => $user['id']]);
+$initials = strtoupper(implode('', array_map(fn($w) => mb_substr($w, 0, 1), array_slice(preg_split('/\s+/', trim($user['full_name'])), 0, 2))));
+$daysLeft = $user['exam_date'] ? (int)(new DateTimeImmutable(date('Y-m-d')))->diff(new DateTimeImmutable($user['exam_date']))->format('%r%a') : null;
 ?>
-<?= heading('user', 'Profile', $user['email']) ?>
+<?= heading('user', 'My Account', 'Your profile and security') ?>
+<section class="profile-hero">
+  <span class="profile-avatar"><?= e($initials) ?></span>
+  <div class="profile-id">
+    <h2><?= e($user['full_name']) ?></h2>
+    <p><?= icon('mail', 16) ?><?= e($user['email']) ?></p>
+    <div class="actions"><span class="hero-chip"><?= icon('award', 16) ?><?= e(LEVELS[$user['level']] ?? '') ?></span><span class="hero-chip"><?= icon('calendar', 16) ?>Joined <?= e(fmt_date($user['created_at'], 'M Y')) ?></span></div>
+  </div>
+  <div class="profile-stats">
+    <div><?= icon('flame', 20) ?><strong><?= (int)$user['streak_days'] ?></strong><span>Streak</span></div>
+    <div><?= icon('clipboard', 20) ?><strong><?= (int)$st['sets'] ?></strong><span>Sets</span></div>
+    <div><?= icon('award', 20) ?><strong><?= (int)$st['badges'] ?></strong><span>Badges</span></div>
+  </div>
+</section>
 <div class="grid">
-  <form method="post" class="card">
+  <form method="post" class="card form-card">
     <?= csrf_field() ?><input type="hidden" name="form" value="details">
-    <h2><?= icon('user') ?>Details</h2>
-    <label>Full name<input name="full_name" value="<?= $v('full_name') ?>" required><?= $err('full_name') ?></label>
-    <label>Exam level<select name="level"><?php foreach (LEVELS as $k => $name): ?><option value="<?= $k ?>" <?= $user['level'] === $k ? 'selected' : '' ?>><?= e($name) ?></option><?php endforeach; ?></select><?= $err('level') ?></label>
-    <label>Exam date<input type="date" name="exam_date" value="<?= $v('exam_date') ?>"><?= $err('exam_date') ?></label>
-    <button class="button"><?= icon('check') ?>Save details</button>
+    <div class="form-card-head"><?= tone_tile('user', 'blue', 20) ?><div><h2>Personal info</h2><small>Name, exam level, and date</small></div></div>
+    <?= field('text', 'full_name', 'Full name', 'user', $v('full_name'), 'required autocomplete="name"', $err('full_name')) ?>
+    <p class="field-label">Exam level</p>
+    <div class="level-pick">
+      <?php foreach (LEVELS as $k => $name): ?>
+        <label class="level-opt"><input type="radio" name="level" value="<?= $k ?>" <?= ($v('level') ?: $user['level']) === $k ? 'checked' : '' ?>><?= icon($k === 'professional' ? 'briefcase' : 'clipboard', 20) ?><span><?= e($name) ?></span><i><?= icon('check', 14) ?></i></label>
+      <?php endforeach; ?>
+    </div>
+    <?php if ($err('level')): ?><span class="field-error"><?= e($err('level')) ?></span><?php endif; ?>
+    <p class="field-label">Exam date <?php if ($daysLeft !== null && $daysLeft >= 0): ?><span class="days-left"><?= $daysLeft ?> days left</span><?php endif; ?></p>
+    <?= field('date', 'exam_date', 'Exam date', 'calendar', $v('exam_date'), 'min="' . date('Y-m-d') . '"', $err('exam_date')) ?>
+    <button class="button button-block"><?= icon('check') ?>Save changes</button>
   </form>
-  <form method="post" class="card">
+  <form method="post" class="card form-card">
     <?= csrf_field() ?><input type="hidden" name="form" value="password">
-    <h2><?= icon('lock') ?>Password</h2>
-    <label class="pw">Current password<input type="password" name="current_password" autocomplete="current-password" placeholder="Current password" required><button type="button" class="pw-toggle" aria-label="Show password"><?= icon('eye', 18) ?></button><?= $err('current_password') ?></label>
-    <label class="pw">New password<input type="password" name="new_password" autocomplete="new-password" placeholder="At least 8 characters" required><button type="button" class="pw-toggle" aria-label="Show password"><?= icon('eye', 18) ?></button><?= $err('new_password') ?></label>
-    <label class="pw">Confirm new password<input type="password" name="new_password_confirm" autocomplete="new-password" placeholder="Type it again" required><button type="button" class="pw-toggle" aria-label="Show password"><?= icon('eye', 18) ?></button><?= $err('new_password_confirm') ?></label>
-    <button class="button"><?= icon('lock') ?>Change password</button>
+    <div class="form-card-head"><?= tone_tile('shield', 'violet', 20) ?><div><h2>Security</h2><small>Change your password</small></div></div>
+    <?= field('password', 'current_password', 'Current password', 'lock', '', 'required autocomplete="current-password"', $err('current_password')) ?>
+    <?= field('password', 'new_password', 'New password (8+ characters)', 'key', '', 'required autocomplete="new-password" data-strength', $err('new_password')) ?>
+    <div class="pw-meter" aria-hidden="true"><span></span><small>Password strength</small></div>
+    <?= field('password', 'new_password_confirm', 'Confirm new password', 'lock', '', 'required autocomplete="new-password"', $err('new_password_confirm')) ?>
+    <ul class="pw-tips"><li><?= icon('check', 14) ?>8+ characters</li><li><?= icon('check', 14) ?>Mix letters and numbers</li><li><?= icon('check', 14) ?>Signs out other devices</li></ul>
+    <button class="button button-block"><?= icon('lock') ?>Update password</button>
   </form>
 </div>

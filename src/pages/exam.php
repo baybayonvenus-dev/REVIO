@@ -52,6 +52,37 @@ $remaining = $deadline ? max(0, $deadline - time()) : -1;
 $submit = fn(string $class = '') => '<button class="button ' . $class . '">' . icon('check', 18) . 'Submit answers</button>';
 $ticks = '';
 for ($i = 0; $i < 12; $i++) $ticks .= '<line x1="60" y1="12" x2="60" y2="' . ($i % 3 ? 17 : 21) . '" transform="rotate(' . ($i * 30) . ' 60 60)"/>';
+// Realistic alarm clock: metal bezel, bells, numerals, 60 ticks, hour/minute/second hands showing the time left, and a small LCD.
+$realClock = function () use ($limit): string {
+    $t = '';
+    for ($i = 0; $i < 60; $i++) {
+        $major = $i % 5 === 0;
+        $t .= '<line x1="100" y1="' . ($major ? 50 : 51) . '" x2="100" y2="' . ($major ? 59 : 55) . '" class="' . ($major ? 'rc-tick-major' : 'rc-tick') . '" transform="rotate(' . ($i * 6) . ' 100 120)"/>';
+    }
+    $nums = '';
+    for ($h = 1; $h <= 12; $h++) {
+        $a = deg2rad($h * 30);
+        $nums .= '<text x="' . round(100 + 52 * sin($a), 1) . '" y="' . round(124.5 - 52 * cos($a), 1) . '" text-anchor="middle" class="rc-num">' . $h . '</text>';
+    }
+    return '<div class="clock rclock" data-clock data-total="' . ($limit * 60) . '"><svg viewBox="0 0 200 230" aria-hidden="true">'
+        . '<defs><linearGradient id="rc-metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#c9d3e6"/><stop offset="1" stop-color="#7d8aa8"/></linearGradient>'
+        . '<radialGradient id="rc-face" cx=".45" cy=".35" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9eef8"/></radialGradient>'
+        . '<linearGradient id="rc-bell" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7b88"/><stop offset="1" stop-color="#c81e30"/></linearGradient>'
+        . '<radialGradient id="rc-glass" cx=".3" cy=".2" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>'
+        . '<g class="rc-bells"><path d="M46 68a26 26 0 0 1 40-26z" fill="url(#rc-bell)" stroke="#9e1626" stroke-width="2"/><path d="M154 68a26 26 0 0 0-40-26z" fill="url(#rc-bell)" stroke="#9e1626" stroke-width="2"/>'
+        . '<path d="M78 34q22-14 44 0" fill="none" stroke="#5b6b8c" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="27" r="6" fill="url(#rc-metal)" stroke="#5b6b8c" stroke-width="2"/></g>'
+        . '<path d="M58 186l-14 22M142 186l14 22" stroke="#5b6b8c" stroke-width="7" stroke-linecap="round"/>'
+        . '<circle cx="100" cy="120" r="84" fill="url(#rc-metal)"/><circle cx="100" cy="120" r="84" fill="none" stroke="#5b6b8c" stroke-width="2"/>'
+        . '<circle cx="100" cy="120" r="74" fill="url(#rc-face)" stroke="#9aa6c2" stroke-width="2"/>'
+        . '<circle class="rc-arc" cx="100" cy="120" r="66" pathLength="100"/>'
+        . '<g>' . $t . '</g>' . $nums
+        . '<rect x="74" y="143" width="52" height="19" rx="5" class="rc-lcd"/><text x="100" y="157" text-anchor="middle" class="rc-lcd-text" data-clock-text>--:--</text>'
+        . '<path class="rc-hour" d="M96.5 122 L100 84 L103.5 122 Z"/>'
+        . '<path class="rc-min" d="M97.5 124 L100 62 L102.5 124 Z"/>'
+        . '<g class="rc-sec"><line x1="100" y1="136" x2="100" y2="56" stroke-width="1.8"/><circle cx="100" cy="132" r="4"/></g>'
+        . '<circle cx="100" cy="120" r="6" class="rc-cap"/><circle cx="100" cy="120" r="2.2" fill="#fff"/>'
+        . '<circle cx="100" cy="120" r="74" fill="url(#rc-glass)" pointer-events="none"/></svg></div>';
+};
 $clock = fn(string $size) => '<div class="clock clock-' . $size . '" data-clock data-total="' . ($limit * 60) . '"><svg viewBox="0 0 120 120" aria-hidden="true">'
     . '<circle class="clock-face" cx="60" cy="60" r="56"/><circle class="clock-ring" cx="60" cy="60" r="56" pathLength="100"/><g class="clock-ticks">' . $ticks . '</g>'
     . '<circle class="clock-hand" cx="60" cy="24" r="4.5"/></svg>'
@@ -131,7 +162,7 @@ $clock = fn(string $size) => '<div class="clock clock-' . $size . '" data-clock 
       <div class="actions" style="justify-content:flex-end;margin-top:24px"><?= $submit() ?></div>
     </div>
     <aside class="exam-side">
-      <?php if ($deadline): ?><section class="card clock-card"><?= $clock('lg') ?></section><?php endif; ?>
+      <?php if ($deadline): ?><section class="card clock-card"><?= $realClock() ?></section><?php endif; ?>
       <section class="card">
         <h2><?= icon('grid') ?>Question Navigator</h2>
         <nav class="qnav" aria-label="Questions"><?php foreach ($questions as $i => $q): ?><a id="nav-q-<?= $i + 1 ?>" href="#q-<?= $i + 1 ?>"><?= $i + 1 ?></a><?php endforeach; ?></nav>

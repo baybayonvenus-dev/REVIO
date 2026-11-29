@@ -31,7 +31,12 @@ $wrongOnly = get('wrong') === '1';
 $minutes = (int)round((strtotime($attempt['submitted_at']) - strtotime($attempt['started_at'])) / 60);
 $back = '/result?id=' . (int)$attempt['id'] . ($wrongOnly ? '&wrong=1' : '');
 ?>
-<?= heading('award', $title, ($user['role'] === 'admin' ? $attempt['full_name'] . ' · ' : '') . fmt_date($attempt['submitted_at'], 'M j, Y g:i A'), $user['role'] === 'admin' ? '' : '<a class="button" href="/exams">' . icon('play') . 'Practice again</a>') ?>
+<?= heading('award', $title, ($user['role'] === 'admin' ? $attempt['full_name'] . ' · ' : '') . fmt_date($attempt['submitted_at'], 'M j, Y g:i A')) ?>
+<?php $backTo = $user['role'] === 'admin' ? ['/admin/attempts', 'Back to Exam records'] : ($attempt['kind'] === 'mock' ? ['/mock', 'Back to Mock Exam'] : ($attempt['kind'] === 'mistakes' ? ['/mistakes', 'Back to Mistakes'] : ['/exams', 'Back to Practice'])); ?>
+<div class="result-top">
+  <a class="button button-secondary" href="<?= $backTo[0] ?>"><?= icon('back', 20) ?><?= e($backTo[1]) ?></a>
+  <?php if ($user['role'] !== 'admin'): ?><a class="button" href="/exams"><?= icon('play', 20) ?>Practice again</a><?php endif; ?>
+</div>
 <?php if ($user['role'] === 'examinee'): ?><?php $ctx = $pct < $r['weak'] ? 'low_score' : ($pct >= $r['strong'] ? 'high_score' : 'tip'); ?><?= mascot_card(mascot($ctx), $ctx) ?><?php endif; ?>
 <div class="grid">
   <section class="card">

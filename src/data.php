@@ -399,7 +399,7 @@ function notifications(array $user, ?bool $hasDiag = null): array
         $items[] = ['amber', 'flame', "Keep your {$user['streak_days']}-day streak. Practice today.", '/exams'];
     }
     foreach (cached('announcements', 120, fn() => rows('select title, body, created_at from announcements where is_published order by created_at desc limit 10')) as $a) {
-        $items[] = ['violet', 'megaphone', $a['title'] . ' — ' . $a['body'], null, $a['created_at']];
+        $items[] = ['violet', 'megaphone', $a['title'], null, $a['created_at'], $a['body']];
     }
     return $items;
 }

@@ -106,7 +106,7 @@ $qa = fn(string $img, string $ic) => is_file(ROOT . "/assets/img/$img.webp")
     <section class="card">
       <div class="card-head"><h2><?= icon('bell') ?>Notifications <?= count($notes) ? '<b class="count" style="margin:0">' . count($notes) . '</b>' : '' ?></h2><a href="/notifications">View all</a></div>
       <ul class="list dots"><?php foreach ($notes as $n): ?>
-        <li class="d-<?= e($n[0]) ?>"><div><?= $n[3] ? '<a href="' . e($n[3]) . '" style="color:var(--navy)">' . e($n[2]) . '</a>' : e($n[2]) ?></div><small style="white-space:nowrap"><?= isset($n[4]) ? e(ago($n[4])) : 'Today' ?></small></li>
+        <li class="d-<?= e($n[0]) ?> notif-mini"><div><?= $n[3] ? '<a href="' . e($n[3]) . '">' . e($n[2]) . '</a>' : '<span>' . e($n[2]) . '</span>' ?><small><?= isset($n[4]) ? e(ago($n[4])) : 'Today' ?></small></div></li>
       <?php endforeach; ?></ul>
     </section>
     <section class="help-card">
