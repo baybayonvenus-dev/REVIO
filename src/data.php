@@ -14,7 +14,7 @@ function level_column(string $level): string
 
 function level_categories(string $level): array
 {
-    return rows('select c.* from categories c where ' . level_column($level) . ' order by c.sort_order, c.name');
+    return cached("cats-$level", 300, fn() => rows('select c.* from categories c where ' . level_column($level) . ' order by c.sort_order, c.name'));
 }
 
 function rules(): array
@@ -47,9 +47,9 @@ function topic_mastery(int $userId, string $level): array
     return $rows;
 }
 
-function readiness_for(array $user): array
+function readiness_for(array $user, ?array $mocks = null): array
 {
-    $mocks = array_map('floatval', array_column(rows("select percent from attempts where user_id = ? and kind = 'mock'
+    $mocks = array_map('floatval', $mocks ?? array_column(rows("select percent from attempts where user_id = ? and kind = 'mock'
         and submitted_at is not null order by submitted_at desc limit 10", [$user['id']]), 'percent'));
     $cats = array_column(category_rollup(topic_mastery((int)$user['id'], (string)$user['level'])), 'pct', 'name');
     return readiness($mocks, $cats, [
@@ -74,7 +74,7 @@ function pick(string $where, array $params, int $limit, array $exclude = [], str
 
 function exam_config(string $kind, string $level): array
 {
-    return row('select * from exam_configs where kind = ? and level = ?', [$kind, $level])
+    return cached("cfg-$kind-$level", 300, fn() => row('select * from exam_configs where kind = ? and level = ?', [$kind, $level]))
         ?? ['question_count' => 20, 'time_limit_minutes' => null, 'passing_score' => 80];
 }
 
@@ -356,16 +356,17 @@ function storage_upload(array $file): string
 
 function mascot(string $context): string
 {
-    return val('select message from mascot_messages where is_active and context = ? order by random() limit 1', [$context])
-        ?: val("select message from mascot_messages where is_active and context = 'tip' order by random() limit 1")
-        ?: 'Small steps every day add up. Let us review!';
+    $all = cached('mascot', 300, fn() => rows('select context, message from mascot_messages where is_active'));
+    $pick = array_column(array_filter($all, fn($m) => $m['context'] === $context), 'message')
+        ?: array_column(array_filter($all, fn($m) => $m['context'] === 'tip'), 'message');
+    return $pick ? $pick[array_rand($pick)] : 'Small steps every day add up. Let us review!';
 }
 
 /** Reminders built from the user's state, then published announcements. Each item: [tone, icon, text, link]. */
-function notifications(array $user): array
+function notifications(array $user, ?bool $hasDiag = null): array
 {
     $items = [];
-    if (!has_diagnostic((int)$user['id'])) $items[] = ['amber', 'target', 'Take the diagnostic test to unlock your study plan.', '/exams'];
+    if (!($hasDiag ?? has_diagnostic((int)$user['id']))) $items[] = ['amber', 'target', 'Take the diagnostic test to unlock your study plan.', '/exams'];
     if ($user['exam_date']) {
         $days = (int)(new DateTimeImmutable(date('Y-m-d')))->diff(new DateTimeImmutable($user['exam_date']))->format('%r%a');
         if ($days >= 0) $items[] = [$days <= 7 ? 'red' : 'blue', 'calendar', $days === 0 ? 'Your exam is today. Good luck!' : "Your exam is in $days day" . ($days === 1 ? '' : 's') . '.', '/study-plan'];
@@ -375,7 +376,7 @@ function notifications(array $user): array
     if ($user['last_active_date'] === date('Y-m-d', strtotime('-1 day'))) {
         $items[] = ['amber', 'flame', "Keep your {$user['streak_days']}-day streak. Practice today.", '/exams'];
     }
-    foreach (rows('select title, body, created_at from announcements where is_published order by created_at desc limit 10') as $a) {
+    foreach (cached('announcements', 120, fn() => rows('select title, body, created_at from announcements where is_published order by created_at desc limit 10')) as $a) {
         $items[] = ['violet', 'megaphone', $a['title'] . ' — ' . $a['body'], null, $a['created_at']];
     }
     return $items;

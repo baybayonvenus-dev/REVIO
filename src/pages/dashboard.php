@@ -3,14 +3,23 @@
 $title = 'Dashboard';
 $uid = (int)$user['id'];
 $r = rules();
-$ready = readiness_for($user);
-$recent = rows('select a.id, a.kind, a.percent, a.submitted_at, c.name as category from attempts a
-    left join categories c on c.id = a.category_id where a.user_id = ? and a.submitted_at is not null order by a.submitted_at desc limit 4', [$uid]);
-$byKind = array_column(rows('select kind, round(avg(percent)) as avg from attempts where user_id = ? and submitted_at is not null group by kind', [$uid]), 'avg', 'kind');
-$overall = (int)round((float)val('select coalesce(avg(is_correct::int) * 100, 0) from answers where user_id = ?', [$uid]));
+// One round trip for everything the dashboard lists (matters on slow networks and in HTTPS mode).
+$d = row("select
+    (select coalesce(json_agg(x), '[]') from (select a.id, a.kind, a.percent, a.submitted_at, c.name as category from attempts a
+        left join categories c on c.id = a.category_id where a.user_id = :u and a.submitted_at is not null order by a.submitted_at desc limit 4) x) as recent,
+    (select coalesce(json_object_agg(kind, avg), '{}') from (select kind, round(avg(percent)) as avg from attempts
+        where user_id = :u and submitted_at is not null group by kind) k) as by_kind,
+    (select coalesce(json_agg(percent), '[]') from (select percent from attempts where user_id = :u and kind = 'mock'
+        and submitted_at is not null order by submitted_at desc limit 10) m) as mocks,
+    (select coalesce(round(avg(is_correct::int) * 100), 0) from answers where user_id = :u) as overall,
+    exists(select 1 from attempts where user_id = :u and kind = 'diagnostic' and submitted_at is not null) as has_diag", ['u' => $uid]);
+$recent = jsonv($d['recent']);
+$byKind = jsonv($d['by_kind']);
+$overall = (int)$d['overall'];
+$hasDiag = truthy($d['has_diag']);
+$ready = readiness_for($user, jsonv($d['mocks']));
 $daysLeft = $user['exam_date'] ? (int)(new DateTimeImmutable(date('Y-m-d')))->diff(new DateTimeImmutable($user['exam_date']))->format('%r%a') : null;
-$notes = array_slice(notifications($user), 0, 4);
-$hasDiag = has_diagnostic($uid);
+$notes = array_slice(notifications($user, $hasDiag), 0, 4);
 $context = !$recent ? 'dashboard' : ((float)$recent[0]['percent'] < $r['weak'] ? 'low_score' : ((float)$recent[0]['percent'] >= $r['strong'] ? 'high_score' : ((int)$user['streak_days'] >= 2 ? 'streak' : 'dashboard')));
 $first = explode(' ', trim($user['full_name']))[0];
 $statusText = ['Ready' => 'Exam Ready!', 'Almost Ready' => 'On Track!', 'Not Ready' => 'Keep Going!'][$ready['label']];

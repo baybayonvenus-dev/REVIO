@@ -162,8 +162,14 @@ function https_query(string $sql, array $params = [], ?string $mode = null): Htt
     $base = rtrim(env('SUPABASE_URL'), '/');
     $key = env('SUPABASE_SERVICE_KEY');
     if ($base === '' || $key === '') throw new DbHttpException('HTTPS mode needs SUPABASE_URL and SUPABASE_SERVICE_KEY in .env.', '08001');
+    static $share;
+    // PHP 8.5+: keep DNS, TLS session, and connections alive across page loads in the same PHP process.
+    if (function_exists('curl_share_init_persistent')) $share ??= curl_share_init_persistent([CURL_LOCK_DATA_DNS, CURL_LOCK_DATA_CONNECT, CURL_LOCK_DATA_SSL_SESSION]);
     $ch ??= curl_init();   // one handle per request keeps the TLS connection alive between queries
+    if ($share) curl_setopt($ch, CURLOPT_SHARE, $share);
     curl_setopt_array($ch, [
+        CURLOPT_ENCODING => '',          // accept gzip: smaller responses on slow networks
+        CURLOPT_TCP_KEEPALIVE => 1,
         CURLOPT_URL => "$base/rest/v1/rpc/revio_sql",
         CURLOPT_POST => true,
         CURLOPT_RETURNTRANSFER => true,
@@ -182,7 +188,7 @@ function https_query(string $sql, array $params = [], ?string $mode = null): Htt
     $rows = is_array($data) ? $data : [];
     foreach ($rows as &$r) {
         foreach ($r as &$v) {
-            if (is_array($v) && array_is_list($v)) $v = '{' . implode(',', $v) . '}';   // Postgres arrays as "{1,2}" like PDO
+            if (is_array($v) && array_is_list($v) && !array_filter($v, 'is_array')) $v = '{' . implode(',', $v) . '}';   // Postgres arrays as "{1,2}" like PDO
         }
     }
     unset($r, $v);
@@ -298,7 +304,7 @@ function check_csrf(): void
 function setting(string $key, string $default = ''): string
 {
     static $all;
-    $all ??= array_column(rows('select key, value from settings'), 'value', 'key');
+    $all ??= cached('settings', 300, fn() => array_column(rows('select key, value from settings'), 'value', 'key'));
     return $all[$key] ?? $default;
 }
 function setting_int(string $key, int $default): int { return (int)setting($key, (string)$default); }
@@ -306,6 +312,37 @@ function setting_int(string $key, int $default): int { return (int)setting($key,
 function audit(string $action, string $details = ''): void
 {
     q('insert into audit_logs (admin_id, action, details) values (?, ?, ?)', [current_user()['id'] ?? null, $action, mb_substr($details, 0, 500)]);
+    cache_clear();   // every admin change is audited, so cached settings and lookups refresh right away
+}
+
+// ---------- Small file cache for data that rarely changes (settings, categories, messages) ----------
+
+function cache_file(string $key): string
+{
+    return sys_get_temp_dir() . '/revio-' . substr(md5(ROOT . env('DATABASE_URL') . env('SUPABASE_URL')), 0, 10) . "-$key.json";
+}
+
+function cached(string $key, int $ttl, callable $load): mixed
+{
+    $file = cache_file($key);
+    if (is_file($file) && filemtime($file) > time() - $ttl) {
+        $v = json_decode((string)@file_get_contents($file), true);
+        if ($v !== null) return $v;
+    }
+    $v = $load();
+    @file_put_contents($file, json_encode($v), LOCK_EX);
+    return $v;
+}
+
+function cache_clear(): void
+{
+    foreach (glob(cache_file('*')) ?: [] as $f) @unlink($f);
+}
+
+/** JSON column value as an array: PDO returns a string, HTTPS mode returns decoded JSON. */
+function jsonv(mixed $v): array
+{
+    return is_array($v) ? $v : (json_decode((string)$v, true) ?: []);
 }
 
 // ---------- Static assets (served by PHP so the same paths work locally and on Vercel) ----------

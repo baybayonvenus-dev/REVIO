@@ -53,7 +53,7 @@ function subnav_groups(): array
 function nav_owner(string $path): string
 {
     foreach (subnav_groups() as $owner => $tabs) if (isset($tabs[$path])) return $owner;
-    return ['/material' => '/materials', '/exam' => '/exams', '/result' => '/exams', '/admin/user' => '/admin/users', '/level' => '/profile'][$path] ?? $path;
+    return ['/material' => '/materials', '/exam' => '/exams', '/result' => '/exams', '/admin/user' => '/admin/users', '/level' => '/dashboard'][$path] ?? $path;
 }
 
 function subnav(string $path, array $badge = []): string
@@ -70,9 +70,11 @@ function subnav(string $path, array $badge = []): string
 
 // ---------- UI helpers ----------
 
+/** Page title. On desktop the portal shows it in the top bar; on phones (and other layouts) it stays in the page. */
 function heading(string $icon, string $title, string $sub = '', string $action = ''): string
 {
-    return '<header class="page-heading"><span class="heading-icon">' . icon($icon, 30) . '</span><div><h1>' . e($title) . '</h1>'
+    $GLOBALS['revio_heading'] = [$icon, $title, $sub];
+    return '<header class="page-heading' . ($action !== '' ? ' has-action' : '') . '"><span class="heading-icon">' . icon($icon, 26) . '</span><div><h1>' . e($title) . '</h1>'
         . ($sub !== '' ? '<p>' . e($sub) . '</p>' : '') . '</div>' . $action . '</header>';
 }
 
@@ -275,7 +277,7 @@ function render_layout(string $layout, string $title, string $content): void
         $badge = [];
         try {
             if ($isAdmin) $badge['/admin/feedback'] = $badge['/admin/reports'] = (int)val("select count(*) from feedback where status = 'open'");
-            else $badge['/notifications'] = $badge['/profile'] = (int)val('select count(*) from announcements where is_published and created_at > now() - interval \'7 days\'');
+            else $badge['/notifications'] = $badge['/profile'] = count(array_filter(cached('announcements', 120, fn() => rows('select title, body, created_at from announcements where is_published order by created_at desc limit 10')), fn($a) => strtotime($a['created_at']) > time() - 7 * 86400));
         } catch (Throwable) {}
         $owner = nav_owner($path);
         $bell = $isAdmin ? '/admin/feedback' : '/notifications';
@@ -302,9 +304,9 @@ function render_layout(string $layout, string $title, string $content): void
   <header class="appbar">
     <label for="nav-toggle" class="icon-button menu-button" aria-label="Open menu"><?= icon('menu', 24) ?></label>
     <a class="appbar-logo" href="<?= $home ?>"><?= $logo ?></a>
-    <form class="search appbar-search" action="<?= $isAdmin ? '/admin/questions' : '/materials' ?>" role="search">
-      <?= icon('search', 18) ?><input name="q" placeholder="<?= $isAdmin ? 'Search questions…' : 'Search review materials, tests, or topics…' ?>" aria-label="Search">
-    </form>
+    <?php if ($h = $GLOBALS['revio_heading'] ?? null): ?>
+    <div class="appbar-title"><span class="heading-icon"><?= icon($h[0], 26) ?></span><div><strong><?= e($h[1]) ?></strong><?= $h[2] !== '' ? '<small>' . e($h[2]) . '</small>' : '' ?></div></div>
+    <?php else: ?><span class="appbar-title"></span><?php endif; ?>
     <a class="icon-button bell" href="<?= $bell ?>" aria-label="Notifications"><?= icon('bell', 22) ?><?= !empty($badge[$bell]) ? '<b class="dot-badge">' . $badge[$bell] . '</b>' : '' ?></a>
     <a class="icon-button help-link" href="<?= $isAdmin ? '/admin/settings' : '/feedback' ?>" aria-label="Help"><?= icon('help', 22) ?></a>
     <details class="menu">
@@ -917,6 +919,66 @@ fieldset.question{min-width:0;margin-left:0;margin-right:0}
 .tile .tile-art{width:clamp(44px,4vw,60px);height:auto;margin-bottom:2px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.18))}
 @media (max-width:1023px){.banner .banner-spark{right:150px}}
 @media (max-width:720px){.banner .banner-ribbon{width:100%;height:45%}.banner .banner-spark{right:140px;top:auto;bottom:120px}}
+/* Navigation: bigger tabs, clear active state, progress bar */
+.nav-progress{position:fixed;top:0;left:0;z-index:200;width:0;height:3px;border-radius:0 3px 3px 0;background:linear-gradient(90deg,#ffc933,#ff8a1f,#1f5af0);box-shadow:0 0 10px rgba(31,90,240,.55);opacity:0;pointer-events:none}
+.nav-progress.on{opacity:1;width:92%;transition:width 6s cubic-bezier(.08,.8,.2,1),opacity .15s}
+.sidebar{width:272px;padding:20px 14px 0}
+.shell{margin-left:272px}
+.sidebar-logo img{width:208px}
+.sidebar-label{display:none}
+.sidebar-label:not(:first-child){display:block;height:1px;margin:14px 10px;font-size:0;background:rgba(255,255,255,.22)}
+.sidebar-nav{display:grid;gap:6px;margin-top:12px}
+.sidebar-nav a{gap:14px;padding:13px 16px;border-radius:16px;font-size:16.5px;font-weight:800;transition:background .15s,color .15s,transform .15s}
+.sidebar-nav a .icon{width:23px;height:23px}
+.sidebar-nav a:hover{transform:translateX(3px)}
+.sidebar-nav a.active{background:#fff;color:var(--primary);box-shadow:0 10px 22px -10px rgba(0,0,0,.5),inset 4px 0 0 #ffc933}
+.sidebar-nav a.active .icon{color:var(--primary)}
+.sidebar-logout button{padding:13px 16px;font-size:16px}
+.subnav a{padding:10px 18px;font-size:15px}
+@media (max-width:1023px){.shell{margin-left:0}.tabbar{padding:8px 10px calc(8px + env(safe-area-inset-bottom))}.tabbar a,.tabbar label{gap:4px;padding:8px 0;font-size:12px}.tabbar a .icon,.tabbar label .icon{width:24px;height:24px}.tabbar a.active{box-shadow:0 8px 16px -8px rgba(31,90,240,.8)}}
+/* Page title lives in the top bar on desktop (no search bar) */
+.heading-icon{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:15px;background:linear-gradient(160deg,#4d86ff,#1f5af0);color:#fff;box-shadow:0 8px 18px -8px rgba(31,90,240,.7),inset 0 -3px 0 rgba(0,0,0,.12)}
+.heading-icon .icon{color:#fff}
+.appbar{min-height:84px;padding:14px 32px}
+.appbar-title{display:flex;align-items:center;gap:14px;flex:1;min-width:0;margin-right:auto}
+.appbar-title>div{display:grid;min-width:0;line-height:1.25}
+.appbar-title strong{color:var(--navy);font-size:24px;font-weight:900;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.appbar-title small{color:var(--muted);font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (min-width:1024px){.app>.page-heading{display:none}.app>.page-heading.has-action{display:flex;justify-content:flex-end;margin:-8px 0 16px}.app>.page-heading.has-action>.heading-icon,.app>.page-heading.has-action>div{display:none}}
+@media (max-width:1023px){.appbar{min-height:0;padding:8px 12px}.appbar-title{display:none}.page-heading .heading-icon{width:42px;height:42px;border-radius:13px}}
+/* Exam level wizard */
+.wizard-backdrop{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:72px 16px 24px;overflow:auto;background:rgba(13,31,92,.55);backdrop-filter:blur(6px)}
+.wizard{position:relative;width:min(780px,100%);padding:28px;border-radius:32px;background:#fff;box-shadow:0 40px 80px -30px rgba(13,31,92,.65);animation:wizard-pop .35s cubic-bezier(.2,1.3,.4,1)}
+@keyframes wizard-pop{from{transform:scale(.92);opacity:0}}
+.wizard-head{display:flex;align-items:flex-end;gap:10px;margin-bottom:22px}
+.wizard-fox{flex:none;width:130px;height:auto;margin:-86px -6px -10px -12px;filter:drop-shadow(0 12px 16px rgba(13,31,92,.25))}
+.wizard-bubble{position:relative;flex:1;padding:16px 20px;border-radius:22px 22px 22px 6px;background:var(--primary-soft)}
+.wizard-bubble h2{font-size:23px}
+.wizard-bubble p{margin-top:2px;font-weight:600}
+.wizard-steps{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.wizard-steps b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#fff;color:var(--muted);font-size:13px;font-weight:900;box-shadow:inset 0 0 0 2px var(--line)}
+.wizard-steps b.on{background:linear-gradient(160deg,#4d86ff,#1f5af0);color:#fff;box-shadow:none}
+.wizard-steps i{width:32px;height:3px;border-radius:3px;background:var(--line)}
+.wizard-close{position:absolute;top:16px;right:16px;color:var(--muted)}
+.level-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.level-card{position:relative;display:grid;gap:10px;align-content:start;margin:0;padding:22px;border:2px solid var(--line);border-radius:24px;background:#fff;cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .15s}
+.level-card input{position:absolute;opacity:0;pointer-events:none}
+.level-card:hover{border-color:var(--primary-line);transform:translateY(-2px)}
+.level-card:has(input:checked){border-color:var(--primary);background:linear-gradient(180deg,#f2f6ff,#fff);box-shadow:0 0 0 4px var(--primary-line),var(--shadow-soft)}
+.level-card:has(input:focus-visible){outline:3px solid var(--primary);outline-offset:2px}
+.level-check{position:absolute;top:18px;right:18px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;color:transparent;box-shadow:inset 0 0 0 2px var(--line)}
+.level-card:has(input:checked) .level-check{background:var(--primary);color:#fff;box-shadow:none}
+.level-card strong{color:var(--navy);font-size:23px;font-weight:900}
+.level-card small{font-size:14px;font-weight:600;line-height:1.5}
+.level-subjects{display:flex;flex-wrap:wrap;gap:6px}
+.level-subjects em{padding:4px 10px;border-radius:999px;background:var(--gray-soft);color:var(--navy);font-size:12px;font-style:normal;font-weight:800}
+.wizard-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}
+.wizard-date{display:flex;gap:16px;align-items:flex-start;padding:22px;border:2px solid var(--line);border-radius:24px}
+.wizard-date>div{flex:1;display:grid;gap:6px}
+.wizard-date strong{color:var(--navy);font-size:20px;font-weight:900}
+.wizard-date small{font-size:14px;font-weight:600}
+.button:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+@media (max-width:720px){.wizard{padding:20px}.level-cards{grid-template-columns:1fr}.wizard-fox{width:96px;margin:-60px -4px -8px -8px}.wizard-bubble h2{font-size:19px}.wizard-actions .button{flex:1}.wizard-backdrop{padding-top:64px}}
 @media print{.sidebar,.appbar,.tabbar,.toolbar,.button,.toast,form{display:none!important}.shell{margin:0}.app{padding:0}.card{box-shadow:none;break-inside:avoid}body{background:#fff}}
 CSS;
 }
@@ -936,6 +998,23 @@ document.querySelectorAll('form[data-confirm]').forEach(f=>f.addEventListener('s
 }));
 // Slow actions (sending email): disable the button and show progress so it is not clicked twice.
 document.querySelectorAll('form[data-busy]').forEach(f=>f.addEventListener('submit',e=>{if(e.defaultPrevented)return;const b=f.querySelector('button:not([type=button])');if(b){setTimeout(()=>{b.disabled=true;b.textContent=f.dataset.busy;},0);}}));
+// Instant feedback when changing pages: highlight the clicked tab and show a top progress bar.
+const bar=document.createElement('div');bar.className='nav-progress';document.body.appendChild(bar);
+const busy=()=>bar.classList.add('on');
+document.addEventListener('click',e=>{const a=e.target.closest('a[href]');
+  if(!a||a.target||e.ctrlKey||e.metaKey||e.shiftKey||e.button||a.origin!==location.origin||a.hash&&a.pathname===location.pathname||a.hasAttribute('download')||a.pathname.startsWith('/admin/export'))return;
+  const nav=a.closest('.sidebar-nav,.tabbar,.subnav');if(nav){nav.querySelectorAll('a.active').forEach(x=>x.classList.remove('active'));a.classList.add('active');}
+  busy();});
+document.addEventListener('submit',e=>{if(!e.defaultPrevented&&!e.target.closest('[data-confirm]:not([data-ok])'))busy();});
+window.addEventListener('pageshow',()=>bar.classList.remove('on'));
+// Exam level wizard: Continue unlocks only after a level is picked; Escape cannot close it.
+const wz=document.getElementById('level-wizard');
+if(wz){const steps=wz.querySelectorAll('.wizard-step'),dots=wz.querySelectorAll('[data-dot]'),next=wz.querySelector('[data-next]'),h=wz.querySelector('#wizard-title'),first=h.textContent;
+  const show=n=>{steps.forEach(st=>st.hidden=st.dataset.step!=n);dots.forEach(d=>d.classList.toggle('on',+d.dataset.dot<=n));h.textContent=n==2?'Great choice! One last thing.':first;};
+  const sync=()=>{next.disabled=!wz.querySelector('input[name=level]:checked');};
+  wz.addEventListener('change',sync);sync();show(1);
+  next.addEventListener('click',()=>show(2));wz.querySelector('[data-back]').addEventListener('click',()=>show(1));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')e.preventDefault();});}
 // Password show/hide.
 document.querySelectorAll('.pw-toggle').forEach(b=>b.addEventListener('click',()=>{const i=b.previousElementSibling;i.type=i.type==='password'?'text':'password';b.setAttribute('aria-pressed',i.type==='text');}));
 // Close the menu drawer after choosing a link.

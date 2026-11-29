@@ -5,15 +5,29 @@ $uid = (int)$user['id'];
 $r = rules();
 $diag = exam_config('diagnostic', $user['level']);
 $cats = level_categories($user['level']);
-$qCount = array_column(rows('select t.category_id, count(*) as n from questions q join topics t on t.id = q.topic_id where q.is_active group by t.category_id'), 'n', 'category_id');
+// One round trip for the lists on this page (fast on slow networks and in HTTPS mode).
+$d = row("select
+    (select coalesce(json_object_agg(category_id, n), '{}') from (select t.category_id, count(*) as n from questions q
+        join topics t on t.id = q.topic_id where q.is_active group by t.category_id) qc) as q_count,
+    (select count(*) from (select distinct on (a.question_id) a.is_correct from answers a join questions q on q.id = a.question_id
+        where a.user_id = :u and q.is_active order by a.question_id, a.answered_at desc, a.id desc) w where not w.is_correct) as wrong,
+    exists(select 1 from attempts where user_id = :u and kind = 'diagnostic' and submitted_at is not null) as has_diag,
+    (select coalesce(json_agg(o), '[]') from (select id, kind, started_at from attempts where user_id = :u and submitted_at is null
+        order by started_at desc limit 3) o) as open,
+    (select coalesce(json_agg(x), '[]') from (select a.id, a.kind, a.percent, a.total, a.submitted_at, c.name as category from attempts a
+        left join categories c on c.id = a.category_id where a.user_id = :u and a.submitted_at is not null order by a.submitted_at desc limit 4) x) as recent,
+    (select count(distinct attempt_id) from answers where user_id = :u) as sets,
+    (select count(*) from answers where user_id = :u and is_correct) as correct,
+    (select count(*) from answers where user_id = :u and not is_correct) as wrong_answers,
+    (select coalesce(round(avg(percent)), 0) from attempts where user_id = :u and submitted_at is not null and kind <> 'diagnostic') as avg", ['u' => $uid]);
+$qCount = jsonv($d['q_count']);
 $mastery = category_rollup(topic_mastery($uid, $user['level']));
-$wrong = count(wrong_question_ids($uid, 200));
-$hasDiag = has_diagnostic($uid);
-$open = rows('select id, kind, started_at from attempts where user_id = ? and submitted_at is null order by started_at desc limit 3', [$uid]);
-$recent = rows('select a.id, a.kind, a.percent, a.total, a.submitted_at, c.name as category from attempts a left join categories c on c.id = a.category_id
-    where a.user_id = ? and a.submitted_at is not null order by a.submitted_at desc limit 4', [$uid]);
-$stats = row('select count(distinct attempt_id) as sets, count(*) filter (where is_correct) as correct, count(*) filter (where not is_correct) as wrong from answers where user_id = ?', [$uid]);
-$avg = (int)round((float)val("select coalesce(avg(percent), 0) from attempts where user_id = ? and submitted_at is not null and kind <> 'diagnostic'", [$uid]));
+$wrong = (int)$d['wrong'];
+$hasDiag = truthy($d['has_diag']);
+$open = jsonv($d['open']);
+$recent = jsonv($d['recent']);
+$stats = ['sets' => (int)$d['sets'], 'correct' => (int)$d['correct'], 'wrong' => (int)$d['wrong_answers']];
+$avg = (int)$d['avg'];
 $recommend = array_filter($mastery, fn($c) => $c['pct'] === null || $c['pct'] < $r['strong']);
 uasort($recommend, fn($a, $b) => ($a['pct'] ?? -1) <=> ($b['pct'] ?? -1));
 $recommend = array_slice($recommend, 0, 3, true);
