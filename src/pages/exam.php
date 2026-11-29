@@ -53,7 +53,7 @@ $clock = fn(string $size) => '<div class="clock clock-' . $size . '" data-clock 
     <?= csrf_field() ?><input type="hidden" name="action" value="begin">
     <div class="intro-art">
       <svg class="intro-clock" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54"/><g class="clock-ticks"><?= $ticks ?></g><line class="spin-min" x1="60" y1="60" x2="60" y2="26"/><line class="spin-sec" x1="60" y1="60" x2="60" y2="18"/><circle class="clock-pin" cx="60" cy="60" r="5"/></svg>
-      <?= mascot_img(is_file(ROOT . '/assets/img/fox-clock.webp') ? 'fox-clock' : 'fox-coach', 170, 'intro-fox') ?>
+      <?= mascot_img(is_file(ROOT . '/assets/img/fox-clock.webp') ? 'fox-clock' : 'fox-coach', 170, 'intro-fox', true) ?>
     </div>
     <h2 id="intro-title"><?= e($title) ?></h2>
     <div class="mock-chips intro-chips">
@@ -80,10 +80,10 @@ $clock = fn(string $size) => '<div class="clock clock-' . $size . '" data-clock 
   </form>
 </div>
 <?php else: ?>
-<div class="busy-overlay" id="busy-overlay" hidden><div><?= mascot_img('fox-study', 120) ?><strong>Checking your answers…</strong><small>Please keep this page open.</small><span class="busy-dots"><i></i><i></i><i></i></span></div></div>
+<div class="busy-overlay" id="busy-overlay" hidden><div><?= mascot_img('fox-study', 120, 'mascot-img', true) ?><strong>Checking your answers…</strong><small>Please keep this page open.</small><span class="busy-dots"><i></i><i></i><i></i></span></div></div>
 <div class="wizard-backdrop timeup" id="timeup" hidden>
   <div class="wizard timeup-card" role="alertdialog" aria-labelledby="timeup-title">
-    <?= mascot_img(is_file(ROOT . '/assets/img/fox-sad.webp') ? 'fox-sad' : 'fox-study', 190, 'timeup-fox') ?>
+    <?= mascot_img(is_file(ROOT . '/assets/img/fox-sad.webp') ? 'fox-sad' : 'fox-study', 190, 'timeup-fox', true) ?>
     <h2 id="timeup-title">Time's up!</h2>
     <p>Your answers are locked. Let's see how you did.</p>
     <button type="button" class="button button-yellow button-lg" id="timeup-go"><?= icon('chart', 20) ?>See my results <span id="timeup-count">(15)</span></button>

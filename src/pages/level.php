@@ -26,7 +26,7 @@ $first = explode(' ', trim($user['full_name']))[0];
   <form method="post" class="wizard" id="level-wizard" role="dialog" aria-modal="true" aria-labelledby="wizard-title">
     <?= csrf_field() ?>
     <div class="wizard-head">
-      <?= mascot_img('fox-wave', 120, 'wizard-fox') ?>
+      <?= mascot_img('fox-wave', 120, 'wizard-fox', true) ?>
       <div class="wizard-bubble">
         <span class="wizard-steps"><b class="on" data-dot="1">1</b><i></i><b data-dot="2">2</b></span>
         <h2 id="wizard-title">Hi <?= e($first) ?>! Which exam are you taking?</h2>

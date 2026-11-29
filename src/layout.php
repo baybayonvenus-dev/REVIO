@@ -169,10 +169,12 @@ function tone_tile(string $icon, string $tone, int $size = 22): string
 }
 
 /** Fox mascot artwork. Falls back to the logo icon until the artwork file exists. */
-function mascot_img(string $name, int $size = 160, string $class = 'mascot-img'): string
+/** $eager: load with the page even while hidden (pop-ups that appear later, such as the time-up screen). */
+function mascot_img(string $name, int $size = 160, string $class = 'mascot-img', bool $eager = false): string
 {
     $file = is_file(ROOT . "/assets/img/$name.webp") ? "img/$name.webp" : 'img/icon.webp';
-    return '<img class="' . $class . '" src="' . asset($file) . '" width="' . $size . '" height="' . $size . '" alt="" loading="lazy" decoding="async">';
+    return '<img class="' . $class . '" src="' . asset($file) . '" width="' . $size . '" height="' . $size . '" alt=""'
+        . ($eager ? ' fetchpriority="low"' : ' loading="lazy" decoding="async"') . '>';
 }
 
 /** Generated artwork (3D icon) from assets/img, falling back to a fox pose until the file exists. */
@@ -1155,6 +1157,10 @@ if(wz){const steps=wz.querySelectorAll('.wizard-step'),dots=wz.querySelectorAll(
 const bub=document.querySelector('.sidebar-bubble[data-msgs]');
 if(bub){const msgs=JSON.parse(bub.dataset.msgs),t=bub.querySelector('.bubble-text');let i=0;
   setInterval(()=>{if(document.hidden)return;t.classList.add('out');setTimeout(()=>{i=(i+1+Math.floor(Math.random()*(msgs.length-1)))%msgs.length;t.textContent=msgs[i];t.classList.remove('out');},350);},10000);}
+// Images: if one fails to load (busy local server, flaky Wi-Fi), retry it once.
+const retryImg=img=>{if(img.dataset.retried||!img.src)return;img.dataset.retried=1;const u=new URL(img.src);u.searchParams.set('r',Date.now());setTimeout(()=>{img.src=u.href;},800);};
+document.querySelectorAll('img').forEach(img=>{if(img.complete&&img.naturalWidth===0&&img.getAttribute('loading')!=='lazy')retryImg(img);});
+document.addEventListener('error',e=>{if(e.target.tagName==='IMG')retryImg(e.target);},true);
 // Password show/hide.
 document.querySelectorAll('.pw-toggle').forEach(b=>b.addEventListener('click',()=>{const i=b.previousElementSibling;i.type=i.type==='password'?'text':'password';b.setAttribute('aria-pressed',i.type==='text');}));
 // Close the menu drawer after choosing a link.
