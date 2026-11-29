@@ -64,6 +64,7 @@ const ROUTES = [
 
 $path = rtrim(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/', '/') ?: '/';
 if (str_starts_with($path, '/assets/')) serve_asset($path);
+if (PHP_SAPI === 'cli-server') set_time_limit(300);   // local server: slow networks need more than 30 s for a busy page
 ob_start();
 
 header('Cache-Control: no-store');   // pages hold session data and CSRF tokens: never cache

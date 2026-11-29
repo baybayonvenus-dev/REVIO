@@ -144,59 +144,65 @@ function attempt_questions(array $attempt): array
     return array_values(array_filter(array_map(fn($id) => $byId[$id] ?? null, $ids)));
 }
 
-/** Scores an attempt once (the claim update blocks double submits). Returns false if already submitted. */
+/**
+ * Scores an attempt in two statements: insert every answer (scored in SQL) and then mark the attempt
+ * submitted. Few round trips matter on slow networks. Returns false if it was already submitted.
+ */
 function submit_attempt(array $attempt, array $choices): bool
 {
+    $picked = [];
+    foreach ($choices as $qid => $c) {
+        if (ctype_digit((string)$qid) && in_array($c, CHOICES, true)) $picked[(string)$qid] = $c;
+    }
     $pdo = db();
     $pdo->beginTransaction();
     try {
-        if (!val('update attempts set submitted_at = now() where id = ? and submitted_at is null returning id', [$attempt['id']])) {
+        $rows = rows("insert into answers (attempt_id, user_id, question_id, chosen, is_correct)
+            select a.id, a.user_id, q.id, p.value, coalesce(p.value = q.correct_choice, false)
+            from attempts a
+            cross join unnest(a.question_ids) as served(id)
+            join questions q on q.id = served.id
+            left join json_each_text(:picked::json) p on p.key::bigint = q.id
+            where a.id = :id and a.submitted_at is null
+            returning is_correct", ['picked' => json_encode((object)$picked), 'id' => $attempt['id']]);
+        if (!$rows) {
             $pdo->rollBack();
             return false;
         }
-        $values = [];
-        $params = [];
-        $score = 0;
-        foreach (attempt_questions($attempt) as $q) {
-            $c = $choices[$q['id']] ?? null;
-            $c = in_array($c, CHOICES, true) ? $c : null;
-            $ok = $c !== null && $c === $q['correct_choice'];
-            $score += (int)$ok;
-            $values[] = '(?, ?, ?, ?, ?)';
-            array_push($params, $attempt['id'], $attempt['user_id'], $q['id'], $c, (int)$ok);
-        }
-        if ($values) q('insert into answers (attempt_id, user_id, question_id, chosen, is_correct) values ' . implode(',', $values), $params);
-        $total = count($values);
-        q('update attempts set score = ?, total = ?, percent = ? where id = ?', [$score, $total, $total ? round(100 * $score / $total, 2) : 0, $attempt['id']]);
+        $total = count($rows);
+        $score = count(array_filter(array_column($rows, 'is_correct'), 'truthy'));
+        q('update attempts set submitted_at = now(), score = ?, total = ?, percent = ? where id = ? and submitted_at is null',
+            [$score, $total, round(100 * $score / $total, 2), $attempt['id']]);
         $pdo->commit();
         return true;
-    } catch (Throwable $e) {
+    } catch (PDOException $e) {
         $pdo->rollBack();
+        if ($e->getCode() === '23505') return false;   // double submit: the answers were saved by the first one
         throw $e;
     }
 }
 
-/** After any finished attempt: update the study streak and award new achievements. Returns new badge names. */
+/** After any finished attempt: update the streak and award new badges in one statement, then save new badges. */
 function after_activity(array $user): array
 {
     $today = date('Y-m-d');
     $streak = next_streak($user['last_active_date'], $today, (int)$user['streak_days']);
-    q('update users set streak_days = ?, last_active_date = ? where id = ?', [$streak, $today, $user['id']]);
-
-    $stats = row("select count(*) as attempts,
-            coalesce(max(percent) filter (where kind = 'mock'), 0) as best_mock,
-            count(*) filter (where kind = 'diagnostic') as diagnostic
-        from attempts where user_id = ? and submitted_at is not null", [$user['id']]);
-    $stats = array_map('floatval', $stats) + ['streak' => $streak];
-    // A category counts for the mastery badge only after 10 answers in it.
-    $cats = array_filter(category_rollup(topic_mastery((int)$user['id'], (string)$user['level'])), fn($c) => $c['answered'] >= 10);
-    $stats['best_category'] = $cats ? max(array_column($cats, 'pct')) : 0;
-
-    $open = rows('select * from achievements a where a.is_active and not exists (
-        select 1 from user_achievements ua where ua.achievement_id = a.id and ua.user_id = ?)', [$user['id']]);
-    $new = earned_achievements($open, $stats);
-    foreach ($new as $a) {
-        q('insert into user_achievements (user_id, achievement_id) values (?, ?) on conflict do nothing', [$user['id'], $a['id']]);
+    // A category counts for the mastery badge after 10 answers in it.
+    $d = row("update users set streak_days = :s, last_active_date = :today where id = :u returning
+        (select count(*) from attempts where user_id = :u and submitted_at is not null) as attempts,
+        (select coalesce(max(percent), 0) from attempts where user_id = :u and kind = 'mock' and submitted_at is not null) as best_mock,
+        (select count(*) from attempts where user_id = :u and kind = 'diagnostic' and submitted_at is not null) as diagnostic,
+        (select coalesce(max(acc), 0) from (select avg(a.is_correct::int) * 100 as acc from answers a join questions q on q.id = a.question_id
+            join topics t on t.id = q.topic_id where a.user_id = :u group by t.category_id having count(*) >= 10) c) as best_category,
+        (select coalesce(json_agg(x), '[]') from (select id, name, rule, threshold from achievements a where a.is_active and not exists (
+            select 1 from user_achievements ua where ua.achievement_id = a.id and ua.user_id = :u)) x) as open",
+        ['s' => $streak, 'today' => $today, 'u' => $user['id']]);
+    $stats = ['attempts' => (float)$d['attempts'], 'best_mock' => (float)$d['best_mock'], 'diagnostic' => (float)$d['diagnostic'],
+        'best_category' => (float)$d['best_category'], 'streak' => $streak];
+    $new = earned_achievements(jsonv($d['open']), $stats);
+    if ($new) {
+        q('insert into user_achievements (user_id, achievement_id) values ' . implode(',', array_fill(0, count($new), '(?, ?)')) . ' on conflict do nothing',
+            array_merge(...array_map(fn($a) => [$user['id'], $a['id']], $new)));
     }
     return array_column($new, 'name');
 }

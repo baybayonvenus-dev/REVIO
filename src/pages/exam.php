@@ -24,6 +24,7 @@ $questions = attempt_questions($attempt);
 $remaining = $deadline ? max(0, $deadline - time()) : -1;
 $submit = fn(string $class = '') => '<button class="button ' . $class . '">' . icon('check', 18) . 'Submit answers</button>';
 ?>
+<div class="busy-overlay" id="busy-overlay" hidden><div><?= mascot_img('fox-study', 120) ?><strong>Checking your answers…</strong><small>Please keep this page open.</small><span class="busy-dots"><i></i><i></i><i></i></span></div></div>
 <form method="post" id="exam-form" data-attempt="<?= (int)$attempt['id'] ?>" data-remaining="<?= $remaining ?>" data-confirm="Submit your answers now? Unanswered items count as wrong.">
   <?= csrf_field() ?>
   <div class="exam-layout">

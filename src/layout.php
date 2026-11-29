@@ -979,6 +979,14 @@ fieldset.question{min-width:0;margin-left:0;margin-right:0}
 .wizard-date small{font-size:14px;font-weight:600}
 .button:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
 @media (max-width:720px){.wizard{padding:20px}.level-cards{grid-template-columns:1fr}.wizard-fox{width:96px;margin:-60px -4px -8px -8px}.wizard-bubble h2{font-size:19px}.wizard-actions .button{flex:1}.wizard-backdrop{padding-top:64px}}
+.busy-overlay{position:fixed;inset:0;z-index:150;display:grid;place-items:center;background:rgba(243,247,254,.92);backdrop-filter:blur(4px)}
+.busy-overlay[hidden]{display:none}
+.busy-overlay>div{display:grid;justify-items:center;gap:6px;text-align:center}
+.busy-overlay .mascot-img{width:120px;height:auto;animation:busy-bob 1.2s ease-in-out infinite}
+.busy-overlay strong{color:var(--navy);font-size:22px;font-weight:900}
+.busy-dots{display:flex;gap:6px;margin-top:6px}.busy-dots i{width:10px;height:10px;border-radius:50%;background:var(--primary);animation:busy-dot 1s infinite}
+.busy-dots i:nth-child(2){animation-delay:.15s}.busy-dots i:nth-child(3){animation-delay:.3s}
+@keyframes busy-bob{50%{transform:translateY(-8px)}}@keyframes busy-dot{50%{opacity:.25;transform:scale(.7)}}
 @media print{.sidebar,.appbar,.tabbar,.toolbar,.button,.toast,form{display:none!important}.shell{margin:0}.app{padding:0}.card{box-shadow:none;break-inside:avoid}body{background:#fff}}
 CSS;
 }
@@ -1027,13 +1035,13 @@ if(exam){
   const update=()=>{count.textContent=exam.querySelectorAll('input[type=radio]:checked').length;};
   Object.entries(saved).forEach(([n,v])=>{const i=exam.querySelector(`input[name="${n}"][value="${v}"]`);if(i){i.checked=true;mark(i);}});
   exam.addEventListener('change',e=>{if(e.target.type==='radio'){saved[e.target.name]=e.target.value;localStorage.setItem(key,JSON.stringify(saved));mark(e.target);update();}});
-  exam.addEventListener('submit',e=>{if(e.defaultPrevented)return;exam.dataset.done=1;localStorage.removeItem(key);});
+  exam.addEventListener('submit',e=>{if(e.defaultPrevented)return;exam.dataset.done=1;localStorage.removeItem(key);const ov=document.getElementById('busy-overlay');if(ov)ov.hidden=false;});
   window.addEventListener('beforeunload',e=>{if(!exam.dataset.done&&Object.keys(saved).length){e.preventDefault();e.returnValue='';}});
   update();
   let left=parseInt(exam.dataset.remaining||'-1',10);const timer=document.getElementById('timer-text');
   if(left>=0&&timer){const tick=()=>{const h=Math.floor(left/3600),m=Math.floor(left%3600/60),s=left%60;
     timer.textContent=(h?h+':':'')+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');timer.parentElement.classList.toggle('low',left<300);
-    if(left<=0){exam.dataset.done=1;exam.dataset.ok=1;localStorage.removeItem(key);exam.submit();return;}left--;setTimeout(tick,1000);};tick();}
+    if(left<=0){exam.dataset.done=1;exam.dataset.ok=1;localStorage.removeItem(key);const ov=document.getElementById('busy-overlay');if(ov)ov.hidden=false;exam.submit();return;}left--;setTimeout(tick,1000);};tick();}
 }
 // Print button.
 document.querySelectorAll('[data-print]').forEach(b=>b.addEventListener('click',()=>window.print()));

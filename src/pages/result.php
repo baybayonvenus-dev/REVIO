@@ -8,11 +8,18 @@ $title = kind_label($attempt['kind']) . ' result';
 $r = rules();
 $pct = (float)$attempt['percent'];
 $pass = in_array($attempt['kind'], ['diagnostic', 'mock'], true) ? (int)exam_config($attempt['kind'], $attempt['level'])['passing_score'] : $r['strong'];
-$answers = array_column(rows('select question_id, chosen, is_correct from answers where attempt_id = ?', [$attempt['id']]), null, 'question_id');
-$questions = attempt_questions($attempt);
-$marked = $user['role'] === 'examinee'
-    ? array_flip(array_column(rows('select question_id from bookmarks where user_id = ?', [$user['id']]), 'question_id'))
-    : [];
+// Questions, this attempt's answers, and the viewer's bookmarks in one query.
+$byId = [];
+foreach (rows('select q.*, t.name as topic, c.name as category, c.id as category_id, an.chosen, an.is_correct, (b.question_id is not null) as bookmarked
+        from questions q join topics t on t.id = q.topic_id join categories c on c.id = t.category_id
+        left join answers an on an.attempt_id = :a and an.question_id = q.id
+        left join bookmarks b on b.user_id = :u and b.question_id = q.id
+        where q.id = any(:ids::bigint[])', ['a' => $attempt['id'], 'u' => $user['id'], 'ids' => $attempt['question_ids']]) as $row) {
+    $byId[$row['id']] = $row;
+}
+$questions = array_values(array_filter(array_map(fn($id) => $byId[$id] ?? null, pg_ids($attempt['question_ids']))));
+$answers = array_column(array_map(fn($q) => ['question_id' => $q['id'], 'chosen' => $q['chosen'], 'is_correct' => $q['is_correct']], $questions), null, 'question_id');
+$marked = array_flip(array_column(array_filter($questions, fn($q) => truthy($q['bookmarked'])), 'id'));
 
 $byCat = [];
 foreach ($questions as $q) {

@@ -174,11 +174,20 @@ function https_query(string $sql, array $params = [], ?string $mode = null): Htt
         CURLOPT_POST => true,
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_CONNECTTIMEOUT => 10,
-        CURLOPT_TIMEOUT => 60,
+        CURLOPT_TIMEOUT => 25,
+        CURLOPT_MAXAGE_CONN => 20,       // do not reuse a connection idle for 20 s+ (routers drop them silently)
+        CURLOPT_TCP_KEEPIDLE => 10,
+        CURLOPT_TCP_KEEPINTVL => 10,
         CURLOPT_HTTPHEADER => ["apikey: $key", 'Content-Type: application/json', 'Accept: application/json'],
         CURLOPT_POSTFIELDS => json_encode(['q' => $sql, 'mode' => $mode], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR),
     ]);
     $body = curl_exec($ch);
+    if ($body === false && $mode === 'rows') {
+        // Reads are safe to repeat: retry once on a brand-new connection (a reused one may have gone stale).
+        curl_setopt($ch, CURLOPT_FRESH_CONNECT, true);
+        $body = curl_exec($ch);
+        curl_setopt($ch, CURLOPT_FRESH_CONNECT, false);
+    }
     if ($body === false) throw new DbHttpException('Cannot reach Supabase over HTTPS: ' . curl_error($ch), '08006');
     $status = (int)curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
     $data = json_decode((string)$body, true);
