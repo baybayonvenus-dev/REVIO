@@ -68,6 +68,22 @@ function subnav(string $path, array $badge = []): string
     return $out . '</nav>';
 }
 
+/** Rounded app-style icons for the phone tab bar and the More sheet. */
+function tab_icon(string $name): string
+{
+    static $p = [
+        'home' => '<path d="M3.5 10.6 12 3.5l8.5 7.1V19a2 2 0 0 1-2 2h-3.5v-5.5h-6V21H5.5a2 2 0 0 1-2-2z"/>',
+        'book' => '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19a1 1 0 0 1 1 1v14.5H6.5A2.5 2.5 0 0 0 4 21z"/><path class="tab-line" d="M4 21a2.5 2.5 0 0 1 2.5-2.5H20V21z"/>',
+        'target' => '<circle cx="12" cy="12" r="9"/><circle class="tab-cut" cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.6"/>',
+        'chart' => '<rect x="3.5" y="12" width="4.5" height="9" rx="1.6"/><rect x="9.75" y="7" width="4.5" height="14" rx="1.6"/><rect x="16" y="3" width="4.5" height="18" rx="1.6"/>',
+        'more' => '<rect x="3.5" y="3.5" width="7.5" height="7.5" rx="2.2"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="2.2"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="2.2"/><circle cx="16.75" cy="16.75" r="3.75"/>',
+        'grid' => '<rect x="3.5" y="3.5" width="7.5" height="7.5" rx="2.2"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="2.2"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="2.2"/><rect x="13" y="13" width="7.5" height="7.5" rx="2.2"/>',
+        'users' => '<circle cx="9" cy="8" r="4"/><path d="M2 20.5a7 7 0 0 1 14 0z"/><path class="tab-line" d="M16 4.2a4 4 0 0 1 0 7.6M22 20.5a7 7 0 0 0-4-6.3"/>',
+        'help' => '<path d="M5 3h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-5l-4 3.5V18H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/>',
+    ];
+    return '<svg class="tab-ico" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">' . ($p[$name] ?? $p['grid']) . '</svg>';
+}
+
 // ---------- UI helpers ----------
 
 /** Page title. On desktop the portal shows it in the top bar; on phones (and other layouts) it stays in the page. */
@@ -331,11 +347,32 @@ function render_layout(string $layout, string $title, string $content): void
   <main class="app"><?= subnav($path, $badge) . $content ?></main>
 </div>
 <nav class="tabbar" aria-label="Quick">
+  <?php $tabIco = ['/dashboard' => 'home', '/materials' => 'book', '/exams' => 'target', '/analytics' => 'chart', '/admin' => 'grid', '/admin/users' => 'users', '/admin/reports' => 'chart', '/admin/questions' => 'help']; ?>
   <?php foreach (array_slice($flat, 0, 4, true) as $href => [, $short, $ic]): ?>
-    <a href="<?= $href ?>" class="<?= $owner === $href ? 'active' : '' ?>"><?= icon($ic) ?><span><?= e($short) ?></span></a>
+    <a href="<?= $href ?>" class="<?= $owner === $href ? 'active' : '' ?>"><?= tab_icon($tabIco[$href] ?? 'grid') ?><span><?= e($short) ?></span></a>
   <?php endforeach; ?>
-  <label for="nav-toggle"><?= icon('more') ?><span>More</span></label>
+  <label for="more-toggle" class="<?= in_array($owner, array_slice(array_keys($flat), 4), true) ? 'active' : '' ?>"><?= tab_icon('more') ?><span>More</span></label>
 </nav>
+<input type="checkbox" id="more-toggle" class="sr-only" aria-hidden="true" tabindex="-1">
+<label for="more-toggle" class="sheet-overlay" aria-hidden="true"></label>
+<section class="more-sheet" aria-label="More">
+  <span class="sheet-grab"></span>
+  <div class="sheet-user"><span class="avatar"><?= e($initials) ?></span><div><strong><?= e($user['full_name']) ?></strong><small><?= $isAdmin ? 'Administrator' : e(LEVELS[$user['level']] ?? '') ?></small></div></div>
+  <div class="sheet-grid">
+    <?php
+    $sheet = [];
+    foreach (array_slice($flat, 4, null, true) as $href => [$label, $short, $ic]) $sheet[$href] = [$short, $ic];
+    foreach (subnav_groups() as $ownerHref => $tabs) {
+        foreach ($tabs as $href => [$label, $ic]) if (!isset($sheet[$href]) && !isset($flat[$href]) && (!$isAdmin) === !str_starts_with($href, '/admin')) $sheet[$href] = [$label, $ic];
+    }
+    $tones = ['blue', 'violet', 'green', 'amber', 'red', 'orange'];
+    $i = 0;
+    foreach ($sheet as $href => [$label, $ic]): ?>
+      <a href="<?= $href ?>" class="sheet-item <?= $path === $href ? 'on' : '' ?>"><?= tone_tile($ic, $tones[$i++ % 6], 22) ?><span><?= e($label) ?></span><?= !empty($badge[$href]) ? '<b class="count">' . $badge[$href] . '</b>' : '' ?></a>
+    <?php endforeach; ?>
+  </div>
+  <form method="post" action="/logout" data-confirm="Log out of REVIO?"><?= csrf_field() ?><button class="button button-secondary button-block sheet-logout"><?= icon('logout', 18) ?>Log out</button></form>
+</section>
 <?php elseif ($layout === 'focus'): ?>
 <header class="focusbar"><a class="appbar-logo" href="/exams"><?= $logo ?></a><a class="button button-secondary button-small" href="/exams"><?= icon('back', 18) ?>Exit</a></header>
 <main class="focus"><?= $content ?></main>
@@ -1301,6 +1338,54 @@ a.notif:hover{border-color:var(--primary-line);text-decoration:none}
 .criteria-grid{grid-template-columns:1fr}
 .profile-hero{justify-content:center;text-align:center}.profile-id p,.profile-id .actions{justify-content:center}.profile-stats{width:100%;justify-content:center}
 .level-pick{grid-template-columns:1fr}}
+/* Phone: modern tab bar, More bottom sheet, no side drawer */
+.tab-ico{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round;transition:transform .2s}
+.tab-ico .tab-line{fill:none}
+.more-sheet,.sheet-overlay,#more-toggle{display:none}
+@media (max-width:1023px){
+.sidebar,.menu-button,.nav-overlay{display:none!important}
+.appbar .appbar-logo{margin-left:4px}
+.tabbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));padding:7px;border:1px solid rgba(255,255,255,.8);border-radius:28px;background:rgba(255,255,255,.9);backdrop-filter:blur(16px)}
+.tabbar a,.tabbar label{display:grid;justify-items:center;gap:4px;padding:8px 0 6px;border-radius:22px;color:#8a94ad;font-size:11px;font-weight:800;letter-spacing:.01em;box-shadow:none;background:none}
+.tabbar a:active .tab-ico,.tabbar label:active .tab-ico{transform:scale(.88)}
+.tabbar a.active,.tabbar label.active{background:none;color:var(--primary);box-shadow:none}
+.tabbar a.active .tab-ico,.tabbar label.active .tab-ico{fill:currentColor;stroke:currentColor}
+.tabbar a.active .tab-ico .tab-cut{fill:#fff}
+.tabbar a.active .tab-ico .tab-line{fill:none;stroke:#fff}
+.tabbar a.active span,.tabbar label.active span{color:var(--primary)}
+.tabbar a.active::before,.tabbar label.active::before{content:"";position:absolute;width:42px;height:4px;margin-top:-8px;border-radius:0 0 4px 4px;background:var(--primary)}
+.tabbar a,.tabbar label{position:relative}
+.sheet-overlay{position:fixed;inset:0;z-index:70;background:rgba(13,31,92,.45);backdrop-filter:blur(3px)}
+.more-sheet{position:fixed;left:0;right:0;bottom:0;z-index:80;display:grid;gap:14px;max-height:82vh;padding:10px 18px calc(18px + env(safe-area-inset-bottom));overflow:auto;border-radius:28px 28px 0 0;background:#fff;box-shadow:0 -20px 40px -20px rgba(13,31,92,.5);transform:translateY(105%);visibility:hidden;transition:transform .28s cubic-bezier(.2,.9,.3,1),visibility 0s .28s}
+#more-toggle:checked~.sheet-overlay{display:block}
+#more-toggle:checked~.more-sheet{transform:none;visibility:visible;transition:transform .28s cubic-bezier(.2,.9,.3,1)}
+.more-sheet{display:grid}
+.sheet-grab{justify-self:center;width:44px;height:5px;border-radius:999px;background:var(--line)}
+.sheet-user{display:flex;align-items:center;gap:12px;padding:12px;border-radius:18px;background:var(--canvas)}
+.sheet-user div{display:grid;line-height:1.25}.sheet-user strong{color:var(--navy)}.sheet-user small{font-weight:700}
+.sheet-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sheet-item{position:relative;display:grid;justify-items:center;gap:8px;padding:14px 6px;border:1px solid var(--line);border-radius:20px;background:#fff;color:var(--navy);font-size:12.5px;font-weight:800;text-align:center;text-decoration:none!important}
+.sheet-item.on{border-color:var(--primary);background:var(--primary-soft)}
+.sheet-item .tone-tile{width:44px;height:44px;border-radius:14px}
+.sheet-item .count{position:absolute;top:8px;right:8px;margin:0}
+.sheet-logout{color:var(--red)!important;box-shadow:inset 0 0 0 1.5px var(--red-soft)!important}}
+/* Lesson cards (materials) */
+.lesson-list{display:grid;gap:10px}
+.lesson{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:20px;background:#fff;color:inherit;text-decoration:none!important;transition:border-color .15s,transform .15s}
+.lesson:hover{border-color:var(--primary-line);transform:translateY(-1px)}
+.lesson-body{display:grid;gap:4px;min-width:0}
+.lesson-body strong{color:var(--navy);font-size:16px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lesson-body p{color:var(--muted);font-size:14px;font-weight:600;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lesson-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.lesson-tags .status{font-size:11.5px;padding:3px 10px}
+.lesson-go{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--primary-soft);color:var(--primary)}
+@media (max-width:720px){.lesson{grid-template-columns:auto minmax(0,1fr);align-items:start;padding:14px}.lesson-go{display:none}.lesson .tone-tile{width:42px;height:42px}}
+@media (max-width:720px){
+.desk-only{display:none!important}
+.cat-scroll{display:flex!important;gap:10px;margin:0 -16px 16px!important;padding:2px 16px 6px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.cat-scroll::-webkit-scrollbar{display:none}
+.cat-scroll .cat-card{flex:0 0 72%;scroll-snap-align:start}
+.app{padding-top:16px}}
 @media print{.sidebar,.appbar,.tabbar,.toolbar,.button,.toast,form{display:none!important}.shell{margin:0}.app{padding:0}.card{box-shadow:none;break-inside:avoid}body{background:#fff}}
 CSS;
 }
@@ -1353,7 +1438,7 @@ document.querySelectorAll('input[data-strength]').forEach(i=>{const m=document.q
 // Password show/hide.
 document.querySelectorAll('.pw-toggle').forEach(b=>b.addEventListener('click',()=>{const i=b.previousElementSibling;i.type=i.type==='password'?'text':'password';b.setAttribute('aria-pressed',i.type==='text');}));
 // Close the menu drawer after choosing a link.
-document.querySelectorAll('.sidebar a').forEach(a=>a.addEventListener('click',()=>{const n=document.getElementById('nav-toggle');if(n)n.checked=false;}));
+document.querySelectorAll('.sidebar a,.more-sheet a').forEach(a=>a.addEventListener('click',()=>{['nav-toggle','more-toggle'].forEach(id=>{const n=document.getElementById(id);if(n)n.checked=false;});}));
 // Exam page: answered count, question navigator, saved answers, countdown with auto-submit.
 const exam=document.getElementById('exam-form');
 if(exam){

@@ -19,7 +19,7 @@ $perCat = array_column(rows('select category_id, count(*) as n from materials wh
 $totalLessons = array_sum(array_map(fn($c) => (int)($perCat[$c['id']] ?? 0), $cats));
 ?>
 <?= heading('book', 'Review Materials', 'Comprehensive, organized, and easy-to-follow review lessons for the Civil Service Examination.') ?>
-<div class="grid grid-wide">
+<div class="grid grid-wide desk-only">
   <?= mascot_card('Study by subject, then check what you learned with a 10-item practice at the end of each lesson. Consistent, focused review brings you closer to your goal!', 'tip') ?>
   <section class="card">
     <h2><?= icon('book') ?>Your Library</h2>
@@ -33,7 +33,7 @@ $totalLessons = array_sum(array_map(fn($c) => (int)($perCat[$c['id']] ?? 0), $ca
   <button class="button button-secondary">Filter</button>
 </form>
 <h2 style="display:flex;align-items:center;gap:8px;margin:8px 0 12px"><?= icon('layers') ?>Categories</h2>
-<div class="grid grid-3" style="margin-bottom:16px">
+<div class="grid grid-3 cat-scroll" style="margin-bottom:16px">
 <?php foreach ($cats as $c): [$ic, $tone] = cat_style($c['name']); ?>
   <a class="cat-card" href="?category=<?= (int)$c['id'] ?>"><?= tone_tile($ic, $tone) ?><div><strong><?= e($c['name']) ?></strong><small><?= $n = (int)($perCat[$c['id']] ?? 0) ?> lesson<?= $n === 1 ? '' : 's' ?></small></div><span class="icon-arrow"><?= icon('arrow-right', 18) ?></span></a>
 <?php endforeach; ?>
@@ -41,11 +41,15 @@ $totalLessons = array_sum(array_map(fn($c) => (int)($perCat[$c['id']] ?? 0), $ca
 <section class="card">
   <div class="card-head"><h2><?= icon('star') ?><?= get('category') !== '' || get('q') !== '' ? 'Results' : 'All Lessons' ?></h2><?php if (get('category') !== '' || get('q') !== ''): ?><a href="/materials">Clear filters</a><?php endif; ?></div>
   <?php if (!$list): ?><?= empty_state('book', 'No materials found yet.') ?>
-  <?php else: ?><ul class="list"><?php foreach ($list as $m): [$ic, $tone] = cat_style((string)$m['category']); ?>
-    <li><?= tone_tile($m['file_url'] ? 'file' : $ic, $tone) ?>
-      <div><a href="/material?id=<?= (int)$m['id'] ?>" style="color:var(--navy);font-size:16px"><?= e($m['title']) ?></a>
-        <span class="cell-sub"><?= e(mb_strimwidth(preg_replace('/\s+/', ' ', (string)$m['body']), 0, 110, '…')) ?></span>
-        <div class="actions" style="margin-top:4px"><?= pill($m['category'] ?? 'General', $tone === 'orange' ? 'amber' : $tone) ?><?= $m['topic'] ? pill($m['topic'], 'gray') : '' ?></div></div>
-      <a class="button button-secondary button-small" href="/material?id=<?= (int)$m['id'] ?>">Read</a></li>
-  <?php endforeach; ?></ul><?php endif; ?>
+  <?php else: ?><div class="lesson-list"><?php foreach ($list as $m): [$ic, $tone] = cat_style((string)$m['category']); ?>
+    <a class="lesson" href="/material?id=<?= (int)$m['id'] ?>">
+      <?= tone_tile($m['file_url'] ? 'file' : $ic, $tone) ?>
+      <div class="lesson-body">
+        <strong><?= e($m['title']) ?></strong>
+        <p><?= e(mb_strimwidth(preg_replace('/\s+/', ' ', (string)$m['body']), 0, 140, '…')) ?></p>
+        <div class="lesson-tags"><?= pill($m['category'] ?? 'General', $tone === 'orange' ? 'amber' : $tone) ?><?= $m['topic'] ? pill($m['topic'], 'gray') : '' ?></div>
+      </div>
+      <span class="lesson-go"><?= icon('arrow-right', 18) ?></span>
+    </a>
+  <?php endforeach; ?></div><?php endif; ?>
 </section>
