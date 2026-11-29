@@ -297,7 +297,16 @@ function render_layout(string $layout, string $title, string $content): void
   <?php endforeach; ?>
   </nav>
   <form method="post" action="/logout" data-confirm="Log out of REVIO?" class="sidebar-logout"><?= csrf_field() ?><button><?= icon('logout') ?><span>Log out</span></button></form>
-  <a class="sidebar-fox" href="<?= $isAdmin ? '/admin' : '/exams' ?>"><span class="sidebar-bubble"><?= $isAdmin ? 'Hi, admin!' : (((int)($user['streak_days'] ?? 0)) > 1 ? (int)$user['streak_days'] . '-day streak!' : 'You got this!') ?></span><?= mascot_img('fox-wave', 150) ?></a>
+  <?php
+        $firstName = explode(' ', trim($user['full_name']))[0];
+        $streak = (int)($user['streak_days'] ?? 0);
+        $foxMsgs = $isAdmin
+            ? ["Hi, $firstName!", 'Welcome back!', 'All systems go!', 'Check feedback!', 'New questions?', 'Reports ready!', 'Great work today!', 'Keep it tidy!', 'Back up weekly!', 'Users need you!',
+               'Add a lesson!', 'Review reports!', 'Post an update!', 'Nice dashboard!', 'Stay awesome!', 'Thanks, admin!', 'Keep it fresh!', 'Smart rules set?', 'Coffee break?', 'You rock!']
+            : ["Hi, $firstName!", 'You got this!', 'Keep going!', 'Study time!', 'One more set?', 'Stay sharp!', 'Almost there!', 'I believe in you!', 'Small steps win!', 'Practice daily!',
+               'Proud of you!', 'Aim for 80%!', "Let's review!", 'Mistakes teach!', 'Breathe & focus!', 'Read, then try!', 'Future passer!', 'Keep it up!', $streak > 1 ? "$streak-day streak!" : 'Start a streak!', "Go, $firstName!"];
+        ?>
+  <a class="sidebar-fox" href="<?= $isAdmin ? '/admin' : '/exams' ?>"><span class="sidebar-bubble" data-msgs="<?= e(json_encode($foxMsgs)) ?>"><span class="bubble-text"><?= e($foxMsgs[0]) ?></span></span><?= mascot_img('fox-wave', 190) ?></a>
 </aside>
 <label for="nav-toggle" class="nav-overlay" aria-hidden="true"></label>
 <div class="shell">
@@ -1052,12 +1061,18 @@ fieldset.question{min-width:0;margin-left:0;margin-right:0}
 @media (max-width:1180px){.clock-card{display:none}}
 @media (max-width:720px){.exam-intro h2{font-size:23px}.intro-art{margin-top:-64px;height:130px}.intro-fox{width:140px}.intro-clock{width:80px;height:80px;left:calc(50% + 24px)}}
 /* Sidebar fox */
-.sidebar-fox{position:relative;display:flex;flex-direction:column;align-items:center;margin:auto 0 0;padding-top:16px;text-decoration:none!important}
-.sidebar-fox .mascot-img{width:150px;height:auto;margin-bottom:-6px;filter:drop-shadow(0 12px 16px rgba(0,0,0,.3));transition:transform .2s}
+.sidebar-fox{position:relative;display:flex;flex-direction:column;align-items:center;margin:14px 0 0;padding-bottom:12px;text-decoration:none!important}
+.sidebar-fox .mascot-img{width:190px;height:auto;filter:drop-shadow(0 14px 18px rgba(0,0,0,.3));transition:transform .2s;animation:fox-float 4s ease-in-out infinite}
+@keyframes fox-float{50%{transform:translateY(-6px)}}
 .sidebar-fox:hover .mascot-img{transform:translateY(-4px) rotate(-3deg)}
-.sidebar-bubble{position:relative;margin-bottom:6px;padding:8px 14px;border-radius:16px;background:#fff;color:var(--primary);font-size:14px;font-weight:900;box-shadow:0 8px 18px -8px rgba(0,0,0,.4)}
+.sidebar-bubble{position:relative;display:grid;place-items:center;width:178px;height:44px;margin-bottom:8px;padding:0 12px;border-radius:18px;background:#fff;color:var(--primary);font-size:15.5px;font-weight:900;text-align:center;box-shadow:0 8px 18px -8px rgba(0,0,0,.4)}
+.bubble-text{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;transition:opacity .35s,transform .35s}
+.bubble-text.out{opacity:0;transform:translateY(6px)}
 .sidebar-bubble::after{content:"";position:absolute;left:50%;bottom:-6px;width:12px;height:12px;background:#fff;transform:translateX(-50%) rotate(45deg)}
-@media (max-height:760px){.sidebar-fox .mascot-img{width:110px}}
+.sidebar{scrollbar-width:none;-ms-overflow-style:none}
+.sidebar::-webkit-scrollbar{display:none}
+@media (max-height:820px){.sidebar-fox .mascot-img{width:150px}}
+@media (max-height:700px){.sidebar-fox .mascot-img{width:115px}.sidebar-bubble{height:38px;font-size:14px}}
 /* Practice page */
 .tiles .tile{min-height:116px}
 .resume-bar{display:flex;align-items:center;gap:12px;padding:12px 16px;border:1px solid var(--primary-line);border-radius:18px;background:#fff;box-shadow:var(--shadow-soft)}
@@ -1136,6 +1151,10 @@ if(wz){const steps=wz.querySelectorAll('.wizard-step'),dots=wz.querySelectorAll(
   wz.addEventListener('change',sync);sync();show(1);
   next.addEventListener('click',()=>show(2));wz.querySelector('[data-back]').addEventListener('click',()=>show(1));
   document.addEventListener('keydown',e=>{if(e.key==='Escape')e.preventDefault();});}
+// Sidebar fox: a new short message every 10 seconds.
+const bub=document.querySelector('.sidebar-bubble[data-msgs]');
+if(bub){const msgs=JSON.parse(bub.dataset.msgs),t=bub.querySelector('.bubble-text');let i=0;
+  setInterval(()=>{if(document.hidden)return;t.classList.add('out');setTimeout(()=>{i=(i+1+Math.floor(Math.random()*(msgs.length-1)))%msgs.length;t.textContent=msgs[i];t.classList.remove('out');},350);},10000);}
 // Password show/hide.
 document.querySelectorAll('.pw-toggle').forEach(b=>b.addEventListener('click',()=>{const i=b.previousElementSibling;i.type=i.type==='password'?'text':'password';b.setAttribute('aria-pressed',i.type==='text');}));
 // Close the menu drawer after choosing a link.
