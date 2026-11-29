@@ -1,0 +1,5 @@
+.env
+.vercel
+/vendor
+node_modules
+*.json.gz

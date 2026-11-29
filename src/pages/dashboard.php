@@ -1,0 +1,102 @@
+<?php
+// Examinee dashboard: welcome, level, readiness, quick actions, progress, activity, notifications.
+$title = 'Dashboard';
+$uid = (int)$user['id'];
+$r = rules();
+$ready = readiness_for($user);
+$recent = rows('select a.id, a.kind, a.percent, a.submitted_at, c.name as category from attempts a
+    left join categories c on c.id = a.category_id where a.user_id = ? and a.submitted_at is not null order by a.submitted_at desc limit 4', [$uid]);
+$byKind = array_column(rows('select kind, round(avg(percent)) as avg from attempts where user_id = ? and submitted_at is not null group by kind', [$uid]), 'avg', 'kind');
+$overall = (int)round((float)val('select coalesce(avg(is_correct::int) * 100, 0) from answers where user_id = ?', [$uid]));
+$daysLeft = $user['exam_date'] ? (int)(new DateTimeImmutable(date('Y-m-d')))->diff(new DateTimeImmutable($user['exam_date']))->format('%r%a') : null;
+$notes = array_slice(notifications($user), 0, 4);
+$hasDiag = has_diagnostic($uid);
+$context = !$recent ? 'dashboard' : ((float)$recent[0]['percent'] < $r['weak'] ? 'low_score' : ((float)$recent[0]['percent'] >= $r['strong'] ? 'high_score' : ((int)$user['streak_days'] >= 2 ? 'streak' : 'dashboard')));
+$first = explode(' ', trim($user['full_name']))[0];
+$statusText = ['Ready' => 'Exam Ready!', 'Almost Ready' => 'On Track!', 'Not Ready' => 'Keep Going!'][$ready['label']];
+$startBtn = fn(string $kind, string $class, string $ic, string $label, string $sub = '') => '<form method="post" action="/start" class="tile-form">' . csrf_field()
+    . '<input type="hidden" name="kind" value="' . $kind . '"><button class="tile ' . $class . '">' . icon($ic, 30) . e($label) . ($sub ? '<small>' . e($sub) . '</small>' : '') . icon('arrow-right', 18) . '</button></form>';
+?>
+<?= heading('home', 'Dashboard', 'Your review overview, progress, and exam readiness at a glance.') ?>
+<div class="grid grid-wide">
+  <section class="banner">
+    <h2>Welcome back, <?= e($first) ?>!</h2>
+    <p><?= e(mascot($context)) ?></p>
+    <div class="actions">
+      <?php if (!$hasDiag): ?>
+        <form method="post" action="/start"><?= csrf_field() ?><input type="hidden" name="kind" value="diagnostic"><button class="button button-yellow"><?= icon('target') ?>Take diagnostic test</button></form>
+      <?php else: ?>
+        <form method="post" action="/start"><?= csrf_field() ?><input type="hidden" name="kind" value="adaptive"><button class="button button-yellow"><?= icon('zap') ?>Continue learning</button></form>
+      <?php endif; ?>
+      <?php if ($daysLeft !== null && $daysLeft >= 0): ?><span class="status status-blue" style="background:rgba(255,255,255,.18);color:#fff"><?= $daysLeft ?> days to exam</span><?php endif; ?>
+    </div>
+    <?= flag_waves() ?>
+    <?= mascot_img('fox-wave', 220, 'banner-fox') ?>
+  </section>
+  <section class="card">
+    <h2><?= icon('award') ?>Examination Level</h2>
+    <form method="post" action="/level" class="segmented">
+      <?= csrf_field() ?>
+      <?php foreach (LEVELS as $k => $name): ?><button name="level" value="<?= $k ?>" class="<?= $user['level'] === $k ? 'on' : '' ?>"><?= e($name) ?><?= $user['level'] === $k ? icon('check', 18) : '' ?></button><?php endforeach; ?>
+    </form>
+    <div class="kv" style="margin-top:12px">
+      <div><span><?= icon('layers', 18) ?>Current level</span><strong><?= e(LEVELS[$user['level']]) ?></strong></div>
+      <div><span><?= icon('calendar', 18) ?>Exam date</span><strong><?= $user['exam_date'] ? e(fmt_date($user['exam_date'])) : '<a href="/profile">Set date</a>' ?></strong></div>
+      <div><span><?= icon('flame', 18) ?>Study streak</span><strong><?= (int)$user['streak_days'] ?> day<?= (int)$user['streak_days'] === 1 ? '' : 's' ?></strong></div>
+    </div>
+  </section>
+</div>
+<div class="grid grid-split">
+  <section class="card">
+    <h2><?= icon('shield') ?>Exam Readiness</h2>
+    <div class="actions" style="gap:20px;flex-wrap:nowrap">
+      <?= ring($ready['index'], 'Ready', band_tone($ready['label']) === 'gray' ? 'blue' : ['green' => 'green', 'amber' => 'blue', 'red' => 'amber'][band_tone($ready['label'])]) ?>
+      <div>
+        <h3 style="font-size:20px"><?= e($statusText) ?></h3>
+        <p style="margin:4px 0 12px">You're <?= $ready['index'] ?>% ready for the Civil Service Examination.</p>
+        <a class="button button-secondary button-small" href="/readiness">View details<?= icon('arrow-right', 16) ?></a>
+      </div>
+    </div>
+  </section>
+  <section class="card">
+    <h2><?= icon('zap') ?>Quick Actions</h2>
+    <div class="tiles">
+      <a class="tile tile-blue" href="/materials"><?= icon('book', 30) ?>Continue Review<?= icon('arrow-right', 18) ?></a>
+      <a class="tile tile-red" href="/exams"><?= icon('clipboard', 30) ?>Take a Practice Test<?= icon('arrow-right', 18) ?></a>
+      <a class="tile tile-amber" href="/mock"><?= icon('clock', 30) ?>Start Mock Exam<?= icon('arrow-right', 18) ?></a>
+      <?= $startBtn('adaptive', 'tile-orange', 'cpu', 'Adaptive Learning') ?>
+    </div>
+  </section>
+</div>
+<div class="grid grid-3">
+  <section class="card">
+    <h2><?= icon('chart') ?>Study Progress</h2>
+    <div class="actions" style="justify-content:space-between"><span class="big-number" style="font-size:36px"><?= $overall ?>%</span><small>Overall accuracy</small></div>
+    <div class="bar" style="margin:8px 0 16px"><span style="width:<?= max(2, $overall) ?>%"></span></div>
+    <ul class="list">
+      <?php foreach (['diagnostic', 'practice', 'mock', 'adaptive'] as $k): [$ic, $tone] = kind_style($k); ?>
+        <li><?= tone_tile($ic, $tone, 18) ?><div><strong style="color:var(--navy)"><?= e(kind_label($k)) ?></strong></div><strong style="color:var(--navy)"><?= isset($byKind[$k]) ? (int)$byKind[$k] . '%' : '—' ?></strong></li>
+      <?php endforeach; ?>
+    </ul>
+  </section>
+  <section class="card">
+    <div class="card-head"><h2><?= icon('clock') ?>Recent Activity</h2><a href="/history">View all</a></div>
+    <?php if (!$recent): ?><?= empty_state('clipboard', 'No activity yet. Start with the diagnostic test.') ?>
+    <?php else: ?><ul class="list timeline"><?php foreach ($recent as $a): [$ic, $tone] = kind_style($a['kind']); ?>
+      <li><?= tone_tile($ic, $tone, 18) ?><div><a href="/result?id=<?= (int)$a['id'] ?>" style="color:var(--navy)">Completed: <?= e(kind_label($a['kind'])) ?><?= $a['category'] ? ' — ' . e($a['category']) : '' ?></a><span class="cell-sub"><?= e(ago($a['submitted_at'])) ?></span></div>
+        <?= pill(number_format((float)$a['percent'], 0) . '%', (float)$a['percent'] >= $r['strong'] ? 'green' : ((float)$a['percent'] >= $r['weak'] ? 'amber' : 'red')) ?></li>
+    <?php endforeach; ?></ul><?php endif; ?>
+  </section>
+  <div class="stack">
+    <section class="card">
+      <div class="card-head"><h2><?= icon('bell') ?>Notifications</h2><a href="/notifications">View all</a></div>
+      <ul class="list dots"><?php foreach ($notes as $n): ?>
+        <li class="d-<?= e($n[0]) ?>"><div><?= $n[3] ? '<a href="' . e($n[3]) . '" style="color:var(--navy)">' . e($n[2]) . '</a>' : e($n[2]) ?></div></li>
+      <?php endforeach; ?></ul>
+    </section>
+    <section class="help-card">
+      <?= mascot_img('fox-clipboard', 96) ?>
+      <div><strong>Need help, <?= e($first) ?>?</strong><p style="margin:4px 0 8px;font-size:14px">I'm Revi, your review coach. Ask for help or report a confusing question.</p><a class="button button-small" href="/feedback"><?= icon('message', 18) ?>Ask Revi</a></div>
+    </section>
+  </div>
+</div>

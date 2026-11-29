@@ -1,0 +1,94 @@
+# REVIO
+
+An Adaptive Web-Based Civil Service Examination Review and Self-Assessment Platform.
+
+- **Examinee portal:** diagnostic test, review materials, category practice, timed mock exams, adaptive sets, analytics, study plan, readiness score, bookmarks, mistake review, badges, and the Revi mascot.
+- **Admin portal:** users, categories, topics, question bank, materials, exam settings, smart rules, records, feedback, reports (CSV and PDF), achievements, mascot messages, audit logs, settings, and backup.
+
+The full feature map is in [docs/PLAN.md](docs/PLAN.md).
+
+## Stack
+
+| Part | Choice |
+|---|---|
+| Language | PHP 8.5, no framework, no Composer packages |
+| Database and file storage | Supabase (PostgreSQL and Storage) |
+| Hosting | Vercel, with the community runtime `vercel-php@0.9.0` |
+
+## Project layout
+
+```
+api/index.php        Front controller and route table (every request lands here)
+src/app.php          Config, database, cookies, sign-in session, CSRF, settings, icons, assets
+src/engine.php       Adaptive, readiness, study-plan, and streak rules (pure functions)
+src/data.php         Shared queries: mastery, question selection, scoring, reports, uploads
+src/layout.php       Page shells, UI helpers, CSS, and JavaScript
+src/pages/           Examinee pages
+src/pages/admin/     Admin pages (crud.php covers 7 content tables)
+assets/              Logo, mascot images, and font (served with a 1-year cache)
+supabase/            schema.sql and seed.sql
+scripts/restore.php  Restores a backup into an empty database
+tests/engine_test.php
+```
+
+## 1. Set up Supabase
+
+1. Create a project. Pick the **Southeast Asia (Singapore)** region, which matches `"regions": ["sin1"]` in `vercel.json`.
+2. Open **Connect** and copy the **Transaction pooler** connection string (port 6543). Put it in `.env` as `DATABASE_URL`, with your database password in place of `[YOUR-PASSWORD]`.
+3. Create the tables and starter data from the terminal, plus an admin account:
+   ```bash
+   php scripts/setup-db.php admin@example.com "YourStrongPassword"
+   ```
+   (Or run `supabase/schema.sql`, then `supabase/seed.sql`, in the Supabase **SQL Editor**.)
+4. Open **Project Settings > API keys** and copy the project URL and the secret (service role) key. The app uses them only to upload review-material files to the `materials` bucket.
+
+The schema turns on Row Level Security for every table with no policies. This blocks Supabase's public REST API. The PHP app connects as the table owner, so it keeps full access.
+
+## 2. Run locally
+
+```bash
+composer install          # PHPMailer
+cp .env.example .env      # then fill in DATABASE_URL, APP_SECRET, and SMTP_*
+php -S localhost:8000 api/index.php
+```
+
+Open http://localhost:8000 and register an account.
+
+## 3. Create the first administrator
+
+Register a normal account, then run this in the Supabase SQL Editor:
+
+```sql
+update users set role = 'admin' where email = 'you@example.com';
+```
+
+Administrators sign in at `/admin/login`.
+
+## Email codes
+
+New examinees get a 6-digit code by email and must enter it at `/verify` before they can use the app. "Forgot password?" sends a reset code the same way. Codes expire in 10 minutes, allow 5 tries, and can be re-sent once a minute. Only a hash of each code is stored.
+
+Email is sent with PHPMailer over SMTP. Set the `SMTP_*` values from `.env.example`. For Gmail or Google Workspace, use an App Password. Run `composer install` once after cloning to get PHPMailer.
+
+## 4. Deploy to Vercel
+
+1. Push the project to GitHub and import it in Vercel. The framework preset is **Other**, with no build command.
+2. Add the environment variables from `.env.example` (including the `SMTP_*` ones) in **Project Settings > Environment Variables**. Vercel installs PHPMailer from `composer.json` during the build.
+3. Deploy. `vercel.json` sends every request to `api/index.php`.
+
+## Tests
+
+```bash
+php tests/engine_test.php
+```
+
+This checks the adaptive allocation, mastery bands, readiness rules, study plan, streak, and badge rules.
+
+## Known limits
+
+- `vercel-php` is a community runtime. Its repository was archived on October 29, 2026, so it gets no new fixes. If it stops working, the app runs unchanged on any PHP 8.3+ host, such as Render or Railway with Docker.
+- Vercel limits a request or response body to 4.5 MB. Material uploads are capped at 4 MB. A backup larger than 4.5 MB must be made with `pg_dump` instead.
+- Free Supabase projects pause after 7 days without activity and have no downloadable daily backups. Use Admin > Backup regularly.
+- Reports export PDF through the browser's "Save as PDF". There is no server-side PDF library.
+- Study reminders appear in the app only. Email is used for verification and password-reset codes.
+- "Continue with Google" is not included. It needs a Google OAuth client.

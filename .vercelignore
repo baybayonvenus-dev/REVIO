@@ -1,0 +1,8 @@
+.env
+.git
+tests
+docs
+scripts
+supabase
+*.md
+/vendor

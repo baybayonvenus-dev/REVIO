@@ -1,0 +1,67 @@
+<?php
+// Score, category breakdown, and answer review with explanations. Admins may view any examinee's result.
+$attempt = row('select a.*, u.full_name from attempts a join users u on u.id = a.user_id where a.id = ?', [(int)get('id')]);
+if (!$attempt || ($user['role'] !== 'admin' && (int)$attempt['user_id'] !== (int)$user['id'])) redirect('/history');
+if (!$attempt['submitted_at']) redirect('/exam?id=' . $attempt['id']);
+
+$title = kind_label($attempt['kind']) . ' result';
+$r = rules();
+$pct = (float)$attempt['percent'];
+$pass = in_array($attempt['kind'], ['diagnostic', 'mock'], true) ? (int)exam_config($attempt['kind'], $attempt['level'])['passing_score'] : $r['strong'];
+$answers = array_column(rows('select question_id, chosen, is_correct from answers where attempt_id = ?', [$attempt['id']]), null, 'question_id');
+$questions = attempt_questions($attempt);
+$marked = $user['role'] === 'examinee'
+    ? array_flip(array_column(rows('select question_id from bookmarks where user_id = ?', [$user['id']]), 'question_id'))
+    : [];
+
+$byCat = [];
+foreach ($questions as $q) {
+    $byCat[$q['category']] ??= [0, 0];
+    $byCat[$q['category']][1]++;
+    if (truthy($answers[$q['id']]['is_correct'] ?? false)) $byCat[$q['category']][0]++;
+}
+$wrongOnly = get('wrong') === '1';
+$minutes = (int)round((strtotime($attempt['submitted_at']) - strtotime($attempt['started_at'])) / 60);
+$back = '/result?id=' . (int)$attempt['id'] . ($wrongOnly ? '&wrong=1' : '');
+?>
+<?= heading('award', $title, ($user['role'] === 'admin' ? $attempt['full_name'] . ' · ' : '') . fmt_date($attempt['submitted_at'], 'M j, Y g:i A'), $user['role'] === 'admin' ? '' : '<a class="button" href="/exams">' . icon('play') . 'Practice again</a>') ?>
+<?php if ($user['role'] === 'examinee'): ?><?php $ctx = $pct < $r['weak'] ? 'low_score' : ($pct >= $r['strong'] ? 'high_score' : 'tip'); ?><?= mascot_card(mascot($ctx), $ctx) ?><?php endif; ?>
+<div class="grid">
+  <section class="card">
+    <h2><?= icon('target') ?>Score</h2>
+    <div class="actions" style="gap:16px;margin-bottom:16px"><span class="big-number"><?= number_format($pct, 1) ?>%</span><?= $pct >= $pass ? pill("Passed ($pass%)", 'green') : pill("Below $pass%", 'red') ?></div>
+    <div class="facts">
+      <div><span>Correct</span><strong><?= (int)$attempt['score'] ?> / <?= (int)$attempt['total'] ?></strong></div>
+      <div><span>Time used</span><strong><?= $minutes ?> min</strong></div>
+      <div><span>Level</span><strong><?= e(LEVELS[$attempt['level']] ?? '') ?></strong></div>
+    </div>
+  </section>
+  <section class="card">
+    <h2><?= icon('chart') ?>By category</h2>
+    <?php foreach ($byCat as $name => [$ok, $n]): ?><?= bar($name, $n ? 100 * $ok / $n : null) ?><?php endforeach; ?>
+  </section>
+</div>
+<section class="card">
+  <div class="toolbar" style="justify-content:space-between"><h2 style="margin:0"><?= icon('list') ?>Answer review</h2>
+    <div class="actions"><a class="button button-small <?= $wrongOnly ? 'button-secondary' : '' ?>" href="?id=<?= (int)$attempt['id'] ?>">All</a><a class="button button-small <?= $wrongOnly ? '' : 'button-secondary' ?>" href="?id=<?= (int)$attempt['id'] ?>&wrong=1">Wrong only</a></div></div>
+  <?php foreach ($questions as $i => $q):
+      $ans = $answers[$q['id']] ?? ['chosen' => null, 'is_correct' => false];
+      if ($wrongOnly && truthy($ans['is_correct'])) continue; ?>
+  <article class="question">
+    <div class="question-meta"><?= pill('No. ' . ($i + 1), 'blue') ?><?= pill($q['category'] . ' · ' . $q['topic'], 'gray') ?><?= truthy($ans['is_correct']) ? pill('Correct', 'green') : pill($ans['chosen'] ? 'Wrong' : 'No answer', 'red') ?></div>
+    <p class="question-stem"><?= e($q['stem']) ?></p>
+    <?php foreach (CHOICES as $c):
+        $cls = $c === $q['correct_choice'] ? 'choice-correct' : ($c === $ans['chosen'] ? 'choice-wrong' : ''); ?>
+      <div class="choice <?= $cls ?>"><span><b><?= $c ?>.</b> <?= e($q['choice_' . strtolower($c)]) ?></span></div>
+    <?php endforeach; ?>
+    <?php if ($q['explanation']): ?><div class="explanation"><strong>Explanation:</strong> <?= e($q['explanation']) ?></div><?php endif; ?>
+    <?php if ($user['role'] === 'examinee'): ?>
+    <div class="actions" style="margin-top:12px">
+      <form method="post" action="/bookmark"><?= csrf_field() ?><input type="hidden" name="question_id" value="<?= (int)$q['id'] ?>"><input type="hidden" name="back" value="<?= e($back) ?>">
+        <button class="button button-secondary button-small"><?= icon('bookmark', 18) ?><?= isset($marked[$q['id']]) ? 'Saved' : 'Bookmark' ?></button></form>
+      <a class="button button-secondary button-small" href="/feedback?question_id=<?= (int)$q['id'] ?>"><?= icon('flag', 18) ?>Report</a>
+    </div>
+    <?php endif; ?>
+  </article>
+  <?php endforeach; ?>
+</section>
