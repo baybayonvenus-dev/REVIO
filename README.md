@@ -43,7 +43,7 @@ Double-click **`start.bat`**. It:
 
 Keep the window open while you use REVIO. Close it to stop.
 
-If the check says the connection timed out, your network is blocking database ports 5432 and 6543. School and office Wi-Fi often do this. Use a phone hotspot or another network.
+**Networks that block database ports.** School and office Wi-Fi often block ports 5432 and 6543. `start.bat` notices this and switches to HTTPS mode: every query goes to Supabase over normal HTTPS through the `revio_sql` function. HTTPS mode needs `SUPABASE_URL` and `SUPABASE_SERVICE_KEY` in `.env`, plus a one-time step: open Supabase **SQL Editor**, paste `supabase/https-bridge.sql`, and click **Run**. Only the secret key can call that function. HTTPS mode is slower (one web request per query) and runs each query in its own transaction, so use it for local work; Vercel connects directly.
 
 ## 1. Set up Supabase
 

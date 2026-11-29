@@ -105,6 +105,7 @@ This is a rule-based method. It needs no training data, admins can tune every nu
 - **Sign-in sessions** use a signed cookie, not PHP file sessions, because Vercel functions do not keep files between requests. Changing a password signs out every other device.
 - **Database access** goes straight to Postgres through the Supabase transaction pooler (PDO). Supabase Auth and the REST API are not used.
 - **Security:** CSRF tokens on every form, password hashing, a 15-minute lock after 5 failed sign-ins, a Content Security Policy, Row Level Security that blocks the public API, and an audit log of admin actions.
+- **HTTPS mode** (`DB_MODE=https`): on networks that block Postgres ports, queries go through the `revio_sql` function over Supabase's REST API. Only the secret key can call it. `start.bat` picks the mode automatically.
 - **Recovery** runs only from the command line, so a stolen admin session cannot overwrite the database.
 - **Mascot artwork** was generated with Codex from the REVIO logo and is stored in `assets/img/`.
 

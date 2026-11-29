@@ -31,13 +31,20 @@ if not exist "vendor\autoload.php" (
 )
 
 php scripts\check.php
-if errorlevel 2 (
+set RC=%errorlevel%
+if "%RC%"=="2" (
   echo.
   echo   REVIO cannot start. Fix the item marked [!!] above.
   pause
   exit /b 1
 )
-if errorlevel 1 (
+rem 3 and 4 mean this network blocks database ports, so REVIO talks to Supabase over HTTPS.
+if "%RC%"=="3" set DB_MODE=https
+if "%RC%"=="4" set DB_MODE=https
+set SETUP=
+if "%RC%"=="1" set SETUP=1
+if "%RC%"=="4" set SETUP=1
+if defined SETUP (
   echo.
   echo   First-time setup: creating tables and sample data in Supabase.
   php scripts\setup-db.php --ask
@@ -50,6 +57,7 @@ if errorlevel 1 (
 echo.
 echo   REVIO is running at http://localhost:8000
 echo   Admin sign-in: http://localhost:8000/admin/login
+if "%DB_MODE%"=="https" echo   Database: Supabase over HTTPS ^(this network blocks database ports^)
 echo   Keep this window open. Close it or press Ctrl+C to stop.
 echo.
 if not defined REVIO_NO_BROWSER start "" /b cmd /c "timeout /t 2 /nobreak >nul & start http://localhost:8000"

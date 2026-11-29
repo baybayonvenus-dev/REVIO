@@ -38,10 +38,18 @@ function secret(): string
 
 // ---------- Database ----------
 
-function db(): PDO
+/**
+ * 'postgres' (default): direct connection with DATABASE_URL.
+ * 'https': every query goes to Supabase over HTTPS through the revio_sql function (supabase/https-bridge.sql),
+ * for networks that block ports 5432/6543. start.bat switches to it automatically.
+ */
+function db_mode(): string { return env('DB_MODE', 'postgres') === 'https' ? 'https' : 'postgres'; }
+
+function db(): PDO|HttpDb
 {
     static $pdo;
     if ($pdo) return $pdo;
+    if (db_mode() === 'https') return $pdo = new HttpDb();
     $u = parse_url(env('DATABASE_URL'));
     if (!$u || empty($u['host'])) throw new RuntimeException('DATABASE_URL is not set.');
     $dsn = sprintf('pgsql:host=%s;port=%d;dbname=%s;sslmode=%s', $u['host'], $u['port'] ?? 5432,
@@ -56,11 +64,129 @@ function db(): PDO
     return $pdo;
 }
 
-function q(string $sql, array $params = []): PDOStatement
+function q(string $sql, array $params = []): PDOStatement|HttpResult
 {
+    if (db_mode() === 'https') return https_query($sql, $params);
     $st = db()->prepare($sql);
     $st->execute($params);
     return $st;
+}
+
+// ---------- HTTPS mode (Supabase REST RPC) ----------
+
+/** Same error codes as PDO (SQLSTATE), so callers can keep catching PDOException. */
+final class DbHttpException extends PDOException
+{
+    public function __construct(string $message, string $sqlstate)
+    {
+        parent::__construct($message);
+        $this->code = $sqlstate;
+    }
+}
+
+/** Result rows with the three PDOStatement methods the app uses. */
+final class HttpResult
+{
+    private int $i = 0;
+    public function __construct(private array $rows) {}
+    public function fetchAll(): array { return $this->rows; }
+    public function fetch(): array|false { return $this->rows[$this->i++] ?? false; }
+    public function fetchColumn(): mixed
+    {
+        $r = $this->rows[$this->i++] ?? null;
+        return $r ? array_values($r)[0] : false;
+    }
+}
+
+/**
+ * Stand-in for PDO in HTTPS mode. Each query is its own transaction there, so
+ * begin/commit/rollBack do nothing. shortcut: no multi-statement transactions over HTTPS; use direct mode (or Vercel) for strict atomicity.
+ */
+final class HttpDb
+{
+    public function beginTransaction(): bool { return true; }
+    public function commit(): bool { return true; }
+    public function rollBack(): bool { return true; }
+    public function exec(string $sql): int { https_query($sql, [], 'exec'); return 0; }
+}
+
+/** Quote a value the way PDO's emulated prepares do: every scalar becomes a string literal. */
+function sql_literal(mixed $v): string
+{
+    if ($v === null) return 'NULL';
+    if (is_bool($v)) return $v ? "'1'" : "'0'";
+    return "'" . str_replace("'", "''", (string)$v) . "'";   // standard_conforming_strings is on in Supabase
+}
+
+/** Replace ? and :name placeholders outside string literals; leaves :: casts alone. */
+function sql_bind(string $sql, array $params): string
+{
+    if (!$params) return $sql;
+    $out = '';
+    $pos = 0;
+    $n = strlen($sql);
+    for ($i = 0; $i < $n;) {
+        $c = $sql[$i];
+        if ($c === "'") {
+            $j = $i + 1;
+            while ($j < $n && !($sql[$j] === "'" && ($sql[$j + 1] ?? '') !== "'")) $j += $sql[$j] === "'" ? 2 : 1;
+            $out .= substr($sql, $i, $j - $i + 1);
+            $i = $j + 1;
+        } elseif ($c === ':' && ($sql[$i + 1] ?? '') === ':') {
+            $out .= '::';
+            $i += 2;
+        } elseif ($c === ':' && preg_match('/\G:([A-Za-z_]\w*)/', $sql, $m, 0, $i)) {
+            if (!array_key_exists($m[1], $params)) throw new InvalidArgumentException("Missing SQL parameter :{$m[1]}");
+            $out .= sql_literal($params[$m[1]]);
+            $i += strlen($m[0]);
+        } elseif ($c === '?') {
+            if (!array_key_exists($pos, $params)) throw new InvalidArgumentException('Missing SQL parameter #' . ($pos + 1));
+            $out .= sql_literal($params[$pos++]);
+            $i++;
+        } else {
+            $out .= $c;
+            $i++;
+        }
+    }
+    return $out;
+}
+
+function https_query(string $sql, array $params = [], ?string $mode = null): HttpResult
+{
+    static $ch;
+    $sql = rtrim(trim(sql_bind($sql, $params)), ';');
+    if ($mode === null) {
+        $head = strtolower(preg_split('/[\s(]+/', ltrim(preg_replace('/^(\s*--[^\n]*\n)+/', '', $sql)), 2)[0]);
+        $mode = in_array($head, ['select', 'with', 'values'], true) ? 'rows' : (preg_match('/\breturning\b/i', $sql) ? 'cte' : 'exec');
+    }
+    $base = rtrim(env('SUPABASE_URL'), '/');
+    $key = env('SUPABASE_SERVICE_KEY');
+    if ($base === '' || $key === '') throw new DbHttpException('HTTPS mode needs SUPABASE_URL and SUPABASE_SERVICE_KEY in .env.', '08001');
+    $ch ??= curl_init();   // one handle per request keeps the TLS connection alive between queries
+    curl_setopt_array($ch, [
+        CURLOPT_URL => "$base/rest/v1/rpc/revio_sql",
+        CURLOPT_POST => true,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_CONNECTTIMEOUT => 10,
+        CURLOPT_TIMEOUT => 60,
+        CURLOPT_HTTPHEADER => ["apikey: $key", 'Content-Type: application/json', 'Accept: application/json'],
+        CURLOPT_POSTFIELDS => json_encode(['q' => $sql, 'mode' => $mode], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR),
+    ]);
+    $body = curl_exec($ch);
+    if ($body === false) throw new DbHttpException('Cannot reach Supabase over HTTPS: ' . curl_error($ch), '08006');
+    $status = (int)curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+    $data = json_decode((string)$body, true);
+    if ($status >= 300) {
+        throw new DbHttpException(trim(($data['message'] ?? "HTTP $status") . ' ' . ($data['details'] ?? '')), (string)($data['code'] ?? "HTTP$status"));
+    }
+    $rows = is_array($data) ? $data : [];
+    foreach ($rows as &$r) {
+        foreach ($r as &$v) {
+            if (is_array($v) && array_is_list($v)) $v = '{' . implode(',', $v) . '}';   // Postgres arrays as "{1,2}" like PDO
+        }
+    }
+    unset($r, $v);
+    return new HttpResult($rows);
 }
 function rows(string $sql, array $params = []): array { return q($sql, $params)->fetchAll(); }
 function row(string $sql, array $params = []): ?array { return q($sql, $params)->fetch() ?: null; }
