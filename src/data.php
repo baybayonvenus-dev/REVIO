@@ -207,6 +207,22 @@ function after_activity(array $user): array
     return array_column($new, 'name');
 }
 
+/** New questions for a reset exam (same kind and size); falls back to the same questions in a new order. */
+function reshuffled_ids(array $attempt, array $user): array
+{
+    $old = pg_ids($attempt['question_ids']);
+    $n = count($old);
+    $new = match ($attempt['kind']) {
+        'diagnostic', 'mock' => pick_by_category($attempt['level'], $n, $attempt['kind'] === 'diagnostic'),
+        'adaptive' => pick_adaptive($user),
+        'practice' => $attempt['category_id'] ? pick('c.id = :cat', ['cat' => $attempt['category_id']], $n) : [],
+        default => [],
+    };
+    if (count($new) < $n) $new = $old;
+    shuffle($new);
+    return $new;
+}
+
 function has_diagnostic(int $userId): bool
 {
     return (bool)val("select 1 from attempts where user_id = ? and kind = 'diagnostic' and submitted_at is not null limit 1", [$userId]);

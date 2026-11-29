@@ -22,6 +22,16 @@ $started = $attempt['time_limit_minutes'] !== null;
 $limit = (int)$attempt['time_limit_minutes'];
 $deadline = $started && $limit > 0 ? (int)$attempt['started_epoch'] + 60 * $limit : null;
 
+// Leaving the page (tab switch, back, refresh) resets the exam: new questions in a new order and a fresh clock.
+if (is_post() && post('action') === 'reset') {
+    if ($started) {
+        q('update attempts set question_ids = ?::bigint[], started_at = now() where id = ? and user_id = ? and submitted_at is null',
+            [pg_array(reshuffled_ids($attempt, $user)), $attempt['id'], $user['id']]);
+    }
+    http_response_code(204);
+    exit;
+}
+
 if (is_post()) {
     $choices = is_array($_POST['q'] ?? null) ? $_POST['q'] : [];
     if (submit_attempt($attempt, $choices)) {
@@ -62,6 +72,7 @@ $clock = fn(string $size) => '<div class="clock clock-' . $size . '" data-clock 
       <span><?= icon('user', 18) ?><?= e(LEVELS[$attempt['level']] ?? '') ?></span>
     </div>
     <ul class="rule-list intro-rules">
+      <li><?= tone_tile('lock', 'violet', 18) ?><span>Stay on this page. Switching tabs or going back resets the exam</span></li>
       <li><?= tone_tile('check', 'green', 18) ?><span>Pick one answer per item</span></li>
       <li><?= tone_tile('bell', 'amber', 18) ?><span>At 00:00 an alarm rings and answers lock</span></li>
       <li><?= tone_tile('x-circle', 'red', 18) ?><span>Blank items count as wrong</span></li>
@@ -81,6 +92,15 @@ $clock = fn(string $size) => '<div class="clock clock-' . $size . '" data-clock 
 </div>
 <?php else: ?>
 <div class="busy-overlay" id="busy-overlay" hidden><div><?= mascot_img('fox-study', 120, 'mascot-img', true) ?><strong>Checking your answers…</strong><small>Please keep this page open.</small><span class="busy-dots"><i></i><i></i><i></i></span></div></div>
+<div class="wizard-backdrop timeup" id="reset-box" hidden>
+  <div class="wizard timeup-card reset-card" role="alertdialog" aria-labelledby="reset-title">
+    <?= mascot_img(is_file(ROOT . '/assets/img/fox-sad.webp') ? 'fox-sad' : 'fox-study', 190, 'timeup-fox', true) ?>
+    <span class="reset-badge"><?= icon('alert', 16) ?>You left the exam</span>
+    <h2 id="reset-title">Exam reset!</h2>
+    <p>Your answers were cleared and the questions were shuffled. Stay on this page to finish.</p>
+    <button type="button" class="button button-yellow button-lg" id="reset-go"><?= icon('play', 20) ?>Start again</button>
+  </div>
+</div>
 <div class="wizard-backdrop timeup" id="timeup" hidden>
   <div class="wizard timeup-card" role="alertdialog" aria-labelledby="timeup-title">
     <?= mascot_img(is_file(ROOT . '/assets/img/fox-sad.webp') ? 'fox-sad' : 'fox-study', 190, 'timeup-fox', true) ?>
@@ -95,6 +115,7 @@ $clock = fn(string $size) => '<div class="clock clock-' . $size . '" data-clock 
     <div>
       <div class="exam-bar">
         <div><strong style="color:var(--navy)"><?= e($title) ?></strong><span class="cell-sub"><?= e(LEVELS[$attempt['level']] ?? '') ?> · <span id="answered">0</span> of <?= count($questions) ?> answered</span></div>
+        <span class="stay-chip"><?= icon('lock', 16) ?>Stay on this tab</span>
         <?= $deadline ? $clock('sm') : pill('No timer', 'blue') ?>
       </div>
       <?php foreach ($questions as $i => $q): [$ic, $tone] = cat_style($q['category']); ?>

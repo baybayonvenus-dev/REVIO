@@ -1056,7 +1056,7 @@ fieldset.question{min-width:0;margin-left:0;margin-right:0}
 .intro-fixed{display:inline-flex;align-items:center;gap:8px;margin:20px 0 0;padding:10px 18px;border-radius:999px;background:var(--amber-soft);color:var(--navy);font-weight:800}
 .exam-intro .wizard-actions{justify-content:center}
 .timeup-card{max-width:440px;text-align:center;animation:wizard-pop .4s cubic-bezier(.2,1.3,.4,1),timeup-shake .5s .4s}
-.timeup-fox{width:190px;height:auto;margin:-96px auto 0;filter:drop-shadow(0 14px 18px rgba(13,31,92,.25))}
+.timeup-fox{display:block;width:190px;height:auto;margin:-96px auto 0;filter:drop-shadow(0 14px 18px rgba(13,31,92,.25))}
 .timeup-card h2{color:var(--red);font-size:34px;font-weight:900;margin-top:4px}
 .timeup-card p{margin:6px 0 20px;font-weight:700}
 @keyframes timeup-shake{20%,60%{transform:rotate(-2deg)}40%,80%{transform:rotate(2deg)}}
@@ -1117,6 +1117,11 @@ fieldset.question{min-width:0;margin-left:0;margin-right:0}
 .why summary::-webkit-details-marker{display:none}
 .why p{margin-top:8px;padding:10px 14px;border-left:4px solid var(--primary);border-radius:10px;background:var(--canvas);color:var(--navy);font-weight:600}
 @media (max-width:720px){.mistake-list{grid-template-columns:1fr}.mistake-hero{padding:18px}.mistake-hero form,.mistake-hero form .button{width:100%}}
+/* Exam lock */
+.stay-chip{display:inline-flex;align-items:center;gap:6px;margin-left:auto;padding:6px 12px;border-radius:999px;background:var(--violet-soft);color:var(--violet);font-size:13px;font-weight:900;white-space:nowrap}
+.reset-badge{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:5px 12px;border-radius:999px;background:var(--red-soft);color:var(--red);font-size:13px;font-weight:900}
+.reset-card h2{margin-top:6px}
+@media (max-width:720px){.stay-chip{display:none}}
 @media print{.sidebar,.appbar,.tabbar,.toolbar,.button,.toast,form{display:none!important}.shell{margin:0}.app{padding:0}.card{box-shadow:none;break-inside:avoid}body{background:#fff}}
 CSS;
 }
@@ -1189,7 +1194,19 @@ if(exam){
   const timeUp=()=>{exam.classList.add('locked');exam.querySelectorAll('input[type=radio]').forEach(i=>i.disabled=true);alarm();
     const box=document.getElementById('timeup');box.hidden=false;let n=15;const c=document.getElementById('timeup-count');
     document.getElementById('timeup-go').onclick=finish;const cd=()=>{c.textContent='('+n+')';if(n--<=0){finish();return;}setTimeout(cd,1000);};cd();};
-  if(left>=0&&clocks.length){const tick=()=>{const h=Math.floor(left/3600),m=Math.floor(left%3600/60),s=left%60;
+  // Anti-cheat: switching tabs, going back, or leaving resets the exam (new questions, fresh clock) and sounds the alarm.
+  let violated=false,resetReq=null;
+  const violate=()=>{if(exam.dataset.done||violated||exam.classList.contains('locked'))return;violated=true;
+    localStorage.removeItem(key);Object.keys(saved).forEach(k=>delete saved[k]);
+    exam.classList.add('locked');exam.querySelectorAll('input[type=radio]').forEach(i=>{i.checked=false;i.disabled=true;});
+    const fd=new FormData();fd.append('_csrf',exam.querySelector('[name=_csrf]').value);fd.append('action','reset');
+    resetReq=fetch(location.href,{method:'POST',body:fd,keepalive:true,credentials:'same-origin'}).catch(()=>{});
+    document.getElementById('reset-box').hidden=false;
+    document.getElementById('reset-go').onclick=async()=>{const b=document.getElementById('reset-go');b.disabled=true;await resetReq;exam.dataset.done=1;location.reload();};};
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)violate();else if(violated)alarm();});
+  history.pushState({revioExam:1},'',location.href);
+  window.addEventListener('popstate',()=>{history.pushState({revioExam:1},'',location.href);if(!violated){violate();alarm();}});
+  if(left>=0&&clocks.length){const tick=()=>{if(violated)return;const h=Math.floor(left/3600),m=Math.floor(left%3600/60),s=left%60;
     const txt=(h?h+':'+String(m).padStart(2,'0'):String(m).padStart(2,'0'))+':'+String(s).padStart(2,'0');
     clocks.forEach(k=>{const total=+k.dataset.total||1,p=Math.max(0,left/total);k.style.setProperty('--p',p);k.style.setProperty('--sec',(60-s)%60);
       k.querySelector('[data-clock-text]').textContent=txt;k.classList.toggle('warn',p<0.2&&left>60);k.classList.toggle('danger',left<=60);});
