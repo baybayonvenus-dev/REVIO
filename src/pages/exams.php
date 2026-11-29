@@ -36,76 +36,72 @@ $tileForm = fn(string $kind, string $class, string $ic, string $label, string $s
     . ($confirm ? ' data-confirm="' . e($confirm) . '"' : '') . '>' . csrf_field() . '<input type="hidden" name="kind" value="' . $kind . '"><button class="tile ' . $class . '">'
     . icon($ic, 30) . e($label) . '<small>' . e($sub) . '</small></button></form>';
 ?>
-<?= heading('target', 'Practice Tests', 'Category-based practice to strengthen your skills and improve your exam readiness.') ?>
-<div class="tiles" style="margin-bottom:16px">
-  <?= $tileForm('diagnostic', 'tile-violet', 'target', $hasDiag ? 'Retake Diagnostic' : 'Diagnostic Test', $diag['question_count'] . ' items · ' . ($hasDiag ? 'taken' : 'start here')) ?>
-  <?= $tileForm('adaptive', 'tile-orange', 'cpu', 'Adaptive Set', setting_int('adaptive_size', 20) . ' items picked for you') ?>
-  <a class="tile tile-amber" href="/mock"><?= icon('clock', 30) ?>Mock Examination<small>Full timed exam</small></a>
-  <?= $wrong ? $tileForm('mistakes', 'tile-red', 'x-circle', 'Fix My Mistakes', "$wrong questions to retry") : '<a class="tile tile-red" href="/mistakes">' . icon('x-circle', 30) . 'Mistake Review<small>No mistakes yet</small></a>' ?>
+<?= heading('target', 'Practice Tests', 'Practice by subject or let REVIO pick for you.') ?>
+<div class="tiles">
+  <?= $tileForm('diagnostic', 'tile-violet', 'target', $hasDiag ? 'Diagnostic' : 'Start Diagnostic', $diag['question_count'] . ' items') ?>
+  <?= $tileForm('adaptive', 'tile-orange', 'cpu', 'Adaptive Set', setting_int('adaptive_size', 20) . ' items for you') ?>
+  <a class="tile tile-amber" href="/mock"><?= icon('clock', 30) ?>Mock Exam<small>Full &amp; timed</small></a>
+  <?= $wrong ? $tileForm('mistakes', 'tile-red', 'x-circle', 'Fix Mistakes', "$wrong to retry") : '<a class="tile tile-red" href="/mistakes">' . icon('x-circle', 30) . 'Mistakes<small>None yet</small></a>' ?>
 </div>
-<?php if ($open): ?>
-<section class="card" style="margin-bottom:16px"><div class="card-head"><h2><?= icon('clock') ?>Unfinished</h2></div><ul class="list">
-<?php foreach ($open as $a): [$ic, $tone] = kind_style($a['kind']); ?><li><?= tone_tile($ic, $tone, 18) ?><div><strong style="color:var(--navy)"><?= e(kind_label($a['kind'])) ?></strong><span class="cell-sub">Started <?= e(ago($a['started_at'])) ?></span></div><a class="button button-small" href="/exam?id=<?= (int)$a['id'] ?>">Continue</a></li><?php endforeach; ?>
-</ul></section>
+<?php if ($open): [$ic, $tone] = kind_style($open[0]['kind']); ?>
+<div class="resume-bar">
+  <?= tone_tile($ic, $tone, 18) ?>
+  <div><strong>Unfinished <?= e(strtolower(kind_label($open[0]['kind']))) ?></strong><small><?= e(ago($open[0]['started_at'])) ?><?= count($open) > 1 ? ' · +' . (count($open) - 1) . ' more' : '' ?></small></div>
+  <a class="button button-small" href="/exam?id=<?= (int)$open[0]['id'] ?>"><?= icon('play', 16) ?>Continue</a>
+</div>
 <?php endif; ?>
 <div class="grid grid-wide">
   <div class="stack">
     <form method="post" action="/start" class="card">
       <?= csrf_field() ?><input type="hidden" name="kind" value="practice">
-      <div class="card-head"><h2><?= icon('layers') ?>Practice Test Categories</h2><small><?= count($cats) ?> categories · <?= array_sum(array_map(fn($c) => (int)($qCount[$c['id']] ?? 0), $cats)) ?> questions</small></div>
-      <div class="toolbar">
-        <div class="chips" role="radiogroup" aria-label="Difficulty"><strong style="color:var(--navy);font-size:14px">Difficulty:</strong>
-          <?php foreach (['' => ['All levels', ''], 'easy' => ['Easy', 'dot-green'], 'moderate' => ['Moderate', 'dot-amber'], 'difficult' => ['Challenging', 'dot-red']] as $v => [$lbl, $dot]): ?>
-            <label class="chip"><input type="radio" name="difficulty" value="<?= $v ?>" <?= $v === '' ? 'checked' : '' ?>><i class="<?= $dot ?>"></i><?= e($lbl) ?></label>
-          <?php endforeach; ?>
-        </div>
-        <span style="flex:1"></span>
-        <select name="count" aria-label="Items"><option value="10">10 items</option><option value="20" selected>20 items</option><option value="30">30 items</option><option value="50">50 items</option></select>
+      <div class="card-head"><h2><?= icon('layers') ?>By subject</h2>
+        <select name="count" aria-label="Items" class="mini-select"><option value="10">10 items</option><option value="20" selected>20 items</option><option value="30">30 items</option><option value="50">50 items</option></select></div>
+      <div class="chips" role="radiogroup" aria-label="Difficulty" style="margin-bottom:16px">
+        <?php foreach (['' => ['All', ''], 'easy' => ['Easy', 'dot-green'], 'moderate' => ['Medium', 'dot-amber'], 'difficult' => ['Hard', 'dot-red']] as $v => [$lbl, $dot]): ?>
+          <label class="chip"><input type="radio" name="difficulty" value="<?= $v ?>" <?= $v === '' ? 'checked' : '' ?>><?php if ($dot): ?><i class="<?= $dot ?>"></i><?php endif; ?><?= e($lbl) ?></label>
+        <?php endforeach; ?>
       </div>
-      <div class="grid grid-3">
+      <div class="subject-grid">
       <?php foreach ($cats as $c): [$ic, $tone] = cat_style($c['name']); $m = $mastery[$c['id']]['pct'] ?? null; ?>
-        <div class="practice-card">
-          <header><?= tone_tile($ic, $tone) ?><div><strong><?= e($c['name']) ?></strong><small><?= (int)($qCount[$c['id']] ?? 0) ?> questions</small></div></header>
-          <small><?= icon('chart', 16) ?> Mastery: <strong style="color:var(--<?= $m === null ? 'muted' : $scoreTone($m) ?>)"><?= $m === null ? 'New' : number_format($m, 0) . '%' ?></strong></small>
-          <button class="button button-small button-block" name="category_id" value="<?= (int)$c['id'] ?>"><?= icon('play', 18) ?>Start Practice</button>
-        </div>
+        <button class="subject-card" name="category_id" value="<?= (int)$c['id'] ?>">
+          <?= tone_tile($ic, $tone) ?>
+          <span class="subject-name"><?= e($c['name']) ?></span>
+          <span class="bar"><span class="bar-<?= $m === null ? 'blue' : $scoreTone($m) ?>" style="width:<?= $m === null ? 0 : max(3, (int)$m) ?>%"></span></span>
+          <span class="subject-meta"><b><?= $m === null ? 'New' : number_format($m, 0) . '%' ?></b><span><?= icon('play', 16) ?>Start</span></span>
+        </button>
       <?php endforeach; ?>
       </div>
     </form>
-    <section class="card" style="background:linear-gradient(180deg,#fffaf0,#fff)">
-      <h2><?= icon('target') ?>Recommended Practice for You</h2>
-      <p style="margin:-8px 0 16px"><small>Based on your recent performance, focus on these areas.</small></p>
-      <?php if (!$recommend): ?><?= empty_state('star', 'Every subject is strong. Try a mock exam!') ?>
-      <?php else: ?><div class="grid grid-3"><?php foreach ($recommend as $cid => $c): [$ic, $tone] = cat_style($c['name']); ?>
-        <form method="post" action="/start" class="practice-card">
+    <?php if ($recommend): ?>
+    <section class="card focus-card">
+      <h2><?= icon('target') ?>Focus next</h2>
+      <div class="focus-list"><?php foreach ($recommend as $cid => $c): [$ic, $tone] = cat_style($c['name']); ?>
+        <form method="post" action="/start" class="focus-item">
           <?= csrf_field() ?><input type="hidden" name="kind" value="practice"><input type="hidden" name="category_id" value="<?= (int)$cid ?>"><input type="hidden" name="count" value="20">
-          <header><?= tone_tile($ic, $tone) ?><div><strong><?= e($c['name']) ?></strong><?= $c['pct'] === null ? pill('Not started', 'blue') : ($c['pct'] < $r['weak'] ? pill('Weak area', 'red') : pill('Needs improvement', 'amber')) ?></div></header>
-          <small><?= $c['pct'] === null ? 'No answers yet.' : 'Mastery ' . number_format($c['pct'], 0) . '% · +' . max(0, $r['strong'] - (int)$c['pct']) . '% to reach ' . $r['strong'] . '%' ?></small>
-          <button class="button button-small button-block"><?= icon('play', 18) ?>Practice Now</button>
+          <?= tone_tile($ic, $tone, 20) ?>
+          <div><strong><?= e($c['name']) ?></strong><?= $c['pct'] === null ? pill('New', 'blue') : pill(number_format($c['pct'], 0) . '%', $c['pct'] < $r['weak'] ? 'red' : 'amber') ?></div>
+          <button class="button button-small" aria-label="Practice <?= e($c['name']) ?>"><?= icon('play', 16) ?>Go</button>
         </form>
-      <?php endforeach; ?></div><?php endif; ?>
+      <?php endforeach; ?></div>
     </section>
+    <?php endif; ?>
   </div>
   <div class="stack">
-    <?= mascot_card('Let\'s practice smarter! Focus on your weaker areas, answer more questions, and build your confidence for the Civil Service Examination.', 'streak') ?>
-    <section class="card">
-      <div class="card-head"><h2><?= icon('chart') ?>Recent Scores</h2><a href="/history">View history</a></div>
-      <?php if (!$recent): ?><?= empty_state('chart', 'No scores yet.') ?>
-      <?php else: ?><ul class="list"><?php foreach ($recent as $a): [$ic, $tone] = kind_style($a['kind']); ?>
-        <li><?= tone_tile($ic, $tone, 18) ?><div><a href="/result?id=<?= (int)$a['id'] ?>" style="color:var(--navy)"><?= e($a['category'] ?? kind_label($a['kind'])) ?> (<?= (int)$a['total'] ?> Qs)</a><span class="cell-sub"><?= e(fmt_date($a['submitted_at'])) ?></span></div><?= pill(number_format((float)$a['percent'], 0) . '%', $scoreTone((float)$a['percent'])) ?></li>
-      <?php endforeach; ?></ul><?php endif; ?>
-    </section>
-    <section class="card">
-      <h2><?= icon('award') ?>Your Practice Overview</h2>
-      <div class="actions" style="gap:20px;flex-wrap:nowrap">
-        <?= ring($avg, 'Average', 'amber', 128) ?>
-        <ul class="list" style="flex:1">
-          <li><?= icon('check', 18) ?><div><?= (int)$stats['sets'] ?> sets taken</div></li>
-          <li><?= icon('help', 18) ?><div><?= array_sum(array_map('intval', $qCount)) ?> questions available</div></li>
-          <li style="color:var(--green)"><?= icon('check', 18) ?><div><?= (int)$stats['correct'] ?> correct</div></li>
-          <li style="color:var(--red)"><?= icon('x-circle', 18) ?><div><?= (int)$stats['wrong'] ?> incorrect</div></li>
-        </ul>
+    <section class="card overview-card">
+      <?= ring($avg, 'Average', 'amber', 120) ?>
+      <div class="overview-stats">
+        <div><strong><?= (int)$stats['sets'] ?></strong><span>Sets</span></div>
+        <div class="ok"><strong><?= (int)$stats['correct'] ?></strong><span>Correct</span></div>
+        <div class="bad"><strong><?= (int)$stats['wrong'] ?></strong><span>Wrong</span></div>
       </div>
     </section>
+    <section class="card">
+      <div class="card-head"><h2><?= icon('chart') ?>Recent</h2><?php if ($recent): ?><a href="/history">All</a><?php endif; ?></div>
+      <?php if (!$recent): ?><div class="empty" style="padding:8px"><?= mascot_img('fox-study', 80) ?><p>No scores yet.</p></div>
+      <?php else: ?><ul class="list"><?php foreach ($recent as $a): [$ic, $tone] = kind_style($a['kind']); ?>
+        <li><?= tone_tile($ic, $tone, 18) ?><div><a href="/result?id=<?= (int)$a['id'] ?>" style="color:var(--navy)"><?= e($a['category'] ?? kind_label($a['kind'])) ?></a><span class="cell-sub"><?= e(fmt_date($a['submitted_at'], 'M j')) ?></span></div><?= pill(number_format((float)$a['percent'], 0) . '%', $scoreTone((float)$a['percent'])) ?></li>
+      <?php endforeach; ?></ul><?php endif; ?>
+    </section>
+    <?= mascot_card('Weak subjects first. Small sets, every day!', 'streak') ?>
   </div>
 </div>

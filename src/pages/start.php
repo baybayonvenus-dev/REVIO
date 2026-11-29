@@ -3,14 +3,12 @@
 if (!is_post()) redirect('/exams');
 $kind = post('kind');
 $level = $user['level'];
-$minutes = null;
 $categoryId = null;
 switch ($kind) {
     case 'diagnostic':
     case 'mock':
         $cfg = exam_config($kind, $level);
         $ids = pick_by_category($level, (int)$cfg['question_count'], $kind === 'diagnostic');
-        $minutes = $cfg['time_limit_minutes'] ? (int)$cfg['time_limit_minutes'] : null;
         break;
     case 'adaptive':
         $ids = pick_adaptive($user);
@@ -39,9 +37,15 @@ switch ($kind) {
     default:
         redirect('/exams');
 }
+// Diagnostic and mock: reopen an unfinished one instead of piling up new copies.
+if (in_array($kind, ['diagnostic', 'mock'], true)) {
+    $openId = val("select id from attempts where user_id = ? and kind = ? and submitted_at is null order by started_at desc limit 1", [$user['id'], $kind]);
+    if ($openId) redirect('/exam?id=' . (int)$openId);
+}
 if (!$ids) {
     flash('No questions available for that choice yet.', 'error');
     redirect('/exams');
 }
-$id = create_attempt($user, $kind, $ids, $minutes, $categoryId ?: null);
+// The timer is chosen in the exam's intro pop-up, so every attempt starts without one.
+$id = create_attempt($user, $kind, $ids, null, $categoryId ?: null);
 redirect('/exam?id=' . $id);

@@ -297,7 +297,7 @@ function render_layout(string $layout, string $title, string $content): void
   <?php endforeach; ?>
   </nav>
   <form method="post" action="/logout" data-confirm="Log out of REVIO?" class="sidebar-logout"><?= csrf_field() ?><button><?= icon('logout') ?><span>Log out</span></button></form>
-  <?= is_file(ROOT . '/assets/img/sidebar-sun.webp') ? '<img class="sidebar-art" src="' . asset('img/sidebar-sun.webp') . '" width="264" height="165" alt="">' : flag_waves() ?>
+  <a class="sidebar-fox" href="<?= $isAdmin ? '/admin' : '/exams' ?>"><span class="sidebar-bubble"><?= $isAdmin ? 'Hi, admin!' : (((int)($user['streak_days'] ?? 0)) > 1 ? (int)$user['streak_days'] . '-day streak!' : 'You got this!') ?></span><?= mascot_img('fox-wave', 150) ?></a>
 </aside>
 <label for="nav-toggle" class="nav-overlay" aria-hidden="true"></label>
 <div class="shell">
@@ -980,7 +980,7 @@ fieldset.question{min-width:0;margin-left:0;margin-right:0}
 .button:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
 @media (max-width:720px){.wizard{padding:20px}.level-cards{grid-template-columns:1fr}.wizard-fox{width:96px;margin:-60px -4px -8px -8px}.wizard-bubble h2{font-size:19px}.wizard-actions .button{flex:1}.wizard-backdrop{padding-top:64px}}
 .busy-overlay{position:fixed;inset:0;z-index:150;display:grid;place-items:center;background:rgba(243,247,254,.92);backdrop-filter:blur(4px)}
-.busy-overlay[hidden]{display:none}
+.busy-overlay[hidden],.wizard-backdrop[hidden]{display:none}
 .busy-overlay>div{display:grid;justify-items:center;gap:6px;text-align:center}
 .busy-overlay .mascot-img{width:120px;height:auto;animation:busy-bob 1.2s ease-in-out infinite}
 .busy-overlay strong{color:var(--navy);font-size:22px;font-weight:900}
@@ -1004,6 +1004,102 @@ fieldset.question{min-width:0;margin-left:0;margin-right:0}
 .mock-best span{color:var(--muted);font-weight:800}.mock-best strong{color:var(--green);font-size:30px;font-weight:900}
 @media (max-width:1180px){.mock-hero{flex-wrap:wrap;padding-right:32px}.mock-fox{display:none}}
 @media (max-width:720px){.mock-hero{padding:22px 18px}.mock-hero h2{font-size:24px}.mock-hero .countdown{width:100%}.mock-hero .actions .button,.mock-hero .actions form{flex:1}.mock-hero .actions form .button{width:100%}}
+/* Exam clock, intro pop-up, and time-up screen */
+.clock{position:relative;display:grid;place-items:center;flex:none;--p:1;--sec:0;--c:var(--primary)}
+.clock svg{display:block;width:100%;height:100%}
+.clock-face{fill:#fff;stroke:#e6ecf8;stroke-width:8}
+.clock-ring{fill:none;stroke:var(--c);stroke-width:8;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:calc(100 - var(--p) * 100);transform:rotate(-90deg);transform-origin:60px 60px;transition:stroke-dashoffset 1s linear,stroke .3s}
+.clock-ticks line,.intro-clock .clock-ticks line{stroke:#c7d3ee;stroke-width:3;stroke-linecap:round}
+.clock-hand{fill:var(--c);transform:rotate(calc(var(--sec) * 6deg));transform-origin:60px 60px}
+.clock-pin{fill:var(--navy)}
+.clock-text{position:absolute;inset:0;display:grid;place-items:center;align-content:center;line-height:1}
+.clock-text strong{color:var(--navy);font-weight:900;font-variant-numeric:tabular-nums}
+.clock-text small{color:var(--muted);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+.clock-sm{width:64px;height:64px}.clock-sm .clock-text{opacity:0}
+.clock-sm::after{content:attr(data-label)}
+.exam-bar .clock-sm{width:58px;height:58px}
+.exam-bar{gap:12px}
+.exam-bar .clock-sm .clock-text{opacity:1}.exam-bar .clock-sm .clock-text strong{font-size:12px}.exam-bar .clock-sm .clock-text small{display:none}
+.clock-lg{width:min(190px,100%);aspect-ratio:1;margin:0 auto}.clock-lg .clock-text strong{font-size:30px}
+.clock-card{display:grid;place-items:center;padding:18px}
+.clock.warn{--c:#f5a400}
+.clock.danger{--c:var(--red);animation:clock-pulse 1s ease-in-out infinite}
+@keyframes clock-pulse{50%{transform:scale(1.06)}}
+.exam-layout form.locked .choice,#exam-form.locked .choice{opacity:.55;cursor:not-allowed}
+.exam-intro{text-align:center}
+.exam-intro h2{font-size:28px;margin-top:4px}
+.intro-art{position:relative;display:flex;justify-content:center;align-items:flex-end;height:150px;margin:-78px 0 4px}
+.intro-fox{position:relative;z-index:2;width:170px;height:auto;filter:drop-shadow(0 14px 18px rgba(13,31,92,.25))}
+.intro-clock{position:absolute;z-index:1;left:calc(50% + 34px);top:4px;width:96px;height:96px}
+.intro-clock>circle:first-child{fill:#fff;stroke:var(--primary);stroke-width:7}
+.spin-min,.spin-sec{stroke-linecap:round;transform-origin:60px 60px}
+.spin-min{stroke:var(--navy);stroke-width:5;animation:spin 6s linear infinite}
+.spin-sec{stroke:var(--red);stroke-width:3;animation:spin 1.2s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.intro-chips{justify-content:center;margin:12px 0 18px}
+.intro-chips span{background:var(--primary-soft);color:var(--primary)}
+.intro-rules{max-width:420px;margin:0 auto;text-align:left}
+.intro-label{margin:20px 0 10px;color:var(--navy);font-weight:900}
+.time-chips{justify-content:center}
+.time-chips .chip{padding:10px 18px;font-size:15px}
+.intro-fixed{display:inline-flex;align-items:center;gap:8px;margin:20px 0 0;padding:10px 18px;border-radius:999px;background:var(--amber-soft);color:var(--navy);font-weight:800}
+.exam-intro .wizard-actions{justify-content:center}
+.timeup-card{max-width:440px;text-align:center;animation:wizard-pop .4s cubic-bezier(.2,1.3,.4,1),timeup-shake .5s .4s}
+.timeup-fox{width:190px;height:auto;margin:-96px auto 0;filter:drop-shadow(0 14px 18px rgba(13,31,92,.25))}
+.timeup-card h2{color:var(--red);font-size:34px;font-weight:900;margin-top:4px}
+.timeup-card p{margin:6px 0 20px;font-weight:700}
+@keyframes timeup-shake{20%,60%{transform:rotate(-2deg)}40%,80%{transform:rotate(2deg)}}
+@media (max-width:1180px){.clock-card{display:none}}
+@media (max-width:720px){.exam-intro h2{font-size:23px}.intro-art{margin-top:-64px;height:130px}.intro-fox{width:140px}.intro-clock{width:80px;height:80px;left:calc(50% + 24px)}}
+/* Sidebar fox */
+.sidebar-fox{position:relative;display:flex;flex-direction:column;align-items:center;margin:auto 0 0;padding-top:16px;text-decoration:none!important}
+.sidebar-fox .mascot-img{width:150px;height:auto;margin-bottom:-6px;filter:drop-shadow(0 12px 16px rgba(0,0,0,.3));transition:transform .2s}
+.sidebar-fox:hover .mascot-img{transform:translateY(-4px) rotate(-3deg)}
+.sidebar-bubble{position:relative;margin-bottom:6px;padding:8px 14px;border-radius:16px;background:#fff;color:var(--primary);font-size:14px;font-weight:900;box-shadow:0 8px 18px -8px rgba(0,0,0,.4)}
+.sidebar-bubble::after{content:"";position:absolute;left:50%;bottom:-6px;width:12px;height:12px;background:#fff;transform:translateX(-50%) rotate(45deg)}
+@media (max-height:760px){.sidebar-fox .mascot-img{width:110px}}
+/* Practice page */
+.tiles .tile{min-height:116px}
+.resume-bar{display:flex;align-items:center;gap:12px;padding:12px 16px;border:1px solid var(--primary-line);border-radius:18px;background:#fff;box-shadow:var(--shadow-soft)}
+.resume-bar>div{flex:1;display:grid;line-height:1.3}.resume-bar strong{color:var(--navy)}.resume-bar small{font-weight:700}
+.mini-select{width:auto;margin:0;padding:7px 14px;border-radius:999px;font-size:14px}
+.subject-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.subject-card{display:grid;gap:10px;justify-items:start;padding:16px;border:1.5px solid var(--line);border-radius:20px;background:#fff;font:inherit;text-align:left;cursor:pointer;transition:border-color .15s,transform .15s,box-shadow .15s}
+.subject-card:hover{border-color:var(--primary);transform:translateY(-2px);box-shadow:var(--shadow-soft)}
+.subject-name{color:var(--navy);font-size:16px;font-weight:900;line-height:1.2}
+.subject-card .bar{width:100%;height:8px}
+.subject-meta{display:flex;justify-content:space-between;align-items:center;width:100%;font-size:14px}
+.subject-meta b{color:var(--navy);font-weight:900}.subject-meta>span{display:inline-flex;align-items:center;gap:4px;color:var(--primary);font-weight:900}
+.focus-card{background:linear-gradient(180deg,#fffaf0,#fff)}
+.focus-list{display:grid;gap:10px}
+.focus-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.focus-item>div{flex:1;display:flex;flex-wrap:wrap;align-items:center;gap:8px}.focus-item strong{color:var(--navy)}
+.overview-card{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.overview-stats{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.overview-stats div{padding:10px 4px;border-radius:14px;background:var(--canvas)}
+.overview-stats strong{display:block;color:var(--navy);font-size:24px;font-weight:900;line-height:1.1}
+.overview-stats span{font-size:12px;font-weight:800;color:var(--muted)}
+.overview-stats .ok strong{color:var(--green)}.overview-stats .bad strong{color:var(--red)}
+/* Mistakes page */
+.mistake-hero{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:20px 24px;border-radius:24px;background:linear-gradient(120deg,#ff6b7a,#e8394a 60%,#c92536);color:#fff;box-shadow:var(--shadow)}
+.mistake-count{display:grid;line-height:1;text-align:center}.mistake-count strong{font-size:44px;font-weight:900}.mistake-count span{font-weight:800;opacity:.9}
+.mistake-hero .chips{flex:1}
+.mistake-hero .chip{border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.14);color:#fff;text-decoration:none}
+.mistake-hero .chip b{margin-left:4px;padding:0 7px;border-radius:999px;background:rgba(255,255,255,.25);font-size:12px}
+.mistake-hero .chip.on{background:#fff;color:var(--red);border-color:#fff}.mistake-hero .chip.on b{background:var(--red-soft)}
+.mistake-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:16px}
+.mistake{display:grid;gap:12px;align-content:start;padding:20px;border:1px solid var(--line);border-radius:22px;background:#fff;box-shadow:var(--shadow-soft)}
+.mistake-top{display:flex;align-items:center;gap:8px}
+.mistake .question-stem{margin:0}
+.answer-pair{display:grid;gap:8px}
+.answer{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border-radius:14px;color:var(--navy);font-weight:600}
+.answer span{display:block}.answer small{display:block;font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+.answer.bad{background:var(--red-soft)}.answer.bad .icon,.answer.bad small{color:var(--red)}
+.answer.ok{background:var(--green-soft)}.answer.ok .icon,.answer.ok small{color:var(--green)}
+.why summary{display:inline-flex;align-items:center;gap:6px;color:var(--primary);font-weight:900;cursor:pointer;list-style:none}
+.why summary::-webkit-details-marker{display:none}
+.why p{margin-top:8px;padding:10px 14px;border-left:4px solid var(--primary);border-radius:10px;background:var(--canvas);color:var(--navy);font-weight:600}
+@media (max-width:720px){.mistake-list{grid-template-columns:1fr}.mistake-hero{padding:18px}.mistake-hero form,.mistake-hero form .button{width:100%}}
 @media print{.sidebar,.appbar,.tabbar,.toolbar,.button,.toast,form{display:none!important}.shell{margin:0}.app{padding:0}.card{box-shadow:none;break-inside:avoid}body{background:#fff}}
 CSS;
 }
@@ -1055,10 +1151,24 @@ if(exam){
   exam.addEventListener('submit',e=>{if(e.defaultPrevented)return;exam.dataset.done=1;localStorage.removeItem(key);const ov=document.getElementById('busy-overlay');if(ov)ov.hidden=false;});
   window.addEventListener('beforeunload',e=>{if(!exam.dataset.done&&Object.keys(saved).length){e.preventDefault();e.returnValue='';}});
   update();
-  let left=parseInt(exam.dataset.remaining||'-1',10);const timer=document.getElementById('timer-text');
-  if(left>=0&&timer){const tick=()=>{const h=Math.floor(left/3600),m=Math.floor(left%3600/60),s=left%60;
-    timer.textContent=(h?h+':':'')+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');timer.parentElement.classList.toggle('low',left<300);
-    if(left<=0){exam.dataset.done=1;exam.dataset.ok=1;localStorage.removeItem(key);const ov=document.getElementById('busy-overlay');if(ov)ov.hidden=false;exam.submit();return;}left--;setTimeout(tick,1000);};tick();}
+  // Clock: ring empties, seconds hand ticks, amber under 20%, red and pulsing in the last minute.
+  let left=parseInt(exam.dataset.remaining||'-1',10);
+  const clocks=[...document.querySelectorAll('[data-clock]')];
+  let actx=null;   // sound needs a user gesture first, so the audio is unlocked on the first tap
+  document.addEventListener('pointerdown',()=>{try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume();}catch(_){}} ,{passive:true});
+  const alarm=()=>{navigator.vibrate&&navigator.vibrate([400,150,400,150,400]);if(!actx)return;const t0=actx.currentTime;
+    for(let i=0;i<10;i++){const o=actx.createOscillator(),g=actx.createGain(),t=t0+i*0.28;o.type='square';o.frequency.value=i%2?880:1320;
+      g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.2,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+0.24);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+0.26);}};
+  const finish=()=>{exam.dataset.done=1;exam.dataset.ok=1;localStorage.removeItem(key);exam.querySelectorAll('input:disabled').forEach(i=>i.disabled=false);
+    const ov=document.getElementById('busy-overlay');if(ov)ov.hidden=false;exam.submit();};
+  const timeUp=()=>{exam.classList.add('locked');exam.querySelectorAll('input[type=radio]').forEach(i=>i.disabled=true);alarm();
+    const box=document.getElementById('timeup');box.hidden=false;let n=15;const c=document.getElementById('timeup-count');
+    document.getElementById('timeup-go').onclick=finish;const cd=()=>{c.textContent='('+n+')';if(n--<=0){finish();return;}setTimeout(cd,1000);};cd();};
+  if(left>=0&&clocks.length){const tick=()=>{const h=Math.floor(left/3600),m=Math.floor(left%3600/60),s=left%60;
+    const txt=(h?h+':'+String(m).padStart(2,'0'):String(m).padStart(2,'0'))+':'+String(s).padStart(2,'0');
+    clocks.forEach(k=>{const total=+k.dataset.total||1,p=Math.max(0,left/total);k.style.setProperty('--p',p);k.style.setProperty('--sec',(60-s)%60);
+      k.querySelector('[data-clock-text]').textContent=txt;k.classList.toggle('warn',p<0.2&&left>60);k.classList.toggle('danger',left<=60);});
+    if(left<=0){timeUp();return;}left--;setTimeout(tick,1000);};tick();}
 }
 // Print button.
 document.querySelectorAll('[data-print]').forEach(b=>b.addEventListener('click',()=>window.print()));
