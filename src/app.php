@@ -365,7 +365,8 @@ function asset(string $file): string
 
 function serve_asset(string $path): never
 {
-    $types = ['webp' => 'image/webp', 'png' => 'image/png', 'svg' => 'image/svg+xml', 'woff2' => 'font/woff2', 'pdf' => 'application/pdf'];
+    $types = ['webp' => 'image/webp', 'png' => 'image/png', 'svg' => 'image/svg+xml', 'woff2' => 'font/woff2', 'pdf' => 'application/pdf',
+        'css' => 'text/css; charset=utf-8', 'js' => 'text/javascript; charset=utf-8'];
     $base = realpath(ROOT . '/assets');
     $file = realpath(ROOT . $path);
     $ext = strtolower(pathinfo((string)$file, PATHINFO_EXTENSION));

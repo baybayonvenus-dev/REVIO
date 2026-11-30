@@ -7,6 +7,10 @@
     }
   },
   "routes": [
+    { "src": "/assets/(?!reviewers/).+", "headers": { "cache-control": "public, max-age=31536000, immutable" }, "continue": true },
+    { "src": "/assets/reviewers/.+", "headers": { "cache-control": "public, max-age=0, must-revalidate" }, "continue": true },
+    { "src": "/(?!assets/).*", "dest": "/api/index.php" },
+    { "handle": "filesystem" },
     { "src": "/(.*)", "dest": "/api/index.php" }
   ]
 }
