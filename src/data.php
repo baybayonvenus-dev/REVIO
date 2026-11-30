@@ -63,13 +63,45 @@ function readiness_for(array $user, ?array $mocks = null): array
 
 // ---------- Question selection ----------
 
+/** Both mixed and subject practice always respect the examinee's examination level. */
+function practice_filter(string $level, int $categoryId, int $topicId, string $difficulty): array
+{
+    if ($categoryId < 0 || $topicId < 0) {
+        throw new InvalidArgumentException('Choose a valid category and topic for practice.');
+    }
+    $where = level_column($level);
+    $params = [];
+    if ($categoryId > 0) { $where .= ' and c.id = :cat'; $params['cat'] = $categoryId; }
+    if ($topicId > 0) { $where .= ' and t.id = :topic'; $params['topic'] = $topicId; }
+    if (in_array($difficulty, ['easy', 'moderate', 'difficult'], true)) {
+        $where .= ' and q.difficulty = :diff';
+        $params['diff'] = $difficulty;
+    }
+    return [$where, $params];
+}
+
 /** Random active question ids matching $where (columns: q = questions, t = topics, c = categories). */
 function pick(string $where, array $params, int $limit, array $exclude = [], string $order = 'random()'): array
 {
     if ($limit <= 0) return [];
+    // Among equally ranked questions, ones this examinee has not answered recently come first.
+    $order = preg_replace('/random\(\)$/', 'q.id = any(:seen::bigint[]), random()', $order);
     $sql = "select q.id from questions q join topics t on t.id = q.topic_id join categories c on c.id = t.category_id
         where q.is_active and $where and not (q.id = any(:ex::bigint[])) order by $order limit :lim";
-    return array_map('intval', array_column(rows($sql, $params + ['ex' => pg_array($exclude), 'lim' => $limit]), 'id'));
+    $params += ['ex' => pg_array($exclude), 'lim' => $limit];
+    if (str_contains($order, ':seen')) $params['seen'] = pg_array(recent_question_ids());
+    return array_map('intval', array_column(rows($sql, $params), 'id'));
+}
+
+/** The signed-in examinee's last 3,000 answered questions (empty outside a request). */
+function recent_question_ids(): array
+{
+    static $ids;
+    if ($ids === null) {
+        $user = current_user();
+        $ids = $user ? array_map('intval', array_column(rows('select question_id from answers where user_id = ? order by answered_at desc limit 3000', [$user['id']]), 'question_id')) : [];
+    }
+    return $ids;
 }
 
 function exam_config(string $kind, string $level): array
@@ -215,7 +247,8 @@ function reshuffled_ids(array $attempt, array $user): array
     $new = match ($attempt['kind']) {
         'diagnostic', 'mock' => pick_by_category($attempt['level'], $n, $attempt['kind'] === 'diagnostic'),
         'adaptive' => pick_adaptive($user),
-        'practice' => $attempt['category_id'] ? pick('c.id = :cat', ['cat' => $attempt['category_id']], $n) : [],
+        'practice' => pick(level_column($attempt['level']) . ($attempt['category_id'] ? ' and c.id = :cat' : ''),
+            $attempt['category_id'] ? ['cat' => $attempt['category_id']] : [], $n),
         default => [],
     };
     if (count($new) < $n) $new = $old;

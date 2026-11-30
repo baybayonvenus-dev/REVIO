@@ -3,3 +3,6 @@
 /vendor
 node_modules
 *.json.gz
+/tmp/
+/output/
+__pycache__/

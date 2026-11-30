@@ -1,5 +1,7 @@
+# Preserve PDF byte offsets and compressed streams on Windows checkouts.
 * text=auto
 *.bat text eol=crlf
 *.png binary
 *.webp binary
 *.woff2 binary
+*.pdf binary

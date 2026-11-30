@@ -7,3 +7,6 @@ supabase
 *.md
 /vendor
 *.bat
+data/bank
+output
+tmp

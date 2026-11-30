@@ -98,6 +98,51 @@ php tests/engine_test.php
 
 This checks the adaptive allocation, mastery bands, readiness rules, study plan, streak, and badge rules.
 
+## Reviewer bank and PDF library
+
+The seed includes **600 original REVIO practice questions**, with 120 per category and complete answer explanations. Existing demonstration questions remain. Both examination levels have a **Random mixed practice** action in Practice & Exams; subject practice, diagnostics, adaptive sets, and mock exams also use the expanded bank.
+
+Review Materials includes six downloadable REVIO PDFs (the full bank and five subject reviewers), a verified third-party 2020 reviewer, a publisher download page, and official CSC records for **2020–2025**. Filter by subject, format, or source year. New REVIO PDFs are explicitly dated **2026**; the historical documents retain their own dates. The [source register](docs/reviewer-sources.md) distinguishes reviewers with answers from official guidance and archive notices.
+
+For an **existing database**, import only the additive reviewer expansion:
+
+```powershell
+php scripts/import-reviewers.php
+```
+
+On a network using the existing HTTPS bridge:
+
+```powershell
+$env:DB_MODE = 'https'
+php scripts/import-reviewers.php
+```
+
+The importer preserves existing questions, attempts, answers, and users. Re-running it inserts only missing questions and material URLs. Fresh installations receive the expansion through the normal `schema.sql` then `seed.sql` setup.
+
+Question source data and attribution live in `data/reviewers/`. After editing the JSON, validate and rebuild the seed and PDFs:
+
+```powershell
+php tests/reviewers_test.php
+php tests/reviewer_library_test.php
+python scripts/build-numerical-bank.py   # only when changing the numerical generator
+php scripts/build-reviewer-seed.php
+python scripts/build-reviewer-pdf.py     # requires reportlab and Pillow
+```
+
+The PDF builder writes delivery copies to `output/pdf/` and web copies to `assets/reviewers/`. External PDFs stay on their publishers' hosts; some CSC downloads block automated clients, so each resource also includes its source page.
+
+### Generated question bank
+
+`data/bank/` holds 9,663 additional original practice questions for the exams (not the PDFs): computed math, series, data, filing, and record-checking items, curated vocabulary, grammar, and notice-reading items, and fact-based General Information items. `scripts/setup-db.php` imports them on a fresh install. For an existing database:
+
+```powershell
+python scripts/build-question-bank.py   # deterministic; only after editing scripts/bank/
+php tests/question_bank_test.php
+php scripts/import-bank.php             # safe to re-run; set $env:DB_MODE = 'https' if needed
+```
+
+Practice sets, mocks, and adaptive sets draw random questions and put the ones the examinee has not answered recently first.
+
 ## Known limits
 
 - `vercel-php` is a community runtime. Its repository was archived on October 29, 2026, so it gets no new fixes. If it stops working, the app runs unchanged on any PHP 8.3+ host, such as Render or Railway with Docker.

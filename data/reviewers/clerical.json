@@ -1,0 +1,1802 @@
+[
+  {
+    "category": "Clerical Ability",
+    "topic": "Alphabetical Filing",
+    "difficulty": "easy",
+    "stem": "File entries written as given name / surname by comparing surnames letter by letter, ignoring spaces. For matching surnames, compare given names. A shorter matching prefix comes first. The entries are Alma / Abad, Lia / Abalos, Rene / Aban, Sofia / Abayon. Which is filed first?",
+    "choices": {
+      "A": "Rene / Aban",
+      "B": "Alma / Abad",
+      "C": "Lia / Abalos",
+      "D": "Sofia / Abayon"
+    },
+    "correct_choice": "B",
+    "explanation": "The filing order is Alma / Abad, Lia / Abalos, Rene / Aban, Sofia / Abayon. The first entry is Alma / Abad.",
+    "in_diagnostic": true
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Alphabetical Filing",
+    "difficulty": "easy",
+    "stem": "File entries written as given name / surname by comparing surnames letter by letter, ignoring spaces. For matching surnames, compare given names. A shorter matching prefix comes first. The entries are Alma / Abad, Lia / Abalos, Rene / Aban, Sofia / Abayon. Which is filed last?",
+    "choices": {
+      "A": "Lia / Abalos",
+      "B": "Rene / Aban",
+      "C": "Alma / Abad",
+      "D": "Sofia / Abayon"
+    },
+    "correct_choice": "D",
+    "explanation": "The filing order is Alma / Abad, Lia / Abalos, Rene / Aban, Sofia / Abayon. The last entry is Sofia / Abayon.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Alphabetical Filing",
+    "difficulty": "moderate",
+    "stem": "File entries written as given name / surname by comparing surnames letter by letter, ignoring spaces. For matching surnames, compare given names. A shorter matching prefix comes first. The entries are Lia / Abalos, Rene / Aban, Alma / Abad, Alda / Abad. Which is filed second?",
+    "choices": {
+      "A": "Alda / Abad",
+      "B": "Rene / Aban",
+      "C": "Alma / Abad",
+      "D": "Lia / Abalos"
+    },
+    "correct_choice": "C",
+    "explanation": "The filing order is Alda / Abad, Alma / Abad, Lia / Abalos, Rene / Aban. Compare the given names Alma and Alda when the surname matches.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Alphabetical Filing",
+    "difficulty": "difficult",
+    "stem": "File entries written as given name / surname by comparing surnames letter by letter, ignoring spaces. For matching surnames, compare given names. A shorter matching prefix comes first. The drawer contains Alma / Abad, Lia / Abalos, Rene / Aban in that order. Where should Alda / Abad be inserted?",
+    "choices": {
+      "A": "Between the second and third entries",
+      "B": "After the last entry",
+      "C": "Between the first and second entries",
+      "D": "Before the first entry"
+    },
+    "correct_choice": "D",
+    "explanation": "The correct order is Alda / Abad, Alma / Abad, Lia / Abalos, Rene / Aban. Insert Alda / Abad in position 1.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Alphabetical Filing",
+    "difficulty": "easy",
+    "stem": "File entries written as given name / surname by comparing surnames letter by letter, ignoring spaces. For matching surnames, compare given names. A shorter matching prefix comes first. The entries are Ben / Bayani, Lia / Bautista, Rene / Basa, Sofia / Bastida. Which is filed first?",
+    "choices": {
+      "A": "Sofia / Bastida",
+      "B": "Lia / Bautista",
+      "C": "Ben / Bayani",
+      "D": "Rene / Basa"
+    },
+    "correct_choice": "D",
+    "explanation": "The filing order is Rene / Basa, Sofia / Bastida, Lia / Bautista, Ben / Bayani. The first entry is Rene / Basa.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Alphabetical Filing",
+    "difficulty": "easy",
+    "stem": "File entries written as given name / surname by comparing surnames letter by letter, ignoring spaces. For matching surnames, compare given names. A shorter matching prefix comes first. The entries are Ben / Bayani, Lia / Bautista, Rene / Basa, Sofia / Bastida. Which is filed last?",
+    "choices": {
+      "A": "Rene / Basa",
+      "B": "Lia / Bautista",
+      "C": "Ben / Bayani",
+      "D": "Sofia / Bastida"
+    },
+    "correct_choice": "C",
+    "explanation": "The filing order is Rene / Basa, Sofia / Bastida, Lia / Bautista, Ben / Bayani. The last entry is Ben / Bayani.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Alphabetical Filing",
+    "difficulty": "moderate",
+    "stem": "File entries written as given name / surname by comparing surnames letter by letter, ignoring spaces. For matching surnames, compare given names. A shorter matching prefix comes first. The entries are Lia / Bautista, Rene / Basa, Ben / Bayani, Bert / Bayani. Which is filed second?",
+    "choices": {
+      "A": "Ben / Bayani",
+      "B": "Rene / Basa",
+      "C": "Lia / Bautista",
+      "D": "Bert / Bayani"
+    },
+    "correct_choice": "C",
+    "explanation": "Basa comes before Bautista because s comes before u after Ba. Bautista comes before both Bayani entries because u comes before y, so Lia / Bautista is second.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Alphabetical Filing",
+    "difficulty": "difficult",
+    "stem": "File entries written as given name / surname by comparing surnames letter by letter, ignoring spaces. For matching surnames, compare given names. A shorter matching prefix comes first. The drawer contains Rene / Basa, Lia / Bautista, Ben / Bayani in that order. Where should Bert / Bayani be inserted?",
+    "choices": {
+      "A": "Between the second and third entries",
+      "B": "After the last entry",
+      "C": "Before the first entry",
+      "D": "Between the first and second entries"
+    },
+    "correct_choice": "B",
+    "explanation": "The correct order is Rene / Basa, Lia / Bautista, Ben / Bayani, Bert / Bayani. Insert Bert / Bayani in position 4.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Alphabetical Filing",
+    "difficulty": "easy",
+    "stem": "File entries written as given name / surname by comparing surnames letter by letter, ignoring spaces. For matching surnames, compare given names. A shorter matching prefix comes first. The entries are Cora / Dela Cruz, Lia / Delgado, Rene / Del Rosario, Sofia / Delos Santos. Which is filed first?",
+    "choices": {
+      "A": "Lia / Delgado",
+      "B": "Sofia / Delos Santos",
+      "C": "Cora / Dela Cruz",
+      "D": "Rene / Del Rosario"
+    },
+    "correct_choice": "C",
+    "explanation": "The filing order is Cora / Dela Cruz, Lia / Delgado, Sofia / Delos Santos, Rene / Del Rosario. The first entry is Cora / Dela Cruz.",
+    "in_diagnostic": true
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Alphabetical Filing",
+    "difficulty": "easy",
+    "stem": "File entries written as given name / surname by comparing surnames letter by letter, ignoring spaces. For matching surnames, compare given names. A shorter matching prefix comes first. The entries are Cora / Dela Cruz, Lia / Delgado, Rene / Del Rosario, Sofia / Delos Santos. Which is filed last?",
+    "choices": {
+      "A": "Cora / Dela Cruz",
+      "B": "Rene / Del Rosario",
+      "C": "Sofia / Delos Santos",
+      "D": "Lia / Delgado"
+    },
+    "correct_choice": "B",
+    "explanation": "The filing order is Cora / Dela Cruz, Lia / Delgado, Sofia / Delos Santos, Rene / Del Rosario. The last entry is Rene / Del Rosario.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Alphabetical Filing",
+    "difficulty": "moderate",
+    "stem": "File entries written as given name / surname by comparing surnames letter by letter, ignoring spaces. For matching surnames, compare given names. A shorter matching prefix comes first. The entries are Lia / Delgado, Rene / Del Rosario, Cora / Dela Cruz, Coral / Dela Cruz. Which is filed second?",
+    "choices": {
+      "A": "Coral / Dela Cruz",
+      "B": "Cora / Dela Cruz",
+      "C": "Lia / Delgado",
+      "D": "Rene / Del Rosario"
+    },
+    "correct_choice": "A",
+    "explanation": "The filing order is Cora / Dela Cruz, Coral / Dela Cruz, Lia / Delgado, Rene / Del Rosario. Compare the given names Cora and Coral when the surname matches.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Alphabetical Filing",
+    "difficulty": "difficult",
+    "stem": "File entries written as given name / surname by comparing surnames letter by letter, ignoring spaces. For matching surnames, compare given names. A shorter matching prefix comes first. The drawer contains Cora / Dela Cruz, Lia / Delgado, Rene / Del Rosario in that order. Where should Coral / Dela Cruz be inserted?",
+    "choices": {
+      "A": "Before the first entry",
+      "B": "After the last entry",
+      "C": "Between the second and third entries",
+      "D": "Between the first and second entries"
+    },
+    "correct_choice": "D",
+    "explanation": "The correct order is Cora / Dela Cruz, Coral / Dela Cruz, Lia / Delgado, Rene / Del Rosario. Insert Coral / Dela Cruz in position 2.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Alphabetical Filing",
+    "difficulty": "easy",
+    "stem": "File entries written as given name / surname by comparing surnames letter by letter, ignoring spaces. For matching surnames, compare given names. A shorter matching prefix comes first. The entries are Dina / Evangelista, Lia / Escobar, Rene / Estrella, Sofia / Espino. Which is filed first?",
+    "choices": {
+      "A": "Lia / Escobar",
+      "B": "Rene / Estrella",
+      "C": "Sofia / Espino",
+      "D": "Dina / Evangelista"
+    },
+    "correct_choice": "A",
+    "explanation": "The filing order is Lia / Escobar, Sofia / Espino, Rene / Estrella, Dina / Evangelista. The first entry is Lia / Escobar.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Alphabetical Filing",
+    "difficulty": "easy",
+    "stem": "File entries written as given name / surname by comparing surnames letter by letter, ignoring spaces. For matching surnames, compare given names. A shorter matching prefix comes first. The entries are Dina / Evangelista, Lia / Escobar, Rene / Estrella, Sofia / Espino. Which is filed last?",
+    "choices": {
+      "A": "Sofia / Espino",
+      "B": "Rene / Estrella",
+      "C": "Dina / Evangelista",
+      "D": "Lia / Escobar"
+    },
+    "correct_choice": "C",
+    "explanation": "The filing order is Lia / Escobar, Sofia / Espino, Rene / Estrella, Dina / Evangelista. The last entry is Dina / Evangelista.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Alphabetical Filing",
+    "difficulty": "moderate",
+    "stem": "File entries written as given name / surname by comparing surnames letter by letter, ignoring spaces. For matching surnames, compare given names. A shorter matching prefix comes first. The entries are Lia / Escobar, Rene / Estrella, Dina / Evangelista, Dino / Evangelista. Which is filed second?",
+    "choices": {
+      "A": "Dina / Evangelista",
+      "B": "Dino / Evangelista",
+      "C": "Lia / Escobar",
+      "D": "Rene / Estrella"
+    },
+    "correct_choice": "D",
+    "explanation": "Escobar comes before Estrella because c comes before t after Es. Estrella comes before both Evangelista entries because s comes before v, so Rene / Estrella is second.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Alphabetical Filing",
+    "difficulty": "difficult",
+    "stem": "File entries written as given name / surname by comparing surnames letter by letter, ignoring spaces. For matching surnames, compare given names. A shorter matching prefix comes first. The drawer contains Lia / Escobar, Rene / Estrella, Dina / Evangelista in that order. Where should Dino / Evangelista be inserted?",
+    "choices": {
+      "A": "Between the second and third entries",
+      "B": "Before the first entry",
+      "C": "After the last entry",
+      "D": "Between the first and second entries"
+    },
+    "correct_choice": "C",
+    "explanation": "The correct order is Lia / Escobar, Rene / Estrella, Dina / Evangelista, Dino / Evangelista. Insert Dino / Evangelista in position 4.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Alphabetical Filing",
+    "difficulty": "easy",
+    "stem": "File entries written as given name / surname by comparing surnames letter by letter, ignoring spaces. For matching surnames, compare given names. A shorter matching prefix comes first. The entries are Erin / Javier, Lia / Jacinto, Rene / Jaucian, Sofia / Jalandoni. Which is filed first?",
+    "choices": {
+      "A": "Sofia / Jalandoni",
+      "B": "Rene / Jaucian",
+      "C": "Lia / Jacinto",
+      "D": "Erin / Javier"
+    },
+    "correct_choice": "C",
+    "explanation": "The filing order is Lia / Jacinto, Sofia / Jalandoni, Rene / Jaucian, Erin / Javier. The first entry is Lia / Jacinto.",
+    "in_diagnostic": true
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Alphabetical Filing",
+    "difficulty": "easy",
+    "stem": "File entries written as given name / surname by comparing surnames letter by letter, ignoring spaces. For matching surnames, compare given names. A shorter matching prefix comes first. The entries are Erin / Javier, Lia / Jacinto, Rene / Jaucian, Sofia / Jalandoni. Which is filed last?",
+    "choices": {
+      "A": "Sofia / Jalandoni",
+      "B": "Lia / Jacinto",
+      "C": "Rene / Jaucian",
+      "D": "Erin / Javier"
+    },
+    "correct_choice": "D",
+    "explanation": "The filing order is Lia / Jacinto, Sofia / Jalandoni, Rene / Jaucian, Erin / Javier. The last entry is Erin / Javier.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Alphabetical Filing",
+    "difficulty": "moderate",
+    "stem": "File entries written as given name / surname by comparing surnames letter by letter, ignoring spaces. For matching surnames, compare given names. A shorter matching prefix comes first. The entries are Lia / Jacinto, Rene / Jaucian, Erin / Javier, Eric / Javier. Which is filed second?",
+    "choices": {
+      "A": "Erin / Javier",
+      "B": "Lia / Jacinto",
+      "C": "Eric / Javier",
+      "D": "Rene / Jaucian"
+    },
+    "correct_choice": "D",
+    "explanation": "Jacinto comes before Jaucian because c comes before u after Ja. Jaucian comes before both Javier entries because u comes before v, so Rene / Jaucian is second.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Alphabetical Filing",
+    "difficulty": "difficult",
+    "stem": "File entries written as given name / surname by comparing surnames letter by letter, ignoring spaces. For matching surnames, compare given names. A shorter matching prefix comes first. The drawer contains Lia / Jacinto, Rene / Jaucian, Erin / Javier in that order. Where should Eric / Javier be inserted?",
+    "choices": {
+      "A": "Before the first entry",
+      "B": "After the last entry",
+      "C": "Between the first and second entries",
+      "D": "Between the second and third entries"
+    },
+    "correct_choice": "D",
+    "explanation": "The correct order is Lia / Jacinto, Rene / Jaucian, Eric / Javier, Erin / Javier. Insert Eric / Javier in position 3.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Alphabetical Filing",
+    "difficulty": "easy",
+    "stem": "File entries written as given name / surname by comparing surnames letter by letter, ignoring spaces. For matching surnames, compare given names. A shorter matching prefix comes first. The entries are Faye / Lagman, Lia / Lacsamana, Rene / Lacson, Sofia / Ladera. Which is filed first?",
+    "choices": {
+      "A": "Lia / Lacsamana",
+      "B": "Sofia / Ladera",
+      "C": "Faye / Lagman",
+      "D": "Rene / Lacson"
+    },
+    "correct_choice": "A",
+    "explanation": "The filing order is Lia / Lacsamana, Rene / Lacson, Sofia / Ladera, Faye / Lagman. The first entry is Lia / Lacsamana.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Alphabetical Filing",
+    "difficulty": "easy",
+    "stem": "File entries written as given name / surname by comparing surnames letter by letter, ignoring spaces. For matching surnames, compare given names. A shorter matching prefix comes first. The entries are Faye / Lagman, Lia / Lacsamana, Rene / Lacson, Sofia / Ladera. Which is filed last?",
+    "choices": {
+      "A": "Sofia / Ladera",
+      "B": "Rene / Lacson",
+      "C": "Faye / Lagman",
+      "D": "Lia / Lacsamana"
+    },
+    "correct_choice": "C",
+    "explanation": "The filing order is Lia / Lacsamana, Rene / Lacson, Sofia / Ladera, Faye / Lagman. The last entry is Faye / Lagman.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Alphabetical Filing",
+    "difficulty": "moderate",
+    "stem": "File entries written as given name / surname by comparing surnames letter by letter, ignoring spaces. For matching surnames, compare given names. A shorter matching prefix comes first. The entries are Lia / Lacsamana, Rene / Lacson, Faye / Lagman, Fay / Lagman. Which is filed second?",
+    "choices": {
+      "A": "Lia / Lacsamana",
+      "B": "Faye / Lagman",
+      "C": "Fay / Lagman",
+      "D": "Rene / Lacson"
+    },
+    "correct_choice": "D",
+    "explanation": "Lacsamana comes before Lacson because a comes before o after Lacs. Lacson comes before both Lagman entries because c comes before g, so Rene / Lacson is second.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Alphabetical Filing",
+    "difficulty": "difficult",
+    "stem": "File entries written as given name / surname by comparing surnames letter by letter, ignoring spaces. For matching surnames, compare given names. A shorter matching prefix comes first. The drawer contains Lia / Lacsamana, Rene / Lacson, Faye / Lagman in that order. Where should Fay / Lagman be inserted?",
+    "choices": {
+      "A": "Between the first and second entries",
+      "B": "Before the first entry",
+      "C": "After the last entry",
+      "D": "Between the second and third entries"
+    },
+    "correct_choice": "D",
+    "explanation": "The correct order is Lia / Lacsamana, Rene / Lacson, Fay / Lagman, Faye / Lagman. Insert Fay / Lagman in position 3.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Alphabetical Filing",
+    "difficulty": "easy",
+    "stem": "File entries written as given name / surname by comparing surnames letter by letter, ignoring spaces. For matching surnames, compare given names. A shorter matching prefix comes first. The entries are Gina / Macapagal, Lia / Macaraeg, Rene / Macalino, Sofia / Macabulos. Which is filed first?",
+    "choices": {
+      "A": "Gina / Macapagal",
+      "B": "Sofia / Macabulos",
+      "C": "Lia / Macaraeg",
+      "D": "Rene / Macalino"
+    },
+    "correct_choice": "B",
+    "explanation": "The filing order is Sofia / Macabulos, Rene / Macalino, Gina / Macapagal, Lia / Macaraeg. The first entry is Sofia / Macabulos.",
+    "in_diagnostic": true
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Alphabetical Filing",
+    "difficulty": "easy",
+    "stem": "File entries written as given name / surname by comparing surnames letter by letter, ignoring spaces. For matching surnames, compare given names. A shorter matching prefix comes first. The entries are Gina / Macapagal, Lia / Macaraeg, Rene / Macalino, Sofia / Macabulos. Which is filed last?",
+    "choices": {
+      "A": "Gina / Macapagal",
+      "B": "Rene / Macalino",
+      "C": "Sofia / Macabulos",
+      "D": "Lia / Macaraeg"
+    },
+    "correct_choice": "D",
+    "explanation": "The filing order is Sofia / Macabulos, Rene / Macalino, Gina / Macapagal, Lia / Macaraeg. The last entry is Lia / Macaraeg.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Alphabetical Filing",
+    "difficulty": "moderate",
+    "stem": "File entries written as given name / surname by comparing surnames letter by letter, ignoring spaces. For matching surnames, compare given names. A shorter matching prefix comes first. The entries are Lia / Macaraeg, Rene / Macalino, Gina / Macapagal, Gino / Macapagal. Which is filed second?",
+    "choices": {
+      "A": "Gino / Macapagal",
+      "B": "Gina / Macapagal",
+      "C": "Lia / Macaraeg",
+      "D": "Rene / Macalino"
+    },
+    "correct_choice": "B",
+    "explanation": "The filing order is Rene / Macalino, Gina / Macapagal, Gino / Macapagal, Lia / Macaraeg. Compare the given names Gina and Gino when the surname matches.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Alphabetical Filing",
+    "difficulty": "difficult",
+    "stem": "File entries written as given name / surname by comparing surnames letter by letter, ignoring spaces. For matching surnames, compare given names. A shorter matching prefix comes first. The drawer contains Rene / Macalino, Gina / Macapagal, Lia / Macaraeg in that order. Where should Gino / Macapagal be inserted?",
+    "choices": {
+      "A": "Between the second and third entries",
+      "B": "Before the first entry",
+      "C": "After the last entry",
+      "D": "Between the first and second entries"
+    },
+    "correct_choice": "A",
+    "explanation": "The correct order is Rene / Macalino, Gina / Macapagal, Gino / Macapagal, Lia / Macaraeg. Insert Gino / Macapagal in position 3.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Alphabetical Filing",
+    "difficulty": "easy",
+    "stem": "File entries written as given name / surname by comparing surnames letter by letter, ignoring spaces. For matching surnames, compare given names. A shorter matching prefix comes first. The entries are Hana / Natividad, Lia / Navarro, Rene / Nazario, Sofia / Nava. Which is filed first?",
+    "choices": {
+      "A": "Lia / Navarro",
+      "B": "Rene / Nazario",
+      "C": "Hana / Natividad",
+      "D": "Sofia / Nava"
+    },
+    "correct_choice": "C",
+    "explanation": "The filing order is Hana / Natividad, Sofia / Nava, Lia / Navarro, Rene / Nazario. The first entry is Hana / Natividad.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Alphabetical Filing",
+    "difficulty": "easy",
+    "stem": "File entries written as given name / surname by comparing surnames letter by letter, ignoring spaces. For matching surnames, compare given names. A shorter matching prefix comes first. The entries are Hana / Natividad, Lia / Navarro, Rene / Nazario, Sofia / Nava. Which is filed last?",
+    "choices": {
+      "A": "Lia / Navarro",
+      "B": "Sofia / Nava",
+      "C": "Hana / Natividad",
+      "D": "Rene / Nazario"
+    },
+    "correct_choice": "D",
+    "explanation": "The filing order is Hana / Natividad, Sofia / Nava, Lia / Navarro, Rene / Nazario. The last entry is Rene / Nazario.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Alphabetical Filing",
+    "difficulty": "moderate",
+    "stem": "File entries written as given name / surname by comparing surnames letter by letter, ignoring spaces. For matching surnames, compare given names. A shorter matching prefix comes first. The entries are Lia / Navarro, Rene / Nazario, Hana / Natividad, Hani / Natividad. Which is filed second?",
+    "choices": {
+      "A": "Lia / Navarro",
+      "B": "Rene / Nazario",
+      "C": "Hana / Natividad",
+      "D": "Hani / Natividad"
+    },
+    "correct_choice": "D",
+    "explanation": "The filing order is Hana / Natividad, Hani / Natividad, Lia / Navarro, Rene / Nazario. Compare the given names Hana and Hani when the surname matches.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Alphabetical Filing",
+    "difficulty": "difficult",
+    "stem": "File entries written as given name / surname by comparing surnames letter by letter, ignoring spaces. For matching surnames, compare given names. A shorter matching prefix comes first. The drawer contains Hana / Natividad, Lia / Navarro, Rene / Nazario in that order. Where should Hani / Natividad be inserted?",
+    "choices": {
+      "A": "Between the first and second entries",
+      "B": "Between the second and third entries",
+      "C": "Before the first entry",
+      "D": "After the last entry"
+    },
+    "correct_choice": "A",
+    "explanation": "The correct order is Hana / Natividad, Hani / Natividad, Lia / Navarro, Rene / Nazario. Insert Hani / Natividad in position 2.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Alphabetical Filing",
+    "difficulty": "easy",
+    "stem": "File entries written as given name / surname by comparing surnames letter by letter, ignoring spaces. For matching surnames, compare given names. A shorter matching prefix comes first. The entries are Isla / Ramos, Lia / Ramirez, Rene / Ramiro, Sofia / Ramiscal. Which is filed first?",
+    "choices": {
+      "A": "Rene / Ramiro",
+      "B": "Isla / Ramos",
+      "C": "Sofia / Ramiscal",
+      "D": "Lia / Ramirez"
+    },
+    "correct_choice": "D",
+    "explanation": "The filing order is Lia / Ramirez, Rene / Ramiro, Sofia / Ramiscal, Isla / Ramos. The first entry is Lia / Ramirez.",
+    "in_diagnostic": true
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Alphabetical Filing",
+    "difficulty": "easy",
+    "stem": "File entries written as given name / surname by comparing surnames letter by letter, ignoring spaces. For matching surnames, compare given names. A shorter matching prefix comes first. The entries are Isla / Ramos, Lia / Ramirez, Rene / Ramiro, Sofia / Ramiscal. Which is filed last?",
+    "choices": {
+      "A": "Sofia / Ramiscal",
+      "B": "Lia / Ramirez",
+      "C": "Rene / Ramiro",
+      "D": "Isla / Ramos"
+    },
+    "correct_choice": "D",
+    "explanation": "The filing order is Lia / Ramirez, Rene / Ramiro, Sofia / Ramiscal, Isla / Ramos. The last entry is Isla / Ramos.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Alphabetical Filing",
+    "difficulty": "moderate",
+    "stem": "File entries written as given name / surname by comparing surnames letter by letter, ignoring spaces. For matching surnames, compare given names. A shorter matching prefix comes first. The entries are Lia / Ramirez, Rene / Ramiro, Isla / Ramos, Iris / Ramos. Which is filed second?",
+    "choices": {
+      "A": "Isla / Ramos",
+      "B": "Iris / Ramos",
+      "C": "Lia / Ramirez",
+      "D": "Rene / Ramiro"
+    },
+    "correct_choice": "D",
+    "explanation": "Ramirez comes before Ramiro because e comes before o after Ramir. Ramiro comes before both Ramos entries because i comes before o, so Rene / Ramiro is second.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Alphabetical Filing",
+    "difficulty": "difficult",
+    "stem": "File entries written as given name / surname by comparing surnames letter by letter, ignoring spaces. For matching surnames, compare given names. A shorter matching prefix comes first. The drawer contains Lia / Ramirez, Rene / Ramiro, Isla / Ramos in that order. Where should Iris / Ramos be inserted?",
+    "choices": {
+      "A": "After the last entry",
+      "B": "Between the first and second entries",
+      "C": "Between the second and third entries",
+      "D": "Before the first entry"
+    },
+    "correct_choice": "C",
+    "explanation": "The correct order is Lia / Ramirez, Rene / Ramiro, Iris / Ramos, Isla / Ramos. Insert Iris / Ramos in position 3.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Alphabetical Filing",
+    "difficulty": "easy",
+    "stem": "File entries written as given name / surname by comparing surnames letter by letter, ignoring spaces. For matching surnames, compare given names. A shorter matching prefix comes first. The entries are Joel / Vergara, Lia / Velasco, Rene / Ventura, Sofia / Velez. Which is filed first?",
+    "choices": {
+      "A": "Joel / Vergara",
+      "B": "Lia / Velasco",
+      "C": "Sofia / Velez",
+      "D": "Rene / Ventura"
+    },
+    "correct_choice": "B",
+    "explanation": "The filing order is Lia / Velasco, Sofia / Velez, Rene / Ventura, Joel / Vergara. The first entry is Lia / Velasco.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Alphabetical Filing",
+    "difficulty": "easy",
+    "stem": "File entries written as given name / surname by comparing surnames letter by letter, ignoring spaces. For matching surnames, compare given names. A shorter matching prefix comes first. The entries are Joel / Vergara, Lia / Velasco, Rene / Ventura, Sofia / Velez. Which is filed last?",
+    "choices": {
+      "A": "Rene / Ventura",
+      "B": "Sofia / Velez",
+      "C": "Joel / Vergara",
+      "D": "Lia / Velasco"
+    },
+    "correct_choice": "C",
+    "explanation": "The filing order is Lia / Velasco, Sofia / Velez, Rene / Ventura, Joel / Vergara. The last entry is Joel / Vergara.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Alphabetical Filing",
+    "difficulty": "moderate",
+    "stem": "File entries written as given name / surname by comparing surnames letter by letter, ignoring spaces. For matching surnames, compare given names. A shorter matching prefix comes first. The entries are Lia / Velasco, Rene / Ventura, Joel / Vergara, Jo / Vergara. Which is filed second?",
+    "choices": {
+      "A": "Jo / Vergara",
+      "B": "Rene / Ventura",
+      "C": "Lia / Velasco",
+      "D": "Joel / Vergara"
+    },
+    "correct_choice": "B",
+    "explanation": "Velasco comes before Ventura because l comes before n after Ve. Ventura comes before both Vergara entries because n comes before r, so Rene / Ventura is second.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Alphabetical Filing",
+    "difficulty": "difficult",
+    "stem": "File entries written as given name / surname by comparing surnames letter by letter, ignoring spaces. For matching surnames, compare given names. A shorter matching prefix comes first. The drawer contains Lia / Velasco, Rene / Ventura, Joel / Vergara in that order. Where should Jo / Vergara be inserted?",
+    "choices": {
+      "A": "Between the second and third entries",
+      "B": "Between the first and second entries",
+      "C": "After the last entry",
+      "D": "Before the first entry"
+    },
+    "correct_choice": "A",
+    "explanation": "The correct order is Lia / Velasco, Rene / Ventura, Jo / Vergara, Joel / Vergara. Insert Jo / Vergara in position 3.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Spelling",
+    "difficulty": "easy",
+    "stem": "Which spelling refers to this meaning? Destination to which a notice is mailed.",
+    "choices": {
+      "A": "adress",
+      "B": "address",
+      "C": "adddress",
+      "D": "addres"
+    },
+    "correct_choice": "B",
+    "explanation": "The standard spelling is address. It refers to this meaning: destination to which a notice is mailed.",
+    "in_diagnostic": true
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Spelling",
+    "difficulty": "easy",
+    "stem": "Choose the correctly spelled word that fits this definition. State of being away from work.",
+    "choices": {
+      "A": "absence",
+      "B": "abscence",
+      "C": "absance",
+      "D": "absense"
+    },
+    "correct_choice": "A",
+    "explanation": "The standard spelling is absence. It refers to this meaning: state of being away from work.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Spelling",
+    "difficulty": "easy",
+    "stem": "An editor must enter the word for this meaning. Take delivery of something. Which spelling should appear?",
+    "choices": {
+      "A": "recieve",
+      "B": "receve",
+      "C": "receive",
+      "D": "receeve"
+    },
+    "correct_choice": "C",
+    "explanation": "The standard spelling is receive. It refers to this meaning: take delivery of something.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Spelling",
+    "difficulty": "easy",
+    "stem": "Which option is spelled correctly for a word meaning \"written acknowledgment of payment\"?",
+    "choices": {
+      "A": "receipt",
+      "B": "receit",
+      "C": "receept",
+      "D": "reciept"
+    },
+    "correct_choice": "A",
+    "explanation": "The standard spelling is receipt. It refers to this meaning: written acknowledgment of payment.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Spelling",
+    "difficulty": "easy",
+    "stem": "Which spelling refers to this meaning? Required for a task.",
+    "choices": {
+      "A": "neccesary",
+      "B": "necessary",
+      "C": "neccessary",
+      "D": "necesary"
+    },
+    "correct_choice": "B",
+    "explanation": "The standard spelling is necessary. It refers to this meaning: required for a task.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Spelling",
+    "difficulty": "easy",
+    "stem": "Choose the correctly spelled word that fits this definition. Keep two sets of papers apart.",
+    "choices": {
+      "A": "separrate",
+      "B": "separate",
+      "C": "sepperate",
+      "D": "seperate"
+    },
+    "correct_choice": "B",
+    "explanation": "The standard spelling is separate. It refers to this meaning: keep two sets of papers apart.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Spelling",
+    "difficulty": "easy",
+    "stem": "An editor must enter the word for this meaning. Schedule showing the days of the year. Which spelling should appear?",
+    "choices": {
+      "A": "callendar",
+      "B": "calendar",
+      "C": "calandar",
+      "D": "calandder"
+    },
+    "correct_choice": "B",
+    "explanation": "The standard spelling is calendar. It refers to this meaning: schedule showing the days of the year.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Spelling",
+    "difficulty": "easy",
+    "stem": "Which option is spelled correctly for a word meaning \"day after today\"?",
+    "choices": {
+      "A": "tommorow",
+      "B": "tommorrow",
+      "C": "tomorrow",
+      "D": "tomorow"
+    },
+    "correct_choice": "C",
+    "explanation": "The standard spelling is tomorrow. It refers to this meaning: day after today.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Spelling",
+    "difficulty": "easy",
+    "stem": "Which spelling refers to this meaning? Commercial activity.",
+    "choices": {
+      "A": "busines",
+      "B": "buisness",
+      "C": "business",
+      "D": "bussiness"
+    },
+    "correct_choice": "C",
+    "explanation": "The standard spelling is business. It refers to this meaning: commercial activity.",
+    "in_diagnostic": true
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Spelling",
+    "difficulty": "easy",
+    "stem": "Choose the correctly spelled word that fits this definition. Easy to see.",
+    "choices": {
+      "A": "noticeable",
+      "B": "noticable",
+      "C": "noticeble",
+      "D": "notiseable"
+    },
+    "correct_choice": "A",
+    "explanation": "The standard spelling is noticeable. It refers to this meaning: easy to see.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Spelling",
+    "difficulty": "easy",
+    "stem": "An editor must enter the word for this meaning. Group appointed to perform a function. Which spelling should appear?",
+    "choices": {
+      "A": "comittee",
+      "B": "commitee",
+      "C": "committe",
+      "D": "committee"
+    },
+    "correct_choice": "D",
+    "explanation": "The standard spelling is committee. It refers to this meaning: group appointed to perform a function.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Spelling",
+    "difficulty": "easy",
+    "stem": "Which option is spelled correctly for a word meaning \"go somewhere with another person\"?",
+    "choices": {
+      "A": "acommpany",
+      "B": "accompanny",
+      "C": "accompany",
+      "D": "acompay"
+    },
+    "correct_choice": "C",
+    "explanation": "The standard spelling is accompany. It refers to this meaning: go somewhere with another person.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Spelling",
+    "difficulty": "easy",
+    "stem": "Which spelling refers to this meaning? Provide space for a person or item.",
+    "choices": {
+      "A": "accomodate",
+      "B": "accommodatte",
+      "C": "acommodate",
+      "D": "accommodate"
+    },
+    "correct_choice": "D",
+    "explanation": "The standard spelling is accommodate. It refers to this meaning: provide space for a person or item.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Spelling",
+    "difficulty": "easy",
+    "stem": "Choose the correctly spelled word that fits this definition. Confirm receipt of a message.",
+    "choices": {
+      "A": "acknowlege",
+      "B": "aknowledge",
+      "C": "acknowledge",
+      "D": "acknowledg"
+    },
+    "correct_choice": "C",
+    "explanation": "The standard spelling is acknowledge. It refers to this meaning: confirm receipt of a message.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Spelling",
+    "difficulty": "moderate",
+    "stem": "An editor must enter the word for this meaning. Start of an event. Which spelling should appear?",
+    "choices": {
+      "A": "beginning",
+      "B": "begenning",
+      "C": "begining",
+      "D": "beggining"
+    },
+    "correct_choice": "A",
+    "explanation": "The standard spelling is beginning. It refers to this meaning: start of an event.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Spelling",
+    "difficulty": "moderate",
+    "stem": "Which option is spelled correctly for a word meaning \"producing a helpful effect\"?",
+    "choices": {
+      "A": "beneficial",
+      "B": "benificial",
+      "C": "benefitial",
+      "D": "beneficcial"
+    },
+    "correct_choice": "A",
+    "explanation": "The standard spelling is beneficial. It refers to this meaning: producing a helpful effect.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Spelling",
+    "difficulty": "moderate",
+    "stem": "Which spelling refers to this meaning? Group whose members share a feature.",
+    "choices": {
+      "A": "categry",
+      "B": "category",
+      "C": "categgory",
+      "D": "catagory"
+    },
+    "correct_choice": "B",
+    "explanation": "The standard spelling is category. It refers to this meaning: group whose members share a feature.",
+    "in_diagnostic": true
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Spelling",
+    "difficulty": "moderate",
+    "stem": "Choose the correctly spelled word that fits this definition. Person you work with.",
+    "choices": {
+      "A": "colleage",
+      "B": "coleague",
+      "C": "colleague",
+      "D": "colleegue"
+    },
+    "correct_choice": "C",
+    "explanation": "The standard spelling is colleague. It refers to this meaning: person you work with.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Spelling",
+    "difficulty": "moderate",
+    "stem": "An editor must enter the word for this meaning. Item sought by collectors. Which spelling should appear?",
+    "choices": {
+      "A": "colecctible",
+      "B": "collectible",
+      "C": "collecteble",
+      "D": "colllectible"
+    },
+    "correct_choice": "B",
+    "explanation": "The standard spelling is collectible. It refers to this meaning: item sought by collectors.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Spelling",
+    "difficulty": "moderate",
+    "stem": "Which option is spelled correctly for a word meaning \"letters exchanged between parties\"?",
+    "choices": {
+      "A": "coresponddence",
+      "B": "correspondence",
+      "C": "correspondance",
+      "D": "correspondennce"
+    },
+    "correct_choice": "B",
+    "explanation": "The standard spelling is correspondence. It refers to this meaning: letters exchanged between parties.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Spelling",
+    "difficulty": "moderate",
+    "stem": "Which spelling refers to this meaning? Without doubt.",
+    "choices": {
+      "A": "definately",
+      "B": "deffinitely",
+      "C": "definitely",
+      "D": "definitly"
+    },
+    "correct_choice": "C",
+    "explanation": "The standard spelling is definitely. It refers to this meaning: without doubt.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Spelling",
+    "difficulty": "moderate",
+    "stem": "Choose the correctly spelled word that fits this definition. Account of what something is like.",
+    "choices": {
+      "A": "description",
+      "B": "descripsion",
+      "C": "discription",
+      "D": "descripton"
+    },
+    "correct_choice": "A",
+    "explanation": "The standard spelling is description. It refers to this meaning: account of what something is like.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Spelling",
+    "difficulty": "moderate",
+    "stem": "An editor must enter the word for this meaning. Difference between records that should agree. Which spelling should appear?",
+    "choices": {
+      "A": "discrepancy",
+      "B": "discrepansy",
+      "C": "discrepency",
+      "D": "discreppancy"
+    },
+    "correct_choice": "A",
+    "explanation": "The standard spelling is discrepancy. It refers to this meaning: difference between records that should agree.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Spelling",
+    "difficulty": "moderate",
+    "stem": "Which option is spelled correctly for a word meaning \"second copy of a record\"?",
+    "choices": {
+      "A": "dupplicate",
+      "B": "duplicatte",
+      "C": "duplicait",
+      "D": "duplicate"
+    },
+    "correct_choice": "D",
+    "explanation": "The standard spelling is duplicate. It refers to this meaning: second copy of a record.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Spelling",
+    "difficulty": "moderate",
+    "stem": "Which spelling refers to this meaning? Meeting the requirements for something.",
+    "choices": {
+      "A": "eligible",
+      "B": "eligabble",
+      "C": "elligibble",
+      "D": "ellegibble"
+    },
+    "correct_choice": "A",
+    "explanation": "The standard spelling is eligible. It refers to this meaning: meeting the requirements for something.",
+    "in_diagnostic": true
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Spelling",
+    "difficulty": "moderate",
+    "stem": "Choose the correctly spelled word that fits this definition. Situation that requires immediate action.",
+    "choices": {
+      "A": "emergincy",
+      "B": "emergancy",
+      "C": "emergency",
+      "D": "emergenncy"
+    },
+    "correct_choice": "C",
+    "explanation": "The standard spelling is emergency. It refers to this meaning: situation that requires immediate action.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Spelling",
+    "difficulty": "moderate",
+    "stem": "An editor must enter the word for this meaning. Surrounding conditions. Which spelling should appear?",
+    "choices": {
+      "A": "enviroment",
+      "B": "environmment",
+      "C": "environment",
+      "D": "enviornment"
+    },
+    "correct_choice": "C",
+    "explanation": "The standard spelling is environment. It refers to this meaning: surrounding conditions.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Spelling",
+    "difficulty": "moderate",
+    "stem": "Which option is spelled correctly for a word meaning \"supplies or tools needed for a job\"?",
+    "choices": {
+      "A": "equiptment",
+      "B": "equipment",
+      "C": "equipmant",
+      "D": "equipement"
+    },
+    "correct_choice": "B",
+    "explanation": "The standard spelling is equipment. It refers to this meaning: supplies or tools needed for a job.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Spelling",
+    "difficulty": "difficult",
+    "stem": "Which spelling refers to this meaning? Represent something as greater than it is.",
+    "choices": {
+      "A": "exaggerate",
+      "B": "exagerrate",
+      "C": "exagerate",
+      "D": "exaggeratte"
+    },
+    "correct_choice": "A",
+    "explanation": "The standard spelling is exaggerate. It refers to this meaning: represent something as greater than it is.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Spelling",
+    "difficulty": "difficult",
+    "stem": "Choose the correctly spelled word that fits this definition. State of being real or present.",
+    "choices": {
+      "A": "existence",
+      "B": "existense",
+      "C": "exisstence",
+      "D": "existance"
+    },
+    "correct_choice": "A",
+    "explanation": "The standard spelling is existence. It refers to this meaning: state of being real or present.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Spelling",
+    "difficulty": "difficult",
+    "stem": "An editor must enter the word for this meaning. Giving off light after absorbing radiation. Which spelling should appear?",
+    "choices": {
+      "A": "fluoresent",
+      "B": "flourescent",
+      "C": "florescent",
+      "D": "fluorescent"
+    },
+    "correct_choice": "D",
+    "explanation": "The standard spelling is fluorescent. It refers to this meaning: giving off light after absorbing radiation.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Spelling",
+    "difficulty": "difficult",
+    "stem": "Which option is spelled correctly for a word meaning \"system of ranks or levels\"?",
+    "choices": {
+      "A": "hierarchy",
+      "B": "hierarcy",
+      "C": "heirarchy",
+      "D": "hierachy"
+    },
+    "correct_choice": "A",
+    "explanation": "The standard spelling is hierarchy. It refers to this meaning: system of ranks or levels.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Spelling",
+    "difficulty": "difficult",
+    "stem": "Which spelling refers to this meaning? Absolutely necessary.",
+    "choices": {
+      "A": "indispensable",
+      "B": "indispansable",
+      "C": "indespendable",
+      "D": "indispennsable"
+    },
+    "correct_choice": "A",
+    "explanation": "The standard spelling is indispensable. It refers to this meaning: absolutely necessary.",
+    "in_diagnostic": true
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Spelling",
+    "difficulty": "difficult",
+    "stem": "Choose the correctly spelled word that fits this definition. Person who maintains communication between groups.",
+    "choices": {
+      "A": "liaizon",
+      "B": "liaison",
+      "C": "liason",
+      "D": "liaisson"
+    },
+    "correct_choice": "B",
+    "explanation": "The standard spelling is liaison. It refers to this meaning: person who maintains communication between groups.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Spelling",
+    "difficulty": "difficult",
+    "stem": "An editor must enter the word for this meaning. Work done to keep something in good condition. Which spelling should appear?",
+    "choices": {
+      "A": "maintenanse",
+      "B": "maintenence",
+      "C": "maintenance",
+      "D": "maintainance"
+    },
+    "correct_choice": "C",
+    "explanation": "The standard spelling is maintenance. It refers to this meaning: work done to keep something in good condition.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Spelling",
+    "difficulty": "difficult",
+    "stem": "Which option is spelled correctly for a word meaning \"consisting of items of various kinds\"?",
+    "choices": {
+      "A": "miscellaneus",
+      "B": "miscellanous",
+      "C": "miscelaneous",
+      "D": "miscellaneous"
+    },
+    "correct_choice": "D",
+    "explanation": "The standard spelling is miscellaneous. It refers to this meaning: consisting of items of various kinds.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Spelling",
+    "difficulty": "difficult",
+    "stem": "Which spelling refers to this meaning? Event or incident.",
+    "choices": {
+      "A": "ocurrence",
+      "B": "occurrance",
+      "C": "occurrence",
+      "D": "occurence"
+    },
+    "correct_choice": "C",
+    "explanation": "The standard spelling is occurrence. It refers to this meaning: event or incident.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Spelling",
+    "difficulty": "difficult",
+    "stem": "Choose the correctly spelled word that fits this definition. Steady effort despite difficulty.",
+    "choices": {
+      "A": "perseveranse",
+      "B": "perserverance",
+      "C": "perseverence",
+      "D": "perseverance"
+    },
+    "correct_choice": "D",
+    "explanation": "The standard spelling is perseverance. It refers to this meaning: steady effort despite difficulty.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Spelling",
+    "difficulty": "difficult",
+    "stem": "An editor must enter the word for this meaning. Set of written questions for gathering information. Which spelling should appear?",
+    "choices": {
+      "A": "questionnairre",
+      "B": "questionnaire",
+      "C": "questtionnaire",
+      "D": "questionaire"
+    },
+    "correct_choice": "B",
+    "explanation": "The standard spelling is questionnaire. It refers to this meaning: set of written questions for gathering information.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Spelling",
+    "difficulty": "difficult",
+    "stem": "Which option is spelled correctly for a word meaning \"replace an earlier rule or document\"?",
+    "choices": {
+      "A": "supersedde",
+      "B": "supersede",
+      "C": "suppersede",
+      "D": "superseede"
+    },
+    "correct_choice": "B",
+    "explanation": "The standard spelling is supersede. It refers to this meaning: replace an earlier rule or document.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Clerical Checking",
+    "difficulty": "easy",
+    "stem": "The source permit reference is PR-710-120. Compare every character, including punctuation. Which entry is an exact copy?",
+    "choices": {
+      "A": "PR-710-121",
+      "B": "PR-710-120",
+      "C": "PR-709-120",
+      "D": "PR-710-201"
+    },
+    "correct_choice": "B",
+    "explanation": "The exact entry is PR-710-120. Each other entry changes at least one digit from the source.",
+    "in_diagnostic": true
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Clerical Checking",
+    "difficulty": "easy",
+    "stem": "The source permit reference is PR-711-135. Compare every character, including punctuation. Which entry is an exact copy?",
+    "choices": {
+      "A": "PR-711-135",
+      "B": "PR-711-136",
+      "C": "PR-711-351",
+      "D": "PR-710-135"
+    },
+    "correct_choice": "A",
+    "explanation": "The exact entry is PR-711-135. Each other entry changes at least one digit from the source.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Clerical Checking",
+    "difficulty": "moderate",
+    "stem": "The source permit reference is PR-712-150. Compare every character, including punctuation. Which entry is an exact copy?",
+    "choices": {
+      "A": "PR-712-501",
+      "B": "PR-712-151",
+      "C": "PR-712-150",
+      "D": "PR-711-150"
+    },
+    "correct_choice": "C",
+    "explanation": "The exact entry is PR-712-150. Each other entry changes at least one digit from the source.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Clerical Checking",
+    "difficulty": "moderate",
+    "stem": "The source permit reference is PR-713-165. Compare every character, including punctuation. Which entry is an exact copy?",
+    "choices": {
+      "A": "PR-713-165",
+      "B": "PR-712-165",
+      "C": "PR-713-166",
+      "D": "PR-173-165"
+    },
+    "correct_choice": "A",
+    "explanation": "The exact entry is PR-713-165. Each other entry changes at least one digit from the source.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Clerical Checking",
+    "difficulty": "difficult",
+    "stem": "Compare the two entries on each side of the vertical bar for permit reference PR-714-180. Which option contains two identical entries? Compare case, spaces, and punctuation.",
+    "choices": {
+      "A": "PR-714-180 | PR -714-180",
+      "B": "PR-714-180 | PR-714-180",
+      "C": "PR-714-180 | PR-714-181",
+      "D": "PR-715-180 | pr-714-180"
+    },
+    "correct_choice": "B",
+    "explanation": "Both entries read PR-714-180, with the same digits, spacing, punctuation, and letter case.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Clerical Checking",
+    "difficulty": "easy",
+    "stem": "The source inventory identifier is INV/721/121. Compare every character, including punctuation. Which entry is an exact copy?",
+    "choices": {
+      "A": "INV/721/121",
+      "B": "INV/720/121",
+      "C": "INV/721/122",
+      "D": "INV/721/211"
+    },
+    "correct_choice": "A",
+    "explanation": "The exact entry is INV/721/121. Each other entry changes at least one digit from the source.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Clerical Checking",
+    "difficulty": "easy",
+    "stem": "The source inventory identifier is INV/722/136. Compare every character, including punctuation. Which entry is an exact copy?",
+    "choices": {
+      "A": "INV/722/136",
+      "B": "INV/721/136",
+      "C": "INV/722/137",
+      "D": "INV/722/361"
+    },
+    "correct_choice": "A",
+    "explanation": "The exact entry is INV/722/136. Each other entry changes at least one digit from the source.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Clerical Checking",
+    "difficulty": "moderate",
+    "stem": "The source inventory identifier is INV/723/151. Compare every character, including punctuation. Which entry is an exact copy?",
+    "choices": {
+      "A": "INV/722/151",
+      "B": "INV/723/511",
+      "C": "INV/723/152",
+      "D": "INV/723/151"
+    },
+    "correct_choice": "D",
+    "explanation": "The exact entry is INV/723/151. Each other entry changes at least one digit from the source.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Clerical Checking",
+    "difficulty": "moderate",
+    "stem": "The source inventory identifier is INV/724/166. Compare every character, including punctuation. Which entry is an exact copy?",
+    "choices": {
+      "A": "INV/274/166",
+      "B": "INV/724/166",
+      "C": "INV/723/166",
+      "D": "INV/724/167"
+    },
+    "correct_choice": "B",
+    "explanation": "The exact entry is INV/724/166. Each other entry changes at least one digit from the source.",
+    "in_diagnostic": true
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Clerical Checking",
+    "difficulty": "difficult",
+    "stem": "Compare the two entries on each side of the vertical bar for inventory identifier INV/725/181. Which option contains two identical entries? Compare case, spaces, and punctuation.",
+    "choices": {
+      "A": "INV/725/181 | INV/725/181",
+      "B": "INV/725/181 | IN V/725/181",
+      "C": "INV/726/181 | inv/725/181",
+      "D": "INV/725/181 | INV/725/182"
+    },
+    "correct_choice": "A",
+    "explanation": "Both entries read INV/725/181, with the same digits, spacing, punctuation, and letter case.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Clerical Checking",
+    "difficulty": "easy",
+    "stem": "The source payment reference is PAY 732 122. Compare every character, including punctuation. Which entry is an exact copy?",
+    "choices": {
+      "A": "PAY 732 221",
+      "B": "PAY 731 122",
+      "C": "PAY 732 122",
+      "D": "PAY 732 123"
+    },
+    "correct_choice": "C",
+    "explanation": "The exact entry is PAY 732 122. Each other entry changes at least one digit from the source.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Clerical Checking",
+    "difficulty": "easy",
+    "stem": "The source payment reference is PAY 733 137. Compare every character, including punctuation. Which entry is an exact copy?",
+    "choices": {
+      "A": "PAY 732 137",
+      "B": "PAY 733 138",
+      "C": "PAY 733 371",
+      "D": "PAY 733 137"
+    },
+    "correct_choice": "D",
+    "explanation": "The exact entry is PAY 733 137. Each other entry changes at least one digit from the source.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Clerical Checking",
+    "difficulty": "moderate",
+    "stem": "The source payment reference is PAY 734 152. Compare every character, including punctuation. Which entry is an exact copy?",
+    "choices": {
+      "A": "PAY 734 152",
+      "B": "PAY 733 152",
+      "C": "PAY 734 153",
+      "D": "PAY 734 521"
+    },
+    "correct_choice": "A",
+    "explanation": "The exact entry is PAY 734 152. Each other entry changes at least one digit from the source.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Clerical Checking",
+    "difficulty": "moderate",
+    "stem": "The source payment reference is PAY 735 167. Compare every character, including punctuation. Which entry is an exact copy?",
+    "choices": {
+      "A": "PAY 734 167",
+      "B": "PAY 735 167",
+      "C": "PAY 735 168",
+      "D": "PAY 375 167"
+    },
+    "correct_choice": "B",
+    "explanation": "The exact entry is PAY 735 167. Each other entry changes at least one digit from the source.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Clerical Checking",
+    "difficulty": "difficult",
+    "stem": "Compare the two entries on each side of the vertical bar for payment reference PAY 736 182. Which option contains two identical entries? Compare case, spaces, and punctuation.",
+    "choices": {
+      "A": "PAY 736 182 | PAY 736 182",
+      "B": "PAY 737 182 | pay 736 182",
+      "C": "PAY 736 182 | PA Y 736 182",
+      "D": "PAY 736 182 | PAY 736 183"
+    },
+    "correct_choice": "A",
+    "explanation": "Both entries read PAY 736 182, with the same digits, spacing, punctuation, and letter case.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Clerical Checking",
+    "difficulty": "easy",
+    "stem": "The source parcel tag is PT.743.123. Compare every character, including punctuation. Which entry is an exact copy?",
+    "choices": {
+      "A": "PT.743.231",
+      "B": "PT.743.123",
+      "C": "PT.743.124",
+      "D": "PT.742.123"
+    },
+    "correct_choice": "B",
+    "explanation": "The exact entry is PT.743.123. Each other entry changes at least one digit from the source.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Clerical Checking",
+    "difficulty": "easy",
+    "stem": "The source parcel tag is PT.744.138. Compare every character, including punctuation. Which entry is an exact copy?",
+    "choices": {
+      "A": "PT.744.381",
+      "B": "PT.743.138",
+      "C": "PT.744.139",
+      "D": "PT.744.138"
+    },
+    "correct_choice": "D",
+    "explanation": "The exact entry is PT.744.138. Each other entry changes at least one digit from the source.",
+    "in_diagnostic": true
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Clerical Checking",
+    "difficulty": "moderate",
+    "stem": "The source parcel tag is PT.745.153. Compare every character, including punctuation. Which entry is an exact copy?",
+    "choices": {
+      "A": "PT.744.153",
+      "B": "PT.745.154",
+      "C": "PT.745.153",
+      "D": "PT.745.531"
+    },
+    "correct_choice": "C",
+    "explanation": "The exact entry is PT.745.153. Each other entry changes at least one digit from the source.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Clerical Checking",
+    "difficulty": "moderate",
+    "stem": "The source parcel tag is PT.746.168. Compare every character, including punctuation. Which entry is an exact copy?",
+    "choices": {
+      "A": "PT.476.168",
+      "B": "PT.746.168",
+      "C": "PT.746.169",
+      "D": "PT.745.168"
+    },
+    "correct_choice": "B",
+    "explanation": "The exact entry is PT.746.168. Each other entry changes at least one digit from the source.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Clerical Checking",
+    "difficulty": "difficult",
+    "stem": "Compare the two entries on each side of the vertical bar for parcel tag PT.747.183. Which option contains two identical entries? Compare case, spaces, and punctuation.",
+    "choices": {
+      "A": "PT.747.183 | PT .747.183",
+      "B": "PT.747.183 | PT.747.184",
+      "C": "PT.748.183 | pt.747.183",
+      "D": "PT.747.183 | PT.747.183"
+    },
+    "correct_choice": "D",
+    "explanation": "Both entries read PT.747.183, with the same digits, spacing, punctuation, and letter case.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Clerical Checking",
+    "difficulty": "easy",
+    "stem": "The source archive code is ARC_754_124. Compare every character, including punctuation. Which entry is an exact copy?",
+    "choices": {
+      "A": "ARC_754_124",
+      "B": "ARC_753_124",
+      "C": "ARC_754_241",
+      "D": "ARC_754_125"
+    },
+    "correct_choice": "A",
+    "explanation": "The exact entry is ARC_754_124. Each other entry changes at least one digit from the source.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Clerical Checking",
+    "difficulty": "easy",
+    "stem": "The source archive code is ARC_755_139. Compare every character, including punctuation. Which entry is an exact copy?",
+    "choices": {
+      "A": "ARC_755_140",
+      "B": "ARC_755_391",
+      "C": "ARC_755_139",
+      "D": "ARC_754_139"
+    },
+    "correct_choice": "C",
+    "explanation": "The exact entry is ARC_755_139. Each other entry changes at least one digit from the source.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Clerical Checking",
+    "difficulty": "moderate",
+    "stem": "The source archive code is ARC_756_154. Compare every character, including punctuation. Which entry is an exact copy?",
+    "choices": {
+      "A": "ARC_756_154",
+      "B": "ARC_756_155",
+      "C": "ARC_756_541",
+      "D": "ARC_755_154"
+    },
+    "correct_choice": "A",
+    "explanation": "The exact entry is ARC_756_154. Each other entry changes at least one digit from the source.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Clerical Checking",
+    "difficulty": "moderate",
+    "stem": "The source archive code is ARC_757_169. Compare every character, including punctuation. Which entry is an exact copy?",
+    "choices": {
+      "A": "ARC_757_170",
+      "B": "ARC_577_169",
+      "C": "ARC_757_169",
+      "D": "ARC_756_169"
+    },
+    "correct_choice": "C",
+    "explanation": "The exact entry is ARC_757_169. Each other entry changes at least one digit from the source.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Clerical Checking",
+    "difficulty": "difficult",
+    "stem": "Compare the two entries on each side of the vertical bar for archive code ARC_758_184. Which option contains two identical entries? Compare case, spaces, and punctuation.",
+    "choices": {
+      "A": "ARC_758_184 | AR C_758_184",
+      "B": "ARC_758_184 | ARC_758_185",
+      "C": "ARC_759_184 | arc_758_184",
+      "D": "ARC_758_184 | ARC_758_184"
+    },
+    "correct_choice": "D",
+    "explanation": "Both entries read ARC_758_184, with the same digits, spacing, punctuation, and letter case.",
+    "in_diagnostic": true
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Clerical Checking",
+    "difficulty": "easy",
+    "stem": "The source case file number is CF-765C-125R. Compare every character, including punctuation. Which entry is an exact copy?",
+    "choices": {
+      "A": "CF-765C-125R",
+      "B": "CF-765C-126R",
+      "C": "CF-764C-125R",
+      "D": "CF-765C-251R"
+    },
+    "correct_choice": "A",
+    "explanation": "The exact entry is CF-765C-125R. Each other entry changes at least one digit from the source.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Clerical Checking",
+    "difficulty": "easy",
+    "stem": "The source case file number is CF-766C-140R. Compare every character, including punctuation. Which entry is an exact copy?",
+    "choices": {
+      "A": "CF-766C-140R",
+      "B": "CF-766C-141R",
+      "C": "CF-766C-401R",
+      "D": "CF-765C-140R"
+    },
+    "correct_choice": "A",
+    "explanation": "The exact entry is CF-766C-140R. Each other entry changes at least one digit from the source.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Clerical Checking",
+    "difficulty": "moderate",
+    "stem": "The source case file number is CF-767C-155R. Compare every character, including punctuation. Which entry is an exact copy?",
+    "choices": {
+      "A": "CF-767C-156R",
+      "B": "CF-767C-551R",
+      "C": "CF-767C-155R",
+      "D": "CF-766C-155R"
+    },
+    "correct_choice": "C",
+    "explanation": "The exact entry is CF-767C-155R. Each other entry changes at least one digit from the source.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Clerical Checking",
+    "difficulty": "moderate",
+    "stem": "The source case file number is CF-768C-170R. Compare every character, including punctuation. Which entry is an exact copy?",
+    "choices": {
+      "A": "CF-768C-171R",
+      "B": "CF-767C-170R",
+      "C": "CF-678C-170R",
+      "D": "CF-768C-170R"
+    },
+    "correct_choice": "D",
+    "explanation": "The exact entry is CF-768C-170R. Each other entry changes at least one digit from the source.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Clerical Checking",
+    "difficulty": "difficult",
+    "stem": "Compare the two entries on each side of the vertical bar for case file number CF-769C-185R. Which option contains two identical entries? Compare case, spaces, and punctuation.",
+    "choices": {
+      "A": "CF-769C-185R | CF-769C-186R",
+      "B": "CF-769C-185R | CF-769C-185R",
+      "C": "CF-769C-185R | CF -769C-185R",
+      "D": "CF-770C-185R | cf-769c-185r"
+    },
+    "correct_choice": "B",
+    "explanation": "Both entries read CF-769C-185R, with the same digits, spacing, punctuation, and letter case.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Clerical Checking",
+    "difficulty": "easy",
+    "stem": "The source return slip code is R776/S126. Compare every character, including punctuation. Which entry is an exact copy?",
+    "choices": {
+      "A": "R775/S126",
+      "B": "R776/S126",
+      "C": "R776/S261",
+      "D": "R776/S127"
+    },
+    "correct_choice": "B",
+    "explanation": "The exact entry is R776/S126. Each other entry changes at least one digit from the source.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Clerical Checking",
+    "difficulty": "easy",
+    "stem": "The source return slip code is R777/S141. Compare every character, including punctuation. Which entry is an exact copy?",
+    "choices": {
+      "A": "R776/S141",
+      "B": "R777/S141",
+      "C": "R777/S142",
+      "D": "R777/S411"
+    },
+    "correct_choice": "B",
+    "explanation": "The exact entry is R777/S141. Each other entry changes at least one digit from the source.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Clerical Checking",
+    "difficulty": "moderate",
+    "stem": "The source return slip code is R778/S156. Compare every character, including punctuation. Which entry is an exact copy?",
+    "choices": {
+      "A": "R777/S156",
+      "B": "R778/S157",
+      "C": "R778/S156",
+      "D": "R778/S561"
+    },
+    "correct_choice": "C",
+    "explanation": "The exact entry is R778/S156. Each other entry changes at least one digit from the source.",
+    "in_diagnostic": true
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Clerical Checking",
+    "difficulty": "moderate",
+    "stem": "The source return slip code is R779/S171. Compare every character, including punctuation. Which entry is an exact copy?",
+    "choices": {
+      "A": "R779/S172",
+      "B": "R780/S173",
+      "C": "R778/S171",
+      "D": "R779/S171"
+    },
+    "correct_choice": "D",
+    "explanation": "The exact entry is R779/S171. Each other entry changes at least one digit from the source.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Clerical Checking",
+    "difficulty": "difficult",
+    "stem": "Compare the two entries on each side of the vertical bar for return slip code R780/S186. Which option contains two identical entries? Compare case, spaces, and punctuation.",
+    "choices": {
+      "A": "R781/S186 | r780/s186",
+      "B": "R780/S186 | R780/S187",
+      "C": "R780/S186 | R780/S186",
+      "D": "R780/S186 | R7 80/S186"
+    },
+    "correct_choice": "C",
+    "explanation": "Both entries read R780/S186, with the same digits, spacing, punctuation, and letter case.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Clerical Checking",
+    "difficulty": "easy",
+    "stem": "The source dispatch identifier is DO 787-127P. Compare every character, including punctuation. Which entry is an exact copy?",
+    "choices": {
+      "A": "DO 787-127P",
+      "B": "DO 787-271P",
+      "C": "DO 787-128P",
+      "D": "DO 786-127P"
+    },
+    "correct_choice": "A",
+    "explanation": "The exact entry is DO 787-127P. Each other entry changes at least one digit from the source.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Clerical Checking",
+    "difficulty": "easy",
+    "stem": "The source dispatch identifier is DO 788-142P. Compare every character, including punctuation. Which entry is an exact copy?",
+    "choices": {
+      "A": "DO 788-421P",
+      "B": "DO 788-142P",
+      "C": "DO 787-142P",
+      "D": "DO 788-143P"
+    },
+    "correct_choice": "B",
+    "explanation": "The exact entry is DO 788-142P. Each other entry changes at least one digit from the source.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Clerical Checking",
+    "difficulty": "moderate",
+    "stem": "The source dispatch identifier is DO 789-157P. Compare every character, including punctuation. Which entry is an exact copy?",
+    "choices": {
+      "A": "DO 789-158P",
+      "B": "DO 789-571P",
+      "C": "DO 788-157P",
+      "D": "DO 789-157P"
+    },
+    "correct_choice": "D",
+    "explanation": "The exact entry is DO 789-157P. Each other entry changes at least one digit from the source.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Clerical Checking",
+    "difficulty": "moderate",
+    "stem": "The source dispatch identifier is DO 790-172P. Compare every character, including punctuation. Which entry is an exact copy?",
+    "choices": {
+      "A": "DO 789-172P",
+      "B": "DO 790-172P",
+      "C": "DO 790-173P",
+      "D": "DO 970-172P"
+    },
+    "correct_choice": "B",
+    "explanation": "The exact entry is DO 790-172P. Each other entry changes at least one digit from the source.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Clerical Ability",
+    "topic": "Clerical Checking",
+    "difficulty": "difficult",
+    "stem": "Compare the two entries on each side of the vertical bar for dispatch identifier DO 791-187P. Which option contains two identical entries? Compare case, spaces, and punctuation.",
+    "choices": {
+      "A": "DO 791-187P | DO 791-188P",
+      "B": "DO 791-187P | DO 791-187P",
+      "C": "DO 792-187P | do 791-187p",
+      "D": "DO 791-187P | DO  791-187P"
+    },
+    "correct_choice": "B",
+    "explanation": "Both entries read DO 791-187P, with the same digits, spacing, punctuation, and letter case.",
+    "in_diagnostic": false
+  }
+]

@@ -1,0 +1,122 @@
+[
+  {
+    "title": "REVIO Complete Practice Reviewer - 600 Questions and Explanations",
+    "file_url": "/assets/reviewers/revio-practice-600.pdf",
+    "source_url": "/exams", "publisher": "REVIO", "year": 2026,
+    "kind": "practice", "format": "pdf", "answer_status": "600 answers and explanations",
+    "summary": "Original exercises across all five subjects. Professional examinees use Verbal, Numerical, Analytical, and General Information; Subprofessional examinees use Clerical instead of Analytical. This is a newly written practice edition, separate from the 2020-2025 source archive.",
+    "category": null, "verified_on": "2026-11-30", "date_evidence": "REVIO edition created 30 November 2026."
+  },
+  {
+    "title": "REVIO Verbal Ability - 120 Questions and Explanations",
+    "file_url": "/assets/reviewers/revio-verbal-120.pdf",
+    "source_url": "/exams", "publisher": "REVIO", "year": 2026,
+    "kind": "practice", "format": "pdf", "answer_status": "120 answers and explanations",
+    "summary": "Vocabulary, grammar and correct usage, and self-contained reading passages in English and Filipino. Original REVIO practice edition.",
+    "category": "Verbal Ability", "verified_on": "2026-11-30", "date_evidence": "REVIO edition created 30 November 2026."
+  },
+  {
+    "title": "REVIO Numerical Ability - 120 Questions and Explanations",
+    "file_url": "/assets/reviewers/revio-numerical-120.pdf",
+    "source_url": "/exams", "publisher": "REVIO", "year": 2026,
+    "kind": "practice", "format": "pdf", "answer_status": "120 answers and worked solutions",
+    "summary": "Basic operations, fractions and percentages, rates, ratios, averages, and word problems. Original REVIO practice edition with worked calculations.",
+    "category": "Numerical Ability", "verified_on": "2026-11-30", "date_evidence": "REVIO edition created 30 November 2026."
+  },
+  {
+    "title": "REVIO Analytical Ability - 120 Questions and Explanations",
+    "file_url": "/assets/reviewers/revio-analytical-120.pdf",
+    "source_url": "/exams", "publisher": "REVIO", "year": 2026,
+    "kind": "practice", "format": "pdf", "answer_status": "120 answers and explanations",
+    "summary": "Number and letter series, logical reasoning, and data interpretation for the Professional level. Original REVIO practice edition.",
+    "category": "Analytical Ability", "verified_on": "2026-11-30", "date_evidence": "REVIO edition created 30 November 2026."
+  },
+  {
+    "title": "REVIO Clerical Ability - 120 Questions and Explanations",
+    "file_url": "/assets/reviewers/revio-clerical-120.pdf",
+    "source_url": "/exams", "publisher": "REVIO", "year": 2026,
+    "kind": "practice", "format": "pdf", "answer_status": "120 answers and explanations",
+    "summary": "Alphabetical filing, spelling, and exact record checking for the Subprofessional level. Original REVIO practice edition.",
+    "category": "Clerical Ability", "verified_on": "2026-11-30", "date_evidence": "REVIO edition created 30 November 2026."
+  },
+  {
+    "title": "REVIO General Information - 120 Questions and Explanations",
+    "file_url": "/assets/reviewers/revio-general-120.pdf",
+    "source_url": "/exams", "publisher": "REVIO", "year": 2026,
+    "kind": "practice", "format": "pdf", "answer_status": "120 answers with provision references",
+    "summary": "Philippine Constitution, RA 6713, peace and human rights, and environmental management. Original questions with references to the relevant provisions.",
+    "category": "General Information", "verified_on": "2026-11-30", "date_evidence": "REVIO edition created 30 November 2026."
+  },
+  {
+    "title": "2020 Complete CSE Reviewer - Leonalyn Mutia-Tayone",
+    "file_url": "https://drive.google.com/file/d/1FyECnLe_xQYRUCHrC-XMPd1RBN8x5Jgh/view",
+    "source_url": "https://cse.ph/civil-service-exam-reviewers-2023/",
+    "publisher": "Leonalyn Mutia-Tayone / linked by CSE.ph", "year": 2020,
+    "kind": "practice", "format": "pdf", "answer_status": "Answer section verified in PDF",
+    "summary": "Third-party practice compilation. The cover identifies the 2020 edition; the 30-page file includes a CORRECT ANSWERS section. Open the publisher-hosted copy for the original questions and answers. This is a reviewer, not an official 2020 examination paper.",
+    "category": null, "verified_on": "2026-11-30", "date_evidence": "PDF cover: Complete Reviewer for 2020; linked in the CSE.ph compilation dated 2 July 2023."
+  },
+  {
+    "title": "ACE Tutorial Program Reviewer - Publisher Download Page",
+    "file_url": "https://www.teachpinas.com/download/cse-reviewer-ace-tutorial-program-pdf/",
+    "source_url": "https://www.teachpinas.com/download/cse-reviewer-ace-tutorial-program-pdf/",
+    "publisher": "Teach Pinas / ACE Tutorial Program", "year": 2025,
+    "kind": "practice", "format": "collection", "answer_status": "Publisher lists answer keys; file not audited",
+    "summary": "Publisher page for a third-party PDF reviewer. The page records creation on 6 April 2020 and an update on 13 May 2025, and describes answer keys. Its current download button did not resolve to a verified PDF during research, so use the publisher page. The update year does not establish the PDF's edition year.",
+    "category": null, "verified_on": "2026-11-30", "date_evidence": "Download page explicitly displays Create Date April 6 2020 and Last Updated May 13 2025."
+  },
+  {
+    "title": "2020 CSC Archive - Exam Suspension and Cancellations",
+    "file_url": "https://www.csc.gov.ph/phocadownload/userupload/paio/reporter-issues/2020/Reporter%201%202020.pdf",
+    "source_url": "https://www.csc.gov.ph/examination-advisories/examination-advisory-no-06-s-2020",
+    "publisher": "Civil Service Commission", "year": 2020,
+    "kind": "archive", "format": "pdf", "answer_status": "Historical record; no question answer key",
+    "summary": "Official CSC Reporter record of the March 2020 exam suspension and subsequent cancellations. This large PDF is an archive document, not a test paper or reviewer. Historical dates and pandemic instructions are retained as records.",
+    "category": null, "verified_on": "2026-11-30", "date_evidence": "CSC Reporter issue 1, 2020; corroborated by Examination Advisory No. 06, published 17 June 2020."
+  },
+  {
+    "title": "2021 CSC CSE-PPT Announcement and Coverage",
+    "file_url": "https://www.csc.gov.ph/phocadownload/userupload/erpo/announcements/2021/Examination%20Announcement%20No.%2001,%20s.%202021.pdf",
+    "source_url": "https://www.csc.gov.ph/examination-advisories/examination-advisory-no-02-s-2021",
+    "publisher": "Civil Service Commission", "year": 2021,
+    "kind": "guide", "format": "pdf", "answer_status": "Official guidance; no question answer key",
+    "summary": "Eleven-page official Announcement No. 01, s. 2021 for the 18 July 2021 examination. Includes scope, admission information, and examination procedures. Archived guidance; consult current CSC notices for a future examination.",
+    "category": null, "verified_on": "2026-11-30", "date_evidence": "PDF heading names Announcement No. 01, s. 2021 and the 18 July 2021 CSE-PPT."
+  },
+  {
+    "title": "2022 CSC Archive - Cancelled 2020 Exam Refund Advisory",
+    "file_url": "https://csc.gov.ph/downloads/category/348-examination-advisory-no-12-s-2022?download=2537%3Aexam-advisory-no12-2022",
+    "source_url": "https://csc.gov.ph/downloads/category/348-examination-advisory-no-12-s-2022",
+    "publisher": "Civil Service Commission", "year": 2022,
+    "kind": "archive", "format": "pdf", "answer_status": "Historical record; no question answer key",
+    "summary": "Official Advisory No. 12, s. 2022 documents the cancelled 15 March 2020 exam and options offered to affected examinees. Its refund deadline has passed. Kept as an examination-history record, not a practice test.",
+    "category": null, "verified_on": "2026-11-30", "date_evidence": "Four-page PDF heading: Examination Advisory No. 12, s. 2022."
+  },
+  {
+    "title": "2023 CSC CSE-PPT Announcement and Coverage",
+    "file_url": "https://www.csc.gov.ph/phocadownload/userupload/erpo/announcements/2023/ExamAnnouncement02s2023_Conduct%20of%2020%20Aug%202023%20CSE-PPT.pdf",
+    "source_url": "https://www.csc.gov.ph/examination-advisories/exam-announcements-no02s2023",
+    "publisher": "Civil Service Commission", "year": 2023,
+    "kind": "guide", "format": "pdf", "answer_status": "Official guidance; no question answer key",
+    "summary": "Nine-page official Announcement No. 02, s. 2023 for the 20 August 2023 exam. Provides coverage and examination information for both levels. This is archived guidance, not the administered questionnaire.",
+    "category": null, "verified_on": "2026-11-30", "date_evidence": "CSC announcement page published 2 May 2023; linked nine-page PDF."
+  },
+  {
+    "title": "2024 CSC Announcement - March 2025 Exam Coverage",
+    "file_url": "https://www.csc.gov.ph/phocadownload/userupload/erpo/announcements/2024/ExamAnnouncement09s2024_Conduct%20of%202025-0302%20CSE-PPT.pdf",
+    "source_url": "https://csc.gov.ph/examination-advisories/exam-announcement-08-2024",
+    "publisher": "Civil Service Commission", "year": 2024,
+    "kind": "guide", "format": "pdf", "answer_status": "Official guidance; no question answer key",
+    "summary": "Announcement No. 09, s. 2024 covers the 2 March 2025 CSE-PPT. The year filter uses the document's 2024 issuance, while the examination it describes occurred in 2025. Includes the official subject scope.",
+    "category": null, "verified_on": "2026-11-30", "date_evidence": "PDF heading identifies No. 09, s. 2024. The CSC calendar identifies its scheduled issuance on 29 October 2024."
+  },
+  {
+    "title": "2025 CSC CSE-PPT Scope and Examinee Reminders",
+    "file_url": "https://csc.gov.ph/phocadownload/userupload/erpo/announcements/2025/ExamAdvisory14s2025_School%20Assignment%20%20Impt%20Reminders%20for%2010%20Aug%202025%20CSE-PPT.pdf",
+    "source_url": "https://csc.gov.ph/examination-advisories/exam-advisory-no14s2025",
+    "publisher": "Civil Service Commission", "year": 2025,
+    "kind": "guide", "format": "pdf", "answer_status": "Official guidance; no question answer key",
+    "summary": "Six-page official Advisory No. 14, s. 2025 for the 10 August 2025 examination. Covers examination-day procedures and scope. Archived guidance from 2025, separate from practice questions and answer keys.",
+    "category": null, "verified_on": "2026-11-30", "date_evidence": "CSC advisory page published 31 July 2025; PDF title and scope identify the August 2025 examination."
+  }
+]

@@ -1,0 +1,1802 @@
+[
+  {
+    "category": "Verbal Ability",
+    "topic": "Vocabulary",
+    "difficulty": "easy",
+    "stem": "The cashier gave a brief explanation before reopening the counter. What does “brief” mean here?",
+    "choices": {
+      "A": "Short",
+      "B": "Repeated",
+      "C": "Apologetic",
+      "D": "Confusing"
+    },
+    "correct_choice": "A",
+    "explanation": "A brief explanation takes little time to give.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Vocabulary",
+    "difficulty": "easy",
+    "stem": "The sign says visitors may enter only through the rear gate. What does “rear” mean?",
+    "choices": {
+      "A": "Main",
+      "B": "Highest",
+      "C": "Nearest",
+      "D": "Back"
+    },
+    "correct_choice": "D",
+    "explanation": "The rear gate is located at the back.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Vocabulary",
+    "difficulty": "easy",
+    "stem": "A clerk found a vacant chair beside the entrance. What does “vacant” mean?",
+    "choices": {
+      "A": "Damaged",
+      "B": "Folded",
+      "C": "Unoccupied",
+      "D": "Reserved"
+    },
+    "correct_choice": "C",
+    "explanation": "A vacant chair has nobody occupying it.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Vocabulary",
+    "difficulty": "easy",
+    "stem": "The engineer asked for an accurate measurement of the hallway. Which word is closest to “accurate”?",
+    "choices": {
+      "A": "Convenient",
+      "B": "Approximate",
+      "C": "Quick",
+      "D": "Correct"
+    },
+    "correct_choice": "D",
+    "explanation": "An accurate measurement matches the actual dimension.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Vocabulary",
+    "difficulty": "easy",
+    "stem": "Which word means the opposite of “expand” in “expand the service area”?",
+    "choices": {
+      "A": "Divide",
+      "B": "Sweep",
+      "C": "Shrink",
+      "D": "Inspect"
+    },
+    "correct_choice": "C",
+    "explanation": "To shrink the service area is to make it smaller.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Vocabulary",
+    "difficulty": "easy",
+    "stem": "“Masinop si Ana sa pagtatago ng mga resibo.” Ano ang kahulugan ng “masinop” sa pangungusap?",
+    "choices": {
+      "A": "Maingat at maayos",
+      "B": "Mabilis at padalos-dalos",
+      "C": "Madaldal at palakaibigan",
+      "D": "Matapang at walang takot"
+    },
+    "correct_choice": "A",
+    "explanation": "Ang masinop ay maingat at maayos sa pangangalaga o pagtatago ng mga bagay.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Vocabulary",
+    "difficulty": "easy",
+    "stem": "The relief center has ample drinking water for everyone. What does “ample” mean?",
+    "choices": {
+      "A": "Nearly expired",
+      "B": "Difficult to obtain",
+      "C": "Carefully tested",
+      "D": "More than enough"
+    },
+    "correct_choice": "D",
+    "explanation": "An ample supply is enough to meet the need with some left over.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Vocabulary",
+    "difficulty": "easy",
+    "stem": "The supervisor postponed the audit until Friday. What did the supervisor do?",
+    "choices": {
+      "A": "Shortened its duration",
+      "B": "Announced its results",
+      "C": "Moved it to a later time",
+      "D": "Expanded its scope"
+    },
+    "correct_choice": "C",
+    "explanation": "Postponing an event means rescheduling it for later.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Vocabulary",
+    "difficulty": "easy",
+    "stem": "Which word is closest to “fragile” on a label attached to a glass bowl?",
+    "choices": {
+      "A": "Hard to lift",
+      "B": "Ready to use",
+      "C": "Easily broken",
+      "D": "Safe for food"
+    },
+    "correct_choice": "C",
+    "explanation": "A fragile object can break easily and requires careful handling.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Vocabulary",
+    "difficulty": "easy",
+    "stem": "“Payak ang disenyo ng bagong karatula.” Ano ang ibig sabihin ng “payak”?",
+    "choices": {
+      "A": "Simple",
+      "B": "Makulay",
+      "C": "Mabigat",
+      "D": "Mamahalin"
+    },
+    "correct_choice": "A",
+    "explanation": "Ang payak na disenyo ay simple at walang labis na palamuti.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Vocabulary",
+    "difficulty": "easy",
+    "stem": "The committee will select a new meeting room on Tuesday. What does “select” mean?",
+    "choices": {
+      "A": "Choose",
+      "B": "Clean",
+      "C": "Describe",
+      "D": "Visit"
+    },
+    "correct_choice": "A",
+    "explanation": "To select a meeting room is to choose one from the available options.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Vocabulary",
+    "difficulty": "easy",
+    "stem": "The paved path is adjacent to the drainage canal. Where is the path?",
+    "choices": {
+      "A": "At the bottom of the canal",
+      "B": "Next to the canal",
+      "C": "Inside the canal",
+      "D": "Far above the canal"
+    },
+    "correct_choice": "B",
+    "explanation": "Adjacent indicates that the path is beside the canal.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Vocabulary",
+    "difficulty": "easy",
+    "stem": "Which word is the best antonym of “visible” in “a visible crack”?",
+    "choices": {
+      "A": "Smooth",
+      "B": "Recent",
+      "C": "Narrow",
+      "D": "Hidden"
+    },
+    "correct_choice": "D",
+    "explanation": "Something hidden cannot be seen from the relevant viewpoint.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Vocabulary",
+    "difficulty": "easy",
+    "stem": "Instructions on a form are mandatory. What does that mean for applicants?",
+    "choices": {
+      "A": "They may ignore them",
+      "B": "They may rewrite them",
+      "C": "They must follow them",
+      "D": "They must translate them"
+    },
+    "correct_choice": "C",
+    "explanation": "Mandatory instructions are required and must be followed.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Vocabulary",
+    "difficulty": "moderate",
+    "stem": "The bookkeeper reconciled the ledger and the bank statement. What did the bookkeeper do?",
+    "choices": {
+      "A": "Predicted next month's expenses",
+      "B": "Compared the records and resolved discrepancies",
+      "C": "Shredded records once they expired",
+      "D": "Copied names into a directory"
+    },
+    "correct_choice": "B",
+    "explanation": "Reconciling financial records involves comparing entries and accounting for discrepancies.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Vocabulary",
+    "difficulty": "moderate",
+    "stem": "“Nag-atubili ang tagapagsalita bago sagutin ang tanong.” Ano ang ipinahihiwatig ng “nag-atubili”?",
+    "choices": {
+      "A": "Nagpanggap na walang narinig",
+      "B": "Nagbigay agad ng paliwanag",
+      "C": "Nagbiro upang magpatawa",
+      "D": "Nag-alangan muna bago kumilos"
+    },
+    "correct_choice": "D",
+    "explanation": "Ang pag-aatubili ay pag-aalinlangan o pag-urong bago kumilos.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Vocabulary",
+    "difficulty": "moderate",
+    "stem": "The office suspended the shuttle service during road repairs. Which meaning of “suspended” fits this sentence?",
+    "choices": {
+      "A": "Temporarily stopped",
+      "B": "Moved onto another route",
+      "C": "Placed overhead",
+      "D": "Advertised widely"
+    },
+    "correct_choice": "A",
+    "explanation": "The repairs prompted a temporary interruption in shuttle service.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Vocabulary",
+    "difficulty": "moderate",
+    "stem": "The facilitator gave each speaker a turn and remained impartial during the debate. What does “impartial” mean?",
+    "choices": {
+      "A": "Quick to change opinions",
+      "B": "Fair to all sides",
+      "C": "Quiet throughout",
+      "D": "Unfamiliar with the topic"
+    },
+    "correct_choice": "B",
+    "explanation": "An impartial person treats opposing sides fairly.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Vocabulary",
+    "difficulty": "moderate",
+    "stem": "Which word best completes the sentence? “The city planted trees to ___ the effect of afternoon heat on pedestrians.”",
+    "choices": {
+      "A": "Amplify",
+      "B": "Mitigate",
+      "C": "Disclose",
+      "D": "Predict"
+    },
+    "correct_choice": "B",
+    "explanation": "Mitigate means to lessen the severity of an effect.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Vocabulary",
+    "difficulty": "moderate",
+    "stem": "The email was terse: it contained one blunt sentence and no greeting. What does “terse” suggest?",
+    "choices": {
+      "A": "Brief and abrupt",
+      "B": "Technical and precise",
+      "C": "Polite and formal",
+      "D": "Vague and winding"
+    },
+    "correct_choice": "A",
+    "explanation": "Terse language uses very few words and can sound abrupt.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Vocabulary",
+    "difficulty": "moderate",
+    "stem": "Which word best fits the sentence? “The staff had to ___ the missing figures from the surviving copies.”",
+    "choices": {
+      "A": "Withhold",
+      "B": "Discard",
+      "C": "Distort",
+      "D": "Reconstruct"
+    },
+    "correct_choice": "D",
+    "explanation": "To reconstruct is to rebuild information using what remains.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Vocabulary",
+    "difficulty": "moderate",
+    "stem": "“Matiyaga si Lito sa pagtuturo kahit paulit-ulit ang mga tanong.” Ano ang pinakamalapit sa “matiyaga”?",
+    "choices": {
+      "A": "Mapagpasensiya at pursigido",
+      "B": "Mapagbigay at magastos",
+      "C": "Mapaglaro at masayahin",
+      "D": "Mapagmatyag at lihim"
+    },
+    "correct_choice": "A",
+    "explanation": "Ang matiyaga ay nagpapatuloy sa gawain nang may pasensiya.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Vocabulary",
+    "difficulty": "moderate",
+    "stem": "The agency set aside contingency funds for unexpected repairs. What does “contingency” describe?",
+    "choices": {
+      "A": "A permanent monthly salary",
+      "B": "A bill already due for payment",
+      "C": "A possible event that might require action",
+      "D": "An amount earned through interest"
+    },
+    "correct_choice": "C",
+    "explanation": "A contingency is a possible future circumstance that may require a response.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Vocabulary",
+    "difficulty": "moderate",
+    "stem": "The tenant's objection was valid because the agreement expressly allowed overnight parking. What does “valid” mean in this context?",
+    "choices": {
+      "A": "Easily withdrawn",
+      "B": "Supported by sound grounds",
+      "C": "Entered by mistake",
+      "D": "Spoken very softly"
+    },
+    "correct_choice": "B",
+    "explanation": "The written agreement gives the tenant a sound basis for objecting.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Vocabulary",
+    "difficulty": "moderate",
+    "stem": "The team adopted a pragmatic approach and chose materials it could repair locally. Which description fits “pragmatic”?",
+    "choices": {
+      "A": "Based entirely on tradition",
+      "B": "Designed to provoke disagreement",
+      "C": "Guided by practical considerations",
+      "D": "Concerned mainly with appearances"
+    },
+    "correct_choice": "C",
+    "explanation": "A pragmatic approach considers what can actually be done with available resources.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Vocabulary",
+    "difficulty": "moderate",
+    "stem": "The new route was circuitous, taking several side streets to reach the market. What does “circuitous” mean?",
+    "choices": {
+      "A": "Slippery",
+      "B": "Indirect",
+      "C": "Unmarked",
+      "D": "Uphill"
+    },
+    "correct_choice": "B",
+    "explanation": "A circuitous route reaches a destination by a roundabout path.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Vocabulary",
+    "difficulty": "moderate",
+    "stem": "“Salat sa kagamitan ang pangkat kaya nanghiram ito sa karatig na tanggapan.” Ano ang kahulugan ng “salat”?",
+    "choices": {
+      "A": "Kulang",
+      "B": "Sanay",
+      "C": "Abala",
+      "D": "Sagana"
+    },
+    "correct_choice": "A",
+    "explanation": "Ang salat sa kagamitan ay may kakulangan sa mga kasangkapang kailangan.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Vocabulary",
+    "difficulty": "moderate",
+    "stem": "Ramon was reluctant to replace the filing system until he saw a demonstration. What does “reluctant” mean?",
+    "choices": {
+      "A": "Hesitant",
+      "B": "Obligated",
+      "C": "Unprepared",
+      "D": "Eager"
+    },
+    "correct_choice": "A",
+    "explanation": "A reluctant person is unwilling or hesitant to act.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Vocabulary",
+    "difficulty": "difficult",
+    "stem": "The old rule remained in the handbook but fell into desuetude because nobody enforced or followed it for years. What does “desuetude” mean?",
+    "choices": {
+      "A": "A period of strict enforcement",
+      "B": "A dispute over interpretation",
+      "C": "A state of disuse",
+      "D": "An official repeal"
+    },
+    "correct_choice": "C",
+    "explanation": "Desuetude is a state of no longer being used or observed.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Vocabulary",
+    "difficulty": "difficult",
+    "stem": "An equivocal reply left both parties unsure whether the permit would be extended. What does “equivocal” imply?",
+    "choices": {
+      "A": "Openly hostile to both parties",
+      "B": "Open to more than one interpretation",
+      "C": "Spoken under oath",
+      "D": "Certain about the result"
+    },
+    "correct_choice": "B",
+    "explanation": "An equivocal reply lends itself to competing interpretations.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Vocabulary",
+    "difficulty": "difficult",
+    "stem": "The review was perfunctory: the reviewer initialed each section without reading its contents. What does “perfunctory” suggest?",
+    "choices": {
+      "A": "Carried out under close supervision",
+      "B": "Documented in unusually great detail",
+      "C": "Done with little care or interest",
+      "D": "Completed despite inadequate time"
+    },
+    "correct_choice": "C",
+    "explanation": "A perfunctory action goes through the motions with little care.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Vocabulary",
+    "difficulty": "difficult",
+    "stem": "Which verb best completes the sentence? The guard reported that the package arrived at 9:15. The signed delivery log also records 9:15. The log will ___ the guard's account.",
+    "choices": {
+      "A": "Conflate",
+      "B": "Obscure",
+      "C": "Corroborate",
+      "D": "Repudiate"
+    },
+    "correct_choice": "C",
+    "explanation": "To corroborate an account is to support it with additional evidence.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Vocabulary",
+    "difficulty": "difficult",
+    "stem": "“Masalimuot ang usapin dahil magkakaugnay ang mga reklamo at maraming patakaran ang sangkot.” Ano ang kahulugan ng “masalimuot”?",
+    "choices": {
+      "A": "Madaling lutasin sa isang hakbang",
+      "B": "Madaling tandaan dahil maikli",
+      "C": "Mahirap tanggapin dahil masakit",
+      "D": "Mahirap unawain dahil komplikado"
+    },
+    "correct_choice": "D",
+    "explanation": "Ang masalimuot na usapin ay komplikado at maraming magkakaugnay na bahagi.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Vocabulary",
+    "difficulty": "difficult",
+    "stem": "The conciliatory letter acknowledged the neighbors' concerns and proposed a meeting. What was the letter trying to do?",
+    "choices": {
+      "A": "Report damages for insurance",
+      "B": "End communication completely",
+      "C": "Assign blame to one person",
+      "D": "Ease tension and encourage agreement"
+    },
+    "correct_choice": "D",
+    "explanation": "A conciliatory message seeks to reduce hostility or restore goodwill.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Vocabulary",
+    "difficulty": "difficult",
+    "stem": "The supervisor gave a qualified endorsement, contingent on funding approval. What does “qualified” mean in this context?",
+    "choices": {
+      "A": "Given by an expert",
+      "B": "Unanimously supported",
+      "C": "Entered into the official record",
+      "D": "Subject to a condition"
+    },
+    "correct_choice": "D",
+    "explanation": "A qualified endorsement is limited by a stated condition or reservation.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Vocabulary",
+    "difficulty": "difficult",
+    "stem": "The new online register will obviate the need to submit paper duplicates. What will the new register do?",
+    "choices": {
+      "A": "Delay submission of paper duplicates",
+      "B": "Make paper duplicates easier to find",
+      "C": "Require separate signatures on paper duplicates",
+      "D": "Make paper duplicates unnecessary"
+    },
+    "correct_choice": "D",
+    "explanation": "To obviate a need is to eliminate it by taking another action.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Vocabulary",
+    "difficulty": "difficult",
+    "stem": "The proposal drew a cogent objection backed by a clear chain of reasoning. What does “cogent” mean?",
+    "choices": {
+      "A": "Personally offensive",
+      "B": "Logically convincing",
+      "C": "Officially prohibited",
+      "D": "Unusually long"
+    },
+    "correct_choice": "B",
+    "explanation": "A cogent argument is clear, well reasoned, and persuasive.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Vocabulary",
+    "difficulty": "difficult",
+    "stem": "The witness's assertion was plausible, but the investigator sought independent proof. What does “plausible” mean?",
+    "choices": {
+      "A": "Impossible to interpret",
+      "B": "Believable on initial consideration",
+      "C": "Intentionally misleading",
+      "D": "Proven beyond doubt"
+    },
+    "correct_choice": "B",
+    "explanation": "A plausible assertion seems credible but may still require verification.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Vocabulary",
+    "difficulty": "difficult",
+    "stem": "“Itinanggi ng ingat-yaman ang paratang na ginamit niya ang pondo para sa sarili.” Ano ang kahulugan ng “paratang”?",
+    "choices": {
+      "A": "Kautusang kailangang sundin",
+      "B": "Alegasyong may nagawang mali",
+      "C": "Listahan ng mga gastusin",
+      "D": "Pangakong kusang ibinigay"
+    },
+    "correct_choice": "B",
+    "explanation": "Ang paratang ay alegasyon na may ginawang mali o labag sa tuntunin.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Vocabulary",
+    "difficulty": "difficult",
+    "stem": "Which word best fits the sentence? “By treating attendance and participation as the same measure, the survey appeared to ___ two distinct ideas.”",
+    "choices": {
+      "A": "Conflate",
+      "B": "Refute",
+      "C": "Substantiate",
+      "D": "Disaggregate"
+    },
+    "correct_choice": "A",
+    "explanation": "To conflate distinct ideas is to treat them as though they were the same.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Grammar and Correct Usage",
+    "difficulty": "easy",
+    "stem": "Choose the verb that agrees with the subject. “The two elevators ___ on the ground floor.”",
+    "choices": {
+      "A": "has stopped",
+      "B": "stop",
+      "C": "stops",
+      "D": "is stopping"
+    },
+    "correct_choice": "B",
+    "explanation": "The plural subject “elevators” takes “stop” in the simple present.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Grammar and Correct Usage",
+    "difficulty": "easy",
+    "stem": "Which word completes the sentence? “Yesterday, Carlo ___ the damaged chair to the repair shop.”",
+    "choices": {
+      "A": "takes",
+      "B": "taking",
+      "C": "took",
+      "D": "take"
+    },
+    "correct_choice": "C",
+    "explanation": "“Yesterday” calls for the simple past form “took.”",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Grammar and Correct Usage",
+    "difficulty": "easy",
+    "stem": "Choose the correct word. “Please sign ___ name on the last line.”",
+    "choices": {
+      "A": "you're",
+      "B": "your",
+      "C": "you",
+      "D": "yours"
+    },
+    "correct_choice": "B",
+    "explanation": "The possessive determiner “your” modifies the noun “name.”",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Grammar and Correct Usage",
+    "difficulty": "easy",
+    "stem": "Choose the article that completes the phrase “___ honest estimate.”",
+    "choices": {
+      "A": "a",
+      "B": "many",
+      "C": "some",
+      "D": "an"
+    },
+    "correct_choice": "D",
+    "explanation": "“Honest” begins with a vowel sound because its initial h is silent.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Grammar and Correct Usage",
+    "difficulty": "easy",
+    "stem": "Which sentence punctuates the list correctly?",
+    "choices": {
+      "A": "Bring a pen a notebook and, a ruler.",
+      "B": "Bring a pen, a notebook, and a ruler.",
+      "C": "Bring a pen a notebook, and, a ruler.",
+      "D": "Bring, a pen a notebook and a ruler."
+    },
+    "correct_choice": "B",
+    "explanation": "Commas separate the items in the list without interrupting the verb and its first object.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Grammar and Correct Usage",
+    "difficulty": "easy",
+    "stem": "Piliin ang wastong pang-ukol. “Nagkaroon ng pagpupulong ___ bagong iskedyul.”",
+    "choices": {
+      "A": "mula kay",
+      "B": "kina",
+      "C": "tungkol sa",
+      "D": "ni"
+    },
+    "correct_choice": "C",
+    "explanation": "Ang “tungkol sa” ang tumutukoy sa paksang tinalakay sa pagpupulong.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Grammar and Correct Usage",
+    "difficulty": "easy",
+    "stem": "Choose the word that completes the sentence. “Mara left the files on the desk and retrieved ___ before lunch.”",
+    "choices": {
+      "A": "theirs",
+      "B": "them",
+      "C": "their",
+      "D": "they"
+    },
+    "correct_choice": "B",
+    "explanation": "“Them” is the object pronoun referring to the plural noun “files.”",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Grammar and Correct Usage",
+    "difficulty": "easy",
+    "stem": "Choose the standard comparative form. “This corridor is ___ than the one upstairs.”",
+    "choices": {
+      "A": "wider",
+      "B": "widest",
+      "C": "more wider",
+      "D": "most wide"
+    },
+    "correct_choice": "A",
+    "explanation": "“Wider” is the comparative form of “wide” and is used with “than.”",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Grammar and Correct Usage",
+    "difficulty": "easy",
+    "stem": "Which word completes the sentence? “Some visitors arrived ___ the ceremony began.”",
+    "choices": {
+      "A": "during",
+      "B": "under",
+      "C": "before",
+      "D": "among"
+    },
+    "correct_choice": "C",
+    "explanation": "“Before” introduces the clause “the ceremony began” and marks an earlier time.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Grammar and Correct Usage",
+    "difficulty": "easy",
+    "stem": "Alin ang wastong pangungusap?",
+    "choices": {
+      "A": "Bumili siya ng mangga sa palengke.",
+      "B": "Bumili siya nang mangga sa palengke.",
+      "C": "Bumili siya mula mangga sa palengke.",
+      "D": "Bumili siya noong mangga sa palengke."
+    },
+    "correct_choice": "A",
+    "explanation": "Ginagamit ang “ng” bilang pananda sa layon ng pandiwang “bumili.”",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Grammar and Correct Usage",
+    "difficulty": "easy",
+    "stem": "Which verb form completes the sentence? “Please ___ the key in the lock.”",
+    "choices": {
+      "A": "turns",
+      "B": "turned",
+      "C": "to turn",
+      "D": "turn"
+    },
+    "correct_choice": "D",
+    "explanation": "An affirmative imperative uses the base form of the verb.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Grammar and Correct Usage",
+    "difficulty": "easy",
+    "stem": "Which phrase correctly means one employee's identification card?",
+    "choices": {
+      "A": "the employees's identification card",
+      "B": "the employees' identification card",
+      "C": "the employees identification card",
+      "D": "the employee's identification card"
+    },
+    "correct_choice": "D",
+    "explanation": "A singular noun takes an apostrophe followed by s to show possession here.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Grammar and Correct Usage",
+    "difficulty": "easy",
+    "stem": "Which word completes the sentence? “The technician sealed the container ___.”",
+    "choices": {
+      "A": "care",
+      "B": "careful",
+      "C": "carefulness",
+      "D": "carefully"
+    },
+    "correct_choice": "D",
+    "explanation": "“Carefully” is an adverb that describes how the technician sealed the container.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Grammar and Correct Usage",
+    "difficulty": "easy",
+    "stem": "Alin ang wastong pangungusap na may pang-angkop?",
+    "choices": {
+      "A": "Malinis na mesa ang ginamit sa demonstrasyon.",
+      "B": "Malinis nga mesa ang ginamit sa demonstrasyon.",
+      "C": "Malinis ng mesa ang ginamit sa demonstrasyon.",
+      "D": "Malinis nang mesa ang ginamit sa demonstrasyon."
+    },
+    "correct_choice": "A",
+    "explanation": "Ginagamit ang pang-angkop na “na” pagkatapos ng “malinis” upang iugnay ito sa “mesa.”",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Grammar and Correct Usage",
+    "difficulty": "moderate",
+    "stem": "Choose the verb that agrees with the subject. “The list of registered participants ___ on the notice board.”",
+    "choices": {
+      "A": "appears",
+      "B": "are appearing",
+      "C": "have appeared",
+      "D": "appear"
+    },
+    "correct_choice": "A",
+    "explanation": "The subject is the singular noun “list.” The phrase “of registered participants” modifies it.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Grammar and Correct Usage",
+    "difficulty": "moderate",
+    "stem": "Which revision gives the list a parallel structure?",
+    "choices": {
+      "A": "Her duties include logging requests, answering calls, and filing receipts.",
+      "B": "Her duties include logging requests, answering calls, and to file receipts.",
+      "C": "Her duties include logging requests, to answer calls, and filing receipts.",
+      "D": "Her duties include to log requests, answering calls, and filing receipts."
+    },
+    "correct_choice": "A",
+    "explanation": "The three items use parallel -ing forms: logging, answering, and filing.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Grammar and Correct Usage",
+    "difficulty": "moderate",
+    "stem": "Which sentence credits Jo with checking the inventory?",
+    "choices": {
+      "A": "After the inventory checked Jo, the cabinet was locked.",
+      "B": "After checking the inventory, the cabinet was locked by Jo.",
+      "C": "After checking the inventory, Jo locked the cabinet.",
+      "D": "The cabinet, after checking the inventory, was locked by Jo."
+    },
+    "correct_choice": "C",
+    "explanation": "The subject immediately following the introductory phrase identifies Jo as the one who checked.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Grammar and Correct Usage",
+    "difficulty": "moderate",
+    "stem": "Which choice properly separates two independent clauses?",
+    "choices": {
+      "A": "The counter was closed, so we returned on Monday.",
+      "B": "The counter was closed we returned on Monday.",
+      "C": "The counter was closed, returning on Monday.",
+      "D": "The counter was closed, we returned on Monday."
+    },
+    "correct_choice": "A",
+    "explanation": "A comma followed by the coordinating conjunction “so” joins the two independent clauses.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Grammar and Correct Usage",
+    "difficulty": "moderate",
+    "stem": "Which word completes the sentence? “All visitors, ___ those attending the workshop, must wear identification.”",
+    "choices": {
+      "A": "included",
+      "B": "include",
+      "C": "including",
+      "D": "includes"
+    },
+    "correct_choice": "C",
+    "explanation": "“Including” introduces the example group inside the comma-delimited phrase.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Grammar and Correct Usage",
+    "difficulty": "moderate",
+    "stem": "Alin ang wastong gamit ng “nang” upang ilarawan kung paano nagsalita si Liza?",
+    "choices": {
+      "A": "Nagsalita na malinaw si Liza.",
+      "B": "Nagsalita nang malinaw si Liza.",
+      "C": "Nagsalita ng malinaw si Liza.",
+      "D": "Nagsalita sa malinaw si Liza."
+    },
+    "correct_choice": "B",
+    "explanation": "Ang “nang” ay nag-uugnay sa pandiwang “nagsalita” at sa paraang “malinaw.”",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Grammar and Correct Usage",
+    "difficulty": "moderate",
+    "stem": "Choose the correct expression. “The revised form asks ___ questions than the previous version.”",
+    "choices": {
+      "A": "least",
+      "B": "fewest",
+      "C": "lesser",
+      "D": "fewer"
+    },
+    "correct_choice": "D",
+    "explanation": "“Fewer” compares quantities of countable items such as individual questions.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Grammar and Correct Usage",
+    "difficulty": "moderate",
+    "stem": "Choose the correct pronoun. “The treasurer sent the confirmation to Al and ___.”",
+    "choices": {
+      "A": "my",
+      "B": "mine",
+      "C": "me",
+      "D": "I"
+    },
+    "correct_choice": "C",
+    "explanation": "“Me” is the object form required after the preposition “to.”",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Grammar and Correct Usage",
+    "difficulty": "moderate",
+    "stem": "Choose the verb that agrees with “delay.” “Neither the brief outage nor the delivery delay ___ the final result.”",
+    "choices": {
+      "A": "affect",
+      "B": "affects",
+      "C": "have affected",
+      "D": "are affecting"
+    },
+    "correct_choice": "B",
+    "explanation": "Both alternatives are singular. The subject closest to the verb, “delivery delay,” is singular.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Grammar and Correct Usage",
+    "difficulty": "moderate",
+    "stem": "Which sentence makes clear that Dina approved the schedule?",
+    "choices": {
+      "A": "After Dina approved the schedule, she called Bea.",
+      "B": "Dina called Bea after she approved the schedule.",
+      "C": "Dina called Bea after the schedule was approved.",
+      "D": "After they approved the schedule, Dina called Bea."
+    },
+    "correct_choice": "A",
+    "explanation": "The introductory clause names Dina as the person who approved the schedule.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Grammar and Correct Usage",
+    "difficulty": "moderate",
+    "stem": "Piliin ang wastong pang-ugnay upang ipahayag ang dahilan. “Isinara ang pinto ___ malakas ang hangin.”",
+    "choices": {
+      "A": "kahit",
+      "B": "upang",
+      "C": "habang",
+      "D": "dahil"
+    },
+    "correct_choice": "D",
+    "explanation": "Ang “dahil” ay nagpapakilala sa dahilan ng pagsasara ng pinto.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Grammar and Correct Usage",
+    "difficulty": "moderate",
+    "stem": "Choose the verb form that completes the sentence. “By the time we arrived, the custodian ___ the room.”",
+    "choices": {
+      "A": "had unlocked",
+      "B": "will unlock",
+      "C": "unlock",
+      "D": "unlocks"
+    },
+    "correct_choice": "A",
+    "explanation": "The past perfect identifies the unlocking as completed before a second event in the past.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Grammar and Correct Usage",
+    "difficulty": "moderate",
+    "stem": "Which revision says the office processes approximately forty requests each morning?",
+    "choices": {
+      "A": "The office nearly processes forty requests each morning.",
+      "B": "The office processes forty requests each morning nearly on time.",
+      "C": "The office processes nearly forty requests each morning.",
+      "D": "The office processes forty requests nearly every morning."
+    },
+    "correct_choice": "C",
+    "explanation": "“Nearly” directly modifies “forty,” which expresses the approximate count.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Grammar and Correct Usage",
+    "difficulty": "moderate",
+    "stem": "Which choice uses the correct form of “lie” to indicate position? “The spare cable has ___ in the drawer all week.”",
+    "choices": {
+      "A": "lying",
+      "B": "laid",
+      "C": "lay",
+      "D": "lain"
+    },
+    "correct_choice": "D",
+    "explanation": "The past participle of “lie” meaning to rest or remain is “lain.”",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Grammar and Correct Usage",
+    "difficulty": "difficult",
+    "stem": "Which sentence correctly treats the clause after “requires” as a formal mandative construction?",
+    "choices": {
+      "A": "The agreement requires that each tenant submit a receipt.",
+      "B": "The agreement requires that each tenant submitting a receipt.",
+      "C": "The agreement requires that each tenant submits a receipt.",
+      "D": "The agreement requires that each tenant submitted a receipt."
+    },
+    "correct_choice": "A",
+    "explanation": "In the formal mandative subjunctive, the verb after “that each tenant” takes the base form “submit.”",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Grammar and Correct Usage",
+    "difficulty": "difficult",
+    "stem": "Which sentence places “only” immediately before the noun phrase it restricts and excludes other folders from the top shelf?",
+    "choices": {
+      "A": "Blue folders only go on the top shelf.",
+      "B": "Only blue folders go on the top shelf.",
+      "C": "Blue folders go only on the top shelf.",
+      "D": "Blue folders go on the top shelf only on Mondays."
+    },
+    "correct_choice": "B",
+    "explanation": "Placing “only” directly before “blue folders” excludes other folders from that shelf.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Grammar and Correct Usage",
+    "difficulty": "difficult",
+    "stem": "Which sentence clearly indicates that the phrase “that had expired” applies to a subset of permits?",
+    "choices": {
+      "A": "The permits, which had expired, were removed.",
+      "B": "The permits that had expired were removed.",
+      "C": "The permits had expired and all were removed.",
+      "D": "The permits, that had expired, were removed."
+    },
+    "correct_choice": "B",
+    "explanation": "A restrictive clause without commas identifies the subset to which the statement applies.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Grammar and Correct Usage",
+    "difficulty": "difficult",
+    "stem": "Choose the proper punctuation between the clauses. “The training room was full ___ however, a seat opened up just before noon.”",
+    "choices": {
+      "A": "Apostrophe",
+      "B": "Hyphen",
+      "C": "Semicolon",
+      "D": "Comma"
+    },
+    "correct_choice": "C",
+    "explanation": "A semicolon can join independent clauses when the second begins with the conjunctive adverb “however.”",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Grammar and Correct Usage",
+    "difficulty": "difficult",
+    "stem": "Which sentence is structured as a complete sentence without a comma splice?",
+    "choices": {
+      "A": "The receipt was legible, the date was missing.",
+      "B": "The receipt being legible, although the date was missing.",
+      "C": "Although the receipt was legible and the date was missing.",
+      "D": "Although the receipt was legible, the date was missing."
+    },
+    "correct_choice": "D",
+    "explanation": "A dependent “although” clause is followed by the independent clause “the date was missing.”",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Grammar and Correct Usage",
+    "difficulty": "difficult",
+    "stem": "Which sentence compares like things?",
+    "choices": {
+      "A": "The output is clearer than the printer was yesterday.",
+      "B": "The new printer's output is clearer than the old printer.",
+      "C": "The new printer's output is clearer than that of the old printer.",
+      "D": "The new printer is clearer than the old printer's output."
+    },
+    "correct_choice": "C",
+    "explanation": "“That” stands for “output,” so the sentence compares the outputs of the two printers.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Grammar and Correct Usage",
+    "difficulty": "difficult",
+    "stem": "Which sentence consistently uses the past tense for the two completed actions without using the past perfect?",
+    "choices": {
+      "A": "Sela copies the receipt and stamped the form.",
+      "B": "Sela copied the receipt and stamps the form.",
+      "C": "Sela copied the receipt and stamped the form.",
+      "D": "Sela had copied the receipt and stamps the form."
+    },
+    "correct_choice": "C",
+    "explanation": "Both completed actions appear in the simple past: “copied” and “stamped.”",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Grammar and Correct Usage",
+    "difficulty": "difficult",
+    "stem": "Which sentence makes clear that the speaker personally met exactly three vendors?",
+    "choices": {
+      "A": "Exactly three of us met the vendors.",
+      "B": "Exactly three vendors met us.",
+      "C": "I met the vendors at exactly three.",
+      "D": "I met exactly three vendors."
+    },
+    "correct_choice": "D",
+    "explanation": "“Exactly three” modifies “vendors,” and “I” identifies the speaker as the one who met them.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Grammar and Correct Usage",
+    "difficulty": "difficult",
+    "stem": "Which sentence correctly uses the correlative pair “not only ... but also”?",
+    "choices": {
+      "A": "The device can not only scan receipts and also print labels.",
+      "B": "The device not only can scan receipts but also printing labels.",
+      "C": "The device can scan not only receipts but also printing labels.",
+      "D": "The device can not only scan receipts but also print labels."
+    },
+    "correct_choice": "D",
+    "explanation": "“Scan receipts” and “print labels” are parallel verb phrases linked by the correlative pair.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Grammar and Correct Usage",
+    "difficulty": "difficult",
+    "stem": "Alin ang pangungusap na malinaw na nagsasabing si Mara ang nagdala ng payong?",
+    "choices": {
+      "A": "Nang dumating si Ben kay Mara, inilabas niya ang dala niyang payong.",
+      "B": "Si Mara ang nagdala ng payong, at inilabas niya ito pagdating ni Ben.",
+      "C": "Inilabas ni Mara ang payong na dinala ni Ben nang dumating siya.",
+      "D": "Dumating si Ben na may dalang payong at inilabas ito ni Mara."
+    },
+    "correct_choice": "B",
+    "explanation": "Tahasang sinabi sa unang sugnay na si Mara ang nagdala ng payong.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Grammar and Correct Usage",
+    "difficulty": "difficult",
+    "stem": "Which sentence unambiguously says the shipment included ten boxes that each contained twelve envelopes?",
+    "choices": {
+      "A": "The shipment included ten boxes of twelve envelopes each.",
+      "B": "The shipment included twelve boxes of ten envelopes each.",
+      "C": "The shipment included a box of ten envelopes and twelve labels.",
+      "D": "The shipment included ten boxes and twelve envelopes."
+    },
+    "correct_choice": "A",
+    "explanation": "“Each” specifies that the quantity of twelve envelopes applies to every one of the ten boxes.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Grammar and Correct Usage",
+    "difficulty": "difficult",
+    "stem": "Which sentence correctly places the modifier to mean that Ava emailed the report on Tuesday?",
+    "choices": {
+      "A": "Ava emailed the report about Tuesday's meeting last week.",
+      "B": "On Tuesday, Ava emailed the report that she finished last week.",
+      "C": "Ava emailed the report that she finished on Tuesday.",
+      "D": "Last week, Ava emailed the report on Tuesday's agenda."
+    },
+    "correct_choice": "B",
+    "explanation": "The introductory phrase “On Tuesday” modifies the main action “emailed.”",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Reading Comprehension",
+    "difficulty": "easy",
+    "stem": "The clinic will open at ten on Wednesday so staff can test the backup generator. Its usual opening time is eight. What time will the clinic open on Wednesday?",
+    "choices": {
+      "A": "Noon",
+      "B": "Eight",
+      "C": "Nine",
+      "D": "Ten"
+    },
+    "correct_choice": "D",
+    "explanation": "The notice explicitly gives ten as Wednesday's opening time.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Reading Comprehension",
+    "difficulty": "easy",
+    "stem": "A borrower may return books through the library's side slot after closing. Oversized books must be brought to the desk during open hours. Where should an oversized book be returned?",
+    "choices": {
+      "A": "At any outdoor collection bin",
+      "B": "At the desk after closing",
+      "C": "At the side slot after closing",
+      "D": "At the desk during open hours"
+    },
+    "correct_choice": "D",
+    "explanation": "The passage gives oversized books a separate return procedure at the desk.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Reading Comprehension",
+    "difficulty": "easy",
+    "stem": "The training office ordered twelve notebooks. Three were damaged and set aside. The remaining notebooks were placed inside the cabinet. Which notebooks went into the cabinet?",
+    "choices": {
+      "A": "All twelve notebooks",
+      "B": "The three damaged notebooks",
+      "C": "The undamaged notebooks",
+      "D": "The notebooks waiting to be ordered"
+    },
+    "correct_choice": "C",
+    "explanation": "The phrase “remaining notebooks” refers to the ones left after the damaged copies were set aside.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Reading Comprehension",
+    "difficulty": "easy",
+    "stem": "Sarado ang tulay para sa pagkukumpuni mula Lunes hanggang Miyerkules. Maaaring dumaan ang mga motorista sa daang nasa tabi ng paaralan. Saan maaaring dumaan ang mga motorista?",
+    "choices": {
+      "A": "Sa saradong tulay",
+      "B": "Sa loob ng paaralan",
+      "C": "Sa daang nasa tabi ng paaralan",
+      "D": "Sa bakuran ng munisipyo"
+    },
+    "correct_choice": "C",
+    "explanation": "Tahasang itinuro sa anunsiyo ang daang nasa tabi ng paaralan bilang alternatibong ruta.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Reading Comprehension",
+    "difficulty": "easy",
+    "stem": "The shop keeps reusable cloth bags near the door. Customers may borrow one and return it on their next visit. What are customers asked to do after borrowing a bag?",
+    "choices": {
+      "A": "Lend it to the cashier",
+      "B": "Return it on their next visit",
+      "C": "Pay a fee during the same visit",
+      "D": "Keep it permanently"
+    },
+    "correct_choice": "B",
+    "explanation": "The passage directs customers to return the borrowed bag when they visit again.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Reading Comprehension",
+    "difficulty": "easy",
+    "stem": "New volunteers report first to the desk to collect a name tag and then meet the team leader in Room 4. What should a new volunteer do first?",
+    "choices": {
+      "A": "Distribute name tags to other volunteers",
+      "B": "Collect a name tag at the desk",
+      "C": "Look for the team leader in Room 4",
+      "D": "Set up the chairs in Room 4"
+    },
+    "correct_choice": "B",
+    "explanation": "The directions use “first” for the visit to the desk.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Reading Comprehension",
+    "difficulty": "easy",
+    "stem": "The pump monitor checks the tank every morning. If the water is below the red line, the monitor records the level and calls the maintenance office. When should the monitor call?",
+    "choices": {
+      "A": "When water is below the red line",
+      "B": "Whenever the tank is full",
+      "C": "When the red line is repainted",
+      "D": "Every evening"
+    },
+    "correct_choice": "A",
+    "explanation": "The conditional sentence makes water below the red line the trigger for calling.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Reading Comprehension",
+    "difficulty": "easy",
+    "stem": "Naglabas ang tanggapan ng dalawang iskedyul: isa para sa mga bagong aplikante at isa para sa mga magre-renew. Ang mga bagong aplikante ay nakatakda sa umaga. Sino ang nakatakda sa umaga?",
+    "choices": {
+      "A": "Mga bagong aplikante",
+      "B": "Lahat ng kawani",
+      "C": "Mga magre-renew",
+      "D": "Mga tagasuri ng dokumento"
+    },
+    "correct_choice": "A",
+    "explanation": "Tahasang sinabi na sa umaga ang iskedyul ng mga bagong aplikante.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Reading Comprehension",
+    "difficulty": "easy",
+    "stem": "The garden club will move its seed exchange indoors if rain begins before nine. At eight, rain began to fall steadily. Where will the seed exchange take place?",
+    "choices": {
+      "A": "At an unspecified outdoor site",
+      "B": "In the parking lot",
+      "C": "Indoors",
+      "D": "At the original outdoor site"
+    },
+    "correct_choice": "C",
+    "explanation": "Rain at eight meets the condition for moving the event indoors.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Reading Comprehension",
+    "difficulty": "easy",
+    "stem": "The office prints a daily queue list at seven. Visitors who arrive after seven are added by hand. How does the office add a visitor who arrives at eight?",
+    "choices": {
+      "A": "It asks the visitor to print a separate list",
+      "B": "It waits to add the visitor the next day",
+      "C": "It prints the visitor on the seven o'clock list",
+      "D": "It writes the name by hand"
+    },
+    "correct_choice": "D",
+    "explanation": "Eight is after seven, so the rule for handwritten additions applies.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Reading Comprehension",
+    "difficulty": "easy",
+    "stem": "A technician replaced the battery in a wall clock. The old battery went into a recycling box, and the clock was rehung in the lobby. What went into the recycling box?",
+    "choices": {
+      "A": "The wall clock",
+      "B": "The replacement battery",
+      "C": "The lobby sign",
+      "D": "The old battery"
+    },
+    "correct_choice": "D",
+    "explanation": "The passage explicitly sends the old battery to the recycling box.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Reading Comprehension",
+    "difficulty": "easy",
+    "stem": "May libreng pagsasanay sa pagtatanim sa huling Sabado ng buwan. Magdala ng sariling guwantes. Sagot ng tagapagdaos ang mga buto at lupa. Ano ang kailangang dalhin ng dadalo?",
+    "choices": {
+      "A": "Mga buto",
+      "B": "Bayad sa pagsasanay",
+      "C": "Lupa",
+      "D": "Sariling guwantes"
+    },
+    "correct_choice": "D",
+    "explanation": "Guwantes lamang ang ipinagdadala sa kalahok ayon sa anunsiyo.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Reading Comprehension",
+    "difficulty": "easy",
+    "stem": "The facilities desk lends umbrellas to visitors. On busy days it limits each visitor to one umbrella. On a busy day, how many umbrellas can one visitor borrow?",
+    "choices": {
+      "A": "Three",
+      "B": "As many as requested",
+      "C": "One",
+      "D": "Two"
+    },
+    "correct_choice": "C",
+    "explanation": "The limit stated for a busy day is one umbrella per visitor.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Reading Comprehension",
+    "difficulty": "easy",
+    "stem": "The bus stops at the plaza, then the public market, then the sports center. Where does it stop immediately before the sports center?",
+    "choices": {
+      "A": "The plaza",
+      "B": "The public market",
+      "C": "The bus garage",
+      "D": "The next town"
+    },
+    "correct_choice": "B",
+    "explanation": "The public market is the second stop and immediately precedes the sports center.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Reading Comprehension",
+    "difficulty": "moderate",
+    "stem": "The public reading room placed a drop box near the entrance to collect requests for new titles. Staff check the box on Fridays and order titles that suit the room's budget. Which statement best summarizes the process?",
+    "choices": {
+      "A": "Staff collect suggestions each Friday and order titles within budget.",
+      "B": "Staff accept suggestions only on Fridays.",
+      "C": "Readers borrow books directly from the drop box.",
+      "D": "Every title suggested is ordered each Friday."
+    },
+    "correct_choice": "A",
+    "explanation": "The passage combines a weekly review with a budget condition for ordering.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Reading Comprehension",
+    "difficulty": "moderate",
+    "stem": "People often waited near the municipal entrance even though the service line formed at a side door. After a sign was installed at the entrance, more visitors joined the correct line immediately. What was the sign most likely intended to do?",
+    "choices": {
+      "A": "Reserve a separate line for staff",
+      "B": "Shorten the opening hours",
+      "C": "Direct visitors to the side door",
+      "D": "Track the number of visitors"
+    },
+    "correct_choice": "C",
+    "explanation": "The improvement after installation supports a wayfinding purpose for the sign.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Reading Comprehension",
+    "difficulty": "moderate",
+    "stem": "Nabasa ang ilang kahon sa sentro nang tumulo ang bubong. Inilipat ng mga boluntaryo sa tuyong silid ang mga kahong hindi pa nababasa bago nila inayos ang mga basang kahon. Ano ang unang inasikaso ng mga boluntaryo?",
+    "choices": {
+      "A": "Paglipat ng mga kahong tuyo pa",
+      "B": "Paglilinis ng bubong",
+      "C": "Pag-aayos ng lahat ng basang kahon",
+      "D": "Pagbili ng bagong mga kahon"
+    },
+    "correct_choice": "A",
+    "explanation": "Ang “bago nila inayos” ay nagpapakitang nauna ang paglipat ng mga kahong tuyo pa.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Reading Comprehension",
+    "difficulty": "moderate",
+    "stem": "The canteen used to prepare lunches in equal numbers regardless of the day's orders. It now asks staff to place orders by nine and prepares extra meals only when additional lunch orders are expected. Which title best fits the passage?",
+    "choices": {
+      "A": "Planning Canteen Meals Around Demand",
+      "B": "Preparing Identical Meals Every Day",
+      "C": "Expanding the Canteen Building",
+      "D": "Choosing New Delivery Drivers"
+    },
+    "correct_choice": "A",
+    "explanation": "Both changes tie the number of meals prepared to expected demand.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Reading Comprehension",
+    "difficulty": "moderate",
+    "stem": "The announcement called the printing service “temporarily unavailable” and promised an update after inspection. It named neither a reopening date nor another branch that could print. Which conclusion is supported by the announcement?",
+    "choices": {
+      "A": "Printing will resume on the day of the inspection.",
+      "B": "Every other branch can process print jobs.",
+      "C": "An update is expected after the inspection.",
+      "D": "The service will be discontinued permanently."
+    },
+    "correct_choice": "C",
+    "explanation": "The announcement promises an update after inspection and leaves the reopening date unspecified.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Reading Comprehension",
+    "difficulty": "moderate",
+    "stem": "A tenant said the corridor light had failed every Monday for a month. The caretaker inspected it on Tuesday and found it working. What does the caretaker's observation establish?",
+    "choices": {
+      "A": "The tenant was mistaken about every Monday.",
+      "B": "The light only works on Tuesdays.",
+      "C": "The light was working during Tuesday's inspection.",
+      "D": "The light was repaired on Monday night."
+    },
+    "correct_choice": "C",
+    "explanation": "The observation provides direct evidence for Tuesday at the time of inspection.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Reading Comprehension",
+    "difficulty": "moderate",
+    "stem": "Noong una, pinapupunta sa pangunahing mesa ang lahat ng bisita. Nang magbukas ang hiwalay na mesa para sa mga kukuha lamang ng sertipiko, lumiit ang pila sa pangunahing mesa. Bakit malamang na lumiit ang pila?",
+    "choices": {
+      "A": "May ibang mesa nang pinuntahan ang ilang bisita.",
+      "B": "Mas maikli na ang oras ng pagbubukas.",
+      "C": "Nagsara na ang pangunahing mesa.",
+      "D": "Tumigil sa paghingi ng sertipiko ang lahat ng bisita."
+    },
+    "correct_choice": "A",
+    "explanation": "Ang mga kukuha lamang ng sertipiko ay nailipat sa hiwalay na mesa, kaya nabawasan ang nakapila sa pangunahing mesa.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Reading Comprehension",
+    "difficulty": "moderate",
+    "stem": "The repair team logged three complaints about the lighting. Two referred to the stairwell, one to the parking lot. The team replaced the stairwell fixtures first because staff used the stairs throughout the day. What determined the order of repairs according to the passage?",
+    "choices": {
+      "A": "How frequently staff used the stairwell",
+      "B": "Which complaint was filed first",
+      "C": "Which fixtures cost less to replace",
+      "D": "How old the parking lot lights were"
+    },
+    "correct_choice": "A",
+    "explanation": "The “because” clause identifies heavy staff use as the stated reason for prioritizing the stairwell.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Reading Comprehension",
+    "difficulty": "moderate",
+    "stem": "In a memo, the records officer asked staff to list paper forms used daily. She explained that forms used regularly would be evaluated first for conversion to digital format. Why did the officer request the lists?",
+    "choices": {
+      "A": "To determine who was using paper without permission",
+      "B": "To remove every daily form immediately",
+      "C": "To order a year's supply of paper",
+      "D": "To identify which forms to evaluate first"
+    },
+    "correct_choice": "D",
+    "explanation": "The requested lists identify the frequently used forms she plans to evaluate first.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Reading Comprehension",
+    "difficulty": "moderate",
+    "stem": "The bicycle racks near the east gate fill by noon. The west gate racks usually have space all day, but visitors find them hard to see behind the ticket booth. Which proposal is most directly supported?",
+    "choices": {
+      "A": "Close the east gate at noon.",
+      "B": "Put up a sign pointing to the west gate racks.",
+      "C": "Ask visitors to lock bicycles to the ticket booth.",
+      "D": "Remove the west gate racks and add seating."
+    },
+    "correct_choice": "B",
+    "explanation": "A sign would improve awareness of the available racks that the booth obscures.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Reading Comprehension",
+    "difficulty": "moderate",
+    "stem": "Nag-ulat si Lia na bumaba ang bilang ng reklamo pagkaraang baguhin ang iskedyul ng serbisyo. Idinagdag niyang mas maikli rin ang panahon ng pagtatala sa ikalawang ulat. Anong impormasyon ang makatutulong upang maging mas patas ang paghahambing?",
+    "choices": {
+      "A": "Mga pangalan ng lahat ng kawani",
+      "B": "Bilang ng reklamo sa magkaparehong haba ng panahon",
+      "C": "Kulay ng pabalat ng dalawang ulat",
+      "D": "Petsa ng pagbili ng kompyuter"
+    },
+    "correct_choice": "B",
+    "explanation": "Ang paggamit ng magkaparehong haba ng panahon ay tumutugon sa pagkakaiba ng tagal ng pagtatala.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Reading Comprehension",
+    "difficulty": "moderate",
+    "stem": "The fire drill notice asks staff to leave bags at their desks and go straight to the marked exit. It reminds floor marshals to account for staff at the assembly point. Who is responsible for accounting for staff?",
+    "choices": {
+      "A": "Floor marshals",
+      "B": "Everyone who left a bag at a desk",
+      "C": "The first people through the exit",
+      "D": "The authors of the notice"
+    },
+    "correct_choice": "A",
+    "explanation": "The notice assigns the accounting task specifically to floor marshals.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Reading Comprehension",
+    "difficulty": "moderate",
+    "stem": "After testing two lamps, Asha bought the model that gave less light because it fit the available power supply and still met the reading room's needs. What was the most important trade-off?",
+    "choices": {
+      "A": "She reduced the size of the room to fit a brighter lamp.",
+      "B": "She accepted a higher power demand to get less light.",
+      "C": "She gave up the required light level to get a larger lamp.",
+      "D": "She accepted less light to meet the power constraint."
+    },
+    "correct_choice": "D",
+    "explanation": "The chosen lamp produced less light while staying within the available power and meeting the room's needs.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Reading Comprehension",
+    "difficulty": "moderate",
+    "stem": "The volunteers found a pile of loose photos near a labeled envelope. They kept the pile together and recorded where they found it, then stored the envelope separately. What did they preserve by recording the location?",
+    "choices": {
+      "A": "An exact date for each photo",
+      "B": "Context about where the photos were found",
+      "C": "The names of everyone shown in the photos",
+      "D": "Proof that the envelope belonged to the photos"
+    },
+    "correct_choice": "B",
+    "explanation": "The location is contextual evidence and does not establish ownership, dates, or identities.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Reading Comprehension",
+    "difficulty": "difficult",
+    "stem": "A help desk found that average waiting time fell after it disabled walk-in bookings. Its report gave waiting times only for customers who booked online and completed an appointment. Which conclusion is best supported?",
+    "choices": {
+      "A": "Every walk-in customer switched successfully to online booking.",
+      "B": "The measured waiting time fell for customers represented in the report.",
+      "C": "The change eliminated all delays at the help desk.",
+      "D": "Waiting time fell for everyone who sought help."
+    },
+    "correct_choice": "B",
+    "explanation": "The reported figures cover completed online appointments, so the result applies to that measured group.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Reading Comprehension",
+    "difficulty": "difficult",
+    "stem": "The first notice said shaded seating was unavailable because of construction. A correction issued that afternoon stated that the work area had moved and the shaded benches were open. Which instruction follows from the updated information?",
+    "choices": {
+      "A": "Visitors must avoid all shaded areas.",
+      "B": "Visitors must wait until the original deadline expires.",
+      "C": "Visitors must move the shaded benches themselves.",
+      "D": "Visitors may use the shaded benches."
+    },
+    "correct_choice": "D",
+    "explanation": "The later correction explicitly restores access to the shaded benches.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Reading Comprehension",
+    "difficulty": "difficult",
+    "stem": "Hiniling ng lupon na ipagpaliban ang desisyon hanggang mabasa ang buong ulat. May miyembrong nagmungkahi na ipamahagi agad ang buod upang mapag-usapan ang mga tanong bago dumating ang ulat. Paano nauugnay ang mungkahi sa kahilingan ng lupon?",
+    "choices": {
+      "A": "Pinapalitan nito ang buong ulat ng isang pasya.",
+      "B": "Ipinagagawa nito ang pinal na desisyon sa may-akda ng buod.",
+      "C": "Nagbibigay ito ng paraan upang makapaghanda habang hinihintay ang buong ulat.",
+      "D": "Pinipigilan nito ang pagbasa sa buong ulat."
+    },
+    "correct_choice": "C",
+    "explanation": "Ang maagang pamamahagi ng buod ay para sa paghahanda sa talakayan habang ipinagpapaliban pa ang desisyon.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Reading Comprehension",
+    "difficulty": "difficult",
+    "stem": "The annual report says bicycle use increased after a new route opened. It also says the count rose at intersections on the new route but fell on a parallel road. No count was taken elsewhere. What remains unresolved?",
+    "choices": {
+      "A": "Whether total bicycle use rose across the whole area",
+      "B": "Whether the count increased on the new route",
+      "C": "Whether the count fell on the parallel road",
+      "D": "Whether the new route had intersections"
+    },
+    "correct_choice": "A",
+    "explanation": "The figures show changes at the observed locations but leave the area-wide total unresolved.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Reading Comprehension",
+    "difficulty": "difficult",
+    "stem": "A policy permits reimbursement for a taxi only if no transit route was running at departure and the traveler submits a receipt. Mira had a receipt, but the regular bus was running when she left. She chose a taxi because her bag was heavy. Which result follows?",
+    "choices": {
+      "A": "Mira is ineligible under the stated policy.",
+      "B": "Mira qualifies because her bag was heavy.",
+      "C": "Mira qualifies because she has a receipt.",
+      "D": "Mira is ineligible only if her receipt is lost."
+    },
+    "correct_choice": "A",
+    "explanation": "Eligibility requires both conditions. The bus was running, so one condition is unmet.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Reading Comprehension",
+    "difficulty": "difficult",
+    "stem": "A hostel tests quiet hours in two wings. One wing has quiet hours beginning at nine; the other begins at ten. The nine o'clock wing has fewer complaints, but it also has fewer guests. What difference other than the start time limits a direct comparison of the complaint totals?",
+    "choices": {
+      "A": "The quiet hours started at different times.",
+      "B": "The wings had different numbers of guests.",
+      "C": "Both wings were part of the same hostel.",
+      "D": "The hostel kept counts in both wings."
+    },
+    "correct_choice": "B",
+    "explanation": "The number of guests affects how many complaints could be recorded, apart from the policy's start time.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Reading Comprehension",
+    "difficulty": "difficult",
+    "stem": "Mababa ang ani ng gulayan ngayong buwan. Binanggit sa ulat na matagal na walang ulan at nasira rin ang isang tubo ng patubig. Wala itong datos tungkol sa dami ng tubig na natanggap ng mga halaman. Alin ang pinakamaingat na pagbasa sa ulat?",
+    "choices": {
+      "A": "Ang sirang tubo lamang ang dahilan ng mababang ani.",
+      "B": "Ang kakulangan ng ulan lamang ang dahilan ng mababang ani.",
+      "C": "May dalawang posibleng salik, ngunit hindi matitiyak ang ambag ng bawat isa.",
+      "D": "Sapat ang tubig dahil may tubong patubig ang gulayan."
+    },
+    "correct_choice": "C",
+    "explanation": "Binanggit ang dalawang posibleng dahilan, ngunit kulang ang datos upang malaman ang hiwalay na epekto ng bawat isa.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Reading Comprehension",
+    "difficulty": "difficult",
+    "stem": "A city survey asked whether residents would use a proposed night bus. The published summary said that three quarters of respondents favored the idea, but responses were collected exclusively at a bus terminal. Which limitation matters when applying the result to all residents?",
+    "choices": {
+      "A": "The question concerns a possible future service.",
+      "B": "Terminal respondents may differ from residents as a whole.",
+      "C": "Three quarters is larger than half.",
+      "D": "The survey recorded support for a bus route."
+    },
+    "correct_choice": "B",
+    "explanation": "Recruitment at the terminal may overrepresent people who already use or favor public transport.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Reading Comprehension",
+    "difficulty": "difficult",
+    "stem": "The supervisor declined to count incomplete applications as errors. Her summary says the error rate fell after a new form was introduced, but the share of incomplete applications rose. Which statement reflects both observations?",
+    "choices": {
+      "A": "The share of applications with any kind of problem necessarily fell.",
+      "B": "The recorded error rate fell while the share of incomplete applications rose.",
+      "C": "The form increased the error rate among completed applications.",
+      "D": "The supervisor identified the cause of every incomplete application."
+    },
+    "correct_choice": "B",
+    "explanation": "The summary tracks recorded errors and incompleteness under separate definitions, and their rates moved in opposite directions.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Reading Comprehension",
+    "difficulty": "difficult",
+    "stem": "A team opened a satellite counter to reduce travel for residents in two villages. The first month saw fewer transactions at the central office, but staff had no addresses for the satellite counter's users. Which evidence would most directly test whether the project met its aim?",
+    "choices": {
+      "A": "The monthly cost of office supplies",
+      "B": "The number of desks in the central office",
+      "C": "Transactions handled by the busiest employee",
+      "D": "Changes in travel time for residents of the two villages using the service"
+    },
+    "correct_choice": "D",
+    "explanation": "The project's aim concerns the two villages and travel, so measuring residents' travel times addresses it directly.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Reading Comprehension",
+    "difficulty": "difficult",
+    "stem": "A manual states that regular visitors may use either entrance, but anyone carrying equipment must enter through the loading door. A regular visitor brings a boxed projector. What does the manual require?",
+    "choices": {
+      "A": "Use either entrance at will.",
+      "B": "Use the main entrance before noon.",
+      "C": "Leave the projector outside and use the closest door.",
+      "D": "Use the loading door."
+    },
+    "correct_choice": "D",
+    "explanation": "The equipment rule applies to anyone, including a regular visitor carrying a projector.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Verbal Ability",
+    "topic": "Reading Comprehension",
+    "difficulty": "difficult",
+    "stem": "An editor wrote, “The dashboard can tell us how many tickets we closed. The ticket files show what we did and why. We should read a sample of those files before deciding whether to change the process.” What is the editor's main point?",
+    "choices": {
+      "A": "Stop counting closed tickets because the figures are unreliable.",
+      "B": "Change the process immediately based on the dashboard.",
+      "C": "Review case details before deciding whether to change the process.",
+      "D": "Read every ticket file before publishing any figures."
+    },
+    "correct_choice": "C",
+    "explanation": "The editor recommends sampling files to inform a decision because the dashboard alone does not contain case details.",
+    "in_diagnostic": false
+  }
+]

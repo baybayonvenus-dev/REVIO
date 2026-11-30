@@ -30,6 +30,8 @@ try {
         db()->exec(file_get_contents(ROOT . "/supabase/$f"));
         echo "Ran supabase/$f\n";
     }
+    echo 'Question bank: added ' . import_question_bank() . " questions
+";
     cache_clear();
     foreach (['categories', 'topics', 'questions', 'materials', 'settings', 'exam_configs', 'achievements', 'mascot_messages'] as $t) {
         echo str_pad($t, 17) . val("select count(*) from $t") . "\n";

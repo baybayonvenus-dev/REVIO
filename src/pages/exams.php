@@ -67,10 +67,17 @@ $tileForm = fn(string $kind, string $class, string $ic, string $label, string $s
           <?= tone_tile($ic, $tone) ?>
           <span class="subject-name"><?= e($c['name']) ?></span>
           <span class="bar"><span class="bar-<?= $m === null ? 'blue' : $scoreTone($m) ?>" style="width:<?= $m === null ? 0 : max(3, (int)$m) ?>%"></span></span>
-          <span class="subject-meta"><b><?= $m === null ? 'New' : number_format($m, 0) . '%' ?></b><span><?= icon('play', 16) ?>Start</span></span>
+          <span class="subject-meta"><b><?= (int)($qCount[$c['id']] ?? 0) ?> questions</b><span><?= icon('play', 16) ?>Start</span></span>
         </button>
       <?php endforeach; ?>
       </div>
+    </form>
+    <form method="post" action="/start" class="card">
+      <?= csrf_field() ?><input type="hidden" name="kind" value="practice">
+      <div class="card-head"><h2><?= icon('layers') ?>Random mixed practice</h2>
+        <select name="count" aria-label="Mixed practice question count" class="mini-select"><option value="10">10 items</option><option value="20" selected>20 items</option><option value="30">30 items</option><option value="50">50 items</option></select></div>
+      <p style="margin-bottom:16px">A fresh random selection across your exam subjects. Review the answer and explanation after submitting.</p>
+      <button class="button"><?= icon('play') ?>Start random practice</button>
     </form>
     <?php if ($recommend): ?>
     <section class="card focus-card">

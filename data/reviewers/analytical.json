@@ -1,0 +1,1802 @@
+[
+  {
+    "category": "Analytical Ability",
+    "topic": "Number and Letter Series",
+    "difficulty": "easy",
+    "stem": "Which number fills the blank in this series? 3, 5, 7, 9, 11, 13, ?",
+    "choices": {
+      "A": "14",
+      "B": "15",
+      "C": "16",
+      "D": "17"
+    },
+    "correct_choice": "B",
+    "explanation": "Add 2 to each term. The blank is 15.",
+    "in_diagnostic": true
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Number and Letter Series",
+    "difficulty": "easy",
+    "stem": "Which number fills the blank in this series? 3, 6, 12, 24, 48, ?",
+    "choices": {
+      "A": "95",
+      "B": "98",
+      "C": "97",
+      "D": "96"
+    },
+    "correct_choice": "D",
+    "explanation": "Multiply each term by 2. The blank is 96.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Number and Letter Series",
+    "difficulty": "moderate",
+    "stem": "Which number fills the blank in this series? 7, 12, 19, 28, 39, 52, ?",
+    "choices": {
+      "A": "66",
+      "B": "68",
+      "C": "67",
+      "D": "69"
+    },
+    "correct_choice": "C",
+    "explanation": "The differences are successive odd numbers. The last increase is 15. The blank is 67.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Number and Letter Series",
+    "difficulty": "moderate",
+    "stem": "Which number fills the blank in this series? 3, 80, 5, 77, 7, 74, ?",
+    "choices": {
+      "A": "11",
+      "B": "8",
+      "C": "10",
+      "D": "9"
+    },
+    "correct_choice": "D",
+    "explanation": "Odd positions increase by 2 and even positions decrease by 3. The blank is 9.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Number and Letter Series",
+    "difficulty": "difficult",
+    "stem": "Which number fills the blank in this series? 3, 6, 11, 18, ?, 38, 51",
+    "choices": {
+      "A": "29",
+      "B": "26",
+      "C": "28",
+      "D": "27"
+    },
+    "correct_choice": "D",
+    "explanation": "The gaps grow by 2. Add 9 to the term before the blank. The blank is 27.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Number and Letter Series",
+    "difficulty": "moderate",
+    "stem": "Which number fills the blank in this series? 3, 2, 5, 7, 12, 19, ?",
+    "choices": {
+      "A": "33",
+      "B": "30",
+      "C": "31",
+      "D": "32"
+    },
+    "correct_choice": "C",
+    "explanation": "From the third term onward, each term is the sum of the two preceding terms. The blank is 31.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Number and Letter Series",
+    "difficulty": "easy",
+    "stem": "Which letter fills the blank in this series? A, C, E, G, I, ?",
+    "choices": {
+      "A": "J",
+      "B": "M",
+      "C": "K",
+      "D": "L"
+    },
+    "correct_choice": "C",
+    "explanation": "Move forward 2 positions in the alphabet from each letter. The blank is K.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Number and Letter Series",
+    "difficulty": "difficult",
+    "stem": "Which letter fills the blank in this series? Y, X, V, S, O, ?",
+    "choices": {
+      "A": "L",
+      "B": "J",
+      "C": "K",
+      "D": "I"
+    },
+    "correct_choice": "B",
+    "explanation": "Move back 1, 2, 3, 4, and then 5 positions in the alphabet. The blank is J.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Number and Letter Series",
+    "difficulty": "easy",
+    "stem": "Which number fills the blank in this series? 6, 9, 12, 15, 18, 21, ?",
+    "choices": {
+      "A": "26",
+      "B": "25",
+      "C": "24",
+      "D": "23"
+    },
+    "correct_choice": "C",
+    "explanation": "Add 3 to each term. The blank is 24.",
+    "in_diagnostic": true
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Number and Letter Series",
+    "difficulty": "easy",
+    "stem": "Which number fills the blank in this series? 6, 18, 54, 162, 486, ?",
+    "choices": {
+      "A": "1460",
+      "B": "1458",
+      "C": "1459",
+      "D": "1457"
+    },
+    "correct_choice": "B",
+    "explanation": "Multiply each term by 3. The blank is 1458.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Number and Letter Series",
+    "difficulty": "moderate",
+    "stem": "Which number fills the blank in this series? 15, 22, 31, 42, 55, 70, ?",
+    "choices": {
+      "A": "87",
+      "B": "89",
+      "C": "88",
+      "D": "86"
+    },
+    "correct_choice": "A",
+    "explanation": "The differences are successive odd numbers. The last increase is 17. The blank is 87.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Number and Letter Series",
+    "difficulty": "moderate",
+    "stem": "Which number fills the blank in this series? 6, 79, 9, 75, 12, 71, ?",
+    "choices": {
+      "A": "17",
+      "B": "16",
+      "C": "14",
+      "D": "15"
+    },
+    "correct_choice": "D",
+    "explanation": "Odd positions increase by 3 and even positions decrease by 4. The blank is 15.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Number and Letter Series",
+    "difficulty": "difficult",
+    "stem": "Which number fills the blank in this series? 6, 10, 16, 24, ?, 46, 60",
+    "choices": {
+      "A": "34",
+      "B": "35",
+      "C": "36",
+      "D": "33"
+    },
+    "correct_choice": "A",
+    "explanation": "The gaps grow by 2. Add 10 to the term before the blank. The blank is 34.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Number and Letter Series",
+    "difficulty": "moderate",
+    "stem": "Which number fills the blank in this series? 6, 3, 9, 12, 21, 33, ?",
+    "choices": {
+      "A": "55",
+      "B": "53",
+      "C": "54",
+      "D": "56"
+    },
+    "correct_choice": "C",
+    "explanation": "From the third term onward, each term is the sum of the two preceding terms. The blank is 54.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Number and Letter Series",
+    "difficulty": "easy",
+    "stem": "Which letter fills the blank in this series? B, E, H, K, N, ?",
+    "choices": {
+      "A": "P",
+      "B": "R",
+      "C": "S",
+      "D": "Q"
+    },
+    "correct_choice": "D",
+    "explanation": "Move forward 3 positions in the alphabet from each letter. The blank is Q.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Number and Letter Series",
+    "difficulty": "difficult",
+    "stem": "Which letter fills the blank in this series? X, W, U, R, N, ?",
+    "choices": {
+      "A": "H",
+      "B": "K",
+      "C": "I",
+      "D": "J"
+    },
+    "correct_choice": "C",
+    "explanation": "Move back 1, 2, 3, 4, and then 5 positions in the alphabet. The blank is I.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Number and Letter Series",
+    "difficulty": "easy",
+    "stem": "Which number fills the blank in this series? 9, 13, 17, 21, 25, 29, ?",
+    "choices": {
+      "A": "34",
+      "B": "35",
+      "C": "33",
+      "D": "32"
+    },
+    "correct_choice": "C",
+    "explanation": "Add 4 to each term. The blank is 33.",
+    "in_diagnostic": true
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Number and Letter Series",
+    "difficulty": "easy",
+    "stem": "Which number fills the blank in this series? 9, 18, 36, 72, 144, ?",
+    "choices": {
+      "A": "290",
+      "B": "287",
+      "C": "289",
+      "D": "288"
+    },
+    "correct_choice": "D",
+    "explanation": "Multiply each term by 2. The blank is 288.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Number and Letter Series",
+    "difficulty": "moderate",
+    "stem": "Which number fills the blank in this series? 25, 34, 45, 58, 73, 90, ?",
+    "choices": {
+      "A": "111",
+      "B": "110",
+      "C": "108",
+      "D": "109"
+    },
+    "correct_choice": "D",
+    "explanation": "The differences are successive odd numbers. The last increase is 19. The blank is 109.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Number and Letter Series",
+    "difficulty": "moderate",
+    "stem": "Which number fills the blank in this series? 9, 78, 13, 73, 17, 68, ?",
+    "choices": {
+      "A": "23",
+      "B": "22",
+      "C": "20",
+      "D": "21"
+    },
+    "correct_choice": "D",
+    "explanation": "Odd positions increase by 4 and even positions decrease by 5. The blank is 21.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Number and Letter Series",
+    "difficulty": "difficult",
+    "stem": "Which number fills the blank in this series? 9, 14, 21, 30, ?, 54, 69",
+    "choices": {
+      "A": "41",
+      "B": "40",
+      "C": "42",
+      "D": "43"
+    },
+    "correct_choice": "A",
+    "explanation": "The gaps grow by 2. Add 11 to the term before the blank. The blank is 41.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Number and Letter Series",
+    "difficulty": "moderate",
+    "stem": "Which number fills the blank in this series? 9, 4, 13, 17, 30, 47, ?",
+    "choices": {
+      "A": "76",
+      "B": "78",
+      "C": "77",
+      "D": "79"
+    },
+    "correct_choice": "C",
+    "explanation": "From the third term onward, each term is the sum of the two preceding terms. The blank is 77.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Number and Letter Series",
+    "difficulty": "easy",
+    "stem": "Which letter fills the blank in this series? C, E, G, I, K, ?",
+    "choices": {
+      "A": "L",
+      "B": "O",
+      "C": "N",
+      "D": "M"
+    },
+    "correct_choice": "D",
+    "explanation": "Move forward 2 positions in the alphabet from each letter. The blank is M.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Number and Letter Series",
+    "difficulty": "difficult",
+    "stem": "Which letter fills the blank in this series? W, V, T, Q, M, ?",
+    "choices": {
+      "A": "G",
+      "B": "I",
+      "C": "J",
+      "D": "H"
+    },
+    "correct_choice": "D",
+    "explanation": "Move back 1, 2, 3, 4, and then 5 positions in the alphabet. The blank is H.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Number and Letter Series",
+    "difficulty": "easy",
+    "stem": "Which number fills the blank in this series? 12, 17, 22, 27, 32, 37, ?",
+    "choices": {
+      "A": "44",
+      "B": "42",
+      "C": "43",
+      "D": "41"
+    },
+    "correct_choice": "B",
+    "explanation": "Add 5 to each term. The blank is 42.",
+    "in_diagnostic": true
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Number and Letter Series",
+    "difficulty": "easy",
+    "stem": "Which number fills the blank in this series? 12, 36, 108, 324, 972, ?",
+    "choices": {
+      "A": "2918",
+      "B": "2915",
+      "C": "2917",
+      "D": "2916"
+    },
+    "correct_choice": "D",
+    "explanation": "Multiply each term by 3. The blank is 2916.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Number and Letter Series",
+    "difficulty": "moderate",
+    "stem": "Which number fills the blank in this series? 37, 48, 61, 76, 93, 112, ?",
+    "choices": {
+      "A": "134",
+      "B": "133",
+      "C": "135",
+      "D": "132"
+    },
+    "correct_choice": "B",
+    "explanation": "The differences are successive odd numbers. The last increase is 21. The blank is 133.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Number and Letter Series",
+    "difficulty": "moderate",
+    "stem": "Which number fills the blank in this series? 12, 77, 17, 71, 22, 65, ?",
+    "choices": {
+      "A": "27",
+      "B": "26",
+      "C": "28",
+      "D": "29"
+    },
+    "correct_choice": "A",
+    "explanation": "Odd positions increase by 5 and even positions decrease by 6. The blank is 27.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Number and Letter Series",
+    "difficulty": "difficult",
+    "stem": "Which number fills the blank in this series? 12, 18, 26, 36, ?, 62, 78",
+    "choices": {
+      "A": "47",
+      "B": "49",
+      "C": "48",
+      "D": "50"
+    },
+    "correct_choice": "C",
+    "explanation": "The gaps grow by 2. Add 12 to the term before the blank. The blank is 48.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Number and Letter Series",
+    "difficulty": "moderate",
+    "stem": "Which number fills the blank in this series? 12, 5, 17, 22, 39, 61, ?",
+    "choices": {
+      "A": "101",
+      "B": "102",
+      "C": "99",
+      "D": "100"
+    },
+    "correct_choice": "D",
+    "explanation": "From the third term onward, each term is the sum of the two preceding terms. The blank is 100.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Number and Letter Series",
+    "difficulty": "easy",
+    "stem": "Which letter fills the blank in this series? D, G, J, M, P, ?",
+    "choices": {
+      "A": "R",
+      "B": "T",
+      "C": "U",
+      "D": "S"
+    },
+    "correct_choice": "D",
+    "explanation": "Move forward 3 positions in the alphabet from each letter. The blank is S.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Number and Letter Series",
+    "difficulty": "difficult",
+    "stem": "Which letter fills the blank in this series? V, U, S, P, L, ?",
+    "choices": {
+      "A": "G",
+      "B": "I",
+      "C": "F",
+      "D": "H"
+    },
+    "correct_choice": "A",
+    "explanation": "Move back 1, 2, 3, 4, and then 5 positions in the alphabet. The blank is G.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Number and Letter Series",
+    "difficulty": "easy",
+    "stem": "Which number fills the blank in this series? 15, 21, 27, 33, 39, 45, ?",
+    "choices": {
+      "A": "50",
+      "B": "52",
+      "C": "53",
+      "D": "51"
+    },
+    "correct_choice": "D",
+    "explanation": "Add 6 to each term. The blank is 51.",
+    "in_diagnostic": true
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Number and Letter Series",
+    "difficulty": "easy",
+    "stem": "Which number fills the blank in this series? 15, 30, 60, 120, 240, ?",
+    "choices": {
+      "A": "481",
+      "B": "479",
+      "C": "482",
+      "D": "480"
+    },
+    "correct_choice": "D",
+    "explanation": "Multiply each term by 2. The blank is 480.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Number and Letter Series",
+    "difficulty": "moderate",
+    "stem": "Which number fills the blank in this series? 51, 64, 79, 96, 115, 136, ?",
+    "choices": {
+      "A": "158",
+      "B": "160",
+      "C": "161",
+      "D": "159"
+    },
+    "correct_choice": "D",
+    "explanation": "The differences are successive odd numbers. The last increase is 23. The blank is 159.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Number and Letter Series",
+    "difficulty": "moderate",
+    "stem": "Which number fills the blank in this series? 15, 76, 21, 69, 27, 62, ?",
+    "choices": {
+      "A": "34",
+      "B": "35",
+      "C": "33",
+      "D": "32"
+    },
+    "correct_choice": "C",
+    "explanation": "Odd positions increase by 6 and even positions decrease by 7. The blank is 33.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Number and Letter Series",
+    "difficulty": "difficult",
+    "stem": "Which number fills the blank in this series? 8, 10, 15, 23, ?, 48, 65",
+    "choices": {
+      "A": "33",
+      "B": "34",
+      "C": "35",
+      "D": "36"
+    },
+    "correct_choice": "B",
+    "explanation": "The gaps are 2, 5, 8, 11, 14, and 17. They grow by 3 each time. Add 11 to 23 to get 34.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Number and Letter Series",
+    "difficulty": "moderate",
+    "stem": "Which number fills the blank in this series? 15, 6, 21, 27, 48, 75, ?",
+    "choices": {
+      "A": "124",
+      "B": "125",
+      "C": "123",
+      "D": "122"
+    },
+    "correct_choice": "C",
+    "explanation": "From the third term onward, each term is the sum of the two preceding terms. The blank is 123.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Number and Letter Series",
+    "difficulty": "easy",
+    "stem": "Which letter fills the blank in this series? E, G, I, K, M, ?",
+    "choices": {
+      "A": "P",
+      "B": "O",
+      "C": "Q",
+      "D": "N"
+    },
+    "correct_choice": "B",
+    "explanation": "Move forward 2 positions in the alphabet from each letter. The blank is O.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Number and Letter Series",
+    "difficulty": "difficult",
+    "stem": "Which letter fills the blank in this series? U, T, R, O, K, ?",
+    "choices": {
+      "A": "F",
+      "B": "H",
+      "C": "E",
+      "D": "G"
+    },
+    "correct_choice": "A",
+    "explanation": "Move back 1, 2, 3, 4, and then 5 positions in the alphabet. The blank is F.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Logical Reasoning",
+    "difficulty": "moderate",
+    "stem": "Ari, Bea, Cora, Dino, and Eli line up. Ari is before Bea, Bea is before Cora, and Eli is after Cora. Dino is fourth. Who stands third?",
+    "choices": {
+      "A": "Ari",
+      "B": "Cora",
+      "C": "Eli",
+      "D": "Bea"
+    },
+    "correct_choice": "B",
+    "explanation": "The four people other than Dino must be in the order Ari, Bea, Cora, Eli. Putting Dino fourth puts Cora third.",
+    "in_diagnostic": true
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Logical Reasoning",
+    "difficulty": "moderate",
+    "stem": "Five speakers are Ari, Bea, Cora, Dino, and Eli. Bea speaks immediately after Ari, Cora speaks before Dino, and Eli speaks third. Which schedule is possible?",
+    "choices": {
+      "A": "Ari, Bea, Eli, Cora, Dino",
+      "B": "Ari, Cora, Eli, Bea, Dino",
+      "C": "Bea, Ari, Eli, Cora, Dino",
+      "D": "Dino, Cora, Eli, Ari, Bea"
+    },
+    "correct_choice": "A",
+    "explanation": "Ari and Bea occupy consecutive slots in the required order. Eli is third and Cora speaks before Dino.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Logical Reasoning",
+    "difficulty": "difficult",
+    "stem": "A panel must have three members chosen from Ari, Bea, Cora, Dino, and Eli. Ari and Bea serve together or both sit out. Cora is unavailable and Dino must serve. Who else must serve besides Dino?",
+    "choices": {
+      "A": "Ari and Eli",
+      "B": "Cora and Eli",
+      "C": "Ari and Bea",
+      "D": "Bea and Eli"
+    },
+    "correct_choice": "C",
+    "explanation": "With Cora unavailable, leaving both Ari and Bea out gives only two members. The pair must join Dino.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Logical Reasoning",
+    "difficulty": "easy",
+    "stem": "Ari, Bea, and Cora earned different scores in a typing test. Ari scored higher than Bea. Cora scored higher than Ari. Who earned the lowest score?",
+    "choices": {
+      "A": "Bea",
+      "B": "Cora",
+      "C": "Cannot be determined",
+      "D": "Ari"
+    },
+    "correct_choice": "A",
+    "explanation": "Cora scored highest, then Ari, then Bea. Therefore Bea earned the lowest score.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Logical Reasoning",
+    "difficulty": "moderate",
+    "stem": "If Ari submits the form, Bea reviews it. If Bea reviews it, Cora logs it. Cora did not log it. What must be true?",
+    "choices": {
+      "A": "Cora logged it.",
+      "B": "Ari did not submit it.",
+      "C": "Bea reviewed it.",
+      "D": "Ari submitted it."
+    },
+    "correct_choice": "B",
+    "explanation": "Submission would lead to review and then logging. Since no logging took place, Ari did not submit the form.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Logical Reasoning",
+    "difficulty": "difficult",
+    "stem": "If Ari works overtime, the front desk stays open until 7 p.m. The front desk stayed open until 7 p.m. What can be inferred about Ari?",
+    "choices": {
+      "A": "Ari definitely did not work overtime.",
+      "B": "The information does not determine whether overtime was worked.",
+      "C": "Ari is the only person who can keep the desk open.",
+      "D": "Ari definitely worked overtime."
+    },
+    "correct_choice": "B",
+    "explanation": "The desk can stay open until 7 p.m. whenever Ari works overtime, and the rule allows other reasons for staying open.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Logical Reasoning",
+    "difficulty": "moderate",
+    "stem": "All certified files have a stamp. No stamped files go in the draft tray. File Ari is certified. What must be true?",
+    "choices": {
+      "A": "File Ari has no stamp.",
+      "B": "File Ari does not go in the draft tray.",
+      "C": "File Ari goes in the draft tray.",
+      "D": "Every file outside the draft tray is certified."
+    },
+    "correct_choice": "B",
+    "explanation": "Certification means file Ari has a stamp. The rule excludes every stamped file from the draft tray.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Logical Reasoning",
+    "difficulty": "difficult",
+    "stem": "Exactly one of Ari and Bea handles intake. If Bea handles intake, Cora handles dispatch. Cora does not handle dispatch. Who handles intake?",
+    "choices": {
+      "A": "Neither person handles intake",
+      "B": "Cora",
+      "C": "Ari",
+      "D": "Bea"
+    },
+    "correct_choice": "C",
+    "explanation": "Since Cora does not handle dispatch, Bea cannot handle intake. That leaves Ari as the one intake worker.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Logical Reasoning",
+    "difficulty": "easy",
+    "stem": "Choose one clerk from Ari and Bea and one recorder from Cora and Dino. Bea cannot work with Cora. Which pair must be assigned if Cora is the recorder?",
+    "choices": {
+      "A": "Ari and Dino",
+      "B": "Bea and Dino",
+      "C": "Ari and Cora",
+      "D": "Bea and Cora"
+    },
+    "correct_choice": "C",
+    "explanation": "Cora is fixed as recorder and cannot work with Bea. The other clerk, Ari, must take the assignment.",
+    "in_diagnostic": true
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Logical Reasoning",
+    "difficulty": "difficult",
+    "stem": "Exactly one of Ari, Bea, Cora, and Dino signed a form. Ari says, \"I did not sign.\" Bea says, \"Ari signed.\" Cora says, \"I did not sign.\" Only one statement is true. Who signed?",
+    "choices": {
+      "A": "Cora",
+      "B": "Dino",
+      "C": "Bea",
+      "D": "Ari"
+    },
+    "correct_choice": "A",
+    "explanation": "The first two statements are opposites, so exactly one of them is true. The third statement must be false, which means Cora signed.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Logical Reasoning",
+    "difficulty": "moderate",
+    "stem": "Gina, Hugo, Inez, Jude, and Kira line up. Gina is before Hugo, Hugo is before Inez, and Kira is after Inez. Jude is fourth. Who stands third?",
+    "choices": {
+      "A": "Hugo",
+      "B": "Kira",
+      "C": "Gina",
+      "D": "Inez"
+    },
+    "correct_choice": "D",
+    "explanation": "The four people other than Jude must be in the order Gina, Hugo, Inez, Kira. Putting Jude fourth puts Inez third.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Logical Reasoning",
+    "difficulty": "moderate",
+    "stem": "Five speakers are Gina, Hugo, Inez, Jude, and Kira. Hugo speaks immediately after Gina, Inez speaks before Jude, and Kira speaks third. Which schedule is possible?",
+    "choices": {
+      "A": "Jude, Inez, Kira, Gina, Hugo",
+      "B": "Hugo, Gina, Kira, Inez, Jude",
+      "C": "Gina, Hugo, Kira, Inez, Jude",
+      "D": "Gina, Inez, Kira, Hugo, Jude"
+    },
+    "correct_choice": "C",
+    "explanation": "Gina and Hugo occupy consecutive slots in the required order. Kira is third and Inez speaks before Jude.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Logical Reasoning",
+    "difficulty": "difficult",
+    "stem": "A panel must have three members chosen from Gina, Hugo, Inez, Jude, and Kira. Gina and Hugo serve together or both sit out. Inez is unavailable and Jude must serve. Who else must serve besides Jude?",
+    "choices": {
+      "A": "Hugo and Kira",
+      "B": "Gina and Kira",
+      "C": "Inez and Kira",
+      "D": "Gina and Hugo"
+    },
+    "correct_choice": "D",
+    "explanation": "With Inez unavailable, leaving both Gina and Hugo out gives only two members. The pair must join Jude.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Logical Reasoning",
+    "difficulty": "easy",
+    "stem": "Gina, Hugo, and Inez earned different scores in a typing test. Gina scored higher than Hugo. Inez scored higher than Gina. Who earned the lowest score?",
+    "choices": {
+      "A": "Cannot be determined",
+      "B": "Inez",
+      "C": "Hugo",
+      "D": "Gina"
+    },
+    "correct_choice": "C",
+    "explanation": "Inez scored highest, then Gina, then Hugo. Therefore Hugo earned the lowest score.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Logical Reasoning",
+    "difficulty": "moderate",
+    "stem": "If Gina submits the form, Hugo reviews it. If Hugo reviews it, Inez logs it. Inez did not log it. What must be true?",
+    "choices": {
+      "A": "Gina did not submit it.",
+      "B": "Inez logged it.",
+      "C": "Hugo reviewed it.",
+      "D": "Gina submitted it."
+    },
+    "correct_choice": "A",
+    "explanation": "Submission would lead to review and then logging. Since no logging took place, Gina did not submit the form.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Logical Reasoning",
+    "difficulty": "difficult",
+    "stem": "If Gina works overtime, the front desk stays open until 7 p.m. The front desk stayed open until 7 p.m. What can be inferred about Gina?",
+    "choices": {
+      "A": "The information does not determine whether overtime was worked.",
+      "B": "Gina definitely worked overtime.",
+      "C": "Gina definitely did not work overtime.",
+      "D": "Gina is the only person who can keep the desk open."
+    },
+    "correct_choice": "A",
+    "explanation": "The desk can stay open until 7 p.m. whenever Gina works overtime, and the rule allows other reasons for staying open.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Logical Reasoning",
+    "difficulty": "moderate",
+    "stem": "All certified files have a stamp. No stamped files go in the draft tray. File Gina is certified. What must be true?",
+    "choices": {
+      "A": "File Gina goes in the draft tray.",
+      "B": "File Gina does not go in the draft tray.",
+      "C": "File Gina has no stamp.",
+      "D": "Every file outside the draft tray is certified."
+    },
+    "correct_choice": "B",
+    "explanation": "Certification means file Gina has a stamp. The rule excludes every stamped file from the draft tray.",
+    "in_diagnostic": true
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Logical Reasoning",
+    "difficulty": "difficult",
+    "stem": "Exactly one of Gina and Hugo handles intake. If Hugo handles intake, Inez handles dispatch. Inez does not handle dispatch. Who handles intake?",
+    "choices": {
+      "A": "Neither person handles intake",
+      "B": "Inez",
+      "C": "Gina",
+      "D": "Hugo"
+    },
+    "correct_choice": "C",
+    "explanation": "Since Inez does not handle dispatch, Hugo cannot handle intake. That leaves Gina as the one intake worker.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Logical Reasoning",
+    "difficulty": "easy",
+    "stem": "Choose one clerk from Gina and Hugo and one recorder from Inez and Jude. Hugo cannot work with Inez. Which pair must be assigned if Inez is the recorder?",
+    "choices": {
+      "A": "Hugo and Jude",
+      "B": "Gina and Inez",
+      "C": "Gina and Jude",
+      "D": "Hugo and Inez"
+    },
+    "correct_choice": "B",
+    "explanation": "Inez is fixed as recorder and cannot work with Hugo. The other clerk, Gina, must take the assignment.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Logical Reasoning",
+    "difficulty": "difficult",
+    "stem": "Exactly one of Gina, Hugo, Inez, and Jude signed a form. Gina says, \"I did not sign.\" Hugo says, \"Gina signed.\" Inez says, \"I did not sign.\" Only one statement is true. Who signed?",
+    "choices": {
+      "A": "Gina",
+      "B": "Inez",
+      "C": "Jude",
+      "D": "Hugo"
+    },
+    "correct_choice": "B",
+    "explanation": "The first two statements are opposites, so exactly one of them is true. The third statement must be false, which means Inez signed.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Logical Reasoning",
+    "difficulty": "moderate",
+    "stem": "Mara, Nico, Ona, Pia, and Quin line up. Mara is before Nico, Nico is before Ona, and Quin is after Ona. Pia is fourth. Who stands third?",
+    "choices": {
+      "A": "Mara",
+      "B": "Quin",
+      "C": "Ona",
+      "D": "Nico"
+    },
+    "correct_choice": "C",
+    "explanation": "The four people other than Pia must be in the order Mara, Nico, Ona, Quin. Putting Pia fourth puts Ona third.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Logical Reasoning",
+    "difficulty": "moderate",
+    "stem": "Five speakers are Mara, Nico, Ona, Pia, and Quin. Nico speaks immediately after Mara, Ona speaks before Pia, and Quin speaks third. Which schedule is possible?",
+    "choices": {
+      "A": "Mara, Nico, Quin, Ona, Pia",
+      "B": "Pia, Ona, Quin, Mara, Nico",
+      "C": "Nico, Mara, Quin, Ona, Pia",
+      "D": "Mara, Ona, Quin, Nico, Pia"
+    },
+    "correct_choice": "A",
+    "explanation": "Mara and Nico occupy consecutive slots in the required order. Quin is third and Ona speaks before Pia.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Logical Reasoning",
+    "difficulty": "difficult",
+    "stem": "A panel must have three members chosen from Mara, Nico, Ona, Pia, and Quin. Mara and Nico serve together or both sit out. Ona is unavailable and Pia must serve. Who else must serve besides Pia?",
+    "choices": {
+      "A": "Mara and Nico",
+      "B": "Nico and Quin",
+      "C": "Mara and Quin",
+      "D": "Ona and Quin"
+    },
+    "correct_choice": "A",
+    "explanation": "With Ona unavailable, leaving both Mara and Nico out gives only two members. The pair must join Pia.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Logical Reasoning",
+    "difficulty": "easy",
+    "stem": "Mara, Nico, and Ona earned different scores in a typing test. Mara scored higher than Nico. Ona scored higher than Mara. Who earned the lowest score?",
+    "choices": {
+      "A": "Cannot be determined",
+      "B": "Mara",
+      "C": "Ona",
+      "D": "Nico"
+    },
+    "correct_choice": "D",
+    "explanation": "Ona scored highest, then Mara, then Nico. Therefore Nico earned the lowest score.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Logical Reasoning",
+    "difficulty": "moderate",
+    "stem": "If Mara submits the form, Nico reviews it. If Nico reviews it, Ona logs it. Ona did not log it. What must be true?",
+    "choices": {
+      "A": "Mara did not submit it.",
+      "B": "Nico reviewed it.",
+      "C": "Ona logged it.",
+      "D": "Mara submitted it."
+    },
+    "correct_choice": "A",
+    "explanation": "Submission would lead to review and then logging. Since no logging took place, Mara did not submit the form.",
+    "in_diagnostic": true
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Logical Reasoning",
+    "difficulty": "difficult",
+    "stem": "If Mara works overtime, the front desk stays open until 7 p.m. The front desk stayed open until 7 p.m. What can be inferred about Mara?",
+    "choices": {
+      "A": "Mara is the only person who can keep the desk open.",
+      "B": "Mara definitely did not work overtime.",
+      "C": "The information does not determine whether overtime was worked.",
+      "D": "Mara definitely worked overtime."
+    },
+    "correct_choice": "C",
+    "explanation": "The desk can stay open until 7 p.m. whenever Mara works overtime, and the rule allows other reasons for staying open.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Logical Reasoning",
+    "difficulty": "moderate",
+    "stem": "All certified files have a stamp. No stamped files go in the draft tray. File Mara is certified. What must be true?",
+    "choices": {
+      "A": "File Mara goes in the draft tray.",
+      "B": "File Mara has no stamp.",
+      "C": "File Mara does not go in the draft tray.",
+      "D": "Every file outside the draft tray is certified."
+    },
+    "correct_choice": "C",
+    "explanation": "Certification means file Mara has a stamp. The rule excludes every stamped file from the draft tray.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Logical Reasoning",
+    "difficulty": "difficult",
+    "stem": "Exactly one of Mara and Nico handles intake. If Nico handles intake, Ona handles dispatch. Ona does not handle dispatch. Who handles intake?",
+    "choices": {
+      "A": "Ona",
+      "B": "Mara",
+      "C": "Nico",
+      "D": "Neither person handles intake"
+    },
+    "correct_choice": "B",
+    "explanation": "Since Ona does not handle dispatch, Nico cannot handle intake. That leaves Mara as the one intake worker.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Logical Reasoning",
+    "difficulty": "easy",
+    "stem": "Choose one clerk from Mara and Nico and one recorder from Ona and Pia. Nico cannot work with Ona. Which pair must be assigned if Ona is the recorder?",
+    "choices": {
+      "A": "Mara and Ona",
+      "B": "Mara and Pia",
+      "C": "Nico and Ona",
+      "D": "Nico and Pia"
+    },
+    "correct_choice": "A",
+    "explanation": "Ona is fixed as recorder and cannot work with Nico. The other clerk, Mara, must take the assignment.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Logical Reasoning",
+    "difficulty": "difficult",
+    "stem": "Exactly one of Mara, Nico, Ona, and Pia signed a form. Mara says, \"I did not sign.\" Nico says, \"Mara signed.\" Ona says, \"I did not sign.\" Only one statement is true. Who signed?",
+    "choices": {
+      "A": "Ona",
+      "B": "Nico",
+      "C": "Mara",
+      "D": "Pia"
+    },
+    "correct_choice": "A",
+    "explanation": "The first two statements are opposites, so exactly one of them is true. The third statement must be false, which means Ona signed.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Logical Reasoning",
+    "difficulty": "moderate",
+    "stem": "Sari, Toni, Uma, Vera, and Wes line up. Sari is before Toni, Toni is before Uma, and Wes is after Uma. Vera is fourth. Who stands third?",
+    "choices": {
+      "A": "Toni",
+      "B": "Sari",
+      "C": "Wes",
+      "D": "Uma"
+    },
+    "correct_choice": "D",
+    "explanation": "The four people other than Vera must be in the order Sari, Toni, Uma, Wes. Putting Vera fourth puts Uma third.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Logical Reasoning",
+    "difficulty": "moderate",
+    "stem": "Five speakers are Sari, Toni, Uma, Vera, and Wes. Toni speaks immediately after Sari, Uma speaks before Vera, and Wes speaks third. Which schedule is possible?",
+    "choices": {
+      "A": "Sari, Toni, Wes, Uma, Vera",
+      "B": "Vera, Uma, Wes, Sari, Toni",
+      "C": "Toni, Sari, Wes, Uma, Vera",
+      "D": "Sari, Uma, Wes, Toni, Vera"
+    },
+    "correct_choice": "A",
+    "explanation": "Sari and Toni occupy consecutive slots in the required order. Wes is third and Uma speaks before Vera.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Logical Reasoning",
+    "difficulty": "difficult",
+    "stem": "A panel must have three members chosen from Sari, Toni, Uma, Vera, and Wes. Sari and Toni serve together or both sit out. Uma is unavailable and Vera must serve. Who else must serve besides Vera?",
+    "choices": {
+      "A": "Sari and Toni",
+      "B": "Sari and Wes",
+      "C": "Toni and Wes",
+      "D": "Uma and Wes"
+    },
+    "correct_choice": "A",
+    "explanation": "With Uma unavailable, leaving both Sari and Toni out gives only two members. The pair must join Vera.",
+    "in_diagnostic": true
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Logical Reasoning",
+    "difficulty": "easy",
+    "stem": "Sari, Toni, and Uma earned different scores in a typing test. Sari scored higher than Toni. Uma scored higher than Sari. Who earned the lowest score?",
+    "choices": {
+      "A": "Sari",
+      "B": "Toni",
+      "C": "Uma",
+      "D": "Cannot be determined"
+    },
+    "correct_choice": "B",
+    "explanation": "Uma scored highest, then Sari, then Toni. Therefore Toni earned the lowest score.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Logical Reasoning",
+    "difficulty": "moderate",
+    "stem": "If Sari submits the form, Toni reviews it. If Toni reviews it, Uma logs it. Uma did not log it. What must be true?",
+    "choices": {
+      "A": "Toni reviewed it.",
+      "B": "Sari submitted it.",
+      "C": "Sari did not submit it.",
+      "D": "Uma logged it."
+    },
+    "correct_choice": "C",
+    "explanation": "Submission would lead to review and then logging. Since no logging took place, Sari did not submit the form.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Logical Reasoning",
+    "difficulty": "difficult",
+    "stem": "If Sari works overtime, the front desk stays open until 7 p.m. The front desk stayed open until 7 p.m. What can be inferred about Sari?",
+    "choices": {
+      "A": "Sari is the only person who can keep the desk open.",
+      "B": "Sari definitely did not work overtime.",
+      "C": "Sari definitely worked overtime.",
+      "D": "The information does not determine whether overtime was worked."
+    },
+    "correct_choice": "D",
+    "explanation": "The desk can stay open until 7 p.m. whenever Sari works overtime, and the rule allows other reasons for staying open.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Logical Reasoning",
+    "difficulty": "moderate",
+    "stem": "All certified files have a stamp. No stamped files go in the draft tray. File Sari is certified. What must be true?",
+    "choices": {
+      "A": "File Sari goes in the draft tray.",
+      "B": "Every file outside the draft tray is certified.",
+      "C": "File Sari does not go in the draft tray.",
+      "D": "File Sari has no stamp."
+    },
+    "correct_choice": "C",
+    "explanation": "Certification means file Sari has a stamp. The rule excludes every stamped file from the draft tray.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Logical Reasoning",
+    "difficulty": "difficult",
+    "stem": "Exactly one of Sari and Toni handles intake. If Toni handles intake, Uma handles dispatch. Uma does not handle dispatch. Who handles intake?",
+    "choices": {
+      "A": "Neither person handles intake",
+      "B": "Toni",
+      "C": "Uma",
+      "D": "Sari"
+    },
+    "correct_choice": "D",
+    "explanation": "Since Uma does not handle dispatch, Toni cannot handle intake. That leaves Sari as the one intake worker.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Logical Reasoning",
+    "difficulty": "easy",
+    "stem": "Choose one clerk from Sari and Toni and one recorder from Uma and Vera. Toni cannot work with Uma. Which pair must be assigned if Uma is the recorder?",
+    "choices": {
+      "A": "Toni and Uma",
+      "B": "Sari and Uma",
+      "C": "Sari and Vera",
+      "D": "Toni and Vera"
+    },
+    "correct_choice": "B",
+    "explanation": "Uma is fixed as recorder and cannot work with Toni. The other clerk, Sari, must take the assignment.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Logical Reasoning",
+    "difficulty": "difficult",
+    "stem": "Exactly one of Sari, Toni, Uma, and Vera signed a form. Sari says, \"I did not sign.\" Toni says, \"Sari signed.\" Uma says, \"I did not sign.\" Only one statement is true. Who signed?",
+    "choices": {
+      "A": "Vera",
+      "B": "Uma",
+      "C": "Sari",
+      "D": "Toni"
+    },
+    "correct_choice": "B",
+    "explanation": "The first two statements are opposites, so exactly one of them is true. The third statement must be false, which means Uma signed.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Data Interpretation",
+    "difficulty": "easy",
+    "stem": "The housing intake desk processed 24 requests on Monday, 36 on Tuesday, 39 on Wednesday, and 42 on Thursday. How many requests did the desk process across the four days?",
+    "choices": {
+      "A": "131",
+      "B": "141",
+      "C": "151",
+      "D": "136"
+    },
+    "correct_choice": "B",
+    "explanation": "Add the four daily counts to get 141 requests.",
+    "in_diagnostic": true
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Data Interpretation",
+    "difficulty": "moderate",
+    "stem": "The housing intake desk processed 24 requests on Monday, 36 on Tuesday, 39 on Wednesday, and 42 on Thursday. What was the mean number of requests per day?",
+    "choices": {
+      "A": "35.25",
+      "B": "40.25",
+      "C": "37.25",
+      "D": "33.25"
+    },
+    "correct_choice": "A",
+    "explanation": "Divide the four-day total of 141 by 4 to get 35.25.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Data Interpretation",
+    "difficulty": "difficult",
+    "stem": "The housing intake desk processed 24 requests on Monday, 36 on Tuesday, 39 on Wednesday, and 42 on Thursday. What was the percentage increase from Monday to Tuesday, rounded to one decimal place if needed?",
+    "choices": {
+      "A": "75%",
+      "B": "60%",
+      "C": "50%",
+      "D": "20%"
+    },
+    "correct_choice": "C",
+    "explanation": "Divide the increase of 12 by Monday’s 24, then multiply by 100. Round to one decimal place if needed.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Data Interpretation",
+    "difficulty": "easy",
+    "stem": "The housing intake desk processed 24 requests on Monday, 36 on Tuesday, 39 on Wednesday, and 42 on Thursday. Which day had the second-highest count?",
+    "choices": {
+      "A": "Wednesday",
+      "B": "Tuesday",
+      "C": "Thursday",
+      "D": "Monday"
+    },
+    "correct_choice": "A",
+    "explanation": "Ordering the four counts from highest to lowest puts 39 second, on Wednesday.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Data Interpretation",
+    "difficulty": "easy",
+    "stem": "The housing intake desk processed 24 requests on Monday, 36 on Tuesday, 39 on Wednesday, and 42 on Thursday. What was the difference between the highest and lowest daily counts?",
+    "choices": {
+      "A": "23",
+      "B": "18",
+      "C": "21",
+      "D": "14"
+    },
+    "correct_choice": "B",
+    "explanation": "Subtract the minimum, 24, from the maximum, 42, to get 18.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Data Interpretation",
+    "difficulty": "moderate",
+    "stem": "The housing intake desk processed 24 requests on Monday, 36 on Tuesday, 39 on Wednesday, and 42 on Thursday. What was the median daily count?",
+    "choices": {
+      "A": "37.5",
+      "B": "34.5",
+      "C": "41.5",
+      "D": "39.5"
+    },
+    "correct_choice": "A",
+    "explanation": "The two middle counts are 36 and 39. Average them.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Data Interpretation",
+    "difficulty": "difficult",
+    "stem": "The housing intake desk processed 24 requests on Monday, 36 on Tuesday, 39 on Wednesday, and 42 on Thursday. How many extra requests would it have needed across Wednesday and Thursday to process at least 50 on each of those two days?",
+    "choices": {
+      "A": "19",
+      "B": "31",
+      "C": "26",
+      "D": "22"
+    },
+    "correct_choice": "A",
+    "explanation": "Wednesday needed 11 more and Thursday needed 8 more. Add the two shortfalls.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Data Interpretation",
+    "difficulty": "difficult",
+    "stem": "The housing intake desk processed 24 requests on Monday, 36 on Tuesday, 39 on Wednesday, and 42 on Thursday. How many requests would the desk need to process on Friday for its five-day mean to be 50?",
+    "choices": {
+      "A": "119",
+      "B": "114",
+      "C": "102",
+      "D": "109"
+    },
+    "correct_choice": "D",
+    "explanation": "Five days at a mean of 50 require 250 requests. Subtract the first four days’ 141.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Data Interpretation",
+    "difficulty": "easy",
+    "stem": "The permit renewals desk processed 45 requests on Monday, 60 on Tuesday, 35 on Wednesday, and 70 on Thursday. How many requests did the desk process across the four days?",
+    "choices": {
+      "A": "220",
+      "B": "210",
+      "C": "200",
+      "D": "205"
+    },
+    "correct_choice": "B",
+    "explanation": "Add the four daily counts to get 210 requests.",
+    "in_diagnostic": true
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Data Interpretation",
+    "difficulty": "moderate",
+    "stem": "The permit renewals desk processed 45 requests on Monday, 60 on Tuesday, 35 on Wednesday, and 70 on Thursday. What was the mean number of requests per day?",
+    "choices": {
+      "A": "52.5",
+      "B": "57.5",
+      "C": "50.5",
+      "D": "54.5"
+    },
+    "correct_choice": "A",
+    "explanation": "Divide the four-day total of 210 by 4 to get 52.5.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Data Interpretation",
+    "difficulty": "difficult",
+    "stem": "The permit renewals desk processed 45 requests on Monday, 60 on Tuesday, 35 on Wednesday, and 70 on Thursday. What was the percentage increase from Monday to Tuesday, rounded to one decimal place if needed?",
+    "choices": {
+      "A": "20%",
+      "B": "75%",
+      "C": "33.3%",
+      "D": "60%"
+    },
+    "correct_choice": "C",
+    "explanation": "Divide the increase of 15 by Monday’s 45, then multiply by 100. Round to one decimal place if needed.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Data Interpretation",
+    "difficulty": "easy",
+    "stem": "The permit renewals desk processed 45 requests on Monday, 60 on Tuesday, 35 on Wednesday, and 70 on Thursday. Which day had the second-highest count?",
+    "choices": {
+      "A": "Thursday",
+      "B": "Monday",
+      "C": "Wednesday",
+      "D": "Tuesday"
+    },
+    "correct_choice": "D",
+    "explanation": "Ordering the four counts from highest to lowest puts 60 second, on Tuesday.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Data Interpretation",
+    "difficulty": "easy",
+    "stem": "The permit renewals desk processed 45 requests on Monday, 60 on Tuesday, 35 on Wednesday, and 70 on Thursday. What was the difference between the highest and lowest daily counts?",
+    "choices": {
+      "A": "35",
+      "B": "40",
+      "C": "38",
+      "D": "31"
+    },
+    "correct_choice": "A",
+    "explanation": "Subtract the minimum, 35, from the maximum, 70, to get 35.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Data Interpretation",
+    "difficulty": "moderate",
+    "stem": "The permit renewals desk processed 45 requests on Monday, 60 on Tuesday, 35 on Wednesday, and 70 on Thursday. What was the median daily count?",
+    "choices": {
+      "A": "49.5",
+      "B": "52.5",
+      "C": "54.5",
+      "D": "56.5"
+    },
+    "correct_choice": "B",
+    "explanation": "The two middle counts are 45 and 60. Average them.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Data Interpretation",
+    "difficulty": "difficult",
+    "stem": "The permit renewals desk processed 45 requests on Monday, 60 on Tuesday, 35 on Wednesday, and 70 on Thursday. The target is 50 requests per day, and any surplus cannot be applied to another day. What is the combined shortfall for Wednesday and Thursday?",
+    "choices": {
+      "A": "15",
+      "B": "22",
+      "C": "18",
+      "D": "27"
+    },
+    "correct_choice": "A",
+    "explanation": "Wednesday was 15 below its target. Thursday exceeded its target and had no shortfall. The combined shortfall was 15 requests.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Data Interpretation",
+    "difficulty": "difficult",
+    "stem": "The permit renewals desk processed 45 requests on Monday, 60 on Tuesday, 35 on Wednesday, and 70 on Thursday. How many requests would the desk need to process on Friday for its five-day mean to be 50?",
+    "choices": {
+      "A": "33",
+      "B": "40",
+      "C": "45",
+      "D": "50"
+    },
+    "correct_choice": "B",
+    "explanation": "Five days at a mean of 50 require 250 requests. Subtract the first four days’ 210.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Data Interpretation",
+    "difficulty": "easy",
+    "stem": "The training enrollment desk processed 32 requests on Monday, 48 on Tuesday, 46 on Wednesday, and 40 on Thursday. How many requests did the desk process across the four days?",
+    "choices": {
+      "A": "161",
+      "B": "156",
+      "C": "176",
+      "D": "166"
+    },
+    "correct_choice": "D",
+    "explanation": "Add the four daily counts to get 166 requests.",
+    "in_diagnostic": true
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Data Interpretation",
+    "difficulty": "moderate",
+    "stem": "The training enrollment desk processed 32 requests on Monday, 48 on Tuesday, 46 on Wednesday, and 40 on Thursday. What was the mean number of requests per day?",
+    "choices": {
+      "A": "39.5",
+      "B": "43.5",
+      "C": "41.5",
+      "D": "46.5"
+    },
+    "correct_choice": "C",
+    "explanation": "Divide the four-day total of 166 by 4 to get 41.5.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Data Interpretation",
+    "difficulty": "difficult",
+    "stem": "The training enrollment desk processed 32 requests on Monday, 48 on Tuesday, 46 on Wednesday, and 40 on Thursday. What was the percentage increase from Monday to Tuesday, rounded to one decimal place if needed?",
+    "choices": {
+      "A": "20%",
+      "B": "50%",
+      "C": "60%",
+      "D": "75%"
+    },
+    "correct_choice": "B",
+    "explanation": "Divide the increase of 16 by Monday’s 32, then multiply by 100. Round to one decimal place if needed.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Data Interpretation",
+    "difficulty": "easy",
+    "stem": "The training enrollment desk processed 32 requests on Monday, 48 on Tuesday, 46 on Wednesday, and 40 on Thursday. Which day had the second-highest count?",
+    "choices": {
+      "A": "Monday",
+      "B": "Thursday",
+      "C": "Tuesday",
+      "D": "Wednesday"
+    },
+    "correct_choice": "D",
+    "explanation": "Ordering the four counts from highest to lowest puts 46 second, on Wednesday.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Data Interpretation",
+    "difficulty": "easy",
+    "stem": "The training enrollment desk processed 32 requests on Monday, 48 on Tuesday, 46 on Wednesday, and 40 on Thursday. What was the difference between the highest and lowest daily counts?",
+    "choices": {
+      "A": "16",
+      "B": "12",
+      "C": "19",
+      "D": "21"
+    },
+    "correct_choice": "A",
+    "explanation": "Subtract the minimum, 32, from the maximum, 48, to get 16.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Data Interpretation",
+    "difficulty": "moderate",
+    "stem": "The training enrollment desk processed 32 requests on Monday, 48 on Tuesday, 46 on Wednesday, and 40 on Thursday. What was the median daily count?",
+    "choices": {
+      "A": "45",
+      "B": "40",
+      "C": "43",
+      "D": "47"
+    },
+    "correct_choice": "C",
+    "explanation": "The two middle counts are 40 and 46. Average them.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Data Interpretation",
+    "difficulty": "difficult",
+    "stem": "The training enrollment desk processed 32 requests on Monday, 48 on Tuesday, 46 on Wednesday, and 40 on Thursday. If it had processed 50 requests on Wednesday and 50 on Thursday, how many more requests would its four-day total have included?",
+    "choices": {
+      "A": "14",
+      "B": "26",
+      "C": "17",
+      "D": "21"
+    },
+    "correct_choice": "A",
+    "explanation": "Wednesday needed 4 more and Thursday needed 10 more. Add the two shortfalls.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Data Interpretation",
+    "difficulty": "difficult",
+    "stem": "The training enrollment desk processed 32 requests on Monday, 48 on Tuesday, 46 on Wednesday, and 40 on Thursday. How many requests would the desk need to process on Friday for its five-day mean to be 50?",
+    "choices": {
+      "A": "77",
+      "B": "89",
+      "C": "84",
+      "D": "94"
+    },
+    "correct_choice": "C",
+    "explanation": "Five days at a mean of 50 require 250 requests. Subtract the first four days’ 166.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Data Interpretation",
+    "difficulty": "easy",
+    "stem": "The library outreach desk processed 18 requests on Monday, 24 on Tuesday, 20 on Wednesday, and 34 on Thursday. How many requests did the desk process across the four days?",
+    "choices": {
+      "A": "86",
+      "B": "91",
+      "C": "106",
+      "D": "96"
+    },
+    "correct_choice": "D",
+    "explanation": "Add the four daily counts to get 96 requests.",
+    "in_diagnostic": true
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Data Interpretation",
+    "difficulty": "moderate",
+    "stem": "The library outreach desk processed 18 requests on Monday, 24 on Tuesday, 20 on Wednesday, and 34 on Thursday. What was the mean number of requests per day?",
+    "choices": {
+      "A": "24",
+      "B": "22",
+      "C": "26",
+      "D": "29"
+    },
+    "correct_choice": "A",
+    "explanation": "Divide the four-day total of 96 by 4 to get 24.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Data Interpretation",
+    "difficulty": "difficult",
+    "stem": "The library outreach desk processed 18 requests on Monday, 24 on Tuesday, 20 on Wednesday, and 34 on Thursday. What was the percentage increase from Monday to Tuesday, rounded to one decimal place if needed?",
+    "choices": {
+      "A": "33.3%",
+      "B": "75%",
+      "C": "20%",
+      "D": "60%"
+    },
+    "correct_choice": "A",
+    "explanation": "Divide the increase of 6 by Monday’s 18, then multiply by 100. Round to one decimal place if needed.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Data Interpretation",
+    "difficulty": "easy",
+    "stem": "The library outreach desk processed 18 requests on Monday, 24 on Tuesday, 20 on Wednesday, and 34 on Thursday. Which day had the second-highest count?",
+    "choices": {
+      "A": "Wednesday",
+      "B": "Thursday",
+      "C": "Tuesday",
+      "D": "Monday"
+    },
+    "correct_choice": "C",
+    "explanation": "Ordering the four counts from highest to lowest puts 24 second, on Tuesday.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Data Interpretation",
+    "difficulty": "easy",
+    "stem": "The library outreach desk processed 18 requests on Monday, 24 on Tuesday, 20 on Wednesday, and 34 on Thursday. What was the difference between the highest and lowest daily counts?",
+    "choices": {
+      "A": "19",
+      "B": "21",
+      "C": "12",
+      "D": "16"
+    },
+    "correct_choice": "D",
+    "explanation": "Subtract the minimum, 18, from the maximum, 34, to get 16.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Data Interpretation",
+    "difficulty": "moderate",
+    "stem": "The library outreach desk processed 18 requests on Monday, 24 on Tuesday, 20 on Wednesday, and 34 on Thursday. What was the median daily count?",
+    "choices": {
+      "A": "26",
+      "B": "22",
+      "C": "24",
+      "D": "19"
+    },
+    "correct_choice": "B",
+    "explanation": "The two middle counts are 20 and 24. Average them.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Data Interpretation",
+    "difficulty": "difficult",
+    "stem": "The library outreach desk processed 18 requests on Monday, 24 on Tuesday, 20 on Wednesday, and 34 on Thursday. The desk had a separate target of 50 requests for each day. What was the sum of the Wednesday and Thursday shortfalls?",
+    "choices": {
+      "A": "58",
+      "B": "46",
+      "C": "53",
+      "D": "49"
+    },
+    "correct_choice": "B",
+    "explanation": "Wednesday needed 30 more and Thursday needed 16 more. Add the two shortfalls.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Data Interpretation",
+    "difficulty": "difficult",
+    "stem": "The library outreach desk processed 18 requests on Monday, 24 on Tuesday, 20 on Wednesday, and 34 on Thursday. How many requests would the desk need to process on Friday for its five-day mean to be 50?",
+    "choices": {
+      "A": "147",
+      "B": "154",
+      "C": "164",
+      "D": "159"
+    },
+    "correct_choice": "B",
+    "explanation": "Five days at a mean of 50 require 250 requests. Subtract the first four days’ 96.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Data Interpretation",
+    "difficulty": "easy",
+    "stem": "The records retrieval desk processed 28 requests on Monday, 42 on Tuesday, 35 on Wednesday, and 39 on Thursday. How many requests did the desk process across the four days?",
+    "choices": {
+      "A": "154",
+      "B": "139",
+      "C": "144",
+      "D": "134"
+    },
+    "correct_choice": "C",
+    "explanation": "Add the four daily counts to get 144 requests.",
+    "in_diagnostic": true
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Data Interpretation",
+    "difficulty": "moderate",
+    "stem": "The records retrieval desk processed 28 requests on Monday, 42 on Tuesday, 35 on Wednesday, and 39 on Thursday. What was the mean number of requests per day?",
+    "choices": {
+      "A": "38",
+      "B": "41",
+      "C": "34",
+      "D": "36"
+    },
+    "correct_choice": "D",
+    "explanation": "Divide the four-day total of 144 by 4 to get 36.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Data Interpretation",
+    "difficulty": "difficult",
+    "stem": "The records retrieval desk processed 28 requests on Monday, 42 on Tuesday, 35 on Wednesday, and 39 on Thursday. What was the percentage increase from Monday to Tuesday, rounded to one decimal place if needed?",
+    "choices": {
+      "A": "75%",
+      "B": "60%",
+      "C": "50%",
+      "D": "20%"
+    },
+    "correct_choice": "C",
+    "explanation": "Divide the increase of 14 by Monday’s 28, then multiply by 100. Round to one decimal place if needed.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Data Interpretation",
+    "difficulty": "easy",
+    "stem": "The records retrieval desk processed 28 requests on Monday, 42 on Tuesday, 35 on Wednesday, and 39 on Thursday. Which day had the second-highest count?",
+    "choices": {
+      "A": "Thursday",
+      "B": "Wednesday",
+      "C": "Tuesday",
+      "D": "Monday"
+    },
+    "correct_choice": "A",
+    "explanation": "Ordering the four counts from highest to lowest puts 39 second, on Thursday.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Data Interpretation",
+    "difficulty": "easy",
+    "stem": "The records retrieval desk processed 28 requests on Monday, 42 on Tuesday, 35 on Wednesday, and 39 on Thursday. What was the difference between the highest and lowest daily counts?",
+    "choices": {
+      "A": "10",
+      "B": "14",
+      "C": "19",
+      "D": "17"
+    },
+    "correct_choice": "B",
+    "explanation": "Subtract the minimum, 28, from the maximum, 42, to get 14.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Data Interpretation",
+    "difficulty": "moderate",
+    "stem": "The records retrieval desk processed 28 requests on Monday, 42 on Tuesday, 35 on Wednesday, and 39 on Thursday. What was the median daily count?",
+    "choices": {
+      "A": "39",
+      "B": "41",
+      "C": "34",
+      "D": "37"
+    },
+    "correct_choice": "D",
+    "explanation": "The two middle counts are 35 and 39. Average them.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Data Interpretation",
+    "difficulty": "difficult",
+    "stem": "The records retrieval desk processed 28 requests on Monday, 42 on Tuesday, 35 on Wednesday, and 39 on Thursday. A supervisor totals the outstanding requests needed to meet each day's target of 50. Counting only Wednesday and Thursday, what total should the supervisor record?",
+    "choices": {
+      "A": "29",
+      "B": "26",
+      "C": "38",
+      "D": "33"
+    },
+    "correct_choice": "B",
+    "explanation": "Wednesday needed 15 more and Thursday needed 11 more. Add the two shortfalls.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "Analytical Ability",
+    "topic": "Data Interpretation",
+    "difficulty": "difficult",
+    "stem": "The records retrieval desk processed 28 requests on Monday, 42 on Tuesday, 35 on Wednesday, and 39 on Thursday. How many requests would the desk need to process on Friday for its five-day mean to be 50?",
+    "choices": {
+      "A": "116",
+      "B": "106",
+      "C": "111",
+      "D": "99"
+    },
+    "correct_choice": "B",
+    "explanation": "Five days at a mean of 50 require 250 requests. Subtract the first four days’ 144.",
+    "in_diagnostic": false
+  }
+]

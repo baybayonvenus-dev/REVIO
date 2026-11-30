@@ -22,15 +22,11 @@ switch ($kind) {
     case 'practice':
         $categoryId = (int)post('category_id');
         $count = in_array((int)post('count'), [10, 20, 30, 50], true) ? (int)post('count') : 20;
-        $where = 'c.id = :cat and ' . level_column($level);
-        $params = ['cat' => $categoryId];
-        if (post('topic_id') !== '') {
-            $where .= ' and t.id = :topic';
-            $params['topic'] = (int)post('topic_id');
-        }
-        if (in_array(post('difficulty'), ['easy', 'moderate', 'difficult'], true)) {
-            $where .= ' and q.difficulty = :diff';
-            $params['diff'] = post('difficulty');
+        try {
+            [$where, $params] = practice_filter($level, $categoryId, (int)post('topic_id'), post('difficulty'));
+        } catch (InvalidArgumentException $e) {
+            flash($e->getMessage(), 'error');
+            redirect('/exams');
         }
         $ids = pick($where, $params, $count);
         break;

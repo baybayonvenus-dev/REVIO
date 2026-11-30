@@ -1,0 +1,2402 @@
+[
+  {
+    "category": "Numerical Ability",
+    "topic": "Basic Operations",
+    "difficulty": "easy",
+    "stem": "Compute 84 + 7 x 9 - 18 / 3.",
+    "choices": {
+      "A": "155",
+      "B": "127",
+      "C": "169",
+      "D": "141"
+    },
+    "correct_choice": "D",
+    "explanation": "Multiply and divide first: 7 x 9 = 63, and 18 / 3 = 6. Then 84 + 63 - 6 = 141.",
+    "in_diagnostic": true,
+    "verification": {
+      "expression": "84+7*9-18/3",
+      "value": "141",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Basic Operations",
+    "difficulty": "easy",
+    "stem": "Evaluate (84 - 7) x 3 + 9.",
+    "choices": {
+      "A": "288",
+      "B": "240",
+      "C": "264",
+      "D": "216"
+    },
+    "correct_choice": "B",
+    "explanation": "First evaluate the parentheses: 84 - 7 = 77. Multiply by 3, then add 9, giving 240.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "(84-7)*3+9",
+      "value": "240",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Basic Operations",
+    "difficulty": "easy",
+    "stem": "Find the value of -9 + 7 x (-3).",
+    "choices": {
+      "A": "-30",
+      "B": "-27",
+      "C": "-33",
+      "D": "-24"
+    },
+    "correct_choice": "A",
+    "explanation": "A positive times a negative is negative: 7 x (-3) = -21. Adding -9 gives -30.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "-9+7*(-3)",
+      "value": "-30",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Basic Operations",
+    "difficulty": "easy",
+    "stem": "Calculate 12.5 + 3.75 - 2.25.",
+    "choices": {
+      "A": "15",
+      "B": "13",
+      "C": "16",
+      "D": "14"
+    },
+    "correct_choice": "D",
+    "explanation": "Align the decimal points. 12.50 + 3.75 = 16.25; subtracting 2.25 gives 14.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "12.5+3.75-2.25",
+      "value": "14",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Basic Operations",
+    "difficulty": "moderate",
+    "stem": "Evaluate 4 squared + 3 cubed - 2 x 4.",
+    "choices": {
+      "A": "31",
+      "B": "43",
+      "C": "35",
+      "D": "39"
+    },
+    "correct_choice": "C",
+    "explanation": "Evaluate powers first: 4 squared = 16 and 3 cubed = 27. Subtract 8 from their sum to get 35.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "4**2+3**3-2*4",
+      "value": "35",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Basic Operations",
+    "difficulty": "moderate",
+    "stem": "Solve for x: 3x + 9 = 33.",
+    "choices": {
+      "A": "8",
+      "B": "9",
+      "C": "7",
+      "D": "10"
+    },
+    "correct_choice": "A",
+    "explanation": "Subtract 9 from both sides to get 3x = 24. Divide by 3: x = 8.",
+    "in_diagnostic": true,
+    "verification": {
+      "expression": "(33-9)/3",
+      "value": "8",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Basic Operations",
+    "difficulty": "moderate",
+    "stem": "What is the least common multiple of 6 and 9?",
+    "choices": {
+      "A": "18",
+      "B": "20",
+      "C": "16",
+      "D": "22"
+    },
+    "correct_choice": "A",
+    "explanation": "The numbers share a greatest common divisor of 3. Their product divided by that divisor is 18, the least common multiple.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "6*9/3",
+      "value": "18",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Basic Operations",
+    "difficulty": "moderate",
+    "stem": "What is the greatest common divisor of 36 and 60?",
+    "choices": {
+      "A": "11",
+      "B": "14",
+      "C": "12",
+      "D": "13"
+    },
+    "correct_choice": "C",
+    "explanation": "Both numbers are multiples of 12: they equal 3 and 5 times that number. Since 3 and 5 share no factor above 1, the GCD is 12.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "36/3",
+      "value": "12",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Basic Operations",
+    "difficulty": "difficult",
+    "stem": "Solve for x: (x - 7) / 3 = 9.",
+    "choices": {
+      "A": "34",
+      "B": "37",
+      "C": "31",
+      "D": "40"
+    },
+    "correct_choice": "A",
+    "explanation": "Multiply both sides by 3: x - 7 = 27. Add 7 to obtain x = 34.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "7+3*9",
+      "value": "34",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Basic Operations",
+    "difficulty": "moderate",
+    "stem": "A number divided by 3 gives a quotient of 9 and a remainder of 2. What is the number?",
+    "choices": {
+      "A": "29",
+      "B": "32",
+      "C": "26",
+      "D": "35"
+    },
+    "correct_choice": "A",
+    "explanation": "Dividend = divisor x quotient + remainder = 3 x 9 + 2 = 29.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "3*9+2",
+      "value": "29",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Basic Operations",
+    "difficulty": "easy",
+    "stem": "Compute 96 + 8 x 10 - 24 / 4.",
+    "choices": {
+      "A": "153",
+      "B": "204",
+      "C": "170",
+      "D": "187"
+    },
+    "correct_choice": "C",
+    "explanation": "Multiply and divide first: 8 x 10 = 80, and 24 / 4 = 6. Then 96 + 80 - 6 = 170.",
+    "in_diagnostic": true,
+    "verification": {
+      "expression": "96+8*10-24/4",
+      "value": "170",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Basic Operations",
+    "difficulty": "easy",
+    "stem": "Evaluate (96 - 8) x 4 + 10.",
+    "choices": {
+      "A": "398",
+      "B": "326",
+      "C": "434",
+      "D": "362"
+    },
+    "correct_choice": "D",
+    "explanation": "First evaluate the parentheses: 96 - 8 = 88. Multiply by 4, then add 10, giving 362.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "(96-8)*4+10",
+      "value": "362",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Basic Operations",
+    "difficulty": "easy",
+    "stem": "Find the value of -10 + 8 x (-4).",
+    "choices": {
+      "A": "-46",
+      "B": "-34",
+      "C": "-42",
+      "D": "-38"
+    },
+    "correct_choice": "C",
+    "explanation": "A positive times a negative is negative: 8 x (-4) = -32. Adding -10 gives -42.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "-10+8*(-4)",
+      "value": "-42",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Basic Operations",
+    "difficulty": "easy",
+    "stem": "Calculate 13.5 + 4.75 - 2.25.",
+    "choices": {
+      "A": "14",
+      "B": "20",
+      "C": "16",
+      "D": "18"
+    },
+    "correct_choice": "C",
+    "explanation": "Align the decimal points. 13.50 + 4.75 = 18.25; subtracting 2.25 gives 16.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "13.5+4.75-2.25",
+      "value": "16",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Basic Operations",
+    "difficulty": "moderate",
+    "stem": "Evaluate 5 squared + 3 cubed - 2 x 5.",
+    "choices": {
+      "A": "46",
+      "B": "38",
+      "C": "50",
+      "D": "42"
+    },
+    "correct_choice": "D",
+    "explanation": "Evaluate powers first: 5 squared = 25 and 3 cubed = 27. Subtract 10 from their sum to get 42.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "5**2+3**3-2*5",
+      "value": "42",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Basic Operations",
+    "difficulty": "moderate",
+    "stem": "Solve for x: 4x + 10 = 46.",
+    "choices": {
+      "A": "8",
+      "B": "11",
+      "C": "9",
+      "D": "10"
+    },
+    "correct_choice": "C",
+    "explanation": "Subtract 10 from both sides to get 4x = 36. Divide by 4: x = 9.",
+    "in_diagnostic": true,
+    "verification": {
+      "expression": "(46-10)/4",
+      "value": "9",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Basic Operations",
+    "difficulty": "moderate",
+    "stem": "What is the least common multiple of 8 and 12?",
+    "choices": {
+      "A": "26",
+      "B": "22",
+      "C": "28",
+      "D": "24"
+    },
+    "correct_choice": "D",
+    "explanation": "The numbers share a greatest common divisor of 4. Their product divided by that divisor is 24, the least common multiple.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "8*12/4",
+      "value": "24",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Basic Operations",
+    "difficulty": "moderate",
+    "stem": "What is the greatest common divisor of 48 and 80?",
+    "choices": {
+      "A": "16",
+      "B": "18",
+      "C": "14",
+      "D": "20"
+    },
+    "correct_choice": "A",
+    "explanation": "Both numbers are multiples of 16: they equal 3 and 5 times that number. Since 3 and 5 share no factor above 1, the GCD is 16.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "48/3",
+      "value": "16",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Basic Operations",
+    "difficulty": "difficult",
+    "stem": "Solve for x: (x - 8) / 4 = 10.",
+    "choices": {
+      "A": "53",
+      "B": "43",
+      "C": "58",
+      "D": "48"
+    },
+    "correct_choice": "D",
+    "explanation": "Multiply both sides by 4: x - 8 = 40. Add 8 to obtain x = 48.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "8+4*10",
+      "value": "48",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Basic Operations",
+    "difficulty": "moderate",
+    "stem": "A number divided by 4 gives a quotient of 10 and a remainder of 3. What is the number?",
+    "choices": {
+      "A": "47",
+      "B": "39",
+      "C": "51",
+      "D": "43"
+    },
+    "correct_choice": "D",
+    "explanation": "Dividend = divisor x quotient + remainder = 4 x 10 + 3 = 43.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "4*10+3",
+      "value": "43",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Basic Operations",
+    "difficulty": "easy",
+    "stem": "Compute 108 + 9 x 11 - 30 / 5.",
+    "choices": {
+      "A": "181",
+      "B": "241",
+      "C": "201",
+      "D": "221"
+    },
+    "correct_choice": "C",
+    "explanation": "Multiply and divide first: 9 x 11 = 99, and 30 / 5 = 6. Then 108 + 99 - 6 = 201.",
+    "in_diagnostic": true,
+    "verification": {
+      "expression": "108+9*11-30/5",
+      "value": "201",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Basic Operations",
+    "difficulty": "easy",
+    "stem": "Evaluate (108 - 9) x 5 + 11.",
+    "choices": {
+      "A": "506",
+      "B": "557",
+      "C": "455",
+      "D": "608"
+    },
+    "correct_choice": "A",
+    "explanation": "First evaluate the parentheses: 108 - 9 = 99. Multiply by 5, then add 11, giving 506.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "(108-9)*5+11",
+      "value": "506",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Basic Operations",
+    "difficulty": "easy",
+    "stem": "Find the value of -11 + 9 x (-5).",
+    "choices": {
+      "A": "-50",
+      "B": "-62",
+      "C": "-44",
+      "D": "-56"
+    },
+    "correct_choice": "D",
+    "explanation": "A positive times a negative is negative: 9 x (-5) = -45. Adding -11 gives -56.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "-11+9*(-5)",
+      "value": "-56",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Basic Operations",
+    "difficulty": "easy",
+    "stem": "Calculate 14.5 + 5.75 - 2.25.",
+    "choices": {
+      "A": "22",
+      "B": "18",
+      "C": "20",
+      "D": "16"
+    },
+    "correct_choice": "B",
+    "explanation": "Align the decimal points. 14.50 + 5.75 = 20.25; subtracting 2.25 gives 18.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "14.5+5.75-2.25",
+      "value": "18",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Basic Operations",
+    "difficulty": "moderate",
+    "stem": "Evaluate 6 squared + 3 cubed - 2 x 6.",
+    "choices": {
+      "A": "51",
+      "B": "56",
+      "C": "46",
+      "D": "61"
+    },
+    "correct_choice": "A",
+    "explanation": "Evaluate powers first: 6 squared = 36 and 3 cubed = 27. Subtract 12 from their sum to get 51.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "6**2+3**3-2*6",
+      "value": "51",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Basic Operations",
+    "difficulty": "moderate",
+    "stem": "Solve for x: 5x + 11 = 61.",
+    "choices": {
+      "A": "11",
+      "B": "9",
+      "C": "12",
+      "D": "10"
+    },
+    "correct_choice": "D",
+    "explanation": "Subtract 11 from both sides to get 5x = 50. Divide by 5: x = 10.",
+    "in_diagnostic": true,
+    "verification": {
+      "expression": "(61-11)/5",
+      "value": "10",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Basic Operations",
+    "difficulty": "moderate",
+    "stem": "What is the least common multiple of 10 and 15?",
+    "choices": {
+      "A": "36",
+      "B": "30",
+      "C": "33",
+      "D": "27"
+    },
+    "correct_choice": "B",
+    "explanation": "The numbers share a greatest common divisor of 5. Their product divided by that divisor is 30, the least common multiple.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "10*15/5",
+      "value": "30",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Basic Operations",
+    "difficulty": "moderate",
+    "stem": "What is the greatest common divisor of 60 and 100?",
+    "choices": {
+      "A": "24",
+      "B": "20",
+      "C": "22",
+      "D": "18"
+    },
+    "correct_choice": "B",
+    "explanation": "Both numbers are multiples of 20: they equal 3 and 5 times that number. Since 3 and 5 share no factor above 1, the GCD is 20.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "60/3",
+      "value": "20",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Basic Operations",
+    "difficulty": "difficult",
+    "stem": "Solve for x: (x - 9) / 5 = 11.",
+    "choices": {
+      "A": "70",
+      "B": "58",
+      "C": "76",
+      "D": "64"
+    },
+    "correct_choice": "D",
+    "explanation": "Multiply both sides by 5: x - 9 = 55. Add 9 to obtain x = 64.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "9+5*11",
+      "value": "64",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Basic Operations",
+    "difficulty": "moderate",
+    "stem": "A number divided by 5 gives a quotient of 11 and a remainder of 4. What is the number?",
+    "choices": {
+      "A": "59",
+      "B": "65",
+      "C": "53",
+      "D": "71"
+    },
+    "correct_choice": "A",
+    "explanation": "Dividend = divisor x quotient + remainder = 5 x 11 + 4 = 59.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "5*11+4",
+      "value": "59",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Basic Operations",
+    "difficulty": "easy",
+    "stem": "Compute 120 + 10 x 12 - 36 / 6.",
+    "choices": {
+      "A": "234",
+      "B": "257",
+      "C": "211",
+      "D": "280"
+    },
+    "correct_choice": "A",
+    "explanation": "Multiply and divide first: 10 x 12 = 120, and 36 / 6 = 6. Then 120 + 120 - 6 = 234.",
+    "in_diagnostic": true,
+    "verification": {
+      "expression": "120+10*12-36/6",
+      "value": "234",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Basic Operations",
+    "difficulty": "easy",
+    "stem": "Evaluate (120 - 10) x 6 + 12.",
+    "choices": {
+      "A": "605",
+      "B": "806",
+      "C": "672",
+      "D": "739"
+    },
+    "correct_choice": "C",
+    "explanation": "First evaluate the parentheses: 120 - 10 = 110. Multiply by 6, then add 12, giving 672.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "(120-10)*6+12",
+      "value": "672",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Basic Operations",
+    "difficulty": "easy",
+    "stem": "Find the value of -12 + 10 x (-6).",
+    "choices": {
+      "A": "-65",
+      "B": "-79",
+      "C": "-58",
+      "D": "-72"
+    },
+    "correct_choice": "D",
+    "explanation": "A positive times a negative is negative: 10 x (-6) = -60. Adding -12 gives -72.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "-12+10*(-6)",
+      "value": "-72",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Basic Operations",
+    "difficulty": "easy",
+    "stem": "Calculate 15.5 + 6.75 - 2.25.",
+    "choices": {
+      "A": "18",
+      "B": "24",
+      "C": "20",
+      "D": "22"
+    },
+    "correct_choice": "C",
+    "explanation": "Align the decimal points. 15.50 + 6.75 = 22.25; subtracting 2.25 gives 20.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "15.5+6.75-2.25",
+      "value": "20",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Basic Operations",
+    "difficulty": "moderate",
+    "stem": "Evaluate 7 squared + 3 cubed - 2 x 7.",
+    "choices": {
+      "A": "62",
+      "B": "68",
+      "C": "56",
+      "D": "74"
+    },
+    "correct_choice": "A",
+    "explanation": "Evaluate powers first: 7 squared = 49 and 3 cubed = 27. Subtract 14 from their sum to get 62.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "7**2+3**3-2*7",
+      "value": "62",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Basic Operations",
+    "difficulty": "moderate",
+    "stem": "Solve for x: 6x + 12 = 78.",
+    "choices": {
+      "A": "13",
+      "B": "11",
+      "C": "12",
+      "D": "10"
+    },
+    "correct_choice": "B",
+    "explanation": "Subtract 12 from both sides to get 6x = 66. Divide by 6: x = 11.",
+    "in_diagnostic": true,
+    "verification": {
+      "expression": "(78-12)/6",
+      "value": "11",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Basic Operations",
+    "difficulty": "moderate",
+    "stem": "What is the least common multiple of 12 and 18?",
+    "choices": {
+      "A": "44",
+      "B": "36",
+      "C": "40",
+      "D": "32"
+    },
+    "correct_choice": "B",
+    "explanation": "The numbers share a greatest common divisor of 6. Their product divided by that divisor is 36, the least common multiple.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "12*18/6",
+      "value": "36",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Basic Operations",
+    "difficulty": "moderate",
+    "stem": "What is the greatest common divisor of 72 and 120?",
+    "choices": {
+      "A": "24",
+      "B": "26",
+      "C": "22",
+      "D": "28"
+    },
+    "correct_choice": "A",
+    "explanation": "Both numbers are multiples of 24: they equal 3 and 5 times that number. Since 3 and 5 share no factor above 1, the GCD is 24.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "72/3",
+      "value": "24",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Basic Operations",
+    "difficulty": "difficult",
+    "stem": "Solve for x: (x - 10) / 6 = 12.",
+    "choices": {
+      "A": "98",
+      "B": "82",
+      "C": "90",
+      "D": "74"
+    },
+    "correct_choice": "B",
+    "explanation": "Multiply both sides by 6: x - 10 = 72. Add 10 to obtain x = 82.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "10+6*12",
+      "value": "82",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Basic Operations",
+    "difficulty": "moderate",
+    "stem": "A number divided by 6 gives a quotient of 12 and a remainder of 5. What is the number?",
+    "choices": {
+      "A": "77",
+      "B": "85",
+      "C": "69",
+      "D": "93"
+    },
+    "correct_choice": "A",
+    "explanation": "Dividend = divisor x quotient + remainder = 6 x 12 + 5 = 77.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "6*12+5",
+      "value": "77",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Fractions and Percent",
+    "difficulty": "easy",
+    "stem": "What is 10% of 640?",
+    "choices": {
+      "A": "70",
+      "B": "58",
+      "C": "76",
+      "D": "64"
+    },
+    "correct_choice": "D",
+    "explanation": "Convert the percent to a fraction: 10/100 x 640 = 64.",
+    "in_diagnostic": true,
+    "verification": {
+      "expression": "10/100*640",
+      "value": "64",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Fractions and Percent",
+    "difficulty": "easy",
+    "stem": "Add 2/5 and 1/5.",
+    "choices": {
+      "A": "0.85",
+      "B": "0.6",
+      "C": "0.725",
+      "D": "0.475"
+    },
+    "correct_choice": "B",
+    "explanation": "The denominators are equal, so add the numerators: (2 + 1)/5 = 0.6.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "2/5+1/5",
+      "value": "0.6",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Fractions and Percent",
+    "difficulty": "moderate",
+    "stem": "Compute 3/4 - 1/8.",
+    "choices": {
+      "A": "0.625",
+      "B": "0.75",
+      "C": "0.5",
+      "D": "0.875"
+    },
+    "correct_choice": "A",
+    "explanation": "Use a common denominator. 3/4 = 6/8; subtract 1/8 to get 0.625.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "3/4-1/8",
+      "value": "0.625",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Fractions and Percent",
+    "difficulty": "easy",
+    "stem": "Find 3/5 of 150.",
+    "choices": {
+      "A": "90",
+      "B": "99",
+      "C": "81",
+      "D": "108"
+    },
+    "correct_choice": "A",
+    "explanation": "Divide 150 by 5, then multiply by 3: 30 x 3 = 90.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "3/5*150",
+      "value": "90",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Fractions and Percent",
+    "difficulty": "moderate",
+    "stem": "10% of a number is 80. Find the number.",
+    "choices": {
+      "A": "720",
+      "B": "960",
+      "C": "800",
+      "D": "880"
+    },
+    "correct_choice": "C",
+    "explanation": "Let n be the number. (10/100)n = 80, so n = 80 x 100 / 10 = 800.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "80*100/10",
+      "value": "800",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Fractions and Percent",
+    "difficulty": "moderate",
+    "stem": "An item costs PHP 1200 before a 10% discount. What is its sale price?",
+    "choices": {
+      "A": "1296 pesos",
+      "B": "1080 pesos",
+      "C": "1188 pesos",
+      "D": "972 pesos"
+    },
+    "correct_choice": "B",
+    "explanation": "The buyer pays 90% of the original price: 1200 x 90/100 = PHP 1080.",
+    "in_diagnostic": true,
+    "verification": {
+      "expression": "1200*90/100",
+      "value": "1080",
+      "unit": " pesos"
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Fractions and Percent",
+    "difficulty": "moderate",
+    "stem": "A monthly count rises from 200 to 250. What is the percent increase?",
+    "choices": {
+      "A": "23%",
+      "B": "29%",
+      "C": "25%",
+      "D": "27%"
+    },
+    "correct_choice": "C",
+    "explanation": "The increase is 50. Divide by the original 200, then multiply by 100: 25%.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "(250-200)/200*100",
+      "value": "25",
+      "unit": "%"
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Fractions and Percent",
+    "difficulty": "moderate",
+    "stem": "Compute (2/3) / (4/5).",
+    "choices": {
+      "A": "23/24",
+      "B": "17/24",
+      "C": "13/12",
+      "D": "5/6"
+    },
+    "correct_choice": "D",
+    "explanation": "Divide by a fraction by multiplying by its reciprocal: (2/3) x (5/4) = 5/6.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "(2/3)/(4/5)",
+      "value": "5/6",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Fractions and Percent",
+    "difficulty": "difficult",
+    "stem": "A price of PHP 1200 receives a 10% discount followed by another 10% discount on the reduced price. Find the final price.",
+    "choices": {
+      "A": "972 pesos",
+      "B": "1069 pesos",
+      "C": "875 pesos",
+      "D": "1166 pesos"
+    },
+    "correct_choice": "A",
+    "explanation": "Apply successive discounts multiplicatively: 1200 x 0.90 x 0.9 = PHP 972. Do not simply add the discount percentages.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "1200*90/100*90/100",
+      "value": "972",
+      "unit": " pesos"
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Fractions and Percent",
+    "difficulty": "difficult",
+    "stem": "A quantity decreases by 10% from 640. What percent increase on the reduced amount restores the original quantity? Give the exact value.",
+    "choices": {
+      "A": "100/9%",
+      "B": "101/9%",
+      "C": "11%",
+      "D": "34/3%"
+    },
+    "correct_choice": "A",
+    "explanation": "The loss is 64 and the reduced base is 576. Divide loss by reduced base and multiply by 100: 100/9%.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "10/(100-10)*100",
+      "value": "100/9",
+      "unit": "%"
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Fractions and Percent",
+    "difficulty": "easy",
+    "stem": "What is 15% of 720?",
+    "choices": {
+      "A": "108",
+      "B": "119",
+      "C": "97",
+      "D": "130"
+    },
+    "correct_choice": "A",
+    "explanation": "Convert the percent to a fraction: 15/100 x 720 = 108.",
+    "in_diagnostic": true,
+    "verification": {
+      "expression": "15/100*720",
+      "value": "108",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Fractions and Percent",
+    "difficulty": "easy",
+    "stem": "Add 2/6 and 1/6.",
+    "choices": {
+      "A": "0.625",
+      "B": "0.375",
+      "C": "0.75",
+      "D": "0.5"
+    },
+    "correct_choice": "D",
+    "explanation": "The denominators are equal, so add the numerators: (2 + 1)/6 = 0.5.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "2/6+1/6",
+      "value": "0.5",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Fractions and Percent",
+    "difficulty": "moderate",
+    "stem": "Compute 3/4 - 1/12.",
+    "choices": {
+      "A": "11/12",
+      "B": "2/3",
+      "C": "19/24",
+      "D": "13/24"
+    },
+    "correct_choice": "B",
+    "explanation": "Use a common denominator. 3/4 = 9/12; subtract 1/12 to get 2/3.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "3/4-1/12",
+      "value": "2/3",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Fractions and Percent",
+    "difficulty": "easy",
+    "stem": "Find 3/5 of 175.",
+    "choices": {
+      "A": "95",
+      "B": "125",
+      "C": "105",
+      "D": "115"
+    },
+    "correct_choice": "C",
+    "explanation": "Divide 175 by 5, then multiply by 3: 35 x 3 = 105.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "3/5*175",
+      "value": "105",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Fractions and Percent",
+    "difficulty": "moderate",
+    "stem": "15% of a number is 120. Find the number.",
+    "choices": {
+      "A": "880",
+      "B": "720",
+      "C": "960",
+      "D": "800"
+    },
+    "correct_choice": "D",
+    "explanation": "Let n be the number. (15/100)n = 120, so n = 120 x 100 / 15 = 800.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "120*100/15",
+      "value": "800",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Fractions and Percent",
+    "difficulty": "moderate",
+    "stem": "An item costs PHP 1400 before a 15% discount. What is its sale price?",
+    "choices": {
+      "A": "1071 pesos",
+      "B": "1428 pesos",
+      "C": "1190 pesos",
+      "D": "1309 pesos"
+    },
+    "correct_choice": "C",
+    "explanation": "The buyer pays 85% of the original price: 1400 x 85/100 = PHP 1190.",
+    "in_diagnostic": true,
+    "verification": {
+      "expression": "1400*85/100",
+      "value": "1190",
+      "unit": " pesos"
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Fractions and Percent",
+    "difficulty": "moderate",
+    "stem": "A monthly count rises from 240 to 300. What is the percent increase?",
+    "choices": {
+      "A": "29%",
+      "B": "25%",
+      "C": "27%",
+      "D": "23%"
+    },
+    "correct_choice": "B",
+    "explanation": "The increase is 60. Divide by the original 240, then multiply by 100: 25%.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "(300-240)/240*100",
+      "value": "25",
+      "unit": "%"
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Fractions and Percent",
+    "difficulty": "moderate",
+    "stem": "Compute (2/4) / (4/6).",
+    "choices": {
+      "A": "0.875",
+      "B": "0.625",
+      "C": "1",
+      "D": "0.75"
+    },
+    "correct_choice": "D",
+    "explanation": "Divide by a fraction by multiplying by its reciprocal: (2/4) x (6/4) = 0.75.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "(2/4)/(4/6)",
+      "value": "0.75",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Fractions and Percent",
+    "difficulty": "difficult",
+    "stem": "A price of PHP 1400 receives a 10% discount followed by another 15% discount on the reduced price. Find the final price.",
+    "choices": {
+      "A": "1178 pesos",
+      "B": "964 pesos",
+      "C": "1285 pesos",
+      "D": "1071 pesos"
+    },
+    "correct_choice": "D",
+    "explanation": "Apply successive discounts multiplicatively: 1400 x 0.90 x 0.85 = PHP 1071. Do not simply add the discount percentages.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "1400*90/100*85/100",
+      "value": "1071",
+      "unit": " pesos"
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Fractions and Percent",
+    "difficulty": "difficult",
+    "stem": "A quantity decreases by 15% from 720. What percent increase on the reduced amount restores the original quantity? Give the exact value.",
+    "choices": {
+      "A": "299/17%",
+      "B": "302/17%",
+      "C": "300/17%",
+      "D": "301/17%"
+    },
+    "correct_choice": "C",
+    "explanation": "The loss is 108 and the reduced base is 612. Divide loss by reduced base and multiply by 100: 300/17%.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "15/(100-15)*100",
+      "value": "300/17",
+      "unit": "%"
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Fractions and Percent",
+    "difficulty": "easy",
+    "stem": "What is 20% of 800?",
+    "choices": {
+      "A": "144",
+      "B": "192",
+      "C": "160",
+      "D": "176"
+    },
+    "correct_choice": "C",
+    "explanation": "Convert the percent to a fraction: 20/100 x 800 = 160.",
+    "in_diagnostic": true,
+    "verification": {
+      "expression": "20/100*800",
+      "value": "160",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Fractions and Percent",
+    "difficulty": "easy",
+    "stem": "Add 2/7 and 1/7.",
+    "choices": {
+      "A": "3/7",
+      "B": "31/56",
+      "C": "17/56",
+      "D": "19/28"
+    },
+    "correct_choice": "A",
+    "explanation": "The denominators are equal, so add the numerators: (2 + 1)/7 = 3/7.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "2/7+1/7",
+      "value": "3/7",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Fractions and Percent",
+    "difficulty": "moderate",
+    "stem": "Compute 3/4 - 1/16.",
+    "choices": {
+      "A": "0.625",
+      "B": "13/16",
+      "C": "11/16",
+      "D": "0.75"
+    },
+    "correct_choice": "C",
+    "explanation": "Use a common denominator. 3/4 = 12/16; subtract 1/16 to get 11/16.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "3/4-1/16",
+      "value": "11/16",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Fractions and Percent",
+    "difficulty": "easy",
+    "stem": "Find 3/5 of 200.",
+    "choices": {
+      "A": "120",
+      "B": "132",
+      "C": "108",
+      "D": "144"
+    },
+    "correct_choice": "A",
+    "explanation": "Divide 200 by 5, then multiply by 3: 40 x 3 = 120.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "3/5*200",
+      "value": "120",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Fractions and Percent",
+    "difficulty": "moderate",
+    "stem": "20% of a number is 160. Find the number.",
+    "choices": {
+      "A": "960",
+      "B": "800",
+      "C": "880",
+      "D": "720"
+    },
+    "correct_choice": "B",
+    "explanation": "Let n be the number. (20/100)n = 160, so n = 160 x 100 / 20 = 800.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "160*100/20",
+      "value": "800",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Fractions and Percent",
+    "difficulty": "moderate",
+    "stem": "An item costs PHP 1600 before a 20% discount. What is its sale price?",
+    "choices": {
+      "A": "1152 pesos",
+      "B": "1536 pesos",
+      "C": "1280 pesos",
+      "D": "1408 pesos"
+    },
+    "correct_choice": "C",
+    "explanation": "The buyer pays 80% of the original price: 1600 x 80/100 = PHP 1280.",
+    "in_diagnostic": true,
+    "verification": {
+      "expression": "1600*80/100",
+      "value": "1280",
+      "unit": " pesos"
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Fractions and Percent",
+    "difficulty": "moderate",
+    "stem": "A monthly count rises from 280 to 350. What is the percent increase?",
+    "choices": {
+      "A": "29%",
+      "B": "25%",
+      "C": "27%",
+      "D": "23%"
+    },
+    "correct_choice": "B",
+    "explanation": "The increase is 70. Divide by the original 280, then multiply by 100: 25%.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "(350-280)/280*100",
+      "value": "25",
+      "unit": "%"
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Fractions and Percent",
+    "difficulty": "moderate",
+    "stem": "Compute (2/5) / (4/7).",
+    "choices": {
+      "A": "0.6",
+      "B": "0.9",
+      "C": "0.7",
+      "D": "0.8"
+    },
+    "correct_choice": "C",
+    "explanation": "Divide by a fraction by multiplying by its reciprocal: (2/5) x (7/4) = 0.7.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "(2/5)/(4/7)",
+      "value": "0.7",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Fractions and Percent",
+    "difficulty": "difficult",
+    "stem": "A price of PHP 1600 receives a 10% discount followed by another 20% discount on the reduced price. Find the final price.",
+    "choices": {
+      "A": "1382 pesos",
+      "B": "1152 pesos",
+      "C": "1267 pesos",
+      "D": "1037 pesos"
+    },
+    "correct_choice": "B",
+    "explanation": "Apply successive discounts multiplicatively: 1600 x 0.90 x 0.8 = PHP 1152. Do not simply add the discount percentages.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "1600*90/100*80/100",
+      "value": "1152",
+      "unit": " pesos"
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Fractions and Percent",
+    "difficulty": "difficult",
+    "stem": "A quantity decreases by 20% from 800. What percent increase on the reduced amount restores the original quantity? Give the exact value.",
+    "choices": {
+      "A": "25%",
+      "B": "27%",
+      "C": "23%",
+      "D": "29%"
+    },
+    "correct_choice": "A",
+    "explanation": "The loss is 160 and the reduced base is 640. Divide loss by reduced base and multiply by 100: 25%.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "20/(100-20)*100",
+      "value": "25",
+      "unit": "%"
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Fractions and Percent",
+    "difficulty": "easy",
+    "stem": "What is 25% of 880?",
+    "choices": {
+      "A": "242",
+      "B": "198",
+      "C": "264",
+      "D": "220"
+    },
+    "correct_choice": "D",
+    "explanation": "Convert the percent to a fraction: 25/100 x 880 = 220.",
+    "in_diagnostic": true,
+    "verification": {
+      "expression": "25/100*880",
+      "value": "220",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Fractions and Percent",
+    "difficulty": "easy",
+    "stem": "Add 2/8 and 1/8.",
+    "choices": {
+      "A": "0.625",
+      "B": "0.375",
+      "C": "0.5",
+      "D": "0.25"
+    },
+    "correct_choice": "B",
+    "explanation": "The denominators are equal, so add the numerators: (2 + 1)/8 = 0.375.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "2/8+1/8",
+      "value": "0.375",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Fractions and Percent",
+    "difficulty": "moderate",
+    "stem": "Compute 3/4 - 1/20.",
+    "choices": {
+      "A": "0.6",
+      "B": "0.9",
+      "C": "0.7",
+      "D": "0.8"
+    },
+    "correct_choice": "C",
+    "explanation": "Use a common denominator. 3/4 = 15/20; subtract 1/20 to get 0.7.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "3/4-1/20",
+      "value": "0.7",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Fractions and Percent",
+    "difficulty": "easy",
+    "stem": "Find 3/5 of 225.",
+    "choices": {
+      "A": "149",
+      "B": "121",
+      "C": "163",
+      "D": "135"
+    },
+    "correct_choice": "D",
+    "explanation": "Divide 225 by 5, then multiply by 3: 45 x 3 = 135.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "3/5*225",
+      "value": "135",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Fractions and Percent",
+    "difficulty": "moderate",
+    "stem": "25% of a number is 200. Find the number.",
+    "choices": {
+      "A": "960",
+      "B": "800",
+      "C": "880",
+      "D": "720"
+    },
+    "correct_choice": "B",
+    "explanation": "Let n be the number. (25/100)n = 200, so n = 200 x 100 / 25 = 800.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "200*100/25",
+      "value": "800",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Fractions and Percent",
+    "difficulty": "moderate",
+    "stem": "An item costs PHP 1800 before a 25% discount. What is its sale price?",
+    "choices": {
+      "A": "1620 pesos",
+      "B": "1350 pesos",
+      "C": "1485 pesos",
+      "D": "1215 pesos"
+    },
+    "correct_choice": "B",
+    "explanation": "The buyer pays 75% of the original price: 1800 x 75/100 = PHP 1350.",
+    "in_diagnostic": true,
+    "verification": {
+      "expression": "1800*75/100",
+      "value": "1350",
+      "unit": " pesos"
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Fractions and Percent",
+    "difficulty": "moderate",
+    "stem": "A monthly count rises from 320 to 400. What is the percent increase?",
+    "choices": {
+      "A": "27%",
+      "B": "23%",
+      "C": "29%",
+      "D": "25%"
+    },
+    "correct_choice": "D",
+    "explanation": "The increase is 80. Divide by the original 320, then multiply by 100: 25%.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "(400-320)/320*100",
+      "value": "25",
+      "unit": "%"
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Fractions and Percent",
+    "difficulty": "moderate",
+    "stem": "Compute (2/6) / (4/8).",
+    "choices": {
+      "A": "2/3",
+      "B": "19/24",
+      "C": "13/24",
+      "D": "11/12"
+    },
+    "correct_choice": "A",
+    "explanation": "Divide by a fraction by multiplying by its reciprocal: (2/6) x (8/4) = 2/3.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "(2/6)/(4/8)",
+      "value": "2/3",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Fractions and Percent",
+    "difficulty": "difficult",
+    "stem": "A price of PHP 1800 receives a 10% discount followed by another 25% discount on the reduced price. Find the final price.",
+    "choices": {
+      "A": "1337 pesos",
+      "B": "1093 pesos",
+      "C": "1459 pesos",
+      "D": "1215 pesos"
+    },
+    "correct_choice": "D",
+    "explanation": "Apply successive discounts multiplicatively: 1800 x 0.90 x 0.75 = PHP 1215. Do not simply add the discount percentages.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "1800*90/100*75/100",
+      "value": "1215",
+      "unit": " pesos"
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Fractions and Percent",
+    "difficulty": "difficult",
+    "stem": "A quantity decreases by 25% from 880. What percent increase on the reduced amount restores the original quantity? Give the exact value.",
+    "choices": {
+      "A": "797/24%",
+      "B": "403/12%",
+      "C": "100/3%",
+      "D": "803/24%"
+    },
+    "correct_choice": "C",
+    "explanation": "The loss is 220 and the reduced base is 660. Divide loss by reduced base and multiply by 100: 100/3%.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "25/(100-25)*100",
+      "value": "100/3",
+      "unit": "%"
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Word Problems",
+    "difficulty": "easy",
+    "stem": "A typist finishes 90 forms in 3 hours. At the same rate, how many forms will be finished in 7 hours?",
+    "choices": {
+      "A": "252 forms",
+      "B": "210 forms",
+      "C": "231 forms",
+      "D": "189 forms"
+    },
+    "correct_choice": "B",
+    "explanation": "The hourly rate is 90/3 = 30 forms. Multiply by 7 hours to obtain 210 forms.",
+    "in_diagnostic": true,
+    "verification": {
+      "expression": "90/3*7",
+      "value": "210",
+      "unit": " forms"
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Word Problems",
+    "difficulty": "moderate",
+    "stem": "A vehicle travels at 45 km/h for 2 hours and 20 minutes. How far does it travel?",
+    "choices": {
+      "A": "95 km",
+      "B": "125 km",
+      "C": "105 km",
+      "D": "115 km"
+    },
+    "correct_choice": "C",
+    "explanation": "Convert 20 minutes to 1/3 hour. Distance = speed x time = 45 x 7/3 = 105 km.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "45*(2+20/60)",
+      "value": "105",
+      "unit": " km"
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Word Problems",
+    "difficulty": "moderate",
+    "stem": "A team of 4 workers completes a job in 12 days. How many days would 8 equally productive workers need?",
+    "choices": {
+      "A": "8",
+      "B": "6",
+      "C": "7",
+      "D": "5"
+    },
+    "correct_choice": "B",
+    "explanation": "Total work is 48 worker-days. Divide by 8 workers to obtain 6 days, assuming equal productivity.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "4*12/8",
+      "value": "6",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Word Problems",
+    "difficulty": "moderate",
+    "stem": "A fund of PHP 60 is split in the ratio 2:3. How much goes to the smaller share?",
+    "choices": {
+      "A": "28 pesos",
+      "B": "24 pesos",
+      "C": "26 pesos",
+      "D": "22 pesos"
+    },
+    "correct_choice": "B",
+    "explanation": "The total has 5 ratio parts, each worth PHP 12. The smaller share is 2 x 12 = PHP 24.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "60/(2+3)*2",
+      "value": "24",
+      "unit": " pesos"
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Word Problems",
+    "difficulty": "easy",
+    "stem": "A parent is now 3 times as old as a child aged 12. After 12 years, how old will the parent be?",
+    "choices": {
+      "A": "53 years",
+      "B": "43 years",
+      "C": "58 years",
+      "D": "48 years"
+    },
+    "correct_choice": "D",
+    "explanation": "The parent is currently 3 x 12 = 36. After another 12 years, the age is 48.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "3*12+12",
+      "value": "48",
+      "unit": " years"
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Word Problems",
+    "difficulty": "easy",
+    "stem": "Five identical notebooks cost PHP 90. How much do 8 notebooks cost at the same unit price?",
+    "choices": {
+      "A": "158 pesos",
+      "B": "130 pesos",
+      "C": "172 pesos",
+      "D": "144 pesos"
+    },
+    "correct_choice": "D",
+    "explanation": "Unit price = 90/5 = PHP 18. Eight notebooks cost 8 x 18 = PHP 144.",
+    "in_diagnostic": true,
+    "verification": {
+      "expression": "90/5*8",
+      "value": "144",
+      "unit": " pesos"
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Word Problems",
+    "difficulty": "moderate",
+    "stem": "A rectangular room is 14 m long and 8 m wide. What is its perimeter?",
+    "choices": {
+      "A": "52 m",
+      "B": "44 m",
+      "C": "48 m",
+      "D": "40 m"
+    },
+    "correct_choice": "B",
+    "explanation": "The perimeter is twice the sum of length and width: 2 x (14 + 8) = 44 m.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "2*(14+8)",
+      "value": "44",
+      "unit": " m"
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Word Problems",
+    "difficulty": "difficult",
+    "stem": "A learner scores 70, 75, 80, 85 in four tests. What fifth score is needed for an average of 80?",
+    "choices": {
+      "A": "108",
+      "B": "90",
+      "C": "99",
+      "D": "81"
+    },
+    "correct_choice": "B",
+    "explanation": "Five scores must total 5 x 80 = 400. The first four total 310, so the fifth must be 90.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "5*80-(70+75+80+85)",
+      "value": "90",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Word Problems",
+    "difficulty": "moderate",
+    "stem": "A bag contains 3 red and 7 blue tokens. One is drawn at random. What is the probability it is red?",
+    "choices": {
+      "A": "0.5",
+      "B": "0.3",
+      "C": "0.4",
+      "D": "0.2"
+    },
+    "correct_choice": "B",
+    "explanation": "There are 3 favorable tokens out of 10 equally likely tokens. The probability is 0.3.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "3/(3+7)",
+      "value": "0.3",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Word Problems",
+    "difficulty": "difficult",
+    "stem": "Using simple interest, how much interest does PHP 5000 earn at 4% per year over 3 years?",
+    "choices": {
+      "A": "720 pesos",
+      "B": "600 pesos",
+      "C": "660 pesos",
+      "D": "540 pesos"
+    },
+    "correct_choice": "B",
+    "explanation": "Simple interest = principal x annual rate x years = 5000 x 4/100 x 3 = PHP 600.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "5000*4/100*3",
+      "value": "600",
+      "unit": " pesos"
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Word Problems",
+    "difficulty": "easy",
+    "stem": "A typist finishes 105 forms in 3 hours. At the same rate, how many forms will be finished in 7 hours?",
+    "choices": {
+      "A": "293 forms",
+      "B": "245 forms",
+      "C": "269 forms",
+      "D": "221 forms"
+    },
+    "correct_choice": "B",
+    "explanation": "The hourly rate is 105/3 = 35 forms. Multiply by 7 hours to obtain 245 forms.",
+    "in_diagnostic": true,
+    "verification": {
+      "expression": "105/3*7",
+      "value": "245",
+      "unit": " forms"
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Word Problems",
+    "difficulty": "moderate",
+    "stem": "A vehicle travels at 55 km/h for 2 hours and 20 minutes. How far does it travel?",
+    "choices": {
+      "A": "385/3 km",
+      "B": "3083/24 km",
+      "C": "3077/24 km",
+      "D": "1543/12 km"
+    },
+    "correct_choice": "A",
+    "explanation": "Convert 20 minutes to 1/3 hour. Distance = speed x time = 55 x 7/3 = 385/3 km.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "55*(2+20/60)",
+      "value": "385/3",
+      "unit": " km"
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Word Problems",
+    "difficulty": "moderate",
+    "stem": "A team of 5 workers completes a job in 12 days. How many days would 10 equally productive workers need?",
+    "choices": {
+      "A": "6",
+      "B": "7",
+      "C": "5",
+      "D": "8"
+    },
+    "correct_choice": "A",
+    "explanation": "Total work is 60 worker-days. Divide by 10 workers to obtain 6 days, assuming equal productivity.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "5*12/10",
+      "value": "6",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Word Problems",
+    "difficulty": "moderate",
+    "stem": "A fund of PHP 72 is split in the ratio 2:4. How much goes to the smaller share?",
+    "choices": {
+      "A": "26 pesos",
+      "B": "22 pesos",
+      "C": "28 pesos",
+      "D": "24 pesos"
+    },
+    "correct_choice": "D",
+    "explanation": "The total has 6 ratio parts, each worth PHP 12. The smaller share is 2 x 12 = PHP 24.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "72/(2+4)*2",
+      "value": "24",
+      "unit": " pesos"
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Word Problems",
+    "difficulty": "easy",
+    "stem": "A parent is now 3 times as old as a child aged 14. After 14 years, how old will the parent be?",
+    "choices": {
+      "A": "50 years",
+      "B": "68 years",
+      "C": "56 years",
+      "D": "62 years"
+    },
+    "correct_choice": "C",
+    "explanation": "The parent is currently 3 x 14 = 42. After another 14 years, the age is 56.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "3*14+14",
+      "value": "56",
+      "unit": " years"
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Word Problems",
+    "difficulty": "easy",
+    "stem": "Five identical notebooks cost PHP 105. How much do 8 notebooks cost at the same unit price?",
+    "choices": {
+      "A": "185 pesos",
+      "B": "151 pesos",
+      "C": "202 pesos",
+      "D": "168 pesos"
+    },
+    "correct_choice": "D",
+    "explanation": "Unit price = 105/5 = PHP 21. Eight notebooks cost 8 x 21 = PHP 168.",
+    "in_diagnostic": true,
+    "verification": {
+      "expression": "105/5*8",
+      "value": "168",
+      "unit": " pesos"
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Word Problems",
+    "difficulty": "moderate",
+    "stem": "A rectangular room is 16 m long and 9 m wide. What is its perimeter?",
+    "choices": {
+      "A": "55 m",
+      "B": "45 m",
+      "C": "60 m",
+      "D": "50 m"
+    },
+    "correct_choice": "D",
+    "explanation": "The perimeter is twice the sum of length and width: 2 x (16 + 9) = 50 m.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "2*(16+9)",
+      "value": "50",
+      "unit": " m"
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Word Problems",
+    "difficulty": "difficult",
+    "stem": "A learner scores 71, 76, 81, 86 in four tests. What fifth score is needed for an average of 81?",
+    "choices": {
+      "A": "91",
+      "B": "100",
+      "C": "82",
+      "D": "109"
+    },
+    "correct_choice": "A",
+    "explanation": "Five scores must total 5 x 81 = 405. The first four total 314, so the fifth must be 91.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "5*81-(71+76+81+86)",
+      "value": "91",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Word Problems",
+    "difficulty": "moderate",
+    "stem": "A bag contains 4 red and 8 blue tokens. One is drawn at random. What is the probability it is red?",
+    "choices": {
+      "A": "5/24",
+      "B": "7/12",
+      "C": "1/3",
+      "D": "11/24"
+    },
+    "correct_choice": "C",
+    "explanation": "There are 4 favorable tokens out of 12 equally likely tokens. The probability is 1/3.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "4/(4+8)",
+      "value": "1/3",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Word Problems",
+    "difficulty": "difficult",
+    "stem": "Using simple interest, how much interest does PHP 6000 earn at 5% per year over 3 years?",
+    "choices": {
+      "A": "810 pesos",
+      "B": "1080 pesos",
+      "C": "900 pesos",
+      "D": "990 pesos"
+    },
+    "correct_choice": "C",
+    "explanation": "Simple interest = principal x annual rate x years = 6000 x 5/100 x 3 = PHP 900.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "6000*5/100*3",
+      "value": "900",
+      "unit": " pesos"
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Word Problems",
+    "difficulty": "easy",
+    "stem": "A typist finishes 120 forms in 3 hours. At the same rate, how many forms will be finished in 7 hours?",
+    "choices": {
+      "A": "280 forms",
+      "B": "308 forms",
+      "C": "252 forms",
+      "D": "336 forms"
+    },
+    "correct_choice": "A",
+    "explanation": "The hourly rate is 120/3 = 40 forms. Multiply by 7 hours to obtain 280 forms.",
+    "in_diagnostic": true,
+    "verification": {
+      "expression": "120/3*7",
+      "value": "280",
+      "unit": " forms"
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Word Problems",
+    "difficulty": "moderate",
+    "stem": "A vehicle travels at 65 km/h for 2 hours and 20 minutes. How far does it travel?",
+    "choices": {
+      "A": "3643/24 km",
+      "B": "3637/24 km",
+      "C": "1823/12 km",
+      "D": "455/3 km"
+    },
+    "correct_choice": "D",
+    "explanation": "Convert 20 minutes to 1/3 hour. Distance = speed x time = 65 x 7/3 = 455/3 km.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "65*(2+20/60)",
+      "value": "455/3",
+      "unit": " km"
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Word Problems",
+    "difficulty": "moderate",
+    "stem": "A team of 6 workers completes a job in 12 days. How many days would 12 equally productive workers need?",
+    "choices": {
+      "A": "8",
+      "B": "6",
+      "C": "7",
+      "D": "5"
+    },
+    "correct_choice": "B",
+    "explanation": "Total work is 72 worker-days. Divide by 12 workers to obtain 6 days, assuming equal productivity.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "6*12/12",
+      "value": "6",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Word Problems",
+    "difficulty": "moderate",
+    "stem": "A fund of PHP 84 is split in the ratio 2:5. How much goes to the smaller share?",
+    "choices": {
+      "A": "22 pesos",
+      "B": "28 pesos",
+      "C": "24 pesos",
+      "D": "26 pesos"
+    },
+    "correct_choice": "C",
+    "explanation": "The total has 7 ratio parts, each worth PHP 12. The smaller share is 2 x 12 = PHP 24.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "84/(2+5)*2",
+      "value": "24",
+      "unit": " pesos"
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Word Problems",
+    "difficulty": "easy",
+    "stem": "A parent is now 3 times as old as a child aged 16. After 16 years, how old will the parent be?",
+    "choices": {
+      "A": "58 years",
+      "B": "76 years",
+      "C": "64 years",
+      "D": "70 years"
+    },
+    "correct_choice": "C",
+    "explanation": "The parent is currently 3 x 16 = 48. After another 16 years, the age is 64.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "3*16+16",
+      "value": "64",
+      "unit": " years"
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Word Problems",
+    "difficulty": "easy",
+    "stem": "Five identical notebooks cost PHP 120. How much do 8 notebooks cost at the same unit price?",
+    "choices": {
+      "A": "230 pesos",
+      "B": "192 pesos",
+      "C": "211 pesos",
+      "D": "173 pesos"
+    },
+    "correct_choice": "B",
+    "explanation": "Unit price = 120/5 = PHP 24. Eight notebooks cost 8 x 24 = PHP 192.",
+    "in_diagnostic": true,
+    "verification": {
+      "expression": "120/5*8",
+      "value": "192",
+      "unit": " pesos"
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Word Problems",
+    "difficulty": "moderate",
+    "stem": "A rectangular room is 18 m long and 10 m wide. What is its perimeter?",
+    "choices": {
+      "A": "68 m",
+      "B": "56 m",
+      "C": "62 m",
+      "D": "50 m"
+    },
+    "correct_choice": "B",
+    "explanation": "The perimeter is twice the sum of length and width: 2 x (18 + 10) = 56 m.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "2*(18+10)",
+      "value": "56",
+      "unit": " m"
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Word Problems",
+    "difficulty": "difficult",
+    "stem": "A learner scores 72, 77, 82, 87 in four tests. What fifth score is needed for an average of 82?",
+    "choices": {
+      "A": "83",
+      "B": "110",
+      "C": "92",
+      "D": "101"
+    },
+    "correct_choice": "C",
+    "explanation": "Five scores must total 5 x 82 = 410. The first four total 318, so the fifth must be 92.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "5*82-(72+77+82+87)",
+      "value": "92",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Word Problems",
+    "difficulty": "moderate",
+    "stem": "A bag contains 5 red and 9 blue tokens. One is drawn at random. What is the probability it is red?",
+    "choices": {
+      "A": "3/7",
+      "B": "2/7",
+      "C": "0.5",
+      "D": "5/14"
+    },
+    "correct_choice": "D",
+    "explanation": "There are 5 favorable tokens out of 14 equally likely tokens. The probability is 5/14.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "5/(5+9)",
+      "value": "5/14",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Word Problems",
+    "difficulty": "difficult",
+    "stem": "Using simple interest, how much interest does PHP 7000 earn at 6% per year over 3 years?",
+    "choices": {
+      "A": "1260 pesos",
+      "B": "1386 pesos",
+      "C": "1134 pesos",
+      "D": "1512 pesos"
+    },
+    "correct_choice": "A",
+    "explanation": "Simple interest = principal x annual rate x years = 7000 x 6/100 x 3 = PHP 1260.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "7000*6/100*3",
+      "value": "1260",
+      "unit": " pesos"
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Word Problems",
+    "difficulty": "easy",
+    "stem": "A typist finishes 135 forms in 3 hours. At the same rate, how many forms will be finished in 7 hours?",
+    "choices": {
+      "A": "315 forms",
+      "B": "347 forms",
+      "C": "283 forms",
+      "D": "379 forms"
+    },
+    "correct_choice": "A",
+    "explanation": "The hourly rate is 135/3 = 45 forms. Multiply by 7 hours to obtain 315 forms.",
+    "in_diagnostic": true,
+    "verification": {
+      "expression": "135/3*7",
+      "value": "315",
+      "unit": " forms"
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Word Problems",
+    "difficulty": "moderate",
+    "stem": "A vehicle travels at 75 km/h for 2 hours and 20 minutes. How far does it travel?",
+    "choices": {
+      "A": "193 km",
+      "B": "157 km",
+      "C": "211 km",
+      "D": "175 km"
+    },
+    "correct_choice": "D",
+    "explanation": "Convert 20 minutes to 1/3 hour. Distance = speed x time = 75 x 7/3 = 175 km.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "75*(2+20/60)",
+      "value": "175",
+      "unit": " km"
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Word Problems",
+    "difficulty": "moderate",
+    "stem": "A team of 7 workers completes a job in 12 days. How many days would 14 equally productive workers need?",
+    "choices": {
+      "A": "5",
+      "B": "8",
+      "C": "6",
+      "D": "7"
+    },
+    "correct_choice": "C",
+    "explanation": "Total work is 84 worker-days. Divide by 14 workers to obtain 6 days, assuming equal productivity.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "7*12/14",
+      "value": "6",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Word Problems",
+    "difficulty": "moderate",
+    "stem": "A fund of PHP 96 is split in the ratio 2:6. How much goes to the smaller share?",
+    "choices": {
+      "A": "24 pesos",
+      "B": "26 pesos",
+      "C": "22 pesos",
+      "D": "28 pesos"
+    },
+    "correct_choice": "A",
+    "explanation": "The total has 8 ratio parts, each worth PHP 12. The smaller share is 2 x 12 = PHP 24.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "96/(2+6)*2",
+      "value": "24",
+      "unit": " pesos"
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Word Problems",
+    "difficulty": "easy",
+    "stem": "A parent is now 3 times as old as a child aged 18. After 18 years, how old will the parent be?",
+    "choices": {
+      "A": "72 years",
+      "B": "79 years",
+      "C": "65 years",
+      "D": "86 years"
+    },
+    "correct_choice": "A",
+    "explanation": "The parent is currently 3 x 18 = 54. After another 18 years, the age is 72.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "3*18+18",
+      "value": "72",
+      "unit": " years"
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Word Problems",
+    "difficulty": "easy",
+    "stem": "Five identical notebooks cost PHP 135. How much do 8 notebooks cost at the same unit price?",
+    "choices": {
+      "A": "194 pesos",
+      "B": "260 pesos",
+      "C": "216 pesos",
+      "D": "238 pesos"
+    },
+    "correct_choice": "C",
+    "explanation": "Unit price = 135/5 = PHP 27. Eight notebooks cost 8 x 27 = PHP 216.",
+    "in_diagnostic": true,
+    "verification": {
+      "expression": "135/5*8",
+      "value": "216",
+      "unit": " pesos"
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Word Problems",
+    "difficulty": "moderate",
+    "stem": "A rectangular room is 20 m long and 11 m wide. What is its perimeter?",
+    "choices": {
+      "A": "68 m",
+      "B": "56 m",
+      "C": "74 m",
+      "D": "62 m"
+    },
+    "correct_choice": "D",
+    "explanation": "The perimeter is twice the sum of length and width: 2 x (20 + 11) = 62 m.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "2*(20+11)",
+      "value": "62",
+      "unit": " m"
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Word Problems",
+    "difficulty": "difficult",
+    "stem": "A learner scores 73, 78, 83, 88 in four tests. What fifth score is needed for an average of 83?",
+    "choices": {
+      "A": "84",
+      "B": "111",
+      "C": "93",
+      "D": "102"
+    },
+    "correct_choice": "C",
+    "explanation": "Five scores must total 5 x 83 = 415. The first four total 322, so the fifth must be 93.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "5*83-(73+78+83+88)",
+      "value": "93",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Word Problems",
+    "difficulty": "moderate",
+    "stem": "A bag contains 6 red and 10 blue tokens. One is drawn at random. What is the probability it is red?",
+    "choices": {
+      "A": "0.625",
+      "B": "0.375",
+      "C": "0.5",
+      "D": "0.25"
+    },
+    "correct_choice": "B",
+    "explanation": "There are 6 favorable tokens out of 16 equally likely tokens. The probability is 0.375.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "6/(6+10)",
+      "value": "0.375",
+      "unit": ""
+    }
+  },
+  {
+    "category": "Numerical Ability",
+    "topic": "Word Problems",
+    "difficulty": "difficult",
+    "stem": "Using simple interest, how much interest does PHP 8000 earn at 7% per year over 3 years?",
+    "choices": {
+      "A": "2016 pesos",
+      "B": "1680 pesos",
+      "C": "1848 pesos",
+      "D": "1512 pesos"
+    },
+    "correct_choice": "B",
+    "explanation": "Simple interest = principal x annual rate x years = 8000 x 7/100 x 3 = PHP 1680.",
+    "in_diagnostic": false,
+    "verification": {
+      "expression": "8000*7/100*3",
+      "value": "1680",
+      "unit": " pesos"
+    }
+  }
+]

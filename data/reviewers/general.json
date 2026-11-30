@@ -1,0 +1,1802 @@
+[
+  {
+    "category": "General Information",
+    "topic": "Philippine Constitution",
+    "difficulty": "easy",
+    "stem": "Who holds the executive power under the 1987 Constitution?",
+    "choices": {
+      "A": "The Ombudsman",
+      "B": "The Senate President",
+      "C": "The Chief Justice",
+      "D": "The President"
+    },
+    "correct_choice": "D",
+    "explanation": "Article VII, Section 1 vests executive power in the President.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Philippine Constitution",
+    "difficulty": "easy",
+    "stem": "Which two chambers make up the Philippine Congress?",
+    "choices": {
+      "A": "House of Representatives and Cabinet",
+      "B": "Cabinet and Council of State",
+      "C": "Senate and Commission on Appointments",
+      "D": "Senate and House of Representatives"
+    },
+    "correct_choice": "D",
+    "explanation": "Article VI, Section 1 establishes a Congress consisting of the Senate and the House of Representatives.",
+    "in_diagnostic": true
+  },
+  {
+    "category": "General Information",
+    "topic": "Philippine Constitution",
+    "difficulty": "easy",
+    "stem": "Officials disqualify a candidate from exercising a political right solely for belonging to no religion. Which constitutional rule directly addresses that criterion?",
+    "choices": {
+      "A": "Public officers must declare their net worth.",
+      "B": "The State may regulate the practice of professions.",
+      "C": "No religious test may be required for the exercise of civil or political rights.",
+      "D": "The Congress may create local government units."
+    },
+    "correct_choice": "C",
+    "explanation": "Article III, Section 5 bars religious tests for the exercise of civil or political rights.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Philippine Constitution",
+    "difficulty": "easy",
+    "stem": "Which is the minimum voting age set by the Constitution for otherwise qualified Filipino citizens?",
+    "choices": {
+      "A": "18 years",
+      "B": "20 years",
+      "C": "21 years",
+      "D": "16 years"
+    },
+    "correct_choice": "A",
+    "explanation": "Article V, Section 1 sets the minimum age for suffrage at 18.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Philippine Constitution",
+    "difficulty": "easy",
+    "stem": "Which constitutional commission is the central personnel agency of the government?",
+    "choices": {
+      "A": "Commission on Elections",
+      "B": "Civil Service Commission",
+      "C": "Commission on Audit",
+      "D": "Commission on Human Rights"
+    },
+    "correct_choice": "B",
+    "explanation": "Article IX-B, Section 3 assigns this role to the Civil Service Commission.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Philippine Constitution",
+    "difficulty": "easy",
+    "stem": "A city revokes a person's lawful property interest without the process that the Constitution requires. Which guarantee is most directly implicated?",
+    "choices": {
+      "A": "Freedom of assembly",
+      "B": "Protection against double jeopardy",
+      "C": "Due process of law",
+      "D": "Secrecy of the ballot"
+    },
+    "correct_choice": "C",
+    "explanation": "Article III, Section 1 protects against deprivation of life, liberty or property without due process of law.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Philippine Constitution",
+    "difficulty": "easy",
+    "stem": "A government project takes a privately owned lot for a public road. What does the Constitution require for the taking?",
+    "choices": {
+      "A": "A promise of future tax exemption",
+      "B": "An invitation to the project hearing",
+      "C": "An exchange for any other parcel",
+      "D": "Just compensation"
+    },
+    "correct_choice": "D",
+    "explanation": "Article III, Section 9 requires just compensation when private property is taken for public use.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Philippine Constitution",
+    "difficulty": "easy",
+    "stem": "Which body examines, audits and settles accounts involving government funds under the Constitution?",
+    "choices": {
+      "A": "Civil Service Commission",
+      "B": "Commission on Audit",
+      "C": "Commission on Elections",
+      "D": "Judicial and Bar Council"
+    },
+    "correct_choice": "B",
+    "explanation": "Article IX-D, Section 2 assigns examination, audit and settlement of government accounts to the Commission on Audit.",
+    "in_diagnostic": true
+  },
+  {
+    "category": "General Information",
+    "topic": "Philippine Constitution",
+    "difficulty": "easy",
+    "stem": "What is the constitutional term of a senator?",
+    "choices": {
+      "A": "Five years",
+      "B": "Six years",
+      "C": "Four years",
+      "D": "Three years"
+    },
+    "correct_choice": "B",
+    "explanation": "Article VI, Section 4 sets a senator's term at six years.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Philippine Constitution",
+    "difficulty": "easy",
+    "stem": "Which body has the principal function of recommending appointees to the judiciary?",
+    "choices": {
+      "A": "Commission on Appointments",
+      "B": "Judicial and Bar Council",
+      "C": "Civil Service Commission",
+      "D": "House Electoral Tribunal"
+    },
+    "correct_choice": "B",
+    "explanation": "Article VIII, Section 8(5) gives the Judicial and Bar Council the principal function of recommending judicial appointees.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Philippine Constitution",
+    "difficulty": "moderate",
+    "stem": "Where must a revenue bill originate under the Constitution?",
+    "choices": {
+      "A": "Office of the President",
+      "B": "House of Representatives",
+      "C": "Senate",
+      "D": "Department of Finance"
+    },
+    "correct_choice": "B",
+    "explanation": "Article VI, Section 24 requires revenue bills to originate in the House, while allowing the Senate to propose or concur with amendments.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Philippine Constitution",
+    "difficulty": "moderate",
+    "stem": "What is the normal constitutional term of a member of the House of Representatives?",
+    "choices": {
+      "A": "Four years",
+      "B": "Two years",
+      "C": "Six years",
+      "D": "Three years"
+    },
+    "correct_choice": "D",
+    "explanation": "Article VI, Section 7 sets House members' terms at three years.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Philippine Constitution",
+    "difficulty": "moderate",
+    "stem": "Which institution enforces and administers laws and regulations concerning the conduct of elections?",
+    "choices": {
+      "A": "Senate Electoral Tribunal",
+      "B": "Commission on Audit",
+      "C": "Commission on Elections",
+      "D": "Civil Service Commission"
+    },
+    "correct_choice": "C",
+    "explanation": "Article IX-C, Section 2(1) gives election administration and enforcement to the Commission on Elections.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Philippine Constitution",
+    "difficulty": "moderate",
+    "stem": "Who becomes President if the incumbent President dies in office and the Vice President can assume the position?",
+    "choices": {
+      "A": "The Senate President",
+      "B": "The Chief Justice",
+      "C": "The House Speaker",
+      "D": "The Vice President"
+    },
+    "correct_choice": "D",
+    "explanation": "Article VII, Section 8 provides that the Vice President becomes President for the remaining term.",
+    "in_diagnostic": true
+  },
+  {
+    "category": "General Information",
+    "topic": "Philippine Constitution",
+    "difficulty": "moderate",
+    "stem": "The President receives a bill and does not communicate a veto within the constitutional deadline. What happens?",
+    "choices": {
+      "A": "The bill becomes law as if signed.",
+      "B": "The bill takes effect only after a second vote by Congress.",
+      "C": "The bill automatically returns to committee.",
+      "D": "The bill expires at the end of the deadline."
+    },
+    "correct_choice": "A",
+    "explanation": "Article VI, Section 27(1) gives the President 30 days from receipt to communicate a veto. Without it, the bill becomes law as if signed.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Philippine Constitution",
+    "difficulty": "moderate",
+    "stem": "Which constitutional body investigates human rights violations involving civil and political rights on its own initiative or on complaint?",
+    "choices": {
+      "A": "Commission on Human Rights",
+      "B": "Commission on Audit",
+      "C": "Commission on Elections",
+      "D": "Civil Service Commission"
+    },
+    "correct_choice": "A",
+    "explanation": "Article XIII, Section 18(1) gives the Commission on Human Rights this investigative function.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Philippine Constitution",
+    "difficulty": "moderate",
+    "stem": "What vote is needed in each House for Congress to repass a bill after a presidential veto?",
+    "choices": {
+      "A": "Two-thirds of all its members",
+      "B": "Three-fourths of those present",
+      "C": "A majority of those present",
+      "D": "One-third of all its members"
+    },
+    "correct_choice": "A",
+    "explanation": "Article VI, Section 27(1) requires two-thirds of all members of each House for a veto override.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Philippine Constitution",
+    "difficulty": "moderate",
+    "stem": "Which institution alone has the constitutional power to try and decide impeachment cases?",
+    "choices": {
+      "A": "Commission on Appointments",
+      "B": "House of Representatives",
+      "C": "Supreme Court",
+      "D": "Senate"
+    },
+    "correct_choice": "D",
+    "explanation": "Article XI, Section 3(6) assigns the trial and decision of impeachment cases to the Senate.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Philippine Constitution",
+    "difficulty": "moderate",
+    "stem": "What is the age threshold for a presidential candidate on election day?",
+    "choices": {
+      "A": "45 years",
+      "B": "30 years",
+      "C": "40 years",
+      "D": "35 years"
+    },
+    "correct_choice": "C",
+    "explanation": "Article VII, Section 2 requires a presidential candidate to be at least 40 on election day.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Philippine Constitution",
+    "difficulty": "moderate",
+    "stem": "How many consecutive terms may a senator serve under the constitutional limit?",
+    "choices": {
+      "A": "Three",
+      "B": "Four",
+      "C": "Two",
+      "D": "One"
+    },
+    "correct_choice": "C",
+    "explanation": "Article VI, Section 4 limits senators to two consecutive terms.",
+    "in_diagnostic": true
+  },
+  {
+    "category": "General Information",
+    "topic": "Philippine Constitution",
+    "difficulty": "moderate",
+    "stem": "Which court exercises administrative supervision over all Philippine courts and their personnel?",
+    "choices": {
+      "A": "Supreme Court",
+      "B": "Court of Appeals",
+      "C": "Sandiganbayan",
+      "D": "Court of Tax Appeals"
+    },
+    "correct_choice": "A",
+    "explanation": "Article VIII, Section 6 assigns administrative supervision of all courts and personnel to the Supreme Court.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Philippine Constitution",
+    "difficulty": "moderate",
+    "stem": "Who chairs the Commission on Appointments by virtue of holding another office?",
+    "choices": {
+      "A": "Vice President",
+      "B": "Senate President",
+      "C": "Chief Justice",
+      "D": "House Speaker"
+    },
+    "correct_choice": "B",
+    "explanation": "Article VI, Section 18 makes the Senate President the ex officio chair of the Commission on Appointments.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Philippine Constitution",
+    "difficulty": "moderate",
+    "stem": "A judge evaluates a search warrant application. Which constitutional safeguard governs the determination of probable cause?",
+    "choices": {
+      "A": "The judge determines it personally.",
+      "B": "The chief investigator may determine it in place of the judge.",
+      "C": "The complainant's sworn statement automatically establishes it.",
+      "D": "The prosecutor's opinion binds the judge."
+    },
+    "correct_choice": "A",
+    "explanation": "Article III, Section 2 requires the judge to make the probable-cause determination personally after the required examination under oath or affirmation.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Philippine Constitution",
+    "difficulty": "moderate",
+    "stem": "Which public body has the exclusive power to initiate all impeachment cases?",
+    "choices": {
+      "A": "Supreme Court",
+      "B": "Senate",
+      "C": "Office of the Ombudsman",
+      "D": "House of Representatives"
+    },
+    "correct_choice": "D",
+    "explanation": "Article XI, Section 3(1) gives the House the exclusive power to initiate impeachment cases.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Philippine Constitution",
+    "difficulty": "difficult",
+    "stem": "What number of votes is required for the Senate to convict in an impeachment trial?",
+    "choices": {
+      "A": "Two-thirds of all Senate members",
+      "B": "Three-fourths of senators present",
+      "C": "One-third of all Senate members",
+      "D": "A simple majority of senators present"
+    },
+    "correct_choice": "A",
+    "explanation": "Article XI, Section 3(6) requires an impeachment conviction to have the concurrence of two-thirds of all Senate members.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Philippine Constitution",
+    "difficulty": "difficult",
+    "stem": "When Congress authorizes the President to exercise emergency powers during a national emergency, what happens upon its next adjournment if Congress has not withdrawn the powers earlier?",
+    "choices": {
+      "A": "The authorized powers pass to the Vice President.",
+      "B": "The authorized powers cease.",
+      "C": "The authorized powers become permanent.",
+      "D": "The authorized powers renew for another session automatically."
+    },
+    "correct_choice": "B",
+    "explanation": "Article VI, Section 23(2) ends the authorized emergency powers at Congress's next adjournment unless it withdraws them sooner.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Philippine Constitution",
+    "difficulty": "difficult",
+    "stem": "How many nominees must the Judicial and Bar Council list at minimum for each judicial vacancy under the Constitution?",
+    "choices": {
+      "A": "Five",
+      "B": "Four",
+      "C": "Three",
+      "D": "Two"
+    },
+    "correct_choice": "C",
+    "explanation": "Article VIII, Section 9 requires at least three nominees for every judicial vacancy.",
+    "in_diagnostic": true
+  },
+  {
+    "category": "General Information",
+    "topic": "Philippine Constitution",
+    "difficulty": "difficult",
+    "stem": "An incumbent President unconditionally pardons a person with a criminal conviction. Which stage must have occurred before this constitutional pardon power can ordinarily be exercised?",
+    "choices": {
+      "A": "Filing of an information",
+      "B": "Conviction by final judgment",
+      "C": "Announcement of the initial charge",
+      "D": "Start of the trial"
+    },
+    "correct_choice": "B",
+    "explanation": "Article VII, Section 19 generally places the exercise of pardon after conviction by final judgment, subject to constitutional exceptions.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Philippine Constitution",
+    "difficulty": "difficult",
+    "stem": "A person challenged the election and qualifications of a sitting House member. Which body is the sole constitutional judge of such a contest?",
+    "choices": {
+      "A": "Civil Service Commission",
+      "B": "Senate Electoral Tribunal",
+      "C": "House of Representatives Electoral Tribunal",
+      "D": "Commission on Appointments"
+    },
+    "correct_choice": "C",
+    "explanation": "Article VI, Section 17 makes each chamber's Electoral Tribunal the sole judge of these contests involving its own members.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Philippine Constitution",
+    "difficulty": "difficult",
+    "stem": "Which vote allows Congress to call a constitutional convention directly under Article XVII?",
+    "choices": {
+      "A": "Two-thirds of all its members",
+      "B": "A simple majority of members present",
+      "C": "Three-fourths of members present",
+      "D": "One-third of all its members"
+    },
+    "correct_choice": "A",
+    "explanation": "Article XVII, Section 3 permits Congress to call a constitutional convention by a two-thirds vote of all its members.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "RA 6713 (Code of Conduct)",
+    "difficulty": "easy",
+    "stem": "A relief officer must choose between buying supplies for the agency and securing a personal benefit. What norm makes the agency's need the priority?",
+    "choices": {
+      "A": "Simple living",
+      "B": "Nationalism and patriotism",
+      "C": "Commitment to democracy",
+      "D": "Commitment to public interest"
+    },
+    "correct_choice": "D",
+    "explanation": "RA 6713, Section 4(A)(a) requires officials to place public interest before personal interest.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "RA 6713 (Code of Conduct)",
+    "difficulty": "easy",
+    "stem": "A permit clerk serves applicants by appointment order regardless of their support for the ruling party. Which norm does this illustrate?",
+    "choices": {
+      "A": "Nationalism and patriotism",
+      "B": "Simple living",
+      "C": "Political neutrality",
+      "D": "Professionalism"
+    },
+    "correct_choice": "C",
+    "explanation": "RA 6713, Section 4(A)(d) requires public service without unfair discrimination based on political affiliation or preference.",
+    "in_diagnostic": true
+  },
+  {
+    "category": "General Information",
+    "topic": "RA 6713 (Code of Conduct)",
+    "difficulty": "easy",
+    "stem": "An official keeps family spending modest and avoids ostentatious displays of wealth. Which norm does this illustrate?",
+    "choices": {
+      "A": "Responsiveness to the public",
+      "B": "Simple living",
+      "C": "Nationalism and patriotism",
+      "D": "Political neutrality"
+    },
+    "correct_choice": "B",
+    "explanation": "RA 6713, Section 4(A)(h) calls for modest living consistent with position and income.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "RA 6713 (Code of Conduct)",
+    "difficulty": "easy",
+    "stem": "A supervisor trains staff to complete technical inspections competently and carefully. Which norm most directly addresses the standard of workmanship?",
+    "choices": {
+      "A": "Professionalism",
+      "B": "Political neutrality",
+      "C": "Simple living",
+      "D": "Nationalism and patriotism"
+    },
+    "correct_choice": "A",
+    "explanation": "RA 6713, Section 4(A)(b) calls for excellence, professionalism, intelligence and skill in public duties.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "RA 6713 (Code of Conduct)",
+    "difficulty": "easy",
+    "stem": "Which action best demonstrates responsiveness to the public when an agency changes an application procedure?",
+    "choices": {
+      "A": "Publish clear instructions and invite feedback where appropriate.",
+      "B": "Circulate the changes only to agency managers.",
+      "C": "Release a technical memorandum without public guidance.",
+      "D": "Require applicants to learn the changes at the counter."
+    },
+    "correct_choice": "A",
+    "explanation": "RA 6713, Section 4(A)(e) favors clear information and appropriate opportunities for public input, subject to applicable exceptions.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "RA 6713 (Code of Conduct)",
+    "difficulty": "easy",
+    "stem": "An employee deciding on a benefit application ensures an indigent applicant is treated as fairly as a wealthy one. Which norm expressly emphasizes avoiding discrimination against poor applicants?",
+    "choices": {
+      "A": "Simple living",
+      "B": "Nationalism and patriotism",
+      "C": "Justness and sincerity",
+      "D": "Commitment to democracy"
+    },
+    "correct_choice": "C",
+    "explanation": "RA 6713, Section 4(A)(c) calls for fairness toward everyone, with particular attention to people in poverty.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "RA 6713 (Code of Conduct)",
+    "difficulty": "easy",
+    "stem": "Which agency has primary responsibility for administering and enforcing RA 6713?",
+    "choices": {
+      "A": "Commission on Elections",
+      "B": "Commission on Audit",
+      "C": "Civil Service Commission",
+      "D": "Department of the Interior and Local Government"
+    },
+    "correct_choice": "C",
+    "explanation": "RA 6713, Section 12 gives the Civil Service Commission primary administrative and enforcement responsibility.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "RA 6713 (Code of Conduct)",
+    "difficulty": "easy",
+    "stem": "Someone visits an agency counter to apply for a service. What is the staff's duty under the provision on personal transactions?",
+    "choices": {
+      "A": "Wait for the agency's annual report.",
+      "B": "Refer the visitor to the Ombudsman automatically.",
+      "C": "Require a written request before offering any assistance.",
+      "D": "Attend to the visitor promptly."
+    },
+    "correct_choice": "D",
+    "explanation": "RA 6713, Section 5(d) calls for prompt attention to people personally seeking an agency service.",
+    "in_diagnostic": true
+  },
+  {
+    "category": "General Information",
+    "topic": "RA 6713 (Code of Conduct)",
+    "difficulty": "easy",
+    "stem": "A contractor offers a cash gratuity to the inspector handling the contractor's active permit. What should the inspector do under RA 6713?",
+    "choices": {
+      "A": "Ask a colleague to accept it on the inspector's behalf.",
+      "B": "Accept it if it is logged in the inspection report.",
+      "C": "Decline the gratuity.",
+      "D": "Accept the gratuity after issuing the permit."
+    },
+    "correct_choice": "C",
+    "explanation": "RA 6713, Section 7(d) bars direct or indirect acceptance of gratuities connected to the official's duties.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "RA 6713 (Code of Conduct)",
+    "difficulty": "easy",
+    "stem": "An auditor shares a confidential draft finding with a relative to give the relative an advantage. Which statutory prohibition applies?",
+    "choices": {
+      "A": "Failure to file an annual performance report",
+      "B": "Failure to promote local goods",
+      "C": "Excessive signatures on official documents",
+      "D": "Misuse or disclosure of nonpublic official information"
+    },
+    "correct_choice": "D",
+    "explanation": "RA 6713, Section 7(c) bars use or disclosure of confidential official information to give someone undue advantage.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "RA 6713 (Code of Conduct)",
+    "difficulty": "moderate",
+    "stem": "A citizen emails an agency about a service request. Under the duty stated in RA 6713, within what period from receipt must the agency respond?",
+    "choices": {
+      "A": "15 working days",
+      "B": "30 working days",
+      "C": "15 calendar days",
+      "D": "45 working days"
+    },
+    "correct_choice": "A",
+    "explanation": "RA 6713, Section 5(a) sets a 15-working-day response period and requires the reply to convey the action taken.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "RA 6713 (Code of Conduct)",
+    "difficulty": "moderate",
+    "stem": "By what date does Section 8(A) of RA 6713 require the regular annual filing of the SALN?",
+    "choices": {
+      "A": "June 30",
+      "B": "April 30",
+      "C": "January 31",
+      "D": "December 31"
+    },
+    "correct_choice": "B",
+    "explanation": "RA 6713, Section 8(A) requires subsequent annual filings on or before April 30.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "RA 6713 (Code of Conduct)",
+    "difficulty": "moderate",
+    "stem": "How soon after assuming office must an officer covered by Section 8(A) first file the required declarations?",
+    "choices": {
+      "A": "Within 45 days",
+      "B": "Within 60 days",
+      "C": "Within 15 days",
+      "D": "Within 30 days"
+    },
+    "correct_choice": "D",
+    "explanation": "RA 6713, Section 8(A) requires filing within 30 days after assumption of office.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "RA 6713 (Code of Conduct)",
+    "difficulty": "moderate",
+    "stem": "What should an agency reply to a written request explain under RA 6713?",
+    "choices": {
+      "A": "The complainant's complete personal record",
+      "B": "The action taken on the request",
+      "C": "The political affiliation of the responding official",
+      "D": "The annual budget of the agency"
+    },
+    "correct_choice": "B",
+    "explanation": "RA 6713, Section 5(a) requires the reply to tell the sender what action was taken.",
+    "in_diagnostic": true
+  },
+  {
+    "category": "General Information",
+    "topic": "RA 6713 (Code of Conduct)",
+    "difficulty": "moderate",
+    "stem": "A department designs an official form that can be approved without disrupting operations. How many signatories should it aim to use at most, as far as practicable?",
+    "choices": {
+      "A": "Two",
+      "B": "Five",
+      "C": "Four",
+      "D": "Three"
+    },
+    "correct_choice": "D",
+    "explanation": "RA 6713, Section 5(c) calls for at most three signatories on official papers when practicable.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "RA 6713 (Code of Conduct)",
+    "difficulty": "moderate",
+    "stem": "An agency clerk controls access to records classified as public documents. How must the records generally be made available for inspection?",
+    "choices": {
+      "A": "Available to agency employees only",
+      "B": "Available only after a legislative summons",
+      "C": "Readily available during reasonable working hours",
+      "D": "Available only once a year"
+    },
+    "correct_choice": "C",
+    "explanation": "RA 6713, Section 5(e) requires public documents to be readily available for inspection within reasonable working hours.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "RA 6713 (Code of Conduct)",
+    "difficulty": "moderate",
+    "stem": "A licensing official wants a paid consulting role with a company licensed by the same office. No law expressly allows the arrangement. What does RA 6713 provide?",
+    "choices": {
+      "A": "The official may accept if the fee is disclosed.",
+      "B": "The official may accept if the hours are outside government work.",
+      "C": "The official may not accept the role during incumbency.",
+      "D": "The official may accept if unrelated coworkers vote in favor."
+    },
+    "correct_choice": "C",
+    "explanation": "RA 6713, Section 7(b)(1) bars specified outside roles in enterprises licensed, regulated or supervised by the officer's office unless expressly allowed by law.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "RA 6713 (Code of Conduct)",
+    "difficulty": "moderate",
+    "stem": "A procurement employee would receive a commission from a transaction requiring the employee's office to approve it. Which rule directly addresses this arrangement?",
+    "choices": {
+      "A": "An official may hold no direct or indirect financial interest in a transaction requiring the office's approval.",
+      "B": "An official may take a commission if no public funds are involved.",
+      "C": "An official may take a commission if reported to the office head.",
+      "D": "An official may take a commission if another unit signs the approval."
+    },
+    "correct_choice": "A",
+    "explanation": "RA 6713, Section 7(a) bars direct and indirect financial or material interests in transactions requiring office approval.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "RA 6713 (Code of Conduct)",
+    "difficulty": "moderate",
+    "stem": "Which child is specifically included in a covered official's disclosure under the statutory rule for children?",
+    "choices": {
+      "A": "An unmarried 16-year-old living permanently elsewhere",
+      "B": "A married 17-year-old living in a separate home",
+      "C": "An unmarried 16-year-old living in the official's household",
+      "D": "An unmarried 20-year-old living in the official's household"
+    },
+    "correct_choice": "C",
+    "explanation": "RA 6713, Section 8(A) includes unmarried children under 18 who live in the official's household.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "RA 6713 (Code of Conduct)",
+    "difficulty": "moderate",
+    "stem": "Two married government employees both have a filing duty under Section 8(A). Which filing arrangement does the statute permit?",
+    "choices": {
+      "A": "Only the spouse with higher income may file.",
+      "B": "They must always file separate declarations.",
+      "C": "They must always file one joint declaration.",
+      "D": "They may file jointly or separately."
+    },
+    "correct_choice": "D",
+    "explanation": "RA 6713, Section 8(A) permits spouses who both serve in government to file jointly or separately.",
+    "in_diagnostic": true
+  },
+  {
+    "category": "General Information",
+    "topic": "RA 6713 (Code of Conduct)",
+    "difficulty": "moderate",
+    "stem": "A citizen aims to inspect an agency's annual performance report. What is the statutory deadline for the responsible official to render it after year-end?",
+    "choices": {
+      "A": "60 calendar days",
+      "B": "45 working days",
+      "C": "30 calendar days",
+      "D": "15 working days"
+    },
+    "correct_choice": "B",
+    "explanation": "RA 6713, Section 5(b) sets the rendering deadline at 45 working days after the end of the year.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "RA 6713 (Code of Conduct)",
+    "difficulty": "moderate",
+    "stem": "A former public architect wants to represent a client in a matter before the architect's old agency six months after leaving. What does the Act's post-employment rule provide?",
+    "choices": {
+      "A": "The one-year restriction applies to professional practice involving matters before that former office.",
+      "B": "The restriction applies only if the architect worked on that matter before leaving.",
+      "C": "The restriction applies only to unpaid practice before the former office.",
+      "D": "The restriction ends the day the official separates."
+    },
+    "correct_choice": "A",
+    "explanation": "RA 6713, Section 7(b) generally exempts professional practice from the post-employment ban, while keeping the one-year restriction for matters before the former office.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "RA 6713 (Code of Conduct)",
+    "difficulty": "moderate",
+    "stem": "An executive must disclose relatives in government to the best of their knowledge. Who prescribes the form, manner and frequency?",
+    "choices": {
+      "A": "Civil Service Commission",
+      "B": "Department of Finance",
+      "C": "Commission on Audit",
+      "D": "Commission on Elections"
+    },
+    "correct_choice": "A",
+    "explanation": "RA 6713, Section 8(B) assigns the disclosure procedures to the Civil Service Commission.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "RA 6713 (Code of Conduct)",
+    "difficulty": "moderate",
+    "stem": "A public officer with a statutory duty to divest discovers a conflict arising from shares held upon assumption of office. What period does Section 9 specify for divesting those shares?",
+    "choices": {
+      "A": "Within 30 days of assumption",
+      "B": "Within 90 days of assumption",
+      "C": "Within one year of assumption",
+      "D": "Within 60 days of assumption"
+    },
+    "correct_choice": "D",
+    "explanation": "RA 6713, Section 9 gives 60 days from assumption for divesting the ownership interest. The 30-day period concerns resignation from the private position.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "RA 6713 (Code of Conduct)",
+    "difficulty": "difficult",
+    "stem": "A commercial data broker wants to use filed SALNs to market loans. Which rule addresses that purpose?",
+    "choices": {
+      "A": "Commercial use is allowed once statements are publicly inspectable.",
+      "B": "Any commercial use is allowed if the broker pays reproduction costs.",
+      "C": "Commercial use is prohibited only during the filing year.",
+      "D": "Commercial use is prohibited, subject to the statutory exception for media dissemination to the public."
+    },
+    "correct_choice": "D",
+    "explanation": "RA 6713, Section 8(D) prohibits commercial use except by news or communications media for dissemination to the general public.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "RA 6713 (Code of Conduct)",
+    "difficulty": "difficult",
+    "stem": "After a proper administrative proceeding proves a violation of RA 6713, is criminal prosecution a prerequisite to dismissal under the Act?",
+    "choices": {
+      "A": "Yes. A prosecutor must file charges even if they are later withdrawn.",
+      "B": "No. The proven violation may be sufficient cause for dismissal.",
+      "C": "No. Dismissal is available only for elective officials.",
+      "D": "Yes. A final criminal conviction must occur first."
+    },
+    "correct_choice": "B",
+    "explanation": "RA 6713, Section 11(b) permits removal or dismissal for a violation proven administratively even without a criminal prosecution.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "RA 6713 (Code of Conduct)",
+    "difficulty": "difficult",
+    "stem": "Who jointly chairs the committee that administers the statutory system of annual ethics awards?",
+    "choices": {
+      "A": "The Civil Service Commission chair and the Commission on Audit chair",
+      "B": "The Ombudsman and the Civil Service Commission chair",
+      "C": "The Secretary of Justice and the Commission on Audit chair",
+      "D": "The Ombudsman and the Commission on Elections chair"
+    },
+    "correct_choice": "B",
+    "explanation": "RA 6713, Section 6 names the Ombudsman and Civil Service Commission chair as co-chairs of the awards committee.",
+    "in_diagnostic": true
+  },
+  {
+    "category": "General Information",
+    "topic": "RA 6713 (Code of Conduct)",
+    "difficulty": "difficult",
+    "stem": "An agency maintains an ethics rule that sets a stricter standard than RA 6713 for its personnel. How does Section 13 treat such a standard?",
+    "choices": {
+      "A": "The Act automatically replaces it with the statutory minimum.",
+      "B": "The stricter standard applies only to elected officials.",
+      "C": "The Act preserves more stringent standards established by law or agency regulation.",
+      "D": "The stricter standard must expire after a year."
+    },
+    "correct_choice": "C",
+    "explanation": "RA 6713, Section 13 preserves laws and regulations prescribing stricter standards for officials and employees.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "RA 6713 (Code of Conduct)",
+    "difficulty": "difficult",
+    "stem": "An agency head wants a signed document processed and the authorized signer is absent. Who may sign on that signer's behalf under the statutory processing duty?",
+    "choices": {
+      "A": "The next-ranking official or officer in charge",
+      "B": "The applicant seeking approval",
+      "C": "Any employee who prepared the document",
+      "D": "Any elected official from the district"
+    },
+    "correct_choice": "A",
+    "explanation": "RA 6713, Section 5(c) assigns the signature to the next-ranking official or officer in charge when an authorized signer is absent.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "RA 6713 (Code of Conduct)",
+    "difficulty": "difficult",
+    "stem": "A senior officer faces a choice between obeying a partisan order and upholding constitutional values. Which statutory norm expressly puts country ahead of party loyalty?",
+    "choices": {
+      "A": "Simple living",
+      "B": "Commitment to democracy",
+      "C": "Responsiveness to the public",
+      "D": "Professionalism"
+    },
+    "correct_choice": "B",
+    "explanation": "RA 6713, Section 4(A)(g) requires constitutional fidelity and loyalty to country above loyalty to persons or party.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Peace and Human Rights",
+    "difficulty": "easy",
+    "stem": "According to the UDHR preamble, what recognition forms a foundation for freedom, justice and peace?",
+    "choices": {
+      "A": "Recognition of a government's unrestricted authority",
+      "B": "Recognition of different rights for each social class",
+      "C": "Recognition of the authority of the wealthiest nations alone",
+      "D": "Recognition of the inherent dignity and equal rights of every person"
+    },
+    "correct_choice": "D",
+    "explanation": "The UDHR preamble links peace to recognition of human dignity and equal, inalienable rights.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Peace and Human Rights",
+    "difficulty": "easy",
+    "stem": "What protection does UDHR Article 5 affirm for a person in custody?",
+    "choices": {
+      "A": "The right to appoint the officers supervising detention",
+      "B": "The right to suspend the trial timetable indefinitely",
+      "C": "An automatic right to choose the country of detention",
+      "D": "Protection against torture and cruel, inhuman or degrading treatment"
+    },
+    "correct_choice": "D",
+    "explanation": "UDHR Article 5 prohibits torture and cruel, inhuman or degrading treatment or punishment.",
+    "in_diagnostic": true
+  },
+  {
+    "category": "General Information",
+    "topic": "Peace and Human Rights",
+    "difficulty": "easy",
+    "stem": "A community organization proposes mandatory membership for every resident. Which principle applies under the UDHR?",
+    "choices": {
+      "A": "Mandatory membership is permitted whenever dues are waived.",
+      "B": "People may decline to join an association.",
+      "C": "Membership may be compelled by a majority of current members.",
+      "D": "Residents may be required to join if the association is new."
+    },
+    "correct_choice": "B",
+    "explanation": "UDHR Article 20(2) protects people from being compelled to join an association.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Peace and Human Rights",
+    "difficulty": "easy",
+    "stem": "A group gathers quietly in a square to oppose violence without threatening anyone. Which freedom concerns the act of gathering together?",
+    "choices": {
+      "A": "Freedom to choose one's employment",
+      "B": "Freedom to change nationality",
+      "C": "Freedom of movement across borders",
+      "D": "Freedom of peaceful assembly"
+    },
+    "correct_choice": "D",
+    "explanation": "UDHR Article 20(1) recognizes freedom of peaceful assembly and association.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Peace and Human Rights",
+    "difficulty": "easy",
+    "stem": "Which guarantee applies to a worker who wants to join a trade union to protect workplace interests?",
+    "choices": {
+      "A": "The right to form and join trade unions",
+      "B": "The right to transfer the union to any government agency",
+      "C": "The right to control the employer's executive appointments",
+      "D": "The right to decide other workers' wages"
+    },
+    "correct_choice": "A",
+    "explanation": "UDHR Article 23(4) recognizes forming and joining trade unions for the protection of one's interests.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Peace and Human Rights",
+    "difficulty": "easy",
+    "stem": "A public elementary school denies admission solely because of an applicant's language. Which UDHR principle directly addresses discrimination in access to the right to education?",
+    "choices": {
+      "A": "Entitlement to declared rights without discrimination",
+      "B": "Protection of an author's material interests",
+      "C": "Freedom to return to one's country",
+      "D": "The right to paid holidays"
+    },
+    "correct_choice": "A",
+    "explanation": "UDHR Article 2 guarantees the declared rights without distinctions such as language. Article 26 recognizes the right to education.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Peace and Human Rights",
+    "difficulty": "easy",
+    "stem": "A person is held indefinitely without a lawful basis or individualized justification. Which protection applies most directly to the confinement?",
+    "choices": {
+      "A": "Freedom to take part in cultural life",
+      "B": "The right to equal pay for equal work",
+      "C": "Protection against arbitrary detention",
+      "D": "Protection for artistic authorship"
+    },
+    "correct_choice": "C",
+    "explanation": "UDHR Article 9 bars arbitrary arrest, detention and exile.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Peace and Human Rights",
+    "difficulty": "easy",
+    "stem": "An employee wants to rest after long shifts and take periodic paid holidays. Which UDHR article expressly addresses these interests?",
+    "choices": {
+      "A": "Article 16, on marriage and family",
+      "B": "Article 22, on social security",
+      "C": "Article 17, on property",
+      "D": "Article 24, on rest and leisure"
+    },
+    "correct_choice": "D",
+    "explanation": "UDHR Article 24 includes reasonable limits on working hours and periodic paid holidays within the right to rest and leisure.",
+    "in_diagnostic": true
+  },
+  {
+    "category": "General Information",
+    "topic": "Peace and Human Rights",
+    "difficulty": "easy",
+    "stem": "Which consent does the UDHR require for marriage?",
+    "choices": {
+      "A": "The free and full consent of both intending spouses",
+      "B": "A majority vote by the two families",
+      "C": "Formal consent from both employers",
+      "D": "Permission from the larger community"
+    },
+    "correct_choice": "A",
+    "explanation": "UDHR Article 16(2) makes the intending spouses' free and full consent essential to entering marriage.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Peace and Human Rights",
+    "difficulty": "easy",
+    "stem": "A teacher is charged with an offense and must stand trial. How should the charge be treated under the UDHR before guilt has been proved according to law?",
+    "choices": {
+      "A": "A public official may declare guilt in place of a trial.",
+      "B": "The teacher is presumed innocent.",
+      "C": "The charge itself establishes guilt.",
+      "D": "The teacher must prove innocence before trial begins."
+    },
+    "correct_choice": "B",
+    "explanation": "UDHR Article 11(1) states the presumption of innocence and requires a public trial with necessary defense guarantees.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Peace and Human Rights",
+    "difficulty": "moderate",
+    "stem": "What did the UN General Assembly proclaim the UDHR to be?",
+    "choices": {
+      "A": "A criminal code for the UN General Assembly",
+      "B": "A constitution assigning the same institutions to all countries",
+      "C": "A common standard of achievement for all peoples and nations",
+      "D": "A charter that establishes the United Nations"
+    },
+    "correct_choice": "C",
+    "explanation": "The UDHR proclamation in the preamble presents it as a common standard for all peoples and nations.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Peace and Human Rights",
+    "difficulty": "moderate",
+    "stem": "Which UDHR provision recognizes everyone's right to a nationality?",
+    "choices": {
+      "A": "Article 20",
+      "B": "Article 8",
+      "C": "Article 15",
+      "D": "Article 24"
+    },
+    "correct_choice": "C",
+    "explanation": "UDHR Article 15 affirms the right to a nationality and protects against arbitrary deprivation of it.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Peace and Human Rights",
+    "difficulty": "moderate",
+    "stem": "Who should decide a person's rights and obligations under the UDHR guarantee of a fair public hearing?",
+    "choices": {
+      "A": "A publisher who covers the dispute",
+      "B": "A department whose decision is challenged, acting without independent review",
+      "C": "An independent and impartial tribunal",
+      "D": "A panel appointed by a private party to the dispute"
+    },
+    "correct_choice": "C",
+    "explanation": "UDHR Article 10 recognizes a fair public hearing before an independent and impartial tribunal.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Peace and Human Rights",
+    "difficulty": "moderate",
+    "stem": "Where does the UDHR locate an effective remedy for violation of a fundamental right granted by national law?",
+    "choices": {
+      "A": "The foreign embassy closest to the complainant",
+      "B": "Any association that accepts the complaint",
+      "C": "The media outlet chosen by the complainant",
+      "D": "A competent national tribunal"
+    },
+    "correct_choice": "D",
+    "explanation": "UDHR Article 8 recognizes an effective remedy through competent national tribunals for violations of rights granted by constitution or law.",
+    "in_diagnostic": true
+  },
+  {
+    "category": "General Information",
+    "topic": "Peace and Human Rights",
+    "difficulty": "moderate",
+    "stem": "A person wants to return to their own country after living abroad. Which part of the UDHR expressly protects return?",
+    "choices": {
+      "A": "The right to social security under Article 22",
+      "B": "Equal protection under Article 7",
+      "C": "Freedom to leave and return under Article 13(2)",
+      "D": "Freedom of peaceful assembly under Article 20(1)"
+    },
+    "correct_choice": "C",
+    "explanation": "UDHR Article 13(2) recognizes the right to leave any country and return to one's own.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Peace and Human Rights",
+    "difficulty": "moderate",
+    "stem": "Which educational policy matches the minimum standard expressly described by the UDHR?",
+    "choices": {
+      "A": "Restrict technical education to people already employed.",
+      "B": "Require elementary pupils to qualify through a competitive examination.",
+      "C": "Make elementary education free and compulsory.",
+      "D": "Make all higher education compulsory."
+    },
+    "correct_choice": "C",
+    "explanation": "UDHR Article 26(1) calls for free education at least at the elementary and fundamental stages and makes elementary education compulsory.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Peace and Human Rights",
+    "difficulty": "moderate",
+    "stem": "Residents ask for equal access to public service in their own country. Which UDHR article directly covers this request?",
+    "choices": {
+      "A": "Article 18",
+      "B": "Article 21",
+      "C": "Article 13",
+      "D": "Article 29"
+    },
+    "correct_choice": "B",
+    "explanation": "UDHR Article 21(2) affirms everyone's right of equal access to public service in their country.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Peace and Human Rights",
+    "difficulty": "moderate",
+    "stem": "A radio group shares ideas across national boundaries. Which provision expressly protects imparting ideas regardless of frontiers?",
+    "choices": {
+      "A": "UDHR Article 19 on opinion and expression",
+      "B": "UDHR Article 26 on education",
+      "C": "UDHR Article 17 on property",
+      "D": "UDHR Article 22 on social security"
+    },
+    "correct_choice": "A",
+    "explanation": "UDHR Article 19 recognizes seeking, receiving and imparting information and ideas across frontiers.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Peace and Human Rights",
+    "difficulty": "moderate",
+    "stem": "What voting method does the UDHR identify for genuine elections, alongside equivalent methods that preserve free voting?",
+    "choices": {
+      "A": "Secret voting",
+      "B": "Public pledges recorded together with the voter's name",
+      "C": "Separate vote counts weighted by income",
+      "D": "Election by a show of hands directed by employers"
+    },
+    "correct_choice": "A",
+    "explanation": "UDHR Article 21(3) calls for periodic, genuine elections with universal and equal suffrage and secret or equivalent free voting.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Peace and Human Rights",
+    "difficulty": "moderate",
+    "stem": "A person is prosecuted for an act that was lawful under both national and international law when committed. Which principle under the UDHR directly bars conviction on those facts?",
+    "choices": {
+      "A": "No arbitrary deprivation of nationality",
+      "B": "Free access to elementary education",
+      "C": "Freedom to join a trade union",
+      "D": "No retroactive criminal liability"
+    },
+    "correct_choice": "D",
+    "explanation": "UDHR Article 11(2) bars criminal guilt for conduct that was not an offense under national or international law when it occurred.",
+    "in_diagnostic": true
+  },
+  {
+    "category": "General Information",
+    "topic": "Peace and Human Rights",
+    "difficulty": "moderate",
+    "stem": "Which educational goal does the UDHR expressly link to the maintenance of peace?",
+    "choices": {
+      "A": "Promoting understanding, tolerance and friendship among peoples and groups",
+      "B": "Standardizing one cultural identity in all classrooms",
+      "C": "Limiting education to academic test performance",
+      "D": "Separating students permanently by religious group"
+    },
+    "correct_choice": "A",
+    "explanation": "UDHR Article 26(2) connects education with tolerance, friendship and UN efforts to maintain peace.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Peace and Human Rights",
+    "difficulty": "moderate",
+    "stem": "Under UDHR Article 14(2), which prosecution prevents a person from invoking the right to asylum?",
+    "choices": {
+      "A": "Prosecution genuinely arising from a nonpolitical crime",
+      "B": "A charge genuinely arising only from teaching a minority language",
+      "C": "A charge genuinely arising only from publicly changing religious beliefs",
+      "D": "A charge genuinely arising only from peaceful political opposition"
+    },
+    "correct_choice": "A",
+    "explanation": "The asylum provision cannot be invoked for prosecutions genuinely arising from nonpolitical crimes or from acts contrary to the purposes and principles of the United Nations.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Peace and Human Rights",
+    "difficulty": "moderate",
+    "stem": "Which principle protects a person who decides to change their religion or belief?",
+    "choices": {
+      "A": "Freedom of movement within a state's borders",
+      "B": "Equal access to public service in one's country",
+      "C": "Freedom of association from compulsory membership",
+      "D": "Freedom of thought, conscience and religion"
+    },
+    "correct_choice": "D",
+    "explanation": "UDHR Article 18 specifically includes the freedom to change one's religion or belief.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Peace and Human Rights",
+    "difficulty": "moderate",
+    "stem": "Which rule guides social protection for children born to married and unmarried parents under the UDHR?",
+    "choices": {
+      "A": "Children in neither group are entitled to social protection.",
+      "B": "Children in both groups receive the same social protection.",
+      "C": "Only children of unmarried parents are entitled to social protection.",
+      "D": "Social protection depends on whether the parents are married."
+    },
+    "correct_choice": "B",
+    "explanation": "UDHR Article 25(2) gives children the same social protection regardless of their parents' marital status at birth.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Peace and Human Rights",
+    "difficulty": "difficult",
+    "stem": "What does the UDHR recognize regarding an author's own scientific, literary or artistic work?",
+    "choices": {
+      "A": "An exclusive right to block all public use of unrelated works",
+      "B": "An entitlement to a government salary for every published work",
+      "C": "Protection of the author's moral and material interests arising from the work",
+      "D": "The right to keep publicly funded scientific advances secret indefinitely"
+    },
+    "correct_choice": "C",
+    "explanation": "UDHR Article 27(2) recognizes protection of an author's moral and material interests in their own work.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Peace and Human Rights",
+    "difficulty": "difficult",
+    "stem": "What guides the settlement of international disputes under the Philippine Constitution's policy of peace?",
+    "choices": {
+      "A": "Peaceful cooperation and amity with other nations",
+      "B": "A constitutional duty to remain outside all peace efforts",
+      "C": "Automatic military control of international negotiations",
+      "D": "War as the ordinary instrument of national policy"
+    },
+    "correct_choice": "A",
+    "explanation": "Article II, Section 2 of the Philippine Constitution renounces war as an instrument of national policy and adopts a policy of peace and amity.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Peace and Human Rights",
+    "difficulty": "difficult",
+    "stem": "Which UN Charter provision requires members to settle international disputes by peaceful means?",
+    "choices": {
+      "A": "Article 18(1)",
+      "B": "Article 2(3)",
+      "C": "Article 108",
+      "D": "Article 51"
+    },
+    "correct_choice": "B",
+    "explanation": "UN Charter Article 2(3) requires peaceful settlement of international disputes in a way that protects peace, security and justice.",
+    "in_diagnostic": true
+  },
+  {
+    "category": "General Information",
+    "topic": "Peace and Human Rights",
+    "difficulty": "difficult",
+    "stem": "Two countries facing a dispute want to choose a peaceful measure named in the UN Charter. Which measure is expressly listed in Article 33?",
+    "choices": {
+      "A": "Armed occupation",
+      "B": "Mediation",
+      "C": "Suspension of civilian courts",
+      "D": "Unilateral annexation"
+    },
+    "correct_choice": "B",
+    "explanation": "UN Charter Article 33(1) lists mediation among peaceful ways to seek a solution to a dispute that could endanger international peace.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Peace and Human Rights",
+    "difficulty": "difficult",
+    "stem": "Which purpose may a legal limitation on exercising rights serve under UDHR Article 29(2)?",
+    "choices": {
+      "A": "Reserving rights only for members of a favored group",
+      "B": "Protecting the rights and freedoms of other people",
+      "C": "Ending all future judicial review of government action",
+      "D": "Suppressing every disagreement with current officials"
+    },
+    "correct_choice": "B",
+    "explanation": "UDHR Article 29(2) ties legal limitations to respect for others' rights and specified needs of a democratic society.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Peace and Human Rights",
+    "difficulty": "difficult",
+    "stem": "A group claims the UDHR grants it the right to eliminate freedom of belief for others. Which UDHR principle answers that claim?",
+    "choices": {
+      "A": "The Declaration grants all groups authority to abolish a freedom in their community.",
+      "B": "The Declaration cannot be read to grant a right to destroy its own rights and freedoms.",
+      "C": "The Declaration permits any group to suspend protected rights for a majority vote.",
+      "D": "The Declaration allows private groups to eliminate rights if they adopt written bylaws."
+    },
+    "correct_choice": "B",
+    "explanation": "UDHR Article 30 rejects interpreting the Declaration as granting authority to destroy the rights it sets out.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Environmental Management",
+    "difficulty": "easy",
+    "stem": "A household separates food scraps, glass and residual trash before placing them out for collection. What practice does this illustrate?",
+    "choices": {
+      "A": "Open dumping",
+      "B": "Co-disposal",
+      "C": "End-of-pipe treatment",
+      "D": "Segregation at source"
+    },
+    "correct_choice": "D",
+    "explanation": "RA 9003, Sections 3(jj) and 21 describe separation of waste at the point where it is generated.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Environmental Management",
+    "difficulty": "easy",
+    "stem": "A resident sets a pile of used packaging on fire in an open yard to avoid paying for hauling. Which statutory prohibition applies?",
+    "choices": {
+      "A": "Open burning of solid waste",
+      "B": "Recycling of packaging",
+      "C": "Composting of garden waste",
+      "D": "Unauthorized removal of recyclables from collection"
+    },
+    "correct_choice": "A",
+    "explanation": "RA 9003, Section 48(3) prohibits open burning of solid waste.",
+    "in_diagnostic": true
+  },
+  {
+    "category": "General Information",
+    "topic": "Environmental Management",
+    "difficulty": "easy",
+    "stem": "What type of facility does RA 9003 require in each barangay or cluster of barangays for waste sorting and recovery?",
+    "choices": {
+      "A": "Wastewater discharge outlet",
+      "B": "Air quality monitoring station",
+      "C": "Materials recovery facility",
+      "D": "Open dump"
+    },
+    "correct_choice": "C",
+    "explanation": "RA 9003, Section 32 directs each barangay or cluster of barangays to establish a materials recovery facility.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Environmental Management",
+    "difficulty": "easy",
+    "stem": "A shop uses the same glass jars again for storage without altering them. What term most precisely describes this practice under RA 9003?",
+    "choices": {
+      "A": "Reuse",
+      "B": "Source separation",
+      "C": "Final disposal",
+      "D": "Composting"
+    },
+    "correct_choice": "A",
+    "explanation": "RA 9003, Section 3(ee) describes reuse as using recovered materials for the same or another purpose without changing their physical or chemical characteristics.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Environmental Management",
+    "difficulty": "easy",
+    "stem": "A clean, empty aluminum can is sorted for conversion into a useful product. How does RA 9003 classify material of this kind?",
+    "choices": {
+      "A": "Landfill cover material",
+      "B": "Hazardous medical waste",
+      "C": "Recyclable material",
+      "D": "Compostable organic material"
+    },
+    "correct_choice": "C",
+    "explanation": "RA 9003, Section 3(z) identifies aluminum among recyclable materials that can be recovered without contamination for beneficial use.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Environmental Management",
+    "difficulty": "easy",
+    "stem": "Workers drop garbage bags in a public drainage canal. Which part of RA 9003 directly addresses their conduct?",
+    "choices": {
+      "A": "The requirement to publish a market inventory for compost",
+      "B": "The rules for selecting waste collection vehicles",
+      "C": "The standards for the design of an office recycling bin",
+      "D": "The ban on dumping waste in public places"
+    },
+    "correct_choice": "D",
+    "explanation": "RA 9003, Section 48(1) prohibits dumping waste in public places, including canals.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Environmental Management",
+    "difficulty": "easy",
+    "stem": "Which policy of the Philippine Clean Air Act assigns responsibility to those who cause pollution?",
+    "choices": {
+      "A": "Industrial compliance is voluntary whenever a cleanup is expensive.",
+      "B": "Polluters must pay.",
+      "C": "Every resident bears the same share of every cleanup cost.",
+      "D": "Pollution control is funded solely by neighboring communities."
+    },
+    "correct_choice": "B",
+    "explanation": "RA 8749, Section 2 recognizes the polluter-pays principle.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Environmental Management",
+    "difficulty": "easy",
+    "stem": "Which right is expressly recognized in the Philippine Clean Air Act?",
+    "choices": {
+      "A": "The right to breathe clean air",
+      "B": "The right to exclusive control of a local airshed",
+      "C": "The right to unrestricted discharge from any factory",
+      "D": "The right to block disclosure of every pollution report"
+    },
+    "correct_choice": "A",
+    "explanation": "RA 8749, Section 4(a) recognizes the right to breathe clean air.",
+    "in_diagnostic": true
+  },
+  {
+    "category": "General Information",
+    "topic": "Environmental Management",
+    "difficulty": "easy",
+    "stem": "Which statute supplies the comprehensive national framework for managing the quality of fresh, brackish and marine waters?",
+    "choices": {
+      "A": "RA 9147, the Wildlife Resources Conservation and Protection Act",
+      "B": "RA 9275, the Philippine Clean Water Act",
+      "C": "RA 9003, the Ecological Solid Waste Management Act",
+      "D": "RA 8749, the Philippine Clean Air Act"
+    },
+    "correct_choice": "B",
+    "explanation": "RA 9275, Sections 1 and 2 establish the Clean Water Act and its policy for fresh, brackish and marine water quality.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Environmental Management",
+    "difficulty": "easy",
+    "stem": "What activity is an express objective of RA 9147 in addition to protecting wildlife species and habitats?",
+    "choices": {
+      "A": "Establishing barangay recycling facilities",
+      "B": "Regulating wildlife collection and trade",
+      "C": "Setting emission standards for motor vehicles",
+      "D": "Approving discharge permits for industrial wastewater"
+    },
+    "correct_choice": "B",
+    "explanation": "RA 9147, Section 2(b) includes regulation of wildlife collection and trade among the law's objectives.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Environmental Management",
+    "difficulty": "moderate",
+    "stem": "Which entity retains primary responsibility for enforcing solid waste management under RA 9003?",
+    "choices": {
+      "A": "The Commission on Audit",
+      "B": "Private haulage companies",
+      "C": "Local government units",
+      "D": "Water districts"
+    },
+    "correct_choice": "C",
+    "explanation": "RA 9003, Sections 2(g) and 10 place primary implementation and enforcement responsibility with local government units.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Environmental Management",
+    "difficulty": "moderate",
+    "stem": "A waste crew combines source-separated recyclables with other solid waste in a collection truck. What does RA 9003 say about this practice?",
+    "choices": {
+      "A": "It is required whenever a truck has space for both loads.",
+      "B": "It is an accepted substitute for segregation at source.",
+      "C": "It is allowed on any route that ends at a materials recovery facility.",
+      "D": "It is prohibited."
+    },
+    "correct_choice": "D",
+    "explanation": "RA 9003, Section 48(8) prohibits mixing source-separated recyclables with other solid waste in collection or disposal receptacles.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Environmental Management",
+    "difficulty": "moderate",
+    "stem": "What feature distinguishes a sanitary landfill from an open dump under RA 9003?",
+    "choices": {
+      "A": "No site design because waste is deposited as it arrives",
+      "B": "Acceptance of waste without consideration of health standards",
+      "C": "Disposal at an unsupervised location chosen by whoever brings waste",
+      "D": "Engineering controls for significant potential environmental impacts"
+    },
+    "correct_choice": "D",
+    "explanation": "RA 9003, Sections 3(t) and 3(ff) distinguish uncontrolled dumping from a disposal site designed and operated with engineering controls.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Environmental Management",
+    "difficulty": "moderate",
+    "stem": "A market plans to sell compost commercially. Whose standards for organic fertilizers must its compost meet under RA 9003?",
+    "choices": {
+      "A": "Department of Agriculture",
+      "B": "National Water Resources Board",
+      "C": "Department of Health",
+      "D": "Department of Transportation"
+    },
+    "correct_choice": "A",
+    "explanation": "RA 9003, Section 35 requires commercial compost to comply with Department of Agriculture organic fertilizer standards.",
+    "in_diagnostic": true
+  },
+  {
+    "category": "General Information",
+    "topic": "Environmental Management",
+    "difficulty": "moderate",
+    "stem": "Several neighboring towns share weather and terrain that affect how airborne pollutants spread. What planning unit can reflect these shared conditions under the Clean Air Act?",
+    "choices": {
+      "A": "Legislative district",
+      "B": "Marine protected area",
+      "C": "Airshed",
+      "D": "Materials recovery cluster"
+    },
+    "correct_choice": "C",
+    "explanation": "RA 8749, Section 9 allows airsheds to be designated using shared climate, meteorology and terrain affecting air pollution.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Environmental Management",
+    "difficulty": "moderate",
+    "stem": "Residents near a plant ask to take part in monitoring local air quality programs. What provision of the Clean Air Act supports the request?",
+    "choices": {
+      "A": "The recognized right to participate in environmental planning and monitoring",
+      "B": "A power for residents to exempt local firms from standards",
+      "C": "A requirement to give residents ownership of monitoring equipment",
+      "D": "A guarantee that residents may issue emission permits"
+    },
+    "correct_choice": "A",
+    "explanation": "RA 8749, Section 4(c) recognizes the public's role in environmental policy planning, implementation and monitoring.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Environmental Management",
+    "difficulty": "moderate",
+    "stem": "A factory proposes reducing air pollutants during production before they reach its exhaust stack. Which Clean Air Act priority does this demonstrate?",
+    "choices": {
+      "A": "Moving the exhaust release farther from inspectors",
+      "B": "Measuring air quality only after a complaint",
+      "C": "Waiting to act until a penalty is imposed",
+      "D": "Preventing pollution at its source"
+    },
+    "correct_choice": "D",
+    "explanation": "RA 8749, Section 3(c) prioritizes pollution prevention in the air quality management program.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Environmental Management",
+    "difficulty": "moderate",
+    "stem": "A plant discharges a regulated water pollutant after its required permit was revoked for violating a permit condition. How does the Clean Water Act treat the discharge?",
+    "choices": {
+      "A": "It is permitted with a receipt for paying utility bills.",
+      "B": "It is permitted whenever the plant has operating water meters.",
+      "C": "It is prohibited.",
+      "D": "It remains lawful until the original permit's expiry date."
+    },
+    "correct_choice": "C",
+    "explanation": "RA 9275, Section 27(i) prohibits discharging regulated water pollutants without a valid permit or after the permit was revoked for violation of a condition.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Environmental Management",
+    "difficulty": "moderate",
+    "stem": "A warehouse deposits a polluting material on a riverbank where storms could wash it into the water. Which Clean Water Act rule directly covers this conduct?",
+    "choices": {
+      "A": "A rule applying only to pollutants released through pipes",
+      "B": "The provision for creating an airshed governing board",
+      "C": "The ban on depositing materials where they could wash into surface waters and cause pollution",
+      "D": "A rule applying only to dumping far offshore"
+    },
+    "correct_choice": "C",
+    "explanation": "RA 9275, Section 27(a) covers deposits along surface waters where tide or storms could wash material in and cause pollution or obstruct natural flow.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Environmental Management",
+    "difficulty": "moderate",
+    "stem": "What permitting instrument governs the discharge of regulated effluents under the Clean Water Act?",
+    "choices": {
+      "A": "Building occupancy permit",
+      "B": "Certificate of wildlife registration",
+      "C": "Discharge permit",
+      "D": "Air emission permit"
+    },
+    "correct_choice": "C",
+    "explanation": "RA 9275, Section 14 establishes discharge permits for facilities that discharge regulated effluents.",
+    "in_diagnostic": true
+  },
+  {
+    "category": "General Information",
+    "topic": "Environmental Management",
+    "difficulty": "moderate",
+    "stem": "What happens to residual waste from a materials recovery facility after sorting under RA 9003?",
+    "choices": {
+      "A": "It goes to long-term storage, a disposal facility or a sanitary landfill.",
+      "B": "It must be sent back as compost regardless of composition.",
+      "C": "It may be dumped in a public canal when there is no buyer.",
+      "D": "It should be burned openly at the facility."
+    },
+    "correct_choice": "A",
+    "explanation": "RA 9003, Section 32 directs residual waste to long-term storage, a disposal facility or a sanitary landfill.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Environmental Management",
+    "difficulty": "moderate",
+    "stem": "A developer is preparing to expand an existing solid waste management facility. What environmental document must be obtained with any other applicable permits before the work begins?",
+    "choices": {
+      "A": "An Environmental Compliance Certificate",
+      "B": "A barangay residency certificate",
+      "C": "A water bill for the nearest barangay",
+      "D": "A wildlife collection permit"
+    },
+    "correct_choice": "A",
+    "explanation": "RA 9003, Section 38 requires an Environmental Compliance Certificate before expansion or related site preparation begins.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Environmental Management",
+    "difficulty": "moderate",
+    "stem": "Which action does the Philippine Clean Air Act include among citizen rights when a project harms personal health through air pollution?",
+    "choices": {
+      "A": "Automatically receiving title to the plant",
+      "B": "Bringing a court action for compensation for personal damages",
+      "C": "Unilaterally cancelling the plant's permits",
+      "D": "Replacing the local airshed governing board"
+    },
+    "correct_choice": "B",
+    "explanation": "RA 8749, Section 4(h) recognizes bringing a court action for personal damages caused by adverse environmental and health impacts.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Environmental Management",
+    "difficulty": "moderate",
+    "stem": "For effective coordination, what must be formulated for each airshed under RA 8749?",
+    "choices": {
+      "A": "A uniform wildlife breeding permit",
+      "B": "A national land titling program",
+      "C": "A common action plan",
+      "D": "A joint solid waste collection schedule"
+    },
+    "correct_choice": "C",
+    "explanation": "RA 8749, Section 9 directs each airshed to prepare a common action plan for air quality management.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Environmental Management",
+    "difficulty": "difficult",
+    "stem": "A facility refuses entry to authorized environmental inspectors conducting monitoring under the Clean Water Act. What does the Act provide?",
+    "choices": {
+      "A": "Entry may be refused whenever production is active.",
+      "B": "The refusal is a prohibited act.",
+      "C": "Refusal is permitted whenever the facility owns the land.",
+      "D": "Monitoring access is optional for privately owned facilities."
+    },
+    "correct_choice": "B",
+    "explanation": "RA 9275, Section 27(k) prohibits refusing the Department entry, inspection and monitoring conducted under the Act.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Environmental Management",
+    "difficulty": "difficult",
+    "stem": "A water quality plan focuses on pollution only after damage is visible. Which statutory policy instead emphasizes preventing the damage in the first place?",
+    "choices": {
+      "A": "Management limited to assessing penalties after pollution",
+      "B": "Comprehensive water pollution management focused on prevention",
+      "C": "Measuring progress solely by the amount spent on cleanups",
+      "D": "Suspending monitoring until residents submit photographs"
+    },
+    "correct_choice": "B",
+    "explanation": "RA 9275, Section 2(g) calls for a comprehensive water pollution management program focused on prevention.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Environmental Management",
+    "difficulty": "difficult",
+    "stem": "A threatened species depends on habitat outside a designated protected area. Which tool can protect this site under RA 9147?",
+    "choices": {
+      "A": "Automatic designation as a commercial breeding site",
+      "B": "Declaration as an airshed under the wildlife law",
+      "C": "Transfer of jurisdiction to the closest waste collection facility",
+      "D": "Designation as a critical habitat using the best available scientific data"
+    },
+    "correct_choice": "D",
+    "explanation": "RA 9147, Section 25 provides for critical habitat designation outside protected areas, based on the best scientific data.",
+    "in_diagnostic": true
+  },
+  {
+    "category": "General Information",
+    "topic": "Environmental Management",
+    "difficulty": "difficult",
+    "stem": "A proposal would release an exotic species inside a critical habitat designated under RA 9147. How does the wildlife law treat the proposed introduction?",
+    "choices": {
+      "A": "It allows introduction after a wildlife study alone.",
+      "B": "It allows introduction if the population is below ten individuals.",
+      "C": "It allows introduction with private funding.",
+      "D": "It prohibits the introduction into the critical habitat."
+    },
+    "correct_choice": "D",
+    "explanation": "RA 9147, Section 13 bars introduction of exotic species into protected areas and designated critical habitats.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Environmental Management",
+    "difficulty": "difficult",
+    "stem": "Does RA 9147 cover exotic wildlife species that are bred in captivity in the Philippines?",
+    "choices": {
+      "A": "No. It covers native species exclusively.",
+      "B": "Yes, but only when they are subsequently released into the wild.",
+      "C": "No. Captive breeding automatically excludes the species.",
+      "D": "Yes. Its scope expressly covers exotic species bred in captivity in the country."
+    },
+    "correct_choice": "D",
+    "explanation": "RA 9147, Section 3 extends the law to exotic species involved in trade or cultured, maintained, bred in captivity or propagated in the country.",
+    "in_diagnostic": false
+  },
+  {
+    "category": "General Information",
+    "topic": "Environmental Management",
+    "difficulty": "difficult",
+    "stem": "When selecting a location for a waste disposal facility, which site does RA 9003 expressly rule out in its prohibited acts?",
+    "choices": {
+      "A": "A site inside an approved non-sensitive industrial zone",
+      "B": "A site on a groundwater reservoir",
+      "C": "A site on a private parcel zoned for the facility",
+      "D": "A properly permitted site beside an existing service road"
+    },
+    "correct_choice": "B",
+    "explanation": "RA 9003, Section 48(16) prohibits construction or operation of landfills or other waste disposal facilities on aquifers, groundwater reservoirs and watershed areas.",
+    "in_diagnostic": false
+  }
+]

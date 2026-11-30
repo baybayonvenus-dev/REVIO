@@ -11,6 +11,7 @@ const DUMMY_HASH = '$2y$12$eicxuvwYJ7eLHDcFFdlu0.UeBZOZgPdmMpoFnVzG9EoZy6d.XaAVi
 date_default_timezone_set('Asia/Manila');
 require __DIR__ . '/engine.php';
 require __DIR__ . '/data.php';
+require __DIR__ . '/reviewers.php';
 if (is_file(ROOT . '/vendor/autoload.php')) require ROOT . '/vendor/autoload.php';   // PHPMailer (composer)
 
 // Local development reads .env. On Vercel, set the same keys under Project Settings > Environment Variables.
@@ -364,7 +365,7 @@ function asset(string $file): string
 
 function serve_asset(string $path): never
 {
-    $types = ['webp' => 'image/webp', 'png' => 'image/png', 'svg' => 'image/svg+xml', 'woff2' => 'font/woff2'];
+    $types = ['webp' => 'image/webp', 'png' => 'image/png', 'svg' => 'image/svg+xml', 'woff2' => 'font/woff2', 'pdf' => 'application/pdf'];
     $base = realpath(ROOT . '/assets');
     $file = realpath(ROOT . $path);
     $ext = strtolower(pathinfo((string)$file, PATHINFO_EXTENSION));
@@ -373,7 +374,8 @@ function serve_asset(string $path): never
         exit;
     }
     header('Content-Type: ' . $types[$ext]);
-    header('Cache-Control: public, max-age=31536000, s-maxage=31536000, immutable');
+    header('Cache-Control: ' . ($ext === 'pdf' ? 'public, max-age=0, must-revalidate'
+        : 'public, max-age=31536000, s-maxage=31536000, immutable'));
     header('Content-Length: ' . filesize($file));
     readfile($file);
     exit;

@@ -72,7 +72,7 @@ header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: same-origin');
 header('X-Frame-Options: DENY');
 header("Content-Security-Policy: default-src 'self'; script-src 'nonce-" . csp_nonce() . "'; style-src 'self' 'unsafe-inline'; "
-    . "img-src 'self' data: https:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'");
+    . "img-src 'self' data: https:; frame-src 'self' https://drive.google.com; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'");
 
 try {
     $route = ROUTES[$path] ?? null;
