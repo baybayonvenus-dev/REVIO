@@ -285,22 +285,24 @@ function chat_widget(?array $user): string
 {
     $me = $user && $user['role'] === 'examinee' && $user['level'] ? $user : null;
     $first = $me ? explode(' ', trim($me['full_name']))[0] : '';
-    $hello = $me
-        ? "Hi $first! I'm Revi, your review coach. Ask me how you're doing, what to improve, or about any exam topic."
-        : "Hi! I'm Revi, REVIO's review buddy. Ask me anything about REVIO or the Civil Service Exam.";
-    $chips = $me ? ['How am I doing so far?', 'What should I improve?', 'Plan my study week', 'Give me a tip for my weakest subject']
-        : ['What is REVIO?', 'Is REVIO free?', 'What subjects are in the exam?', 'How do I get started?'];
-    $chipHtml = implode('', array_map(fn($c) => '<button type="button">' . e($c) . '</button>', $chips));
-    return '<div class="chat" id="chat" data-csrf="' . csrf_token() . '" data-key="' . ($me ? 'u' . (int)$me['id'] : 'guest') . '" data-hello="' . e($hello) . '" data-avatar="' . e(fox_face(32)) . '">'
+    $hello = $me ? "I'm Revi, your review coach. Ask how you're doing, what to improve, or any exam topic. I can show your progress as a chart!"
+        : "I'm Revi, REVIO's review buddy. Ask me anything about REVIO or the Civil Service Exam.";
+    $chips = $me ? ['chart' => 'How am I doing so far?', 'target' => 'What should I improve?', 'calendar' => 'Plan my study week', 'sparkle' => 'Tip for my weakest subject']
+        : ['help' => 'What is REVIO?', 'award' => 'Is REVIO free?', 'book' => 'What subjects are in the exam?', 'play' => 'How do I get started?'];
+    $chipHtml = '';
+    foreach ($chips as $ic => $text) $chipHtml .= '<button type="button">' . icon($ic, 18) . '<span>' . e($text) . '</span></button>';
+    return '<div class="chat" id="chat" data-csrf="' . csrf_token() . '" data-key="' . ($me ? 'u' . (int)$me['id'] : 'guest') . '" data-avatar="' . e(fox_face(32, 'chat-av')) . '">'
         . '<section class="chat-panel" id="chat-panel" role="dialog" aria-label="Chat with Revi" hidden>'
-        . '<header class="chat-head">' . fox_face(46, 'chat-head-face') . '<div class="chat-title"><strong>Revi</strong><small><i></i>' . ($me ? 'Your review coach' : 'Online · REVIO helper') . '</small></div>'
+        . '<header class="chat-head">' . fox_face(46, 'chat-head-face') . '<div class="chat-title"><strong>Revi <em>AI</em></strong><small><i></i>' . ($me ? 'Your review coach · Online' : 'REVIO helper · Online') . '</small></div>'
         . '<button type="button" class="chat-icon" data-chat-clear aria-label="Start a new chat" title="New chat">' . icon('edit', 18) . '</button>'
         . '<button type="button" class="chat-icon" data-chat-close aria-label="Close chat" title="Close">' . icon('chevron', 20) . '</button></header>'
         . '<div class="chat-log" aria-live="polite"></div>'
-        . '<div class="chat-chips">' . $chipHtml . '</div>'
-        . '<form class="chat-form"><textarea name="message" rows="1" maxlength="1000" placeholder="Ask Revi anything…" aria-label="Message Revi" enterkeyhint="send"></textarea>'
-        . '<button class="chat-send" aria-label="Send">' . icon('arrow-right', 20) . '</button></form>'
-        . '<p class="chat-note">Revi is AI and can make mistakes.</p></section>'
+        // Welcome card at the top of every chat (cloned by app.js).
+        . '<template id="chat-welcome"><div class="chat-welcome">' . fox_face(76, 'chat-welcome-face') . '<h3>Hi' . ($first !== '' ? ' ' . e($first) : '') . '!</h3><p>' . e($hello) . '</p>'
+        . '<div class="chat-chips">' . $chipHtml . '</div></div></template>'
+        . '<form class="chat-form"><div class="chat-input"><textarea name="message" rows="1" maxlength="1000" placeholder="Ask Revi anything…" aria-label="Message Revi" enterkeyhint="send"></textarea>'
+        . '<button class="chat-send" aria-label="Send">' . icon('arrow-right', 20) . '</button></div></form>'
+        . '<p class="chat-note">' . icon('sparkle', 12) . ' Revi is AI and can make mistakes.</p></section>'
         . '<button type="button" class="chat-launch" aria-expanded="false" aria-controls="chat-panel" aria-label="Chat with Revi">'
         . '<span class="chat-tip" aria-hidden="true">Hi! Ask me anything</span>' . fox_face(62) . '<b class="chat-dot"></b></button></div>';
 }

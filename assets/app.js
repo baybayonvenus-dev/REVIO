@@ -109,42 +109,77 @@ document.querySelectorAll('[data-print]').forEach(b=>b.addEventListener('click',
 // Revi chatbot. History stays in sessionStorage per account, so it survives page changes until the tab closes.
 const chat=document.getElementById('chat');
 if(chat){
-  const panel=chat.querySelector('.chat-panel'),launch=chat.querySelector('.chat-launch'),log=chat.querySelector('.chat-log'),chips=chat.querySelector('.chat-chips'),
+  const panel=chat.querySelector('.chat-panel'),launch=chat.querySelector('.chat-launch'),log=chat.querySelector('.chat-log'),welcome=document.getElementById('chat-welcome'),
     form=chat.querySelector('.chat-form'),input=form.querySelector('textarea'),send=form.querySelector('.chat-send'),store='revio-chat-'+chat.dataset.key;
   let hist=[],busy=false;try{hist=JSON.parse(sessionStorage.getItem(store)||'[]');}catch(_){}
   const save=()=>{try{sessionStorage.setItem(store,JSON.stringify(hist.slice(-30)));}catch(_){}};
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  // Markdown subset from the bot: **bold**, *italic*, lists, and links to REVIO paths only (no // or /\ hosts).
-  const inline=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/(^|[^*])\*([^*\s][^*]*)\*/g,'$1<em>$2</em>')
+  // Score colours follow REVIO's mastery bands: Weak below 60%, Developing below 80%, Strong from 80%.
+  const tone=p=>p==null?'gray':p<60?'red':p<80?'amber':'green';
+  const bandTone={'Not Ready':'red','Weak':'red','Almost Ready':'amber','Developing':'amber','Strong':'green'};
+  // Bot Markdown: ==highlight==, **bold**, *italic*, coloured percentages and mastery words, links to REVIO paths only (no // or /\ hosts).
+  const inline=t=>esc(t).replace(/==([^=]+)==/g,'<mark>$1</mark>').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/(^|[^*])\*([^*\s][^*]*)\*/g,'$1<em>$2</em>')
+    .replace(/(\d{1,3}(?:\.\d+)?)%/g,(m,n)=>'<span class="chat-pct t-'+tone(+n)+'">'+m+'</span>')
+    .replace(/\b(Not Ready|Almost Ready|Weak|Developing|Strong)\b/g,m=>'<span class="chat-band t-'+bandTone[m]+'">'+m+'</span>')
     .replace(/\[([^\]]+)\]\((\/(?![\/\x5c])[^)\s\x5c]*)\)/g,'<a href="$2">$1</a>');
+  const tipIcon='<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3c.6 4.2 2.8 6.4 7 7-4.2.6-6.4 2.8-7 7-.6-4.2-2.8-6.4-7-7 4.2-.6 6.4-2.8 7-7z"/></svg>';
   const md=s=>{let h='',list='';
-    for(const line of String(s).split('\n')){const m=line.match(/^\s*(?:([-*•])|\d+[.)])\s+(.*)/),type=m?(m[1]?'ul':'ol'):'';
+    for(const line of String(s).split('\n')){const m=line.match(/^\s*(?:([-*•])|\d+[.)])\s+(.*)/),type=m?(m[1]?'ul':'ol'):'',t=line.trim();
       if(list&&type!==list){h+='</'+list+'>';list='';}
-      if(type){if(!list){h+='<'+type+'>';list=type;}h+='<li>'+inline(m[2])+'</li>';}else if(line.trim())h+='<p>'+inline(line)+'</p>';}
+      if(type){if(!list){h+='<'+type+'>';list=type;}h+='<li>'+inline(m[2])+'</li>';}
+      else if(t==='[[progress]]')h+='<div class="chat-chart-slot"></div>';
+      else if(/^#{1,4}\s/.test(t))h+='<h4>'+inline(t.replace(/^#+\s*/,''))+'</h4>';
+      else if(/^(tip|tandaan|note|paalala)\s*:/i.test(t))h+='<div class="chat-callout"><span>'+tipIcon+'Tip</span><p>'+inline(t.replace(/^[^:]+:\s*/,''))+'</p></div>';
+      else if(t)h+='<p>'+inline(t)+'</p>';}
     return h+(list?'</'+list+'>':'');};
-  const add=(who,text,sources)=>{const el=document.createElement('div');el.className='chat-msg chat-'+who;
-    el.innerHTML=(who==='bot'?chat.dataset.avatar:'')+'<div class="chat-bubble">'+(who==='bot'?md(text):esc(text).replace(/\n/g,'<br>'))
-      +(sources&&sources.length?'<div class="chat-src"><small>From the lessons</small>'+sources.map(s=>s.url?'<a href="'+esc(s.url)+'">'+esc(s.title)+'</a>':'<span>'+esc(s.title)+'</span>').join('')+'</div>':'')+'</div>';
+  // Recent scores as columns (single series, so no legend): goal line, value on the newest column, every column has a hover title.
+  const trend=(rec,goal)=>{const W=320,H=112,top=16,base=H-18,step=W/rec.length,bw=Math.min(24,step-8),y=p=>base-(base-top)*Math.min(Math.max(p,0),100)/100;
+    let s='<svg class="cc-trend" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Recent test scores"><line class="cc-base" x1="0" x2="'+W+'" y1="'+base+'" y2="'+base+'"/>'
+      +'<line class="cc-goal" x1="0" x2="'+W+'" y1="'+y(goal)+'" y2="'+y(goal)+'"/><text class="cc-goal-t" x="0" y="'+(y(goal)-4)+'">Goal '+goal+'%</text>';
+    rec.forEach((a,i)=>{const x=i*step+(step-bw)/2,h=Math.max(base-y(a.pct),6),last=i===rec.length-1;
+      s+='<g class="cc-col'+(last?' last':'')+'"><title>'+esc(a.date+' · '+a.kind+': '+a.pct+'%')+'</title><rect class="cc-hit" x="'+i*step+'" y="0" width="'+step+'" height="'+H+'"/>'
+        +'<path d="M'+x+' '+base+'V'+(base-h+4)+'q0-4 4-4h'+(bw-8)+'q4 0 4 4V'+base+'z"/>'
+        +(last||i===0?'<text x="'+(x+bw/2)+'" y="'+(H-4)+'" text-anchor="middle">'+esc(a.date)+'</text>':'')
+        +(last?'<text class="cc-v" x="'+(x+bw/2)+'" y="'+(base-h-5)+'" text-anchor="middle">'+a.pct+'%</text>':'')+'</g>';});
+    return s+'</svg>';};
+  const chartHtml=c=>{const r=c.readiness||{index:0,label:''},goal=c.goal||80;
+    const bars=(c.subjects||[]).map(s=>'<li><span class="cc-name">'+esc(s.name)+'</span><span class="cc-track"><i class="t-'+tone(s.pct)+'" style="--w:'+Math.max(s.pct||0,1.5)+'%"></i></span>'
+      +'<span class="cc-val">'+(s.pct==null?'—':Math.round(s.pct)+'%')+'<small>'+esc(s.band)+'</small></span></li>').join('');
+    return '<figure class="chat-chart"><div class="cc-top"><div class="cc-ring t-'+(bandTone[r.label]||'green')+'" style="--p:'+(+r.index||0)+'"><b>'+(+r.index||0)+'<small>%</small></b></div>'
+      +'<div><small>Exam readiness</small><strong>'+esc(r.label)+'</strong><span>Ready means '+goal+'%+ on your mock exams and 70%+ in every subject.</span></div></div>'
+      +'<p class="cc-title">Mastery by subject</p><ul class="cc-bars">'+bars+'</ul>'
+      +((c.recent||[]).length?'<p class="cc-title">Recent test scores</p>'+trend(c.recent,goal):'')
+      +'<a class="cc-link" href="/analytics">See full progress →</a></figure>';};
+  const add=(who,text,extra={})=>{const el=document.createElement('div');el.className='chat-msg chat-'+who;
+    if(who==='user')el.innerHTML='<div class="chat-bubble">'+esc(text).replace(/\n/g,'<br>')+'</div>';
+    else{el.innerHTML=chat.dataset.avatar+'<div class="chat-bubble">'+md(text)+'</div>';const b=el.querySelector('.chat-bubble'),slot=b.querySelector('.chat-chart-slot');
+      if(extra.chart){const t=document.createElement('template');t.innerHTML=chartHtml(extra.chart);const fig=t.content.firstChild,p=b.querySelector('p');
+        if(slot)slot.replaceWith(fig);else if(p)p.after(fig);else b.prepend(fig);}
+      else if(slot)slot.remove();
+      const src=(extra.sources||[]).filter(s=>s.url);
+      if(src.length)b.insertAdjacentHTML('beforeend','<div class="chat-src"><small>Read the lessons</small>'+src.map(s=>'<a href="'+esc(s.url)+'">'+esc(s.title)+'</a>').join('')+'</div>');}
     log.appendChild(el);log.scrollTop=log.scrollHeight;return el;};
-  const render=()=>{log.innerHTML='';add('bot',chat.dataset.hello);hist.forEach(m=>add(m.role==='user'?'user':'bot',m.text,m.sources));chips.hidden=hist.length>0;};
+  const render=()=>{log.innerHTML='';log.appendChild(welcome.content.cloneNode(true));hist.forEach(m=>add(m.role==='user'?'user':'bot',m.text,m));log.scrollTop=log.scrollHeight;};
   const grow=()=>{input.style.height='auto';input.style.height=Math.min(input.scrollHeight,120)+'px';};
   const open=on=>{panel.hidden=!on;chat.classList.toggle('open',on);chat.classList.remove('tip');launch.setAttribute('aria-expanded',on);
     if(on){sessionStorage.setItem('revio-chat-seen','1');log.scrollTop=log.scrollHeight;if(matchMedia('(pointer:fine)').matches)input.focus();}else launch.focus();};
-  const ask=async text=>{text=text.trim();if(!text||busy)return;busy=true;send.disabled=true;chips.hidden=true;
+  const ask=async text=>{text=text.trim();if(!text||busy)return;busy=true;send.disabled=true;
     const prior=hist.slice(-10).map(m=>({role:m.role,text:m.text}));add('user',text);hist.push({role:'user',text});save();input.value='';grow();
-    const wait=add('bot','');wait.classList.add('typing');wait.querySelector('.chat-bubble').innerHTML='<i></i><i></i><i></i>';
+    const wait=add('bot','');wait.classList.add('typing');wait.querySelector('.chat-bubble').innerHTML='<span class="chat-think">Revi is thinking</span><i></i><i></i><i></i>';
     const fd=new FormData();fd.append('_csrf',chat.dataset.csrf);fd.append('message',text);fd.append('history',JSON.stringify(prior));
-    let reply,sources=[];
+    let reply,extra={};
     try{const r=await fetch('/chat',{method:'POST',body:fd,credentials:'same-origin'}),d=await r.json().catch(()=>({}));
-      if(d.reply){reply=d.reply;sources=d.sources||[];hist.push({role:'model',text:reply,sources});}
+      if(d.reply){reply=d.reply;extra={sources:d.sources||[],chart:d.chart||null};hist.push({role:'model',text:reply,...extra});}
       else{reply=d.error||(r.status===419?'Your session expired. Refresh the page and try again.':'Sorry, I could not answer just now. Please try again.');hist.pop();}
     }catch(_){reply='You seem to be offline. Check your connection and try again.';hist.pop();}
-    save();wait.remove();add('bot',reply,sources);busy=false;send.disabled=false;};
+    save();wait.remove();const el=add('bot',reply,extra);
+    if(el.offsetHeight>log.clientHeight-40)log.scrollTop=el.offsetTop-12;   // long answer: show its start, not its end
+    busy=false;send.disabled=false;};
   render();
   launch.addEventListener('click',()=>open(panel.hidden));
   chat.querySelector('[data-chat-close]').addEventListener('click',()=>open(false));
   chat.querySelector('[data-chat-clear]').addEventListener('click',()=>{if(busy)return;hist=[];save();render();input.focus();});
-  chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)ask(b.textContent);});
+  log.addEventListener('click',e=>{const b=e.target.closest('.chat-chips button');if(b)ask(b.querySelector('span').textContent);});
   form.addEventListener('submit',e=>{e.preventDefault();ask(input.value);});
   input.addEventListener('input',grow);
   input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();ask(input.value);}});

@@ -28,7 +28,8 @@ $contents = chat_history(json_decode(post('history'), true));
 $contents[] = ['role' => 'user', 'parts' => [['text' => $message]]];
 
 try {
-    $reply = gemini_reply(chat_system($me ? chat_profile($me) : null, $notes), $contents);
+    $profile = $me ? chat_profile($me) : null;
+    $reply = gemini_reply(chat_system($profile['text'] ?? null, $notes), $contents);
 } catch (Throwable $e) {
     error_log('chat: ' . $e->getMessage());
     $send($e->getCode() === 429 ? 429 : 503, ['error' => match ($e->getCode()) {
@@ -38,7 +39,12 @@ try {
     }]);
 }
 
-// Lessons used as notes are shown under the reply. They open in the portal, so only examinees get a link.
-$sources = array_values(array_map(fn($n) => ['title' => $n['title'], 'url' => $me ? '/material?id=' . (int)$n['id'] : null],
-    array_filter($notes, fn($n) => $n['kind'] === 'lesson')));
-$send(200, ['reply' => $reply ?: "Sorry, I didn't catch that. Could you ask again?", 'sources' => $sources]);
+// Progress chart: when Revi placed [[progress]] or the question is about their own results. The chat draws it at the marker.
+$chart = $profile && (str_contains($reply, '[[progress]]')
+    || preg_match('/\b(progress|performance|scores?|results?|grades?|marka|mastery|readiness|improve|weak(est)?|strong(est)?|kumusta|kamusta)\b|how am i|how.{0,15}doing/i', $message))
+    ? $profile['chart'] : null;
+if (!$chart) $reply = trim(str_replace('[[progress]]', '', $reply));
+// Lessons used as notes appear under the reply as links into the portal, so only examinees get them.
+$sources = $me ? array_values(array_map(fn($n) => ['title' => $n['title'], 'url' => '/material?id=' . (int)$n['id']],
+    array_filter($notes, fn($n) => $n['kind'] === 'lesson'))) : [];
+$send(200, ['reply' => $reply ?: "Sorry, I didn't catch that. Could you ask again?", 'sources' => $sources, 'chart' => $chart]);

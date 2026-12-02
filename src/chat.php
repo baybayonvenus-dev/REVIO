@@ -56,8 +56,11 @@ function chat_retrieve(string $message, ?string $level): array
         select 'question', s.id, s.topic, s.stem || ' | Answer: ' || s.answer || coalesce(' | Why: ' || s.explanation, '') from qs s", ['m' => $message]);
 }
 
-/** Plain-text summary of the examinee's progress for the prompt: readiness, subjects, weakest topics, recent scores, plan. */
-function chat_profile(array $user): string
+/**
+ * The examinee's progress: 'text' is a plain summary for the prompt (readiness, subjects, weakest topics, recent scores, plan);
+ * 'chart' is the same data for the progress chart drawn in the chat.
+ */
+function chat_profile(array $user): array
 {
     $r = rules();
     $topics = topic_mastery((int)$user['id'], (string)$user['level']);
@@ -68,9 +71,10 @@ function chat_profile(array $user): string
     $out = ['Name: ' . explode(' ', trim($user['full_name']))[0] . '. Level: ' . (LEVELS[$user['level']] ?? $user['level']) . '. Today: ' . date('M j, Y') . '.',
         'Exam date: ' . ($user['exam_date'] ? fmt_date($user['exam_date']) . ($days >= 0 ? " ($days days left)" : ' (passed)') : 'not set (set it in /profile)') . '. Study streak: ' . (int)$user['streak_days'] . ' day' . ((int)$user['streak_days'] === 1 ? '' : 's') . '.',
         "Readiness: {$ready['label']}, index {$ready['index']}/100." . ($ready['reasons'] ? ' Still needed: ' . implode(' ', $ready['reasons']) : '')];
-    $cats = [];
+    $cats = $subjects = [];
     foreach (category_rollup($topics) as $id => $c) {
-        $cats[] = $c['name'] . ': ' . ($c['pct'] === null ? 'no answers yet' : "{$c['pct']}% over {$c['answered']} answers") . ' [' . $band($c['pct']) . "] (lessons: /materials?category=$id)";
+        $subjects[] = ['name' => $c['name'], 'pct' => $c['pct'], 'band' => $band($c['pct'])];
+        $cats[] =$c['name'] . ': ' . ($c['pct'] === null ? 'no answers yet' : "{$c['pct']}% over {$c['answered']} answers") . ' [' . $band($c['pct']) . "] (lessons: /materials?category=$id)";
     }
     $out[] = 'Subjects: ' . implode('; ', $cats) . '.';
     $tried = array_filter($topics, fn($t) => $t['answered'] > 0);
@@ -84,7 +88,9 @@ function chat_profile(array $user): string
     $plan = study_plan($topics, $user['exam_date'], date('Y-m-d'), $r['weak'], $r['strong'], 7);
     $out[] = 'Study plan, next 7 days: ' . implode('; ', array_map(fn($d) => fmt_date($d['date'], 'D M j') . ': '
         . ($d['type'] === 'study' ? implode(', ', array_column($d['topics'], 'name')) : ($d['type'] === 'mock' ? 'mock exam' : 'exam day')), $plan)) . '.';
-    return implode("\n", $out);
+    $chart = ['readiness' => ['index' => $ready['index'], 'label' => $ready['label']], 'subjects' => $subjects, 'goal' => setting_int('ready_mock_avg', 80),
+        'recent' => array_reverse(array_map(fn($a) => ['date' => fmt_date($a['submitted_at'], 'M j'), 'kind' => kind_label($a['kind']), 'pct' => (int)round((float)$a['percent'])], $recent))];
+    return ['text' => implode("\n", $out), 'chart' => $chart];
 }
 
 /** System prompt: persona, rules, REVIO facts, retrieved notes, and the examinee profile (null = guest). */
@@ -95,7 +101,7 @@ function chat_system(?string $profile, array $notes): string
         : '/dashboard, /materials (lessons), /exams (practice tests), /mock (mock exam), /mistakes, /bookmarks, /analytics (progress), /readiness, /study-plan, /history, /profile (exam date), /achievements, /feedback';
     $who = $profile === null
         ? "The visitor is not signed in, so you cannot see any scores. For personal advice, invite them to create a free account at /register or log in at /login."
-        : "The user is a signed-in examinee. For questions about their performance, use EXAMINEE PROGRESS: quote their real numbers, name their weakest subjects and topics, and give 2 to 3 concrete next steps with links. Never invent scores.";
+        : "The user is a signed-in examinee. For questions about their performance, use EXAMINEE PROGRESS: quote their real numbers, name their weakest subjects and topics, and give 2 to 3 concrete next steps with links. Never invent scores. When they ask about their progress, scores, readiness or what to improve, put [[progress]] on its own line after your first sentence: the app draws their progress chart there, so do not list every subject's score again.";
     $kb = '';
     foreach ($notes as $n) {
         $kb .= "\n- " . ($n['kind'] === 'lesson' ? "Lesson \"{$n['title']}\"" : "Practice question ({$n['title']})") . ': ' . preg_replace('/\s+/', ' ', mb_substr((string)$n['text'], 0, 900));
@@ -103,7 +109,8 @@ function chat_system(?string $profile, array $notes): string
     return "You are Revi, the friendly fox mascot and review coach of REVIO, a review app for the Philippine Civil Service Examination (CSE).
 Rules:
 - Reply in the user's language (English, Filipino or Taglish). Be warm, encouraging and brief: 2 to 6 short sentences or a short list.
-- Format with simple Markdown only: **bold**, bullet or numbered lists, and links like [Study Plan](/study-plan). Link only these REVIO paths: $pages.
+- Format with simple Markdown only: **bold** for key terms and numbers, bullet or numbered lists, and links like [Study Plan](/study-plan). Link only these REVIO paths: $pages.
+- Wrap the single most important piece of advice in ==double equals== to highlight it. Start a line with \"Tip:\" for one short study tip.
 - Base answers on REVIO FACTS, STUDY NOTES and EXAMINEE PROGRESS below. For general CSE study help (grammar, math, logic, the Constitution) you may teach from general knowledge with a short worked example.
 - Never invent REVIO features, exam dates, fees, results or CSC rules. For official exam details, point to csc.gov.ph.
 - Stay on REVIO, the CSE, studying and test strategy. Politely decline anything else.
