@@ -201,6 +201,27 @@ function art(string $name, string $alt = '', int $size = 120): string
         : mascot_img('fox-tip', $size);
 }
 
+/** Landing hero artwork: faded student photo, flag ribbon, and Revi under the Philippine sun. Used by the landing and sign-in pages. */
+function hero_art(): string
+{
+    // Philippine-flag sun: 8 rays of 3 beams each, plus 3 stars.
+    $rays = '';
+    for ($i = 0; $i < 8; $i++) {
+        foreach ([-9 => 70, 0 => 84, 9 => 70] as $tilt => $len) $rays .= '<path d="M-4 -40 0 -' . $len . ' 4 -40z" transform="rotate(' . ($i * 45 + $tilt) . ')"/>';
+    }
+    $star = fn($x, $y) => '<path transform="translate(' . $x . ' ' . $y . ') scale(1.3)" d="m0-10 2.4 6.9h7.1l-5.8 4.3 2.2 6.9L0 3.9l-5.9 4.2 2.2-6.9-5.8-4.3h7.1z"/>';
+    $ribbon = '';
+    foreach ([[150, '#1f5af0', 42], [192, '#ffffff', 30], [228, '#e8394a', 34], [256, '#ffc933', 8]] as [$y, $color, $w]) {
+        $ribbon .= '<path d="M0 ' . $y . 'C260 ' . ($y - 110) . ' 520 ' . ($y + 100) . ' 1080 ' . ($y - 60) . '" stroke="' . $color . '" stroke-width="' . $w . '" fill="none" vector-effect="non-scaling-stroke"/>';
+    }
+    return '<div class="lh-art" aria-hidden="true"><div class="lh-bg" style="background-image:url(' . asset('img/hero-student.webp') . ')"></div>'
+        . '<svg class="lh-corner" viewBox="0 0 320 180"><path d="M-10 78C90 40 200 48 320 118" stroke="#ffc933" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M0 180V118C100 84 210 98 300 160C200 128 100 134 0 180Z" fill="#1f5af0"/></svg>'
+        . '<svg class="lh-ribbon" viewBox="0 0 1000 300" preserveAspectRatio="none">' . $ribbon . '</svg>'
+        . '<div class="lh-fox"><svg class="lh-sun" viewBox="-110 -110 220 220"><g fill="#ffc933"><circle r="34"/>' . $rays . '</g><g fill="#ffc933">' . $star(-88, -70) . $star(0, -94) . $star(88, -70) . '</g></svg>'
+        . '<svg class="lh-spark" viewBox="0 0 100 100"><g stroke="#ffc933" stroke-width="10" stroke-linecap="round"><path d="M50 8v26"/><path d="M14 30l18 16"/><path d="M84 26 68 44"/></g></svg>'
+        . '<img src="' . asset('img/fox-coach.webp') . '" width="480" height="480" alt="" fetchpriority="high"></div></div>';
+}
+
 /** Closing sign-up banner shared by the public pages. */
 function cta_band(): string
 {
@@ -251,6 +272,37 @@ function site_nav(string $path, string $variant = 'light'): string
         . '<div class="site-cta">' . $cta . '</div>'
         . '<details class="menu site-menu"><summary class="icon-button" aria-label="Menu">' . icon('menu', 24) . '</summary><div class="menu-panel">' . $nav
         . '<a href="/login">' . icon('log-in', 18) . 'Login</a><a href="/register">' . icon('user-plus', 18) . 'Create Account</a></div></details></header>';
+}
+
+/** Revi's round face: the fox-wave artwork cropped to the head. */
+function fox_face(int $size, string $class = ''): string
+{
+    return '<span class="fox-face ' . $class . '" style="width:' . $size . 'px;height:' . $size . 'px">' . mascot_img('fox-wave', $size * 2) . '</span>';
+}
+
+/** Revi chatbot: floating button and chat panel on the public pages and in the examinee portal (see app.js, src/chat.php). */
+function chat_widget(?array $user): string
+{
+    $me = $user && $user['role'] === 'examinee' && $user['level'] ? $user : null;
+    $first = $me ? explode(' ', trim($me['full_name']))[0] : '';
+    $hello = $me
+        ? "Hi $first! I'm Revi, your review coach. Ask me how you're doing, what to improve, or about any exam topic."
+        : "Hi! I'm Revi, REVIO's review buddy. Ask me anything about REVIO or the Civil Service Exam.";
+    $chips = $me ? ['How am I doing so far?', 'What should I improve?', 'Plan my study week', 'Give me a tip for my weakest subject']
+        : ['What is REVIO?', 'Is REVIO free?', 'What subjects are in the exam?', 'How do I get started?'];
+    $chipHtml = implode('', array_map(fn($c) => '<button type="button">' . e($c) . '</button>', $chips));
+    return '<div class="chat" id="chat" data-csrf="' . csrf_token() . '" data-key="' . ($me ? 'u' . (int)$me['id'] : 'guest') . '" data-hello="' . e($hello) . '" data-avatar="' . e(fox_face(32)) . '">'
+        . '<section class="chat-panel" id="chat-panel" role="dialog" aria-label="Chat with Revi" hidden>'
+        . '<header class="chat-head">' . fox_face(46, 'chat-head-face') . '<div class="chat-title"><strong>Revi</strong><small><i></i>' . ($me ? 'Your review coach' : 'Online · REVIO helper') . '</small></div>'
+        . '<button type="button" class="chat-icon" data-chat-clear aria-label="Start a new chat" title="New chat">' . icon('edit', 18) . '</button>'
+        . '<button type="button" class="chat-icon" data-chat-close aria-label="Close chat" title="Close">' . icon('chevron', 20) . '</button></header>'
+        . '<div class="chat-log" aria-live="polite"></div>'
+        . '<div class="chat-chips">' . $chipHtml . '</div>'
+        . '<form class="chat-form"><textarea name="message" rows="1" maxlength="1000" placeholder="Ask Revi anything…" aria-label="Message Revi" enterkeyhint="send"></textarea>'
+        . '<button class="chat-send" aria-label="Send">' . icon('arrow-right', 20) . '</button></form>'
+        . '<p class="chat-note">Revi is AI and can make mistakes.</p></section>'
+        . '<button type="button" class="chat-launch" aria-expanded="false" aria-controls="chat-panel" aria-label="Chat with Revi">'
+        . '<span class="chat-tip" aria-hidden="true">Hi! Ask me anything</span>' . fox_face(62) . '<b class="chat-dot"></b></button></div>';
 }
 
 /** Input with a leading icon (sign-in style). Password inputs get a show/hide button. */
@@ -373,32 +425,24 @@ function render_layout(string $layout, string $title, string $content): void
   </div>
   <form method="post" action="/logout" data-confirm="Log out of REVIO?"><?= csrf_field() ?><button class="button button-secondary button-block sheet-logout"><?= icon('logout', 18) ?>Log out</button></form>
 </section>
+<?= $isAdmin ? '' : chat_widget($user) ?>
 <?php elseif ($layout === 'focus'): ?>
 <header class="focusbar"><a class="appbar-logo" href="/exams"><?= $logo ?></a><a class="button button-secondary button-small" href="/exams"><?= icon('back', 18) ?>Exit</a></header>
 <main class="focus"><?= $content ?></main>
 <?php elseif ($layout === 'auth'): ?>
 <?= site_nav($path, 'light') ?>
 <main class="auth">
-  <section class="auth-hero" style="background-image:url(<?= asset('img/login-student.webp') ?>)">
-    <div class="auth-hero-text">
-      <h1>Your Partner in <span>Civil Service</span> Exam Preparation</h1>
-      <ul class="hero-pills"><li><?= icon('book') ?>Comprehensive Review</li><li><?= icon('target') ?>Realistic Practice Tests</li><li><?= icon('chart') ?>Track Your Progress</li></ul>
-    </div>
-    <?= flag_waves('flag-waves auth-hero-waves') ?>
-  </section>
-  <section class="auth-panel">
-    <div class="auth-card">
-      <a class="auth-logo" href="/"><?= $logo ?></a>
-      <?= mascot_img('fox-coach', 140, 'auth-fox-mobile') ?>
-      <?= $content ?>
-      <div class="auth-cheer"><?= mascot_img('fox-coach', 104) ?><span>Ready to<br>review?</span></div>
-    </div>
-  </section>
+  <?= hero_art() ?>
+  <div class="auth-card">
+    <a class="auth-logo" href="/"><?= $logo ?></a>
+    <?= $content ?>
+  </div>
 </main>
 <?php else: ?>
 <?= site_nav($path, 'light') ?>
 <main class="public"><?= $content ?></main>
 <footer class="public-foot"><?= flag_waves('flag-waves foot-waves', false, true) ?><div class="foot-inner"><img src="<?= asset('img/logo.webp') ?>" width="160" height="62" alt="REVIO"><p>An Adaptive Web-Based Civil Service Examination Review and Self-Assessment Platform</p><nav class="foot-links"><a href="/">Home</a><a href="/features">Features</a><a href="/how-it-works">How It Works</a><a href="/about">About</a><a href="/login">Login</a><a href="/register">Create Account</a></nav><small>© <?= date('Y') ?> <?= e($site) ?></small></div></footer>
+<?= chat_widget($user) ?>
 <?php endif; ?>
 <?php if ($flash): ?>
 <div class="toast toast-<?= e($flash[0]) ?>" role="status"><?= icon($flash[0] === 'error' ? 'alert' : 'check') ?><span><?= e($flash[1]) ?></span><button class="toast-close" aria-label="Close">×</button></div>

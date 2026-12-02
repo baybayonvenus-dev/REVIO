@@ -106,4 +106,51 @@ const reveal=document.getElementById('reveal-all');
 if(reveal)reveal.addEventListener('change',()=>document.querySelectorAll('.rq .why').forEach(d=>d.open=reveal.checked));
 // Print button.
 document.querySelectorAll('[data-print]').forEach(b=>b.addEventListener('click',()=>window.print()));
+// Revi chatbot. History stays in sessionStorage per account, so it survives page changes until the tab closes.
+const chat=document.getElementById('chat');
+if(chat){
+  const panel=chat.querySelector('.chat-panel'),launch=chat.querySelector('.chat-launch'),log=chat.querySelector('.chat-log'),chips=chat.querySelector('.chat-chips'),
+    form=chat.querySelector('.chat-form'),input=form.querySelector('textarea'),send=form.querySelector('.chat-send'),store='revio-chat-'+chat.dataset.key;
+  let hist=[],busy=false;try{hist=JSON.parse(sessionStorage.getItem(store)||'[]');}catch(_){}
+  const save=()=>{try{sessionStorage.setItem(store,JSON.stringify(hist.slice(-30)));}catch(_){}};
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  // Markdown subset from the bot: **bold**, *italic*, lists, and links to REVIO paths only (no // or /\ hosts).
+  const inline=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/(^|[^*])\*([^*\s][^*]*)\*/g,'$1<em>$2</em>')
+    .replace(/\[([^\]]+)\]\((\/(?![\/\x5c])[^)\s\x5c]*)\)/g,'<a href="$2">$1</a>');
+  const md=s=>{let h='',list='';
+    for(const line of String(s).split('\n')){const m=line.match(/^\s*(?:([-*•])|\d+[.)])\s+(.*)/),type=m?(m[1]?'ul':'ol'):'';
+      if(list&&type!==list){h+='</'+list+'>';list='';}
+      if(type){if(!list){h+='<'+type+'>';list=type;}h+='<li>'+inline(m[2])+'</li>';}else if(line.trim())h+='<p>'+inline(line)+'</p>';}
+    return h+(list?'</'+list+'>':'');};
+  const add=(who,text,sources)=>{const el=document.createElement('div');el.className='chat-msg chat-'+who;
+    el.innerHTML=(who==='bot'?chat.dataset.avatar:'')+'<div class="chat-bubble">'+(who==='bot'?md(text):esc(text).replace(/\n/g,'<br>'))
+      +(sources&&sources.length?'<div class="chat-src"><small>From the lessons</small>'+sources.map(s=>s.url?'<a href="'+esc(s.url)+'">'+esc(s.title)+'</a>':'<span>'+esc(s.title)+'</span>').join('')+'</div>':'')+'</div>';
+    log.appendChild(el);log.scrollTop=log.scrollHeight;return el;};
+  const render=()=>{log.innerHTML='';add('bot',chat.dataset.hello);hist.forEach(m=>add(m.role==='user'?'user':'bot',m.text,m.sources));chips.hidden=hist.length>0;};
+  const grow=()=>{input.style.height='auto';input.style.height=Math.min(input.scrollHeight,120)+'px';};
+  const open=on=>{panel.hidden=!on;chat.classList.toggle('open',on);chat.classList.remove('tip');launch.setAttribute('aria-expanded',on);
+    if(on){sessionStorage.setItem('revio-chat-seen','1');log.scrollTop=log.scrollHeight;if(matchMedia('(pointer:fine)').matches)input.focus();}else launch.focus();};
+  const ask=async text=>{text=text.trim();if(!text||busy)return;busy=true;send.disabled=true;chips.hidden=true;
+    const prior=hist.slice(-10).map(m=>({role:m.role,text:m.text}));add('user',text);hist.push({role:'user',text});save();input.value='';grow();
+    const wait=add('bot','');wait.classList.add('typing');wait.querySelector('.chat-bubble').innerHTML='<i></i><i></i><i></i>';
+    const fd=new FormData();fd.append('_csrf',chat.dataset.csrf);fd.append('message',text);fd.append('history',JSON.stringify(prior));
+    let reply,sources=[];
+    try{const r=await fetch('/chat',{method:'POST',body:fd,credentials:'same-origin'}),d=await r.json().catch(()=>({}));
+      if(d.reply){reply=d.reply;sources=d.sources||[];hist.push({role:'model',text:reply,sources});}
+      else{reply=d.error||(r.status===419?'Your session expired. Refresh the page and try again.':'Sorry, I could not answer just now. Please try again.');hist.pop();}
+    }catch(_){reply='You seem to be offline. Check your connection and try again.';hist.pop();}
+    save();wait.remove();add('bot',reply,sources);busy=false;send.disabled=false;};
+  render();
+  launch.addEventListener('click',()=>open(panel.hidden));
+  chat.querySelector('[data-chat-close]').addEventListener('click',()=>open(false));
+  chat.querySelector('[data-chat-clear]').addEventListener('click',()=>{if(busy)return;hist=[];save();render();input.focus();});
+  chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)ask(b.textContent);});
+  form.addEventListener('submit',e=>{e.preventDefault();ask(input.value);});
+  input.addEventListener('input',grow);
+  input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();ask(input.value);}});
+  panel.addEventListener('keydown',e=>{if(e.key==='Escape')open(false);});
+  document.querySelectorAll('[data-chat-open]').forEach(b=>b.addEventListener('click',()=>open(true)));
+  // First visit this session: Revi says hi next to the button for a few seconds.
+  if(!sessionStorage.getItem('revio-chat-seen')){setTimeout(()=>chat.classList.add('tip'),1500);setTimeout(()=>chat.classList.remove('tip'),9000);}
+}
 })();

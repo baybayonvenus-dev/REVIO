@@ -19,6 +19,7 @@ const ROUTES = [
     '/verify' => ['verify', 'examinee'],
     '/forgot' => ['forgot', 'guest'],
     '/reset' => ['reset', 'guest'],
+    '/chat' => ['chat', 'public'],   // Revi chatbot (JSON)
     // Examinee portal
     '/level' => ['level', 'examinee'],
     '/dashboard' => ['dashboard', 'examinee'],

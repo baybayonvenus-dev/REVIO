@@ -62,6 +62,8 @@ create table if not exists questions (
   created_at     timestamptz not null default now()
 );
 create index if not exists questions_topic_idx on questions (topic_id) where is_active;
+-- Chatbot search (src/chat.php). Existing databases: run supabase/chat-search.sql.
+create index if not exists questions_fts_idx on questions using gin (to_tsvector('english', stem || ' ' || coalesce(explanation, ''))) where is_active;
 
 create table if not exists materials (
   id           bigint generated always as identity primary key,
@@ -73,6 +75,7 @@ create table if not exists materials (
   is_published boolean not null default false,
   created_at   timestamptz not null default now()
 );
+create index if not exists materials_fts_idx on materials using gin (to_tsvector('english', title || ' ' || coalesce(body, '')));
 
 -- One row per (exam kind, level): question count, time limit, passing score.
 create table if not exists exam_configs (

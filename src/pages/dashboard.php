@@ -111,7 +111,7 @@ $qa = fn(string $img, string $ic) => is_file(ROOT . "/assets/img/$img.webp")
     </section>
     <section class="help-card">
       <?= mascot_img('fox-clipboard', 96) ?>
-      <div><strong>Need help, <?= e($first) ?>?</strong><p style="margin:4px 0 8px;font-size:14px">I'm Revi, your review coach. Ask for help or report a confusing question.</p><a class="button button-small" href="/feedback"><?= icon('message', 18) ?>Ask Revi</a></div>
+      <div><strong>Need help, <?= e($first) ?>?</strong><p style="margin:4px 0 8px;font-size:14px">I'm Revi, your review coach. Ask me how you're doing and what to study next.</p><div class="actions"><button type="button" class="button button-small" data-chat-open><?= icon('message', 18) ?>Chat with Revi</button><a href="/feedback" style="font-size:13px">Report a question</a></div></div>
     </section>
   </div>
 </div>

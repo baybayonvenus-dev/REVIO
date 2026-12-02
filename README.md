@@ -84,6 +84,17 @@ New examinees get a 6-digit code by email and must enter it at `/verify` before 
 
 Email is sent with PHPMailer over SMTP. Set the `SMTP_*` values from `.env.example`. For Gmail or Google Workspace, use an App Password. Run `composer install` once after cloning to get PHPMailer.
 
+## Revi chatbot
+
+A chat button with Revi the fox sits on the public pages and in the examinee portal (not on exam pages). Guests can ask about REVIO and the exam. Signed-in examinees can also ask how they are doing and what to improve.
+
+- **Model:** Google Gemini, `gemini-3.5-flash-lite` by default. Set `GEMINI_API_KEY` (and optionally `GEMINI_MODEL`).
+- **RAG:** each question is matched against published lessons and the question bank with PostgreSQL full-text search; the best passages go into the prompt, with REVIO's FAQ and, for examinees, their mastery, readiness, recent scores and study plan.
+- **Limits:** 15 messages an hour per IP for guests, 40 an hour per examinee.
+- **Speed:** run `supabase/chat-search.sql` once in the Supabase SQL Editor to index the search.
+
+Code: `src/chat.php` (retrieval, prompt, Gemini call), `src/pages/chat.php` (the `/chat` endpoint), `chat_widget()` in `src/layout.php`, and the chat section of `assets/app.js`.
+
 ## 4. Deploy to Vercel
 
 1. Push the project to GitHub and import it in Vercel. The framework preset is **Other**, with no build command.
