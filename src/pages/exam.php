@@ -49,7 +49,6 @@ $layout = 'focus';
 $questions = attempt_questions($attempt);
 $subjects = array_values(array_unique(array_column($questions, 'category')));
 $remaining = $deadline ? max(0, $deadline - time()) : -1;
-$submit = fn(string $class = '') => '<button class="button ' . $class . '">' . icon('check', 18) . 'Submit answers</button>';
 $ticks = '';
 for ($i = 0; $i < 12; $i++) $ticks .= '<line x1="60" y1="12" x2="60" y2="' . ($i % 3 ? 17 : 21) . '" transform="rotate(' . ($i * 30) . ' 60 60)"/>';
 // Realistic alarm clock: metal bezel, bells, numerals, 60 ticks, hour/minute/second hands showing the time left, and a small LCD.
@@ -159,7 +158,6 @@ $clock = fn(string $size) => '<div class="clock clock-' . $size . '" data-clock 
         <?php endforeach; ?>
       </fieldset>
       <?php endforeach; ?>
-      <div class="actions" style="justify-content:flex-end;margin-top:24px"><?= $submit() ?></div>
     </div>
     <aside class="exam-side">
       <?php if ($deadline): ?><section class="card clock-card"><?= $realClock() ?></section><?php endif; ?>
@@ -168,7 +166,7 @@ $clock = fn(string $size) => '<div class="clock clock-' . $size . '" data-clock 
         <nav class="qnav" aria-label="Questions"><?php foreach ($questions as $i => $q): ?><a id="nav-q-<?= $i + 1 ?>" href="#q-<?= $i + 1 ?>"><?= $i + 1 ?></a><?php endforeach; ?></nav>
         <ul class="legend" style="display:flex;gap:16px;margin-top:12px"><li><i style="background:var(--green)"></i>Answered</li><li><i style="background:#fff;border:1.5px solid var(--line)"></i>Not yet</li></ul>
       </section>
-      <?= $submit('button-block') ?>
+      <button class="button button-block"><?= icon('check', 18) ?>Submit answers</button>
     </aside>
   </div>
 </form>
