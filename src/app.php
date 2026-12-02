@@ -360,7 +360,11 @@ function jsonv(mixed $v): array
 /** URL for a file in /assets with a version stamp, so it can be cached for a year. */
 function asset(string $file): string
 {
-    return '/assets/' . $file . '?v=' . substr(md5((string)@filemtime(ROOT . '/assets/' . $file)), 0, 8);
+    // Vercel gives every deployed file the same mtime, so CSS and JS are stamped by content and other files by size.
+    static $v = [];
+    $path = ROOT . '/assets/' . $file;
+    $v[$file] ??= substr(preg_match('/\.(css|js)$/', $file) ? (string)@md5_file($path) : md5(@filemtime($path) . '-' . @filesize($path)), 0, 8);
+    return '/assets/' . $file . '?v=' . $v[$file];
 }
 
 function serve_asset(string $path): never
