@@ -295,7 +295,7 @@ function render_layout(string $layout, string $title, string $content): void
         $badge = [];
         try {
             if ($isAdmin) $badge['/admin/feedback'] = $badge['/admin/reports'] = (int)val("select count(*) from feedback where status = 'open'");
-            else $badge['/notifications'] = $badge['/profile'] = count(array_filter(cached('announcements', 120, fn() => rows('select title, body, created_at from announcements where is_published order by created_at desc limit 10')), fn($a) => strtotime($a['created_at']) > time() - 7 * 86400));
+            else $badge['/notifications'] = $badge['/profile'] = count(array_filter(cached('announcements', 120, fn() => rows('select title, body, created_at from announcements where is_published order by created_at desc limit 10')), fn($a) => strtotime($a['created_at']) > max(time() - 7 * 86400, (int)($_COOKIE['revio_notif_seen'] ?? 0))));
         } catch (Throwable) {}
         $owner = nav_owner($path);
         $bell = $isAdmin ? '/admin/feedback' : '/notifications';

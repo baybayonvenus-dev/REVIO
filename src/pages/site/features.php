@@ -40,14 +40,5 @@ $sections = [
   </section>
   <?php endforeach; ?>
 
-  <section class="landing-section">
-    <div class="section-head"><span class="eyebrow">For administrators</span><h2>Easy to manage</h2><p>Reviewers and schools run everything from one admin portal.</p></div>
-    <div class="feature-grid">
-      <div class="card"><?= tone_tile('help', 'blue') ?><h3>Question bank</h3><p>Add questions with answers, explanations, difficulty, and topics.</p></div>
-      <div class="card"><?= tone_tile('sliders', 'violet') ?><h3>Exam settings and rules</h3><p>Set items, time limits, passing scores, and the adaptive rules.</p></div>
-      <div class="card"><?= tone_tile('chart', 'green') ?><h3>Reports and backups</h3><p>Export reports as CSV or PDF, review audit logs, and back up data.</p></div>
-    </div>
-  </section>
-
   <?= cta_band() ?>
 </div>

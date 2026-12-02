@@ -967,7 +967,10 @@ a.notif:hover{border-color:var(--primary-line);text-decoration:none}
 .library-field .search input,.library-field select{height:46px;border-radius:13px}
 .library-filters .button{min-height:46px}
 .library-categories{display:flex;align-items:center;gap:8px;margin:0 0 12px}
-.library-category-list{margin-bottom:16px}
+.library-category-list{margin-bottom:16px;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px}
+.library-category-list .cat-card{padding:10px 12px;gap:10px}
+.library-category-list .tone-tile{width:38px;height:38px;border-radius:11px}
+.library-category-list .tone-tile svg{width:19px;height:19px}
 .library-category-list [aria-current=true]{border-color:var(--primary-line);background:var(--primary-soft)}
 .library-overview{display:grid;gap:4px;margin:0 0 14px;font-size:14px;font-weight:700}
 .library-overview strong{color:var(--navy)}

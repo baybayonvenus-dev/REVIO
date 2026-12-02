@@ -29,7 +29,8 @@ $showFeatured = $featuredId > 0;
 $totalMaterials = array_sum(array_column($counts, 'total'));
 $totalLessons = array_sum(array_column($counts, 'lessons'));
 $totalReferences = $totalMaterials - $totalLessons;
-$perCat = array_column($counts, 'total', 'category_id');
+// Uncategorized materials group under a null category_id; null array keys are deprecated in PHP 8.5.
+$perCat = array_column(array_filter($counts, fn($r) => $r['category_id'] !== null), 'total', 'category_id');
 
 $where = $levelWhere;
 $params = [];
