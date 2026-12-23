@@ -2,7 +2,7 @@
 // CSV report export. PDF: the Reports page prints to PDF through the browser.
 $type = get('type');
 if (!in_array($type, ['users', 'attempts', 'kinds', 'categories', 'questions'], true)) redirect('/admin/reports');
-$valid = fn(string $d) => DateTimeImmutable::createFromFormat('!Y-m-d', $d) ? $d : null;
+$valid = fn(string $d) => valid_date($d) ? $d : null;
 $from = $valid(get('from')) ?? date('Y-m-d', strtotime('-29 days'));
 $to = $valid(get('to')) ?? date('Y-m-d');
 [$headers, $data] = report_data($type, $from, $to);

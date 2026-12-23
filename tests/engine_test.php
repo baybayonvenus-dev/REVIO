@@ -67,6 +67,10 @@ check(next_streak('2026-11-30', '2026-12-01', 4) === 5, 'studied yesterday: stre
 check(next_streak('2026-12-01', '2026-12-01', 5) === 5, 'same day: streak unchanged');
 check(next_streak('2026-11-25', '2026-12-01', 9) === 1, 'gap: streak resets to 1');
 check(next_streak(null, '2026-12-01', 0) === 1, 'first activity: streak 1');
+check(current_streak('2026-12-01', '2026-12-01', 5) === 5, 'studied today: streak shown');
+check(current_streak('2026-11-30', '2026-12-01', 5) === 5, 'studied yesterday: streak still shown');
+check(current_streak('2026-11-29', '2026-12-01', 5) === 0, 'missed a day: streak shows 0');
+check(current_streak(null, '2026-12-01', 0) === 0, 'never studied: streak shows 0');
 
 // Achievements
 $badges = [

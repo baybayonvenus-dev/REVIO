@@ -28,7 +28,7 @@ src/pages/admin/     Admin pages (crud.php covers 7 content tables)
 assets/              Logo, mascot images, and font (served with a 1-year cache)
 supabase/            schema.sql and seed.sql
 scripts/restore.php  Restores a backup into an empty database
-tests/engine_test.php
+tests/                PHP self-checks; tests/e2e/ drives the whole app
 ```
 
 ## Quick start on Windows
@@ -80,7 +80,7 @@ Administrators sign in at `/admin/login`.
 
 ## Email codes
 
-New examinees get a 6-digit code by email and must enter it at `/verify` before they can use the app. "Forgot password?" sends a reset code the same way. Codes expire in 10 minutes, allow 5 tries, and can be re-sent once a minute. Only a hash of each code is stored.
+New examinees get a 6-digit code by email and must enter it at `/verify` before they can use the app. "Forgot password?" sends a reset code the same way. Codes expire in 10 minutes, allow 5 tries, and can be re-sent once a minute, up to 5 an hour per account. One network (IP address) can create 100 accounts and send 100 code emails a day; the numbers are in `send_code()` (`src/data.php`) and `src/pages/register.php`. Only a hash of each code is stored.
 
 Email is sent with PHPMailer over SMTP. Set the `SMTP_*` values from `.env.example`. For Gmail or Google Workspace, use an App Password. Run `composer install` once after cloning to get PHPMailer.
 
@@ -104,10 +104,14 @@ Code: `src/chat.php` (retrieval, prompt, Gemini call), `src/pages/chat.php` (the
 ## Tests
 
 ```bash
-php tests/engine_test.php
+php tests/engine_test.php      # adaptive allocation, mastery, readiness, study plan, streak, badges
+php tests/sql_bind_test.php    # HTTPS mode and date checks
+cd tests/e2e
+npm install                    # first time only; needs Node.js 20.11+
+npm test
 ```
 
-This checks the adaptive allocation, mastery bands, readiness rules, study plan, streak, and badge rules.
+The end-to-end test takes about 20 seconds. It starts the app against a temporary in-memory Postgres and checks sign-up, sign-in, every page, exams, scoring, admin saves, password reset, and the rate limits. It never touches Supabase, email, or Gemini, so it is safe to run at any time. The other files in `tests/` check the question bank, reviewers, lessons, and chatbot.
 
 ## Reviewer bank and PDF library
 

@@ -6,7 +6,7 @@ $cfg = exam_config('mock', $user['level']);
 $cats = level_categories($user['level']);
 $spread = spread(array_column($cats, 'id'), (int)$cfg['question_count']);
 $names = array_column($cats, 'name', 'id');
-$open = row("select id from attempts where user_id = ? and kind = 'mock' and submitted_at is null order by started_at desc limit 1", [$uid]);
+$open = row("select id from attempts where user_id = ? and kind = 'mock' and level = ? and submitted_at is null order by started_at desc limit 1", [$uid, $user['level']]);
 $results = rows("select id, score, total, percent, submitted_at from attempts where user_id = ? and kind = 'mock' and submitted_at is not null order by submitted_at desc limit 5", [$uid]);
 $mins = (int)($cfg['time_limit_minutes'] ?? 0);
 $colors = ['blue' => '#1f5af0', 'amber' => '#f5a400', 'red' => '#e8394a', 'violet' => '#7048e8', 'green' => '#12a15e', 'orange' => '#f7761f'];

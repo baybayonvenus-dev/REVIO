@@ -8,6 +8,7 @@ if (is_post() && post('action') === 'resend') {
     $r = send_code($user, 'verify');
     if ($r === 'sent') flash('New code sent. Check your inbox and spam folder.');
     elseif ($r === 'cooldown') flash('Please wait a minute before asking for another code.', 'error');
+    elseif ($r === 'limit') flash('Too many codes were requested. Please try again later.', 'error');
     elseif (env('APP_DEBUG') !== '1') flash('The email could not be sent. Try again in a moment.', 'error');
     redirect('/verify');
 }

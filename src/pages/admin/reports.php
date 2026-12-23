@@ -1,7 +1,7 @@
 <?php
 // Reports and analytics: activity, results by type, subject performance, hardest questions.
 $title = 'Reports';
-$valid = fn(string $d) => DateTimeImmutable::createFromFormat('!Y-m-d', $d) ? $d : null;
+$valid = fn(string $d) => valid_date($d) ? $d : null;
 $from = $valid(get('from')) ?? date('Y-m-d', strtotime('-29 days'));
 $to = $valid(get('to')) ?? date('Y-m-d');
 $range = ['from' => $from, 'to' => $to];

@@ -8,7 +8,7 @@ if (is_post() && post('form') === 'details') {
     $date = post('exam_date');
     if (mb_strlen($name) < 2 || mb_strlen($name) > 100) $errors['full_name'] = 'Enter your full name.';
     if (!isset(LEVELS[$level])) $errors['level'] = 'Choose a level.';
-    if ($date !== '' && !DateTimeImmutable::createFromFormat('!Y-m-d', $date)) $errors['exam_date'] = 'Enter a valid date.';
+    if ($date !== '' && !valid_date($date)) $errors['exam_date'] = 'Enter a valid date.';
     if (!$errors) {
         q('update users set full_name = ?, level = ?, exam_date = ? where id = ?', [$name, $level, $date ?: null, $user['id']]);
         flash('Profile saved.');

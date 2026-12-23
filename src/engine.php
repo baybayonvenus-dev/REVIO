@@ -137,6 +137,13 @@ function next_streak(?string $last, string $today, int $streak): int
     return $last === $yesterday ? $streak + 1 : 1;
 }
 
+/** Streak to show: 0 once a whole day was missed. The saved number changes only on the next activity. */
+function current_streak(?string $last, string $today, int $streak): int
+{
+    $yesterday = (new DateTimeImmutable($today))->modify('-1 day')->format('Y-m-d');
+    return $last !== null && $last >= $yesterday ? $streak : 0;
+}
+
 /** Achievements whose rule is met. $stats keys: attempts, streak, best_mock, best_category, diagnostic. */
 function earned_achievements(array $achievements, array $stats): array
 {

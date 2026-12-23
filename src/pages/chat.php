@@ -15,12 +15,9 @@ if ($message === '') $send(422, ['error' => 'Type a question first.']);
 $me = $user && $user['role'] === 'examinee' && $user['email_verified_at'] && $user['level'] ? $user : null;
 
 // Every message costs an AI call, so cap it per account (or per IP for guests).
-// shortcut: login_attempts doubles as the chat rate log ("chat:" keys never match a real email); give chat its own table if traffic grows.
-$key = $me ? 'chat:user:' . $me['id'] : 'chat:ip:' . client_ip();
-if ((int)val("select count(*) from login_attempts where email = ? and created_at > now() - interval '1 hour'", [$key]) >= ($me ? 40 : 15)) {
+if (!within_limit($me ? 'chat:user:' . $me['id'] : 'chat:ip:' . client_ip(), $me ? 40 : 15, '1 hour')) {
     $send(429, ['error' => "You've sent a lot of messages. Let's take a short break. Try again in a little while!"]);
 }
-q('insert into login_attempts (email, ip) values (?, ?)', [$key, client_ip()]);
 
 $notes = [];
 try { $notes = chat_retrieve($message, $me['level'] ?? null); } catch (Throwable $e) { error_log('chat retrieve: ' . $e->getMessage()); }

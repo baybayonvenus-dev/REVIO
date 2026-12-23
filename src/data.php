@@ -177,41 +177,33 @@ function attempt_questions(array $attempt): array
 }
 
 /**
- * Scores an attempt in two statements: insert every answer (scored in SQL) and then mark the attempt
- * submitted. Few round trips matter on slow networks. Returns false if it was already submitted.
+ * Scores an attempt and marks it submitted in one statement, so a lost connection saves all of it or nothing,
+ * also in HTTPS mode. Safe to repeat: a finished attempt stays as it is.
  */
-function submit_attempt(array $attempt, array $choices): bool
+function submit_attempt(array $attempt, array $choices): void
 {
     $picked = [];
     foreach ($choices as $qid => $c) {
         if (ctype_digit((string)$qid) && in_array($c, CHOICES, true)) $picked[(string)$qid] = $c;
     }
-    $pdo = db();
-    $pdo->beginTransaction();
-    try {
-        $rows = rows("insert into answers (attempt_id, user_id, question_id, chosen, is_correct)
+    // "for update" makes a double submit wait and then find the attempt finished.
+    // "on conflict" repairs attempts whose answers were saved without a score (before this was one statement).
+    q("with unfinished as (
+            select id, user_id, question_ids from attempts where id = :id and submitted_at is null for update
+        ), saved as (
+            insert into answers (attempt_id, user_id, question_id, chosen, is_correct)
             select a.id, a.user_id, q.id, p.value, coalesce(p.value = q.correct_choice, false)
-            from attempts a
+            from unfinished a
             cross join unnest(a.question_ids) as served(id)
             join questions q on q.id = served.id
             left join json_each_text(:picked::json) p on p.key::bigint = q.id
-            where a.id = :id and a.submitted_at is null
-            returning is_correct", ['picked' => json_encode((object)$picked), 'id' => $attempt['id']]);
-        if (!$rows) {
-            $pdo->rollBack();
-            return false;
-        }
-        $total = count($rows);
-        $score = count(array_filter(array_column($rows, 'is_correct'), 'truthy'));
-        q('update attempts set submitted_at = now(), score = ?, total = ?, percent = ? where id = ? and submitted_at is null',
-            [$score, $total, round(100 * $score / $total, 2), $attempt['id']]);
-        $pdo->commit();
-        return true;
-    } catch (PDOException $e) {
-        $pdo->rollBack();
-        if ($e->getCode() === '23505') return false;   // double submit: the answers were saved by the first one
-        throw $e;
-    }
+            on conflict (attempt_id, question_id) do update set chosen = excluded.chosen, is_correct = excluded.is_correct, answered_at = now()
+            returning is_correct
+        ), s as (
+            select count(*) as total, count(*) filter (where is_correct) as score from saved
+        )
+        update attempts set submitted_at = now(), score = s.score, total = s.total, percent = round(100.0 * s.score / s.total, 2)
+        from s where attempts.id = :id and s.total > 0", ['picked' => json_encode((object)$picked), 'id' => $attempt['id']]);
 }
 
 /** After any finished attempt: update the streak and award new badges in one statement, then save new badges. */
@@ -239,16 +231,21 @@ function after_activity(array $user): array
     return array_column($new, 'name');
 }
 
-/** New questions for a reset exam (same kind and size); falls back to the same questions in a new order. */
+/** New questions for a reset exam (same kind, size, and practice choices); falls back to the same questions in a new order. */
 function reshuffled_ids(array $attempt, array $user): array
 {
     $old = pg_ids($attempt['question_ids']);
     $n = count($old);
+    if ($attempt['kind'] === 'practice') {
+        // The attempt stores only the category. A topic or difficulty shared by all its questions is the one that was chosen.
+        $same = row('select case when count(distinct topic_id) = 1 then min(topic_id) end as topic,
+            case when count(distinct difficulty) = 1 then min(difficulty) end as difficulty from questions where id = any(?::bigint[])', [pg_array($old)]);
+        [$where, $params] = practice_filter($attempt['level'], (int)$attempt['category_id'], (int)$same['topic'], (string)$same['difficulty']);
+    }
     $new = match ($attempt['kind']) {
         'diagnostic', 'mock' => pick_by_category($attempt['level'], $n, $attempt['kind'] === 'diagnostic'),
         'adaptive' => pick_adaptive($user),
-        'practice' => pick(level_column($attempt['level']) . ($attempt['category_id'] ? ' and c.id = :cat' : ''),
-            $attempt['category_id'] ? ['cat' => $attempt['category_id']] : [], $n),
+        'practice' => pick($where, $params, $n),
         default => [],
     };
     if (count($new) < $n) $new = $old;
@@ -270,7 +267,8 @@ function report_data(string $type, string $from, string $to): array
     $range = ['from' => $from, 'to' => $to];
     return match ($type) {
         'users' => [['Name', 'Email', 'Level', 'Joined', 'Active', 'Streak', 'Finished sets'], rows("select u.full_name, u.email, coalesce(u.level, '') as level,
-            to_char(u.created_at at time zone 'Asia/Manila', 'YYYY-MM-DD') as joined, case when u.is_active then 'yes' else 'no' end as active, u.streak_days,
+            to_char(u.created_at at time zone 'Asia/Manila', 'YYYY-MM-DD') as joined, case when u.is_active then 'yes' else 'no' end as active,
+            case when u.last_active_date >= (now() at time zone 'Asia/Manila')::date - 1 then u.streak_days else 0 end as streak_days,
             (select count(*) from attempts a where a.user_id = u.id and a.submitted_at is not null) as sets
             from users u where u.role = 'examinee' order by u.full_name")],
         'attempts' => [['Date', 'Examinee', 'Email', 'Type', 'Level', 'Score', 'Items', 'Percent'], rows("select
@@ -334,12 +332,14 @@ function code_email(string $name, string $code, string $purpose): string
 }
 
 /**
- * Creates and emails a fresh 6-digit code. Returns 'sent', 'cooldown' (asked again within 60 s), or 'failed'.
+ * Creates and emails a fresh 6-digit code. Returns 'sent', 'cooldown' (asked again within 60 s), 'limit' (too many codes), or 'failed'.
  * Only an HMAC of the code is stored; it expires in 10 minutes and allows 5 tries.
  */
 function send_code(array $user, string $purpose): string
 {
     if (val("select 1 from email_codes where user_id = ? and purpose = ? and created_at > now() - interval '60 seconds'", [$user['id'], $purpose])) return 'cooldown';
+    // 5 codes an hour per account slows down guessing (5 tries each). 100 a day per network protects the mailbox's daily sending limit.
+    if (!within_limit("code:$purpose:{$user['id']}", 5, '1 hour') || !within_limit('mail:ip:' . client_ip(), 100, '1 day')) return 'limit';
     $code = str_pad((string)random_int(0, 999999), 6, '0', STR_PAD_LEFT);
     q('delete from email_codes where user_id = ? and purpose = ?', [$user['id'], $purpose]);
     q("insert into email_codes (user_id, purpose, code_hash, expires_at) values (?, ?, ?, now() + interval '10 minutes')", [$user['id'], $purpose, sign("code:$purpose:$code")]);
@@ -368,13 +368,11 @@ function send_code(array $user, string $purpose): string
 /** Checks a code. Returns 'ok', 'wrong', 'expired', or 'locked'. A correct code is used up. */
 function check_code(int $userId, string $purpose, string $code): string
 {
-    $row = row('select id, code_hash, attempts, expires_at > now() as live from email_codes where user_id = ? and purpose = ? order by created_at desc limit 1', [$userId, $purpose]);
-    if (!$row || !truthy($row['live'])) return 'expired';
-    if ((int)$row['attempts'] >= 5) return 'locked';
-    if (!preg_match('/^\d{6}$/', $code) || !hash_equals($row['code_hash'], sign("code:$purpose:$code"))) {
-        q('update email_codes set attempts = attempts + 1 where id = ?', [$row['id']]);
-        return 'wrong';
-    }
+    // The try is counted in the same statement that checks the limit, so parallel guesses cannot get extra tries.
+    $row = row('update email_codes set attempts = attempts + 1 where attempts < 5 and expires_at > now()
+        and id = (select id from email_codes where user_id = ? and purpose = ? order by created_at desc limit 1) returning code_hash', [$userId, $purpose]);
+    if (!$row) return val('select 1 from email_codes where user_id = ? and purpose = ? and expires_at > now()', [$userId, $purpose]) ? 'locked' : 'expired';
+    if (!preg_match('/^\d{6}$/', $code) || !hash_equals($row['code_hash'], sign("code:$purpose:$code"))) return 'wrong';
     q('delete from email_codes where user_id = ? and purpose = ?', [$userId, $purpose]);
     return 'ok';
 }

@@ -6,7 +6,7 @@ if (is_post()) {
     $email = strtolower(post('email'));
     $u = filter_var($email, FILTER_VALIDATE_EMAIL) ? row('select * from users where email = ? and is_active', [$email]) : null;
     if ($u) send_code($u, 'reset');
-    flash('If that email has an account, we sent a 6-digit code to it.');
+    flash('If that email has an account, we sent a 6-digit code to it (up to 5 an hour).');
     redirect('/reset?email=' . urlencode($email));
 }
 ?>

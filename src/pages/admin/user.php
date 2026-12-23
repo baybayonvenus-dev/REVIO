@@ -12,7 +12,7 @@ $attempts = rows('select id, kind, percent, score, total, submitted_at from atte
 <?= heading('user', $u['full_name'], $u['email'] . ' · ' . (LEVELS[$u['level']] ?? 'No level'), '<a class="button button-secondary" href="/admin/users">' . icon('back') . 'Users</a>') ?>
 <div class="metrics">
   <div class="stat stat-blue"><span class="stat-icon"><?= icon('target') ?></span><strong><?= $ready['index'] ?>%</strong><span><?= e($ready['label']) ?></span></div>
-  <div class="stat stat-violet"><span class="stat-icon"><?= icon('flame') ?></span><strong><?= (int)$u['streak_days'] ?></strong><span>Day streak</span></div>
+  <div class="stat stat-violet"><span class="stat-icon"><?= icon('flame') ?></span><strong><?= current_streak($u['last_active_date'], date('Y-m-d'), (int)$u['streak_days']) ?></strong><span>Day streak</span></div>
   <div class="stat stat-green"><span class="stat-icon"><?= icon('clipboard') ?></span><strong><?= count($attempts) ?></strong><span>Recent sets</span></div>
   <div class="stat stat-navy"><span class="stat-icon"><?= icon('calendar') ?></span><strong><?= $u['exam_date'] ? e(fmt_date($u['exam_date'], 'M j')) : '—' ?></strong><span>Exam date</span></div>
 </div>

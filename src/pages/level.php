@@ -9,7 +9,7 @@ if (is_post()) {
         redirect('/level');
     }
     // The dashboard level switch posts only the level, so keep the saved exam date then.
-    $date = !isset($_POST['exam_date']) ? $user['exam_date'] : (DateTimeImmutable::createFromFormat('!Y-m-d', post('exam_date')) ? post('exam_date') : null);
+    $date = !isset($_POST['exam_date']) ? $user['exam_date'] : (valid_date(post('exam_date')) ? post('exam_date') : null);
     q('update users set level = ?, exam_date = ? where id = ?', [$level, $date, $user['id']]);
     flash('Level saved: ' . LEVELS[$level] . '. Let\'s start reviewing!');
     redirect(!isset($_POST['exam_date']) || has_diagnostic((int)$user['id']) ? '/dashboard' : '/exams');

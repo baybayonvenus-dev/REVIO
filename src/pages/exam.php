@@ -34,13 +34,12 @@ if (is_post() && post('action') === 'reset') {
 
 if (is_post()) {
     $choices = is_array($_POST['q'] ?? null) ? $_POST['q'] : [];
-    if (submit_attempt($attempt, $choices)) {
-        $badges = after_activity($user);
-        $late = $deadline && time() > $deadline + 120;   // 2-minute grace for slow networks
-        $msg = 'Submitted and scored.' . ($late ? ' Submitted after the time limit.' : '');
-        if ($badges) $msg .= ' New badge: ' . implode(', ', $badges) . '!';
-        flash($msg);
-    }
+    submit_attempt($attempt, $choices);
+    $badges = after_activity($user);
+    $late = $deadline && time() > $deadline + 120;   // 2-minute grace for slow networks
+    $msg = 'Submitted and scored.' . ($late ? ' Submitted after the time limit.' : '');
+    if ($badges) $msg .= ' New badge: ' . implode(', ', $badges) . '!';
+    flash($msg);
     redirect('/result?id=' . $attempt['id']);
 }
 

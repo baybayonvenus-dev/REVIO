@@ -33,9 +33,9 @@ switch ($kind) {
     default:
         redirect('/exams');
 }
-// Diagnostic and mock: reopen an unfinished one instead of piling up new copies.
+// Diagnostic and mock: reopen an unfinished one of this level instead of piling up new copies.
 if (in_array($kind, ['diagnostic', 'mock'], true)) {
-    $openId = val("select id from attempts where user_id = ? and kind = ? and submitted_at is null order by started_at desc limit 1", [$user['id'], $kind]);
+    $openId = val("select id from attempts where user_id = ? and kind = ? and level = ? and submitted_at is null order by started_at desc limit 1", [$user['id'], $kind, $level]);
     if ($openId) redirect('/exam?id=' . (int)$openId);
 }
 if (!$ids) {

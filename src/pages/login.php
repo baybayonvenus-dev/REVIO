@@ -13,7 +13,8 @@ if (is_post()) {
     if ($fails >= $max) {
         $error = 'Too many failed attempts. Try again in 15 minutes.';
     } elseif (!password_verify($pw, $u['password_hash'] ?? DUMMY_HASH) || !$u) {
-        q('insert into login_attempts (email, ip) values (?, ?)', [$email, client_ip()]);
+        // Other rate limits share this table with keys that have no "@": a sign-in must not be able to use them up.
+        if (str_contains($email, '@')) q('insert into login_attempts (email, ip) values (?, ?)', [$email, client_ip()]);
         $error = 'Wrong email or password.';
     } elseif (!truthy($u['is_active'])) {
         $error = 'This account is deactivated. Contact the administrator.';

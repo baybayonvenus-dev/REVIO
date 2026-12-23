@@ -13,6 +13,7 @@ if ($open && is_post()) {
     if (strlen($pw) < 8 || strlen($pw) > 72) $errors['password'] = 'Use 8 to 72 characters.';
     if ($pw !== ($_POST['password_confirm'] ?? '')) $errors['password_confirm'] = 'Passwords do not match.';
     if (!$errors && val('select 1 from users where email = ?', [$email])) $errors['email'] = 'This email is already registered. Try logging in.';
+    if (!$errors && !within_limit('signup:ip:' . client_ip(), 100, '1 day')) $errors['email'] = 'Too many new accounts from this network today. Please try again tomorrow.';
     if (!$errors) {
         $new = row('insert into users (full_name, email, password_hash) values (?, ?, ?) returning *', [$name, $email, password_hash($pw, PASSWORD_DEFAULT)]);
         login_user($new);

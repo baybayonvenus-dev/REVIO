@@ -101,7 +101,8 @@ final class HttpResult
 
 /**
  * Stand-in for PDO in HTTPS mode. Each query is its own transaction there, so
- * begin/commit/rollBack do nothing. shortcut: no multi-statement transactions over HTTPS; use direct mode (or Vercel) for strict atomicity.
+ * begin/commit/rollBack do nothing. shortcut: no multi-statement transactions over HTTPS; put writes that belong together
+ * in one statement (see submit_attempt) or use direct mode.
  */
 final class HttpDb
 {
@@ -152,14 +153,21 @@ function sql_bind(string $sql, array $params): string
     return $out;
 }
 
+/** How revio_sql must run a statement. Pass the SQL before values are bound: user text such as "returning" must not count. */
+function https_mode(string $sql): string
+{
+    $head = strtolower(preg_split('/[\s(]+/', ltrim(preg_replace('/^(\s*--[^\n]*\n)+/', '', $sql)), 2)[0]);
+    // Postgres allows a WITH that writes only at the top level, so it cannot be wrapped to return rows.
+    if ($head === 'with' && preg_match('/\b(insert|update|delete)\b/i', $sql)) return 'exec';
+    if (in_array($head, ['select', 'with', 'values'], true)) return 'rows';
+    return preg_match('/\breturning\b/i', $sql) ? 'cte' : 'exec';
+}
+
 function https_query(string $sql, array $params = [], ?string $mode = null): HttpResult
 {
     static $ch;
+    $mode ??= https_mode($sql);
     $sql = rtrim(trim(sql_bind($sql, $params)), ';');
-    if ($mode === null) {
-        $head = strtolower(preg_split('/[\s(]+/', ltrim(preg_replace('/^(\s*--[^\n]*\n)+/', '', $sql)), 2)[0]);
-        $mode = in_array($head, ['select', 'with', 'values'], true) ? 'rows' : (preg_match('/\breturning\b/i', $sql) ? 'cte' : 'exec');
-    }
     $base = rtrim(env('SUPABASE_URL'), '/');
     $key = env('SUPABASE_SERVICE_KEY');
     if ($base === '' || $key === '') throw new DbHttpException('HTTPS mode needs SUPABASE_URL and SUPABASE_SERVICE_KEY in .env.', '08001');
@@ -183,13 +191,15 @@ function https_query(string $sql, array $params = [], ?string $mode = null): Htt
         CURLOPT_POSTFIELDS => json_encode(['q' => $sql, 'mode' => $mode], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR),
     ]);
     $body = curl_exec($ch);
+    $error = curl_error($ch);   // read it right away: the next curl_setopt clears it
     if ($body === false && $mode === 'rows') {
         // Reads are safe to repeat: retry once on a brand-new connection (a reused one may have gone stale).
         curl_setopt($ch, CURLOPT_FRESH_CONNECT, true);
         $body = curl_exec($ch);
+        $error = curl_error($ch);
         curl_setopt($ch, CURLOPT_FRESH_CONNECT, false);
     }
-    if ($body === false) throw new DbHttpException('Cannot reach Supabase over HTTPS: ' . curl_error($ch), '08006');
+    if ($body === false) throw new DbHttpException('Cannot reach Supabase over HTTPS: ' . $error, '08006');
     $status = (int)curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
     $data = json_decode((string)$body, true);
     if ($status >= 300) {
@@ -226,6 +236,8 @@ function redirect(string $to): never { header('Location: ' . $to, true, 303); ex
 function safe_back(string $url, string $fallback): string { return preg_match('#^/(?!/)#', $url) ? $url : $fallback; }
 function is_https(): bool { return ($_SERVER['HTTPS'] ?? '') === 'on' || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https'; }
 function client_ip(): string { return trim(explode(',', $_SERVER['HTTP_X_FORWARDED_FOR'] ?? $_SERVER['REMOTE_ADDR'] ?? '')[0]); }
+/** A real calendar date written as Y-m-d (2026-02-31 is not). */
+function valid_date(string $d): bool { return preg_match('/^(\d{4})-(\d\d)-(\d\d)$/D', $d, $m) && checkdate((int)$m[2], (int)$m[3], (int)$m[1]); }
 function fmt_date(?string $ts, string $format = 'M j, Y'): string { return $ts ? date($format, strtotime($ts)) : '—'; }
 
 function cookie_opts(int $expires): array
@@ -276,6 +288,7 @@ function current_user(): ?array
         $d = json_decode(base64_decode(strtr($payload, '-_', '+/')), true);
         if (is_array($d) && ($d['e'] ?? 0) > time()) {
             $user = row('select * from users where id = ? and is_active and session_version = ?', [(int)$d['u'], (int)$d['v']]);
+            if ($user) $user['streak_days'] = current_streak($user['last_active_date'], date('Y-m-d'), (int)$user['streak_days']);
         }
     }
     return $user;
@@ -307,6 +320,21 @@ function check_csrf(): void
         http_response_code(419);
         exit('Your session expired. Go back, refresh the page, and try again.');
     }
+}
+
+// ---------- Rate limits ----------
+
+/**
+ * Counts one use of $key. False when it was already used $max times in the window (up to '1 day': sign-in deletes older rows).
+ * shortcut: login_attempts doubles as this log (keys have no "@", so they never match an email); give it its own table if traffic grows.
+ */
+function within_limit(string $key, int $max, string $window): bool
+{
+    // Insert first, then count: parallel requests see each other's row, so they cannot all slip under the limit.
+    $id = val('insert into login_attempts (email, ip) values (?, ?) returning id', [$key, client_ip()]);
+    if ((int)val('select count(*) from login_attempts where email = ? and created_at > now() - ?::interval', [$key, $window]) <= $max) return true;
+    q('delete from login_attempts where id = ?', [$id]);
+    return false;
 }
 
 // ---------- Settings and audit ----------

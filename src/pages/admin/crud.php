@@ -98,7 +98,7 @@ if (is_post()) {
             audit('Deleted ' . $cfg['one'], "#$id");
             flash(ucfirst($cfg['one']) . ' deleted.');
         } catch (PDOException $e) {
-            if ($e->getCode() !== '23503') throw $e;
+            if (!in_array($e->getCode(), ['23503', '23001'], true)) throw $e;   // Postgres 18+ reports "on delete restrict" as 23001
             flash('Cannot delete: other records still use this ' . $cfg['one'] . '.', 'error');
         }
         redirect($listUrl);
