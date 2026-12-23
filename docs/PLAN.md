@@ -129,6 +129,7 @@ This is a rule-based method. It needs no training data, admins can tune every nu
 - **Location** is a city the examinee picks, not GPS. It is asked once, saved only with consent, and can be removed. Only admins see it.
 - **Payment** is checked by a person. A payment gateway needs a registered business and charges a fee; the GCash and Maya numbers do not. Approving and adding the days happen in one SQL statement, so a double click cannot add them twice.
 - **3D logic test:** its category is in no exam level, because picture puzzles are not in the CSC exam scope we found. Turning a level on in Question Bank > Categories would add them to that level's exams.
+- **Chart exam and assumptions exam:** their questions belong to Analytical Ability, so they also appear in Professional mock exams and count in readiness. A solid can be turned only after the test, because turning it during the test would give the answer away.
 - **Answered questions** cannot be deleted, only turned off, because deleting one would change past results.
 - **Recovery** runs only from the command line, so a stolen admin session cannot overwrite the database.
 - **Mascot artwork** was generated with Codex from the REVIO logo and is stored in `assets/img/`.

@@ -101,11 +101,14 @@ function import_question_bank(string $only = '*', int $batch = 250): int
     $before = (int)val('select count(*) from questions');
     foreach (glob(ROOT . "/data/bank/$only.json") ?: [] as $file) {
         $items = json_decode((string)file_get_contents($file), true, 512, JSON_THROW_ON_ERROR);
-        if ($items[0]['category'] === LOGIC_CATEGORY) {
+        $category = $items[0]['category'];
+        if ($category === LOGIC_CATEGORY) {
             q("insert into categories (name, description, for_professional, for_subprofessional, sort_order)
                 values (?, 'Picture puzzles for the 3D logic test. Not part of the exam subjects.', false, false, 6) on conflict (name) do nothing", [LOGIC_CATEGORY]);
+        }
+        if (in_array(basename($file, '.json'), ['logic', 'assumptions'], true)) {   // topics that seed.sql does not have
             foreach (array_unique(array_column($items, 'topic')) as $topic) {
-                q('insert into topics (category_id, name) select id, ? from categories where name = ? on conflict (category_id, name) do nothing', [$topic, LOGIC_CATEGORY]);
+                q('insert into topics (category_id, name) select id, ? from categories where name = ? on conflict (category_id, name) do nothing', [$topic, $category]);
             }
         }
         foreach (array_chunk($items, $batch) as $chunk) {

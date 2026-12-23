@@ -3,6 +3,7 @@
 // Every answer is solved again here from the picture data alone, with code that shares nothing with the generator.
 declare(strict_types=1);
 $root = dirname(__DIR__);
+set_error_handler(fn($no, $text, $file, $line) => throw new ErrorException($text, 0, $no, $file, $line));   // a warning is a failure
 const CHOICES = ['A', 'B', 'C', 'D'];
 function e(mixed $v): string { return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); }
 require "$root/src/figures.php";
@@ -89,10 +90,54 @@ $ninth = function (array $v): array {
     return array_values(array_unique($can));
 };
 
+/** Name of the flat shape where a plane [normal, distance] meets a solid, measured on the faces that the picture is drawn from. */
+$section = function (array $faces, array $p): string {
+    $n = array_slice($p, 0, 3);
+    $dot = fn($a, $b) => $a[0] * $b[0] + $a[1] * $b[1] + $a[2] * $b[2];
+    $u = abs($n[2]) > 0.99 ? [1, 0, 0] : [-$n[1], $n[0], 0];
+    $u = array_map(fn($v) => $v / sqrt($dot($u, $u)), $u);
+    $v = [$n[1] * $u[2] - $n[2] * $u[1], $n[2] * $u[0] - $n[0] * $u[2], $n[0] * $u[1] - $n[1] * $u[0]];
+    $pts = [];
+    foreach ($faces as [$face]) foreach ($face as $i => $a) {
+        $b = $face[($i + 1) % count($face)];
+        [$da, $db] = [$dot($a, $n) - $p[3], $dot($b, $n) - $p[3]];
+        if (abs($da) < 1e-9) $pts[] = [$dot($a, $u), $dot($a, $v)];
+        if ($da * $db < -1e-12) {
+            $c = array_map(fn($i) => $a[$i] + ($b[$i] - $a[$i]) * $da / ($da - $db), [0, 1, 2]);
+            $pts[] = [$dot($c, $u), $dot($c, $v)];
+        }
+    }
+    if (count($pts) < 3) return 'none';
+    // Corners of the shape, in order: walk around the middle and leave out points on a straight side.
+    $m = [(max(array_column($pts, 0)) + min(array_column($pts, 0))) / 2, (max(array_column($pts, 1)) + min(array_column($pts, 1))) / 2];
+    usort($pts, fn($a, $b) => atan2($a[1] - $m[1], $a[0] - $m[0]) <=> atan2($b[1] - $m[1], $b[0] - $m[0]));
+    $around = [];
+    foreach ($pts as $q) if (!array_filter($around, fn($o) => hypot($o[0] - $q[0], $o[1] - $q[1]) < 1e-6)) $around[] = $q;
+    $k = count($around);
+    $corner = [];
+    foreach ($around as $i => $q) {
+        [$a, $b] = [$around[($i + $k - 1) % $k], $around[($i + 1) % $k]];
+        if (abs(($q[0] - $a[0]) * ($b[1] - $q[1]) - ($q[1] - $a[1]) * ($b[0] - $q[0])) > 1e-4) $corner[] = $q;
+    }
+    $k = count($corner);
+    $side = array_map(fn($i) => hypot($corner[$i][0] - $corner[($i + 1) % $k][0], $corner[$i][1] - $corner[($i + 1) % $k][1]), array_keys($corner));
+    if ($k === 3) return 'triangle';
+    if ($k === 4) {
+        $square = abs(hypot($corner[0][0] - $corner[2][0], $corner[0][1] - $corner[2][1]) - hypot($corner[1][0] - $corner[3][0], $corner[1][1] - $corner[3][1])) < 0.01;
+        return !$square ? 'other' : (max($side) - min($side) < 0.02 ? 'square' : 'rectangle');
+    }
+    if ($k === 6) return 'hexagon';
+    if ($k < 12) return 'other';
+    if (max($side) > 1.5) return 'half circle';
+    $r = array_map(fn($q) => hypot($q[0] - $m[0], $q[1] - $m[1]), $corner);
+    return max($r) / min($r) < 1.03 ? 'circle' : 'oval';
+};
+
 $bank = json_decode((string)file_get_contents("$root/data/bank/logic.json"), true, 512, JSON_THROW_ON_ERROR);
 $perTopic = array_count_values(array_column($bank, 'topic'));
-$expected = ['Cube Counting', 'Mental Rotation', 'Odd One Out', 'Cube Nets', 'Dice Logic', 'Views of a Solid', '3D Pattern Series', '3D Matrix Patterns'];
-$check(!array_diff($expected, array_keys($perTopic)) && count($perTopic) === 8, 'topics: ' . implode(', ', array_keys($perTopic)));
+$expected = ['Cube Counting', 'Mental Rotation', 'Odd One Out', 'Cube Nets', 'Dice Logic', 'Views of a Solid', '3D Pattern Series', '3D Matrix Patterns',
+    'Missing Piece', 'Painted Block', 'Paper Folding', 'Cut the Solid'];
+$check(!array_diff($expected, array_keys($perTopic)) && count($perTopic) === 12, 'topics: ' . implode(', ', array_keys($perTopic)));
 $check(count($bank) >= 300, 'the bank needs at least 300 questions so that each random 100 differs, found ' . count($bank));
 $seen = [];
 $slots = [];
@@ -236,6 +281,61 @@ foreach ($bank as $i => $q) {
             }
             $right = $pics(fn($p) => $p['s'] === $want['s'] && $p['k'] === $want['k'] && $p['n'] === $want['n']);
             break;
+        case 'Missing Piece':
+            $check((bool)preg_match('/full block (\d) wide, (\d) deep and (\d) high/', $q['stem'], $m), "$label size of the block");
+            $check($fig['q']['f'] === [(int)$m[1], (int)$m[2]] && $fig['q']['b'] === (int)$m[3], "$label outline differs from the text");
+            $has = array_flip(array_map(fn($c) => implode(',', $c), $fig['q']['c']));
+            $gap = [];
+            for ($x = 0; $x < $m[1]; $x++) for ($y = 0; $y < $m[2]; $y++) for ($z = 0; $z < $m[3]; $z++) {
+                if (!isset($has["$x,$y,$z"])) $gap[] = [$x, $y, $z];
+                else $check($z === 0 || isset($has["$x,$y," . ($z - 1)]), "$label has a hole under a cube");
+            }
+            $all = $poses($gap);
+            $right = $pics(fn($p) => isset($all[place($p['c'])]));
+            break;
+        case 'Painted Block':
+            $has = array_flip(array_map(fn($c) => implode(',', $c), $fig['q']['c']));
+            $k = preg_match('/exactly (\d) painted/', $q['stem'], $m) ? (int)$m[1] : 0;
+            $check($k > 0 || str_contains($q['stem'], 'no painted face'), "$label asks for an unknown number of faces");
+            $check(str_contains($q['stem'], 'made of ' . count($has) . ' small cubes'), "$label number of small cubes");
+            $sides = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1]];
+            if (!str_contains($q['stem'], 'not on the bottom')) $sides[] = [0, 0, -1];
+            $n = 0;
+            foreach ($fig['q']['c'] as $c) $n += count(array_filter($sides, fn($s) => !isset($has[($c[0] + $s[0]) . ',' . ($c[1] + $s[1]) . ',' . ($c[2] + $s[2])]))) === $k ? 1 : 0;
+            $right = $text((string)$n);
+            break;
+        case 'Cut the Solid':
+            $z = 0;
+            $want = [];
+            foreach ($fig['q']['s'] as $s) {
+                $faces = solid_faces($s, $z);
+                $shape = $section($faces, $fig['q']['p']);
+                if ($shape !== 'none') $want[] = $shape;
+                $z = max(array_map(fn($f) => max(array_column($f[0], 2)), $faces));
+            }
+            $right = $pics(fn($p) => $p['s'] === $want);
+            break;
+        case 'Paper Folding':
+            // Follows every small square of the sheet through the folds and looks for a hole where it lands.
+            $steps = $fig['q']['i'];
+            $punch = end($steps);
+            $open = [];
+            for ($x0 = 0; $x0 < 4; $x0++) for ($y0 = 0; $y0 < 4; $y0++) {
+                [$x, $y, $l, $t, $r, $b] = [$x0, $y0, 0, 0, 3, 3];   // place of the square; first and last column and row of the folded sheet
+                foreach (str_split($punch['d']) as $code) {
+                    $midX = ($l + $r) / 2;
+                    $midY = ($t + $b) / 2;
+                    if ($code === 'R') { if ($x < $midX) $x = $l + $r - $x; $l = (int)ceil($midX); }
+                    if ($code === 'L') { if ($x > $midX) $x = $l + $r - $x; $r = (int)floor($midX); }
+                    if ($code === 'D') { if ($y < $midY) $y = $t + $b - $y; $t = (int)ceil($midY); }
+                    if ($code === 'U') { if ($y > $midY) $y = $t + $b - $y; $b = (int)floor($midY); }
+                    if ($code === 'X' && ($x - $l) + ($y - $t) < $r - $l) [$x, $y] = [$r - ($y - $t), $b - ($x - $l)];
+                }
+                if (in_array([$x, $y], $punch['h'], true)) $open[] = [$x0, $y0];
+            }
+            $check(count($steps) === strlen($punch['d']) + 1 && count($open) >= count($punch['h']) * 2, "$label punch goes through one layer only");
+            $right = $pics(fn($p) => $p['h'] === $open);
+            break;
     }
     $check($right === [$q['correct_choice']], "$label key {$q['correct_choice']}, solved " . (implode('/', $right) ?: 'none'));
     if ($right === [$q['correct_choice']]) $solved++;
@@ -245,7 +345,7 @@ foreach ($bank as $i => $q) {
     foreach ($svgs as $k => $svg) {
         $isPicture = $k === 0 ? isset($fig['q']) : $visual;
         $check($isPicture === str_contains($svg, '<svg'), "$label picture $k missing or not expected");
-        if ($isPicture) $check(@simplexml_load_string($svg) !== false && !preg_match('/NAN|INF/', $svg) && preg_match('/aria-label="[^"]{5,}"/', $svg), "$label picture $k is broken");
+        if ($isPicture) $check(simplexml_load_string($svg, options: LIBXML_NOERROR | LIBXML_NOWARNING) !== false && !preg_match('/NAN|INF/', $svg) && preg_match('/aria-label="[^"]{5,}"/', $svg), "$label picture $k is broken");
     }
 }
 foreach ($slots as $letter => $n) $check(abs($n / count($bank) - 0.25) < 0.03, "answer $letter is used $n times");

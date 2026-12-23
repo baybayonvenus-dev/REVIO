@@ -117,7 +117,7 @@ create table if not exists exam_configs (
 create table if not exists attempts (
   id                 bigint generated always as identity primary key,
   user_id            bigint not null references users on delete cascade,
-  kind               text not null check (kind in ('diagnostic', 'practice', 'mock', 'adaptive', 'mistakes', 'bookmarks', 'logic')),
+  kind               text not null check (kind in ('diagnostic', 'practice', 'mock', 'adaptive', 'mistakes', 'bookmarks', 'logic', 'charts', 'assumptions')),
   level              text not null,
   category_id        bigint references categories on delete set null,
   question_ids       bigint[] not null,           -- questions in the order they were served
@@ -128,8 +128,8 @@ create table if not exists attempts (
   total              int,
   percent            numeric(5, 2)
 );
-alter table attempts drop constraint if exists attempts_kind_check;   -- older databases do not know 'logic' yet
-alter table attempts add constraint attempts_kind_check check (kind in ('diagnostic', 'practice', 'mock', 'adaptive', 'mistakes', 'bookmarks', 'logic'));
+alter table attempts drop constraint if exists attempts_kind_check;   -- older databases do not know the special exams yet
+alter table attempts add constraint attempts_kind_check check (kind in ('diagnostic', 'practice', 'mock', 'adaptive', 'mistakes', 'bookmarks', 'logic', 'charts', 'assumptions'));
 create index if not exists attempts_user_idx on attempts (user_id, started_at desc);
 
 -- The answer log. Every intelligent feature (mastery, adaptive, plan, readiness) reads from here.

@@ -2,7 +2,7 @@
 
 An Adaptive Web-Based Civil Service Examination Review and Self-Assessment Platform.
 
-- **Examinee portal:** diagnostic test, review materials, category practice, timed mock exams, adaptive sets, a random 100-item 3D logic test, analytics, study plan, readiness score, bookmarks, mistake review, badges, and the Revi mascot.
+- **Examinee portal:** diagnostic test, review materials, category practice, timed mock exams, adaptive sets, 3D logic tests, a chart exam, an assumptions and conclusions exam, analytics, study plan, readiness score, bookmarks, mistake review, badges, and the Revi mascot.
 - **Admin portal:** users and admin roles, a map of examinees per city, payments (off by default), categories, topics, question bank, materials, exam settings, smart rules, records, feedback, reports (CSV and PDF), achievements, mascot messages, audit logs, settings, and backup.
 
 The full feature map is in [docs/PLAN.md](docs/PLAN.md).
@@ -129,12 +129,14 @@ Code: `src/chat.php` (retrieval, prompt, Gemini call), `src/pages/chat.php` (the
 ```bash
 php tests/engine_test.php      # adaptive allocation, mastery, readiness, study plan, streak, badges
 php tests/sql_bind_test.php    # HTTPS mode and date checks
+php tests/logic_bank_test.php  # solves every 3D question again
+php tests/chart_bank_test.php  # works out every chart answer again
 cd tests/e2e
 npm install                    # first time only; needs Node.js 20.11+
 npm test
 ```
 
-The end-to-end test takes about 20 seconds. It starts the app against a temporary in-memory Postgres and checks sign-up, sign-in, every page, exams, scoring, admin saves, password reset, admin codes and roles, the user map, payments, and the rate limits. It never touches Supabase, email, or Gemini, so it is safe to run at any time. The other files in `tests/` check the question bank, the 3D logic answers, reviewers, lessons, and chatbot.
+The end-to-end test takes about 20 seconds. It starts the app against a temporary in-memory Postgres and checks sign-up, sign-in, every page, exams, scoring, admin saves, password reset, admin codes and roles, the user map, payments, and the rate limits. It never touches Supabase, email, or Gemini, so it is safe to run at any time. The other files in `tests/` check the question bank, reviewers, lessons, and chatbot. Only `tests/reviewer_db_test.php` reads the database set in `.env`; it changes nothing.
 
 ## Reviewer bank and PDF library
 
@@ -171,7 +173,7 @@ The PDF builder writes delivery copies to `output/pdf/` and web copies to `asset
 
 ### Generated question bank
 
-`data/bank/` holds 9,663 additional original practice questions for the exams (not the PDFs): computed math, series, data, filing, and record-checking items, curated vocabulary, grammar, and notice-reading items, and fact-based General Information items. `scripts/setup-db.php` imports them on a fresh install. For an existing database:
+`data/bank/` holds 10,003 additional original practice questions for the exams (not the PDFs): computed math, series, data, chart, filing, and record-checking items, assumptions and conclusions, curated vocabulary, grammar, and notice-reading items, and fact-based General Information items. `scripts/setup-db.php` imports them on a fresh install. For an existing database:
 
 ```powershell
 python scripts/build-question-bank.py   # deterministic; only after editing scripts/bank/
@@ -181,21 +183,32 @@ php scripts/import-bank.php             # safe to re-run; set $env:DB_MODE = 'ht
 
 Practice sets, mocks, and adaptive sets draw random questions and put the ones the examinee has not answered recently first.
 
-### 3D logic test
+### Special exams
 
-Practice & Exams > **3D Logic Test** gives 100 random picture questions out of 400, spread evenly over 8 types: cube counting, mental rotation, odd one out, cube nets, dice, views, pattern series, and 3 × 3 matrices. A new test uses questions the examinee has not answered yet while some are left.
+Practice & Exams > **Special exams** has three cards. Each exam draws random questions and uses the ones the examinee has not answered yet first.
 
-The test is extra practice. The published CSC exam scope that we found does not list picture puzzles, so the "3D Logic" category belongs to no exam level. Its questions stay out of mock exams, mastery, and readiness.
+| Exam | Questions | Level | Counts in mocks and readiness |
+| --- | --- | --- | --- |
+| 3D Logic Test | 605 | Both | No |
+| Chart Exam (bar, line and pie charts, tables) | 240 | Professional | Yes, as Data Interpretation |
+| Assumptions and Conclusions | 100 | Professional | Yes, as Analytical Ability |
 
-`scripts/bank/logic3d.py` makes the questions and computes the answers. `src/figures.php` draws the pictures as SVG from the JSON in `questions.figure`, so there are no image files.
+The **3D Logic** tab starts a test of 20, 50 or 100 items, for all 12 types or for one: cube counting, mental rotation, odd one out, cube nets, dice, views, pattern series, 3 × 3 matrices, missing piece, painted block, paper folding, and cut the solid. After a test, solids made of cubes can be turned by dragging them or with the arrow keys (`assets/turn.js`), and a cut solid is shown open. During a test they stay still.
+
+The 3D test is extra practice. The published CSC exam scope that we found does not list picture puzzles, so the "3D Logic" category belongs to no exam level. Its questions stay out of mock exams, mastery, and readiness.
+
+`scripts/bank/logic3d.py` and `charts.py` make the questions and compute the answers; the texts in `assumptions.py` were written for REVIO. `src/figures.php` draws the pictures as SVG from the JSON in `questions.figure`, so there are no image files.
 
 ```powershell
-python scripts/build-question-bank.py logic   # only after editing logic3d.py
+python scripts/build-question-bank.py logic charts assumptions   # only after editing these files
 php tests/logic_bank_test.php                 # solves every question again with separate code
+php tests/chart_bank_test.php
 php scripts/import-bank.php logic             # existing database; run supabase/schema.sql first
+php scripts/import-bank.php charts
+php scripts/import-bank.php assumptions
 ```
 
-`start.bat` does the last step by itself the first time it finds an older database.
+`start.bat` does the import by itself the first time it finds an older database.
 
 ## Known limits
 

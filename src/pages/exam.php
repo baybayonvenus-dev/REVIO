@@ -113,7 +113,7 @@ $clock = fn(string $size) => '<div class="clock clock-' . $size . '" data-clock 
     <?php else: ?>
       <p class="intro-label">Choose your time</p>
       <div class="chips time-chips" role="radiogroup" aria-label="Timer">
-        <?php $default = in_array($attempt['kind'], ['diagnostic', 'logic'], true) ? 60 : 20; foreach ($timerChoices as $m => $label): ?>
+        <?php $default = $attempt['kind'] === 'diagnostic' || isset(SPECIAL[$attempt['kind']]) && count($questions) > 20 ? 60 : 20; foreach ($timerChoices as $m => $label): ?>
           <label class="chip"><input type="radio" name="minutes" value="<?= $m ?>" <?= $m === $default ? 'checked' : '' ?>><?= icon($m ? 'clock' : 'x-circle', 16) ?><?= e($label) ?></label>
         <?php endforeach; ?>
       </div>
@@ -161,7 +161,7 @@ $clock = fn(string $size) => '<div class="clock clock-' . $size . '" data-clock 
       <?php foreach ($questions as $i => $q): [$ic, $tone] = cat_style($q['category']); ?>
       <fieldset class="question" id="q-<?= $i + 1 ?>">
         <legend class="sr-only">Question <?= $i + 1 ?></legend>
-        <div class="question-meta"><span class="qnum"><?= $i + 1 ?></span><?= pill($attempt['kind'] === 'logic' ? $q['topic'] : $q['category'], $tone === 'orange' ? 'amber' : $tone) ?></div>
+        <div class="question-meta"><span class="qnum"><?= $i + 1 ?></span><?= pill(isset(SPECIAL[$attempt['kind']]) ? $q['topic'] : $q['category'], $tone === 'orange' ? 'amber' : $tone) ?></div>
         <p class="question-stem"><?= e($q['stem']) ?></p>
         <?= question_figure($q) ?>
         <div class="choices">

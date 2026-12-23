@@ -1,0 +1,3842 @@
+[
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "What is the average number of requests per office?",
+  "choices": {
+   "A": "140",
+   "B": "100",
+   "C": "116",
+   "D": "112"
+  },
+  "correct_choice": "D",
+  "explanation": "Read the chart: Treasury 100, Permits 20, Budget 140, Health 160, Records 140. The total is 560. Divide by 5 offices: 560 ÷ 5 = 112.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Requests handled by each office\",\"x\":[\"Treasury\",\"Permits\",\"Budget\",\"Health\",\"Records\"],\"s\":[[\"\",[100,20,140,160,140]]],\"m\":160,\"g\":20}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "How many offices had more than 600 requests?",
+  "choices": {
+   "A": "4",
+   "B": "1",
+   "C": "2",
+   "D": "5"
+  },
+  "correct_choice": "A",
+  "explanation": "Read the chart: Permits 200, Budget 800, Health 1,600, Treasury 1,400, Records 1,200. Count only the values above 600: Budget, Health, Treasury, Records. That is 4.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Requests handled by each office\",\"x\":[\"Permits\",\"Budget\",\"Health\",\"Treasury\",\"Records\"],\"s\":[[\"\",[200,800,1600,1400,1200]]],\"m\":1600,\"g\":200}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "What is the ratio of the volunteers of Davao to the volunteers of Iloilo?",
+  "choices": {
+   "A": "3:1",
+   "B": "1:3",
+   "C": "1:4",
+   "D": "4:3"
+  },
+  "correct_choice": "B",
+  "explanation": "Davao had 40 and Iloilo had 120. Divide both by 40: 1:3. Keep the same order as in the question.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Volunteers from each city\",\"x\":[\"Davao\",\"Baguio\",\"Cebu\",\"Iloilo\",\"Manila\"],\"s\":[[\"\",[40,20,20,120,120]]],\"m\":120,\"g\":20}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "Which city had the fewest volunteers?",
+  "choices": {
+   "A": "Davao",
+   "B": "Baguio",
+   "C": "Naga",
+   "D": "Manila"
+  },
+  "correct_choice": "C",
+  "explanation": "Read the chart: Manila 200, Naga 25, Baguio 125, Iloilo 175, Davao 100. The lowest point is Naga with 25 volunteers.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Volunteers from each city\",\"x\":[\"Manila\",\"Naga\",\"Baguio\",\"Iloilo\",\"Davao\"],\"s\":[[\"\",[200,25,125,175,100]]],\"m\":200,\"g\":25}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "Which day had the most books?",
+  "choices": {
+   "A": "Tuesday",
+   "B": "Thursday",
+   "C": "Friday",
+   "D": "Monday"
+  },
+  "correct_choice": "B",
+  "explanation": "Read the chart: Monday 30, Tuesday 35, Wednesday 35, Thursday 40, Friday 15. The highest point is Thursday with 40 books.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Books borrowed from a public library, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"\",[30,35,35,40,15]]],\"m\":40,\"g\":5}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "How many provinces had more than 150 scholars?",
+  "choices": {
+   "A": "3",
+   "B": "5",
+   "C": "2",
+   "D": "1"
+  },
+  "correct_choice": "C",
+  "explanation": "Read the chart: Quezon 100, Tarlac 150, Bataan 200, Cavite 200, Rizal 50. Count only the values above 150: Bataan, Cavite. That is 2.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Scholars from each province\",\"x\":[\"Quezon\",\"Tarlac\",\"Bataan\",\"Cavite\",\"Rizal\"],\"s\":[[\"\",[100,150,200,200,50]]],\"m\":250,\"g\":50}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "What is the total number of applications for the 5 days?",
+  "choices": {
+   "A": "1,700",
+   "B": "1,500",
+   "C": "1,800",
+   "D": "2,000"
+  },
+  "correct_choice": "A",
+  "explanation": "Read the chart: Monday 500, Tuesday 300, Wednesday 200, Thursday 500, Friday 200. Add them: 500 + 300 + 200 + 500 + 200 = 1,700.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Applications received by a city hall, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"\",[500,300,200,500,200]]],\"m\":600,\"g\":100}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "What is the ratio of the volunteers of Davao to the volunteers of Manila?",
+  "choices": {
+   "A": "1:5",
+   "B": "5:6",
+   "C": "6:1",
+   "D": "5:1"
+  },
+  "correct_choice": "D",
+  "explanation": "Davao had 125 and Manila had 25. Divide both by 25: 5:1. Keep the same order as in the question.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Volunteers from each city\",\"x\":[\"Davao\",\"Manila\",\"Cebu\",\"Baguio\",\"Iloilo\"],\"s\":[[\"\",[125,25,100,100,25]]],\"m\":125,\"g\":25}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "What is the total number of requests for the 5 offices?",
+  "choices": {
+   "A": "40",
+   "B": "50",
+   "C": "55",
+   "D": "60"
+  },
+  "correct_choice": "D",
+  "explanation": "Read the chart: Budget 10, Records 5, Health 10, Welfare 15, Treasury 20. Add them: 10 + 5 + 10 + 15 + 20 = 60.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Requests handled by each office\",\"x\":[\"Budget\",\"Records\",\"Health\",\"Welfare\",\"Treasury\"],\"s\":[[\"\",[10,5,10,15,20]]],\"m\":25,\"g\":5}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "Which province had the most scholars?",
+  "choices": {
+   "A": "Cavite",
+   "B": "Tarlac",
+   "C": "Bataan",
+   "D": "Rizal"
+  },
+  "correct_choice": "B",
+  "explanation": "Read the chart: Rizal 60, Bataan 140, Tarlac 160, Cavite 80, Quezon 140. The highest point is Tarlac with 160 scholars.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Scholars from each province\",\"x\":[\"Rizal\",\"Bataan\",\"Tarlac\",\"Cavite\",\"Quezon\"],\"s\":[[\"\",[60,140,160,80,140]]],\"m\":160,\"g\":20}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "Between which two months in a row did the number of meals rise the most?",
+  "choices": {
+   "A": "August to September",
+   "B": "November to December",
+   "C": "September to October",
+   "D": "October to November"
+  },
+  "correct_choice": "C",
+  "explanation": "Read the chart: August 700, September 200, October 800, November 700, December 700. From September to October the number changed by 600. No other step up is that large.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Meals served by a school canteen, by month\",\"x\":[\"Aug\",\"Sep\",\"Oct\",\"Nov\",\"Dec\"],\"s\":[[\"\",[700,200,800,700,700]]],\"m\":800,\"g\":100}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "What is the total number of requests for the 5 offices?",
+  "choices": {
+   "A": "2,200",
+   "B": "1,700",
+   "C": "2,500",
+   "D": "2,300"
+  },
+  "correct_choice": "A",
+  "explanation": "Read the chart: Welfare 200, Health 500, Treasury 500, Budget 500, Permits 500. Add them: 200 + 500 + 500 + 500 + 500 = 2,200.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Requests handled by each office\",\"x\":[\"Welfare\",\"Health\",\"Treasury\",\"Budget\",\"Permits\"],\"s\":[[\"\",[200,500,500,500,500]]],\"m\":500,\"g\":100}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "How many days had more than 40 permits?",
+  "choices": {
+   "A": "1",
+   "B": "4",
+   "C": "2",
+   "D": "5"
+  },
+  "correct_choice": "B",
+  "explanation": "Read the chart: Monday 80, Tuesday 80, Wednesday 20, Thursday 120, Friday 80. Count only the values above 40: Monday, Tuesday, Thursday, Friday. That is 4.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Permits issued by a municipal office, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"\",[80,80,20,120,80]]],\"m\":160,\"g\":20}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "What is the ratio of the scholars of Quezon to the scholars of Laguna?",
+  "choices": {
+   "A": "2:5",
+   "B": "5:2",
+   "C": "2:7",
+   "D": "7:5"
+  },
+  "correct_choice": "A",
+  "explanation": "Quezon had 400 and Laguna had 1,000. Divide both by 200: 2:5. Keep the same order as in the question.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Scholars from each province\",\"x\":[\"Tarlac\",\"Quezon\",\"Rizal\",\"Laguna\",\"Cavite\"],\"s\":[[\"\",[1000,400,1200,1000,1200]]],\"m\":1600,\"g\":200}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "What is the total number of trees for the 6 months?",
+  "choices": {
+   "A": "850",
+   "B": "950",
+   "C": "900",
+   "D": "1,050"
+  },
+  "correct_choice": "C",
+  "explanation": "Read the chart: July 150, August 200, September 250, October 100, November 150, December 50. Add them: 150 + 200 + 250 + 100 + 150 + 50 = 900.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Trees planted by volunteers, by month\",\"x\":[\"Jul\",\"Aug\",\"Sep\",\"Oct\",\"Nov\",\"Dec\"],\"s\":[[\"\",[150,200,250,100,150,50]]],\"m\":300,\"g\":50}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "How many provinces had more than 100 scholars?",
+  "choices": {
+   "A": "5",
+   "B": "1",
+   "C": "2",
+   "D": "4"
+  },
+  "correct_choice": "D",
+  "explanation": "Read the chart: Rizal 250, Quezon 250, Laguna 250, Bataan 100, Tarlac 250. Count only the values above 100: Rizal, Quezon, Laguna, Tarlac. That is 4.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Scholars from each province\",\"x\":[\"Rizal\",\"Quezon\",\"Laguna\",\"Bataan\",\"Tarlac\"],\"s\":[[\"\",[250,250,250,100,250]]],\"m\":250,\"g\":50}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "What is the total number of scholars for the 5 provinces?",
+  "choices": {
+   "A": "350",
+   "B": "275",
+   "C": "425",
+   "D": "325"
+  },
+  "correct_choice": "A",
+  "explanation": "Read the chart: Quezon 25, Bataan 125, Rizal 100, Tarlac 25, Cavite 75. Add them: 25 + 125 + 100 + 25 + 75 = 350.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Scholars from each province\",\"x\":[\"Quezon\",\"Bataan\",\"Rizal\",\"Tarlac\",\"Cavite\"],\"s\":[[\"\",[25,125,100,25,75]]],\"m\":125,\"g\":25}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "Between which two days in a row did the number of permits rise the most?",
+  "choices": {
+   "A": "Monday to Tuesday",
+   "B": "Wednesday to Thursday",
+   "C": "Tuesday to Wednesday",
+   "D": "Thursday to Friday"
+  },
+  "correct_choice": "C",
+  "explanation": "Read the chart: Monday 15, Tuesday 10, Wednesday 25, Thursday 25, Friday 25. From Tuesday to Wednesday the number changed by 15. No other step up is that large.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Permits issued by a municipal office, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"\",[15,10,25,25,25]]],\"m\":30,\"g\":5}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "Which city had the fewest volunteers?",
+  "choices": {
+   "A": "Davao",
+   "B": "Baguio",
+   "C": "Manila",
+   "D": "Cebu"
+  },
+  "correct_choice": "B",
+  "explanation": "Read the chart: Naga 120, Cebu 140, Manila 80, Davao 120, Baguio 60. The lowest point is Baguio with 60 volunteers.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Volunteers from each city\",\"x\":[\"Naga\",\"Cebu\",\"Manila\",\"Davao\",\"Baguio\"],\"s\":[[\"\",[120,140,80,120,60]]],\"m\":160,\"g\":20}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "What is the ratio of the requests of Records to the requests of Health?",
+  "choices": {
+   "A": "6:5",
+   "B": "5:11",
+   "C": "11:6",
+   "D": "5:6"
+  },
+  "correct_choice": "D",
+  "explanation": "Records had 25 and Health had 30. Divide both by 5: 5:6. Keep the same order as in the question.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Requests handled by each office\",\"x\":[\"Budget\",\"Health\",\"Welfare\",\"Records\",\"Permits\"],\"s\":[[\"\",[30,30,20,25,10]]],\"m\":30,\"g\":5}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "What is the average number of applications per day?",
+  "choices": {
+   "A": "40",
+   "B": "75",
+   "C": "72",
+   "D": "60"
+  },
+  "correct_choice": "D",
+  "explanation": "Read the chart: Monday 100, Tuesday 40, Wednesday 20, Thursday 20, Friday 120. The total is 300. Divide by 5 days: 300 ÷ 5 = 60.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Applications received by a city hall, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"\",[100,40,20,20,120]]],\"m\":120,\"g\":20}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "How many more applications did May have than April?",
+  "choices": {
+   "A": "600",
+   "B": "700",
+   "C": "500",
+   "D": "300"
+  },
+  "correct_choice": "C",
+  "explanation": "May had 600 and April had 100. 600 − 100 = 500.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Applications received by a city hall, by month\",\"x\":[\"Mar\",\"Apr\",\"May\",\"Jun\",\"Jul\",\"Aug\"],\"s\":[[\"\",[300,100,600,100,500,500]]],\"m\":600,\"g\":100}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "What is the average number of scholars per province?",
+  "choices": {
+   "A": "60",
+   "B": "64",
+   "C": "80",
+   "D": "68"
+  },
+  "correct_choice": "B",
+  "explanation": "Read the chart: Tarlac 40, Bataan 120, Cavite 60, Rizal 40, Quezon 60. The total is 320. Divide by 5 provinces: 320 ÷ 5 = 64.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Scholars from each province\",\"x\":[\"Tarlac\",\"Bataan\",\"Cavite\",\"Rizal\",\"Quezon\"],\"s\":[[\"\",[40,120,60,40,60]]],\"m\":160,\"g\":20}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "What is the total number of scholars for the 5 provinces?",
+  "choices": {
+   "A": "60",
+   "B": "50",
+   "C": "45",
+   "D": "75"
+  },
+  "correct_choice": "A",
+  "explanation": "Read the chart: Quezon 25, Tarlac 10, Cavite 10, Rizal 5, Laguna 10. Add them: 25 + 10 + 10 + 5 + 10 = 60.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Scholars from each province\",\"x\":[\"Quezon\",\"Tarlac\",\"Cavite\",\"Rizal\",\"Laguna\"],\"s\":[[\"\",[25,10,10,5,10]]],\"m\":30,\"g\":5}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "How many more requests did Records have than Budget?",
+  "choices": {
+   "A": "500",
+   "B": "600",
+   "C": "700",
+   "D": "300"
+  },
+  "correct_choice": "A",
+  "explanation": "Records had 600 and Budget had 100. 600 − 100 = 500.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Requests handled by each office\",\"x\":[\"Welfare\",\"Budget\",\"Permits\",\"Treasury\",\"Records\"],\"s\":[[\"\",[500,100,100,500,600]]],\"m\":600,\"g\":100}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "How many days had more than 40 patients?",
+  "choices": {
+   "A": "2",
+   "B": "4",
+   "C": "3",
+   "D": "1"
+  },
+  "correct_choice": "D",
+  "explanation": "Read the chart: Monday 40, Tuesday 50, Wednesday 20, Thursday 20, Friday 10. Count only the values above 40: Tuesday. That is 1.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Patients seen at a health center, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"\",[40,50,20,20,10]]],\"m\":60,\"g\":10}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "Between which two months in a row did the number of meals fall the most?",
+  "choices": {
+   "A": "March to April",
+   "B": "May to June",
+   "C": "June to July",
+   "D": "April to May"
+  },
+  "correct_choice": "B",
+  "explanation": "Read the chart: March 100, April 250, May 250, June 100, July 250. From May to June the number changed by 150. No other step down is that large.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Meals served by a school canteen, by month\",\"x\":[\"Mar\",\"Apr\",\"May\",\"Jun\",\"Jul\"],\"s\":[[\"\",[100,250,250,100,250]]],\"m\":300,\"g\":50}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "Between which two days in a row did the number of calls rise the most?",
+  "choices": {
+   "A": "Wednesday to Thursday",
+   "B": "Thursday to Friday",
+   "C": "Tuesday to Wednesday",
+   "D": "Monday to Tuesday"
+  },
+  "correct_choice": "C",
+  "explanation": "Read the chart: Monday 600, Tuesday 200, Wednesday 1,000, Thursday 600, Friday 400. From Tuesday to Wednesday the number changed by 800. No other step up is that large.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Calls answered by a help desk, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"\",[600,200,1000,600,400]]],\"m\":1000,\"g\":200}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "How many provinces had more than 100 scholars?",
+  "choices": {
+   "A": "2",
+   "B": "3",
+   "C": "1",
+   "D": "5"
+  },
+  "correct_choice": "A",
+  "explanation": "Read the chart: Laguna 50, Bataan 125, Rizal 25, Tarlac 125, Cavite 25. Count only the values above 100: Bataan, Tarlac. That is 2.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Scholars from each province\",\"x\":[\"Laguna\",\"Bataan\",\"Rizal\",\"Tarlac\",\"Cavite\"],\"s\":[[\"\",[50,125,25,125,25]]],\"m\":150,\"g\":25}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "What is the average number of certificates per month?",
+  "choices": {
+   "A": "40",
+   "B": "45",
+   "C": "36",
+   "D": "34"
+  },
+  "correct_choice": "C",
+  "explanation": "Read the chart: March 40, April 50, May 30, June 10, July 50. The total is 180. Divide by 5 months: 180 ÷ 5 = 36.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Certificates printed by a records office, by month\",\"x\":[\"Mar\",\"Apr\",\"May\",\"Jun\",\"Jul\"],\"s\":[[\"\",[40,50,30,10,50]]],\"m\":60,\"g\":10}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "How many provinces had more than 150 scholars?",
+  "choices": {
+   "A": "2",
+   "B": "3",
+   "C": "4",
+   "D": "5"
+  },
+  "correct_choice": "B",
+  "explanation": "Read the chart: Laguna 100, Rizal 200, Quezon 250, Cavite 300, Bataan 50. Count only the values above 150: Rizal, Quezon, Cavite. That is 3.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Scholars from each province\",\"x\":[\"Laguna\",\"Rizal\",\"Quezon\",\"Cavite\",\"Bataan\"],\"s\":[[\"\",[100,200,250,300,50]]],\"m\":300,\"g\":50}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "What is the ratio of the requests of Treasury to the requests of Health?",
+  "choices": {
+   "A": "1:7",
+   "B": "7:8",
+   "C": "8:1",
+   "D": "7:1"
+  },
+  "correct_choice": "D",
+  "explanation": "Treasury had 175 and Health had 25. Divide both by 25: 7:1. Keep the same order as in the question.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Requests handled by each office\",\"x\":[\"Records\",\"Permits\",\"Treasury\",\"Health\",\"Budget\"],\"s\":[[\"\",[175,75,175,25,175]]],\"m\":200,\"g\":25}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "What is the total number of scholars for the 5 provinces?",
+  "choices": {
+   "A": "1,700",
+   "B": "2,100",
+   "C": "2,400",
+   "D": "2,200"
+  },
+  "correct_choice": "B",
+  "explanation": "Read the chart: Cavite 500, Bataan 100, Quezon 500, Tarlac 600, Laguna 400. Add them: 500 + 100 + 500 + 600 + 400 = 2,100.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Scholars from each province\",\"x\":[\"Cavite\",\"Bataan\",\"Quezon\",\"Tarlac\",\"Laguna\"],\"s\":[[\"\",[500,100,500,600,400]]],\"m\":800,\"g\":100}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "Between which two days in a row did the number of meals rise the most?",
+  "choices": {
+   "A": "Monday to Tuesday",
+   "B": "Tuesday to Wednesday",
+   "C": "Wednesday to Thursday",
+   "D": "Thursday to Friday"
+  },
+  "correct_choice": "D",
+  "explanation": "Read the chart: Monday 30, Tuesday 40, Wednesday 30, Thursday 20, Friday 60. From Thursday to Friday the number changed by 40. No other step up is that large.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Meals served by a school canteen, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"\",[30,40,30,20,60]]],\"m\":60,\"g\":10}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "What is the average number of calls per day?",
+  "choices": {
+   "A": "112",
+   "B": "140",
+   "C": "104",
+   "D": "124"
+  },
+  "correct_choice": "A",
+  "explanation": "Read the chart: Monday 140, Tuesday 40, Wednesday 140, Thursday 160, Friday 80. The total is 560. Divide by 5 days: 560 ÷ 5 = 112.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Calls answered by a help desk, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"\",[140,40,140,160,80]]],\"m\":160,\"g\":20}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "How many cities had more than 600 volunteers?",
+  "choices": {
+   "A": "4",
+   "B": "3",
+   "C": "2",
+   "D": "5"
+  },
+  "correct_choice": "C",
+  "explanation": "Read the chart: Iloilo 200, Cebu 1,000, Davao 600, Baguio 600, Manila 1,000. Count only the values above 600: Cebu, Manila. That is 2.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Volunteers from each city\",\"x\":[\"Iloilo\",\"Cebu\",\"Davao\",\"Baguio\",\"Manila\"],\"s\":[[\"\",[200,1000,600,600,1000]]],\"m\":1000,\"g\":200}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "What is the average number of requests per office?",
+  "choices": {
+   "A": "400",
+   "B": "380",
+   "C": "475",
+   "D": "340"
+  },
+  "correct_choice": "B",
+  "explanation": "Read the chart: Permits 500, Welfare 400, Records 300, Treasury 400, Budget 300. The total is 1,900. Divide by 5 offices: 1,900 ÷ 5 = 380.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Requests handled by each office\",\"x\":[\"Permits\",\"Welfare\",\"Records\",\"Treasury\",\"Budget\"],\"s\":[[\"\",[500,400,300,400,300]]],\"m\":800,\"g\":100}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "Between which two months in a row did the number of books fall the most?",
+  "choices": {
+   "A": "October to November",
+   "B": "November to December",
+   "C": "September to October",
+   "D": "August to September"
+  },
+  "correct_choice": "A",
+  "explanation": "Read the chart: August 100, September 150, October 150, November 100, December 250. From October to November the number changed by 50. No other step down is that large.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Books borrowed from a public library, by month\",\"x\":[\"Aug\",\"Sep\",\"Oct\",\"Nov\",\"Dec\"],\"s\":[[\"\",[100,150,150,100,250]]],\"m\":250,\"g\":50}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "Between which two days in a row did the number of visitors rise the most?",
+  "choices": {
+   "A": "Thursday to Friday",
+   "B": "Tuesday to Wednesday",
+   "C": "Wednesday to Thursday",
+   "D": "Monday to Tuesday"
+  },
+  "correct_choice": "C",
+  "explanation": "Read the chart: Monday 40, Tuesday 30, Wednesday 30, Thursday 60, Friday 30. From Wednesday to Thursday the number changed by 30. No other step up is that large.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Visitors at a provincial museum, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"\",[40,30,30,60,30]]],\"m\":60,\"g\":10}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "How many days had more than 200 patients?",
+  "choices": {
+   "A": "2",
+   "B": "4",
+   "C": "3",
+   "D": "1"
+  },
+  "correct_choice": "D",
+  "explanation": "Read the chart: Monday 100, Tuesday 50, Wednesday 100, Thursday 400, Friday 200. Count only the values above 200: Thursday. That is 1.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Patients seen at a health center, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"\",[100,50,100,400,200]]],\"m\":400,\"g\":50}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "How many calls did Team A and Team B have together in December?",
+  "choices": {
+   "A": "45",
+   "B": "35",
+   "C": "25",
+   "D": "30"
+  },
+  "correct_choice": "A",
+  "explanation": "December: Team A had 35 and Team B had 10. 35 + 10 = 45.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Calls answered by two teams, by month\",\"x\":[\"Aug\",\"Sep\",\"Oct\",\"Nov\",\"Dec\"],\"s\":[[\"Team A\",[30,30,35,5,35]],[\"Team B\",[25,30,15,5,10]]],\"m\":40,\"g\":5}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "Which day had the largest difference between Office A and Office B?",
+  "choices": {
+   "A": "Tuesday",
+   "B": "Thursday",
+   "C": "Friday",
+   "D": "Monday"
+  },
+  "correct_choice": "B",
+  "explanation": "Find the difference for each day: Monday 100, Tuesday 50, Wednesday 200, Thursday 300, Friday 100. The largest is Thursday.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Applications received by two offices, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"Office A\",[100,200,50,50,100]],[\"Office B\",[200,150,250,350,200]]],\"m\":400,\"g\":50}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "Which month had the largest difference between Team A and Team B?",
+  "choices": {
+   "A": "March",
+   "B": "June",
+   "C": "April",
+   "D": "May"
+  },
+  "correct_choice": "C",
+  "explanation": "Find the difference for each month: March 400, April 600, May 200, June 400, July 400, August 200. The largest is April.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Calls answered by two teams, by month\",\"x\":[\"Mar\",\"Apr\",\"May\",\"Jun\",\"Jul\",\"Aug\"],\"s\":[[\"Team A\",[800,800,600,600,1000,400]],[\"Team B\",[400,200,800,200,600,200]]],\"m\":1000,\"g\":200}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "Which day had the largest difference between Office A and Office B?",
+  "choices": {
+   "A": "Tuesday",
+   "B": "Wednesday",
+   "C": "Monday",
+   "D": "Thursday"
+  },
+  "correct_choice": "D",
+  "explanation": "Find the difference for each day: Monday 200, Tuesday 200, Wednesday 0, Thursday 1,400, Friday 0. The largest is Thursday.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Permits issued by two offices, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"Office A\",[1600,1200,200,200,400]],[\"Office B\",[1400,1000,200,1600,400]]],\"m\":1600,\"g\":200}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "On how many days did Office A have more applications than Office B?",
+  "choices": {
+   "A": "2",
+   "B": "4",
+   "C": "3",
+   "D": "5"
+  },
+  "correct_choice": "C",
+  "explanation": "Office A is higher on Monday, Tuesday, Friday. That is 3.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Applications received by two offices, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"Office A\",[1200,1600,600,800,1600]],[\"Office B\",[600,400,800,800,1200]]],\"m\":1600,\"g\":200}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "What is the total number of applications of Office B for the 5 months?",
+  "choices": {
+   "A": "260",
+   "B": "380",
+   "C": "280",
+   "D": "220"
+  },
+  "correct_choice": "A",
+  "explanation": "Use only the Office B color: 60 + 40 + 60 + 80 + 20 = 260.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Applications received by two offices, by month\",\"x\":[\"Jan\",\"Feb\",\"Mar\",\"Apr\",\"May\"],\"s\":[[\"Office A\",[100,80,120,40,40]],[\"Office B\",[60,40,60,80,20]]],\"m\":120,\"g\":20}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "On how many days did Team A have more trees than Team B?",
+  "choices": {
+   "A": "3",
+   "B": "2",
+   "C": "5",
+   "D": "4"
+  },
+  "correct_choice": "B",
+  "explanation": "Team A is higher on Wednesday, Friday. That is 2.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Trees planted by two teams, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"Team A\",[800,1000,1000,800,1200]],[\"Team B\",[800,1000,400,800,200]]],\"m\":1200,\"g\":200}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "How many trees did Team A and Team B have together on Friday?",
+  "choices": {
+   "A": "15",
+   "B": "10",
+   "C": "25",
+   "D": "20"
+  },
+  "correct_choice": "D",
+  "explanation": "Friday: Team A had 5 and Team B had 15. 5 + 15 = 20.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Trees planted by two teams, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"Team A\",[10,10,5,30,5]],[\"Team B\",[15,5,20,30,15]]],\"m\":30,\"g\":5}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "What is the total number of visitors of Branch B for the 5 days?",
+  "choices": {
+   "A": "6,800",
+   "B": "5,800",
+   "C": "6,400",
+   "D": "7,000"
+  },
+  "correct_choice": "A",
+  "explanation": "Use only the Branch B color: 1,400 + 1,000 + 1,400 + 1,400 + 1,600 = 6,800.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Visitors at two museum branches, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"Branch A\",[1600,400,1400,1000,1400]],[\"Branch B\",[1400,1000,1400,1400,1600]]],\"m\":1600,\"g\":200}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "What is the total number of visitors of Branch B for the 5 days?",
+  "choices": {
+   "A": "2,200",
+   "B": "3,000",
+   "C": "2,600",
+   "D": "2,800"
+  },
+  "correct_choice": "B",
+  "explanation": "Use only the Branch B color: 200 + 400 + 1,000 + 400 + 1,000 = 3,000.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Visitors at two museum branches, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"Branch A\",[200,400,1200,200,200]],[\"Branch B\",[200,400,1000,400,1000]]],\"m\":1200,\"g\":200}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "What is the total number of meals of Branch B for the 5 days?",
+  "choices": {
+   "A": "1,000",
+   "B": "500",
+   "C": "550",
+   "D": "600"
+  },
+  "correct_choice": "D",
+  "explanation": "Use only the Branch B color: 50 + 100 + 250 + 150 + 50 = 600.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Meals served by two canteen branches, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"Branch A\",[200,200,200,250,150]],[\"Branch B\",[50,100,250,150,50]]],\"m\":250,\"g\":50}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "What is the total number of applications of Office A for the 5 days?",
+  "choices": {
+   "A": "200",
+   "B": "380",
+   "C": "320",
+   "D": "340"
+  },
+  "correct_choice": "C",
+  "explanation": "Use only the Office A color: 40 + 60 + 60 + 100 + 60 = 320.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Applications received by two offices, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"Office A\",[40,60,60,100,60]],[\"Office B\",[40,40,40,60,20]]],\"m\":100,\"g\":20}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "How many calls did Team A and Team B have together in July?",
+  "choices": {
+   "A": "150",
+   "B": "100",
+   "C": "50",
+   "D": "200"
+  },
+  "correct_choice": "A",
+  "explanation": "July: Team A had 50 and Team B had 100. 50 + 100 = 150.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Calls answered by two teams, by month\",\"x\":[\"Apr\",\"May\",\"Jun\",\"Jul\",\"Aug\"],\"s\":[[\"Team A\",[200,75,175,50,150]],[\"Team B\",[25,125,50,100,50]]],\"m\":200,\"g\":25}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "How many meals did Branch A and Branch B have together in August?",
+  "choices": {
+   "A": "1,000",
+   "B": "400",
+   "C": "1,400",
+   "D": "1,600"
+  },
+  "correct_choice": "D",
+  "explanation": "August: Branch A had 1,000 and Branch B had 600. 1,000 + 600 = 1,600.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Meals served by two canteen branches, by month\",\"x\":[\"Jul\",\"Aug\",\"Sep\",\"Oct\",\"Nov\",\"Dec\"],\"s\":[[\"Branch A\",[200,1000,200,400,400,600]],[\"Branch B\",[400,600,200,400,600,600]]],\"m\":1000,\"g\":200}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "What is the total number of permits of Office A for the 6 months?",
+  "choices": {
+   "A": "110",
+   "B": "70",
+   "C": "75",
+   "D": "85"
+  },
+  "correct_choice": "B",
+  "explanation": "Use only the Office A color: 20 + 10 + 5 + 25 + 5 + 5 = 70.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Permits issued by two offices, by month\",\"x\":[\"Jan\",\"Feb\",\"Mar\",\"Apr\",\"May\",\"Jun\"],\"s\":[[\"Office A\",[20,10,5,25,5,5]],[\"Office B\",[20,20,20,15,20,15]]],\"m\":25,\"g\":5}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "How many calls did Team A and Team B have together on Tuesday?",
+  "choices": {
+   "A": "40",
+   "B": "30",
+   "C": "50",
+   "D": "20"
+  },
+  "correct_choice": "C",
+  "explanation": "Tuesday: Team A had 10 and Team B had 40. 10 + 40 = 50.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Calls answered by two teams, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"Team A\",[10,10,20,40,20]],[\"Team B\",[30,40,20,30,50]]],\"m\":50,\"g\":10}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "How many applications did Office A and Office B have together on Tuesday?",
+  "choices": {
+   "A": "20",
+   "B": "15",
+   "C": "10",
+   "D": "25"
+  },
+  "correct_choice": "A",
+  "explanation": "Tuesday: Office A had 15 and Office B had 5. 15 + 5 = 20.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Applications received by two offices, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"Office A\",[10,15,15,25,5]],[\"Office B\",[5,5,15,20,10]]],\"m\":25,\"g\":5}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "What is the total number of certificates of Office A for the 5 days?",
+  "choices": {
+   "A": "625",
+   "B": "600",
+   "C": "525",
+   "D": "550"
+  },
+  "correct_choice": "B",
+  "explanation": "Use only the Office A color: 125 + 125 + 100 + 50 + 200 = 600.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Certificates printed by two offices, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"Office A\",[125,125,100,50,200]],[\"Office B\",[175,125,75,175,75]]],\"m\":200,\"g\":25}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "What is the total number of visitors of Branch B for the 5 days?",
+  "choices": {
+   "A": "250",
+   "B": "220",
+   "C": "240",
+   "D": "260"
+  },
+  "correct_choice": "C",
+  "explanation": "Use only the Branch B color: 20 + 70 + 80 + 20 + 50 = 240.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Visitors at two museum branches, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"Branch A\",[60,50,10,70,60]],[\"Branch B\",[20,70,80,20,50]]],\"m\":80,\"g\":10}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "What is the total number of books of Branch A for the 5 days?",
+  "choices": {
+   "A": "475",
+   "B": "500",
+   "C": "375",
+   "D": "425"
+  },
+  "correct_choice": "D",
+  "explanation": "Use only the Branch A color: 125 + 50 + 25 + 125 + 100 = 425.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Books borrowed at two library branches, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"Branch A\",[125,50,25,125,100]],[\"Branch B\",[50,125,125,100,75]]],\"m\":125,\"g\":25}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "How many applications did Office A and Office B have together on Tuesday?",
+  "choices": {
+   "A": "200",
+   "B": "150",
+   "C": "100",
+   "D": "250"
+  },
+  "correct_choice": "A",
+  "explanation": "Tuesday: Office A had 150 and Office B had 50. 150 + 50 = 200.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Applications received by two offices, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"Office A\",[250,150,200,300,150]],[\"Office B\",[250,50,200,50,150]]],\"m\":300,\"g\":50}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "On how many days did Team A have more trees than Team B?",
+  "choices": {
+   "A": "4",
+   "B": "2",
+   "C": "3",
+   "D": "1"
+  },
+  "correct_choice": "D",
+  "explanation": "Team A is higher on Wednesday. That is 1.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Trees planted by two teams, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"Team A\",[20,60,80,100,20]],[\"Team B\",[60,120,40,140,160]]],\"m\":160,\"g\":20}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "Which day had the largest difference between Team A and Team B?",
+  "choices": {
+   "A": "Monday",
+   "B": "Wednesday",
+   "C": "Thursday",
+   "D": "Friday"
+  },
+  "correct_choice": "C",
+  "explanation": "Find the difference for each day: Monday 800, Tuesday 200, Wednesday 800, Thursday 1,000, Friday 600. The largest is Thursday.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Calls answered by two teams, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"Team A\",[400,600,1200,1200,1200]],[\"Team B\",[1200,400,400,200,600]]],\"m\":1200,\"g\":200}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "What is the total number of calls of Team B for the 5 days?",
+  "choices": {
+   "A": "65",
+   "B": "80",
+   "C": "75",
+   "D": "95"
+  },
+  "correct_choice": "B",
+  "explanation": "Use only the Team B color: 15 + 15 + 25 + 20 + 5 = 80.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Calls answered by two teams, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"Team A\",[15,20,20,20,5]],[\"Team B\",[15,15,25,20,5]]],\"m\":25,\"g\":5}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "What is the total number of certificates of Office B for the 6 months?",
+  "choices": {
+   "A": "350",
+   "B": "475",
+   "C": "425",
+   "D": "525"
+  },
+  "correct_choice": "B",
+  "explanation": "Use only the Office B color: 50 + 75 + 75 + 125 + 125 + 25 = 475.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Certificates printed by two offices, by month\",\"x\":[\"May\",\"Jun\",\"Jul\",\"Aug\",\"Sep\",\"Oct\"],\"s\":[[\"Office A\",[25,125,25,75,75,25]],[\"Office B\",[50,75,75,125,125,25]]],\"m\":125,\"g\":25}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "On how many days did Team A have more calls than Team B?",
+  "choices": {
+   "A": "2",
+   "B": "5",
+   "C": "1",
+   "D": "3"
+  },
+  "correct_choice": "D",
+  "explanation": "Team A is higher on Monday, Tuesday, Thursday. That is 3.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Calls answered by two teams, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"Team A\",[700,800,500,800,200]],[\"Team B\",[200,100,800,100,500]]],\"m\":800,\"g\":100}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "In how many months did Branch A have more visitors than Branch B?",
+  "choices": {
+   "A": "3",
+   "B": "4",
+   "C": "2",
+   "D": "5"
+  },
+  "correct_choice": "C",
+  "explanation": "Branch A is higher in June, August. That is 2.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Visitors at two museum branches, by month\",\"x\":[\"Jun\",\"Jul\",\"Aug\",\"Sep\",\"Oct\"],\"s\":[[\"Branch A\",[60,10,60,10,20]],[\"Branch B\",[10,50,10,50,30]]],\"m\":60,\"g\":10}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "What is the total number of applications of Office B for the 5 days?",
+  "choices": {
+   "A": "400",
+   "B": "280",
+   "C": "340",
+   "D": "420"
+  },
+  "correct_choice": "A",
+  "explanation": "Use only the Office B color: 80 + 120 + 60 + 80 + 60 = 400.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Applications received by two offices, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"Office A\",[60,40,40,120,20]],[\"Office B\",[80,120,60,80,60]]],\"m\":120,\"g\":20}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "Which month had the largest difference between Branch A and Branch B?",
+  "choices": {
+   "A": "July",
+   "B": "August",
+   "C": "June",
+   "D": "May"
+  },
+  "correct_choice": "C",
+  "explanation": "Find the difference for each month: April 0, May 0, June 60, July 20, August 20, September 20. The largest is June.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Books borrowed at two library branches, by month\",\"x\":[\"Apr\",\"May\",\"Jun\",\"Jul\",\"Aug\",\"Sep\"],\"s\":[[\"Branch A\",[60,40,40,20,100,100]],[\"Branch B\",[60,40,100,40,80,80]]],\"m\":100,\"g\":20}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "On how many days did Branch A have more meals than Branch B?",
+  "choices": {
+   "A": "3",
+   "B": "2",
+   "C": "1",
+   "D": "5"
+  },
+  "correct_choice": "B",
+  "explanation": "Branch A is higher on Tuesday, Wednesday. That is 2.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Meals served by two canteen branches, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"Branch A\",[25,30,25,20,10]],[\"Branch B\",[30,5,5,30,10]]],\"m\":30,\"g\":5}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "On how many days did Branch A have more patients than Branch B?",
+  "choices": {
+   "A": "2",
+   "B": "3",
+   "C": "1",
+   "D": "4"
+  },
+  "correct_choice": "A",
+  "explanation": "Branch A is higher on Monday, Tuesday. That is 2.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Patients seen at two clinic branches, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"Branch A\",[500,500,100,300,100]],[\"Branch B\",[400,300,500,400,600]]],\"m\":600,\"g\":100}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "On how many days did Office A have more applications than Office B?",
+  "choices": {
+   "A": "2",
+   "B": "4",
+   "C": "5",
+   "D": "3"
+  },
+  "correct_choice": "D",
+  "explanation": "Office A is higher on Wednesday, Thursday, Friday. That is 3.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Applications received by two offices, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"Office A\",[800,600,1200,1000,600]],[\"Office B\",[800,1000,600,600,400]]],\"m\":1200,\"g\":200}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "What is the total number of permits of Office A for the 5 days?",
+  "choices": {
+   "A": "90",
+   "B": "70",
+   "C": "75",
+   "D": "55"
+  },
+  "correct_choice": "B",
+  "explanation": "Use only the Office A color: 15 + 20 + 10 + 15 + 10 = 70.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Permits issued by two offices, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"Office A\",[15,20,10,15,10]],[\"Office B\",[25,15,15,20,15]]],\"m\":30,\"g\":5}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "How many meals did Branch A and Branch B have together on Thursday?",
+  "choices": {
+   "A": "100",
+   "B": "60",
+   "C": "20",
+   "D": "80"
+  },
+  "correct_choice": "A",
+  "explanation": "Thursday: Branch A had 40 and Branch B had 60. 40 + 60 = 100.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Meals served by two canteen branches, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"Branch A\",[40,40,60,40,20]],[\"Branch B\",[40,40,80,60,120]]],\"m\":120,\"g\":20}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "In how many months did Branch A have more patients than Branch B?",
+  "choices": {
+   "A": "1",
+   "B": "6",
+   "C": "5",
+   "D": "4"
+  },
+  "correct_choice": "C",
+  "explanation": "Branch A is higher in May, June, July, August, September. That is 5.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Patients seen at two clinic branches, by month\",\"x\":[\"May\",\"Jun\",\"Jul\",\"Aug\",\"Sep\",\"Oct\"],\"s\":[[\"Branch A\",[25,40,40,30,25,35]],[\"Branch B\",[20,15,25,20,5,35]]],\"m\":40,\"g\":5}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "How many trees did Team A and Team B have together in December?",
+  "choices": {
+   "A": "40",
+   "B": "30",
+   "C": "70",
+   "D": "50"
+  },
+  "correct_choice": "D",
+  "explanation": "December: Team A had 10 and Team B had 40. 10 + 40 = 50.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Trees planted by two teams, by month\",\"x\":[\"Jul\",\"Aug\",\"Sep\",\"Oct\",\"Nov\",\"Dec\"],\"s\":[[\"Team A\",[20,50,50,20,40,10]],[\"Team B\",[50,20,50,30,20,40]]],\"m\":50,\"g\":10}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "In how many months did Branch A have more patients than Branch B?",
+  "choices": {
+   "A": "4",
+   "B": "1",
+   "C": "3",
+   "D": "5"
+  },
+  "correct_choice": "A",
+  "explanation": "Branch A is higher in February, March, May, June. That is 4.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Patients seen at two clinic branches, by month\",\"x\":[\"Feb\",\"Mar\",\"Apr\",\"May\",\"Jun\"],\"s\":[[\"Branch A\",[25,30,20,10,30]],[\"Branch B\",[15,20,30,5,15]]],\"m\":30,\"g\":5}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "Which month had the largest difference between Branch A and Branch B?",
+  "choices": {
+   "A": "July",
+   "B": "September",
+   "C": "June",
+   "D": "October"
+  },
+  "correct_choice": "D",
+  "explanation": "Find the difference for each month: June 40, July 0, August 0, September 60, October 80. The largest is October.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Meals served by two canteen branches, by month\",\"x\":[\"Jun\",\"Jul\",\"Aug\",\"Sep\",\"Oct\"],\"s\":[[\"Branch A\",[100,40,80,20,40]],[\"Branch B\",[60,40,80,80,120]]],\"m\":120,\"g\":20}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "On how many days did Branch A have more books than Branch B?",
+  "choices": {
+   "A": "3",
+   "B": "1",
+   "C": "2",
+   "D": "5"
+  },
+  "correct_choice": "C",
+  "explanation": "Branch A is higher on Thursday, Friday. That is 2.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Books borrowed at two library branches, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"Branch A\",[20,60,20,100,100]],[\"Branch B\",[20,100,100,40,40]]],\"m\":120,\"g\":20}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "In how many months did Team A have more trees than Team B?",
+  "choices": {
+   "A": "4",
+   "B": "2",
+   "C": "1",
+   "D": "3"
+  },
+  "correct_choice": "B",
+  "explanation": "Team A is higher in May, June. That is 2.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"bar\",\"c\":\"Trees planted by two teams, by month\",\"x\":[\"Apr\",\"May\",\"Jun\",\"Jul\",\"Aug\",\"Sep\"],\"s\":[[\"Team A\",[5,20,20,15,5,25]],[\"Team B\",[15,5,10,15,20,25]]],\"m\":25,\"g\":5}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "Between which two months in a row did the number of meals rise the most?",
+  "choices": {
+   "A": "July to August",
+   "B": "August to September",
+   "C": "October to November",
+   "D": "September to October"
+  },
+  "correct_choice": "B",
+  "explanation": "Read the chart: July 70, August 10, September 60, October 70, November 60. From August to September the number changed by 50. No other step up is that large.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Meals served by a school canteen, by month\",\"x\":[\"Jul\",\"Aug\",\"Sep\",\"Oct\",\"Nov\"],\"s\":[[\"\",[70,10,60,70,60]]],\"m\":80,\"g\":10}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "How many months had more than 800 meals?",
+  "choices": {
+   "A": "3",
+   "B": "5",
+   "C": "2",
+   "D": "1"
+  },
+  "correct_choice": "C",
+  "explanation": "Read the chart: May 1,400, June 800, July 1,000, August 400, September 200. Count only the values above 800: May, July. That is 2.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Meals served by a school canteen, by month\",\"x\":[\"May\",\"Jun\",\"Jul\",\"Aug\",\"Sep\"],\"s\":[[\"\",[1400,800,1000,400,200]]],\"m\":1600,\"g\":200}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "Which day had the fewest patients?",
+  "choices": {
+   "A": "Tuesday",
+   "B": "Thursday",
+   "C": "Friday",
+   "D": "Wednesday"
+  },
+  "correct_choice": "D",
+  "explanation": "Read the chart: Monday 600, Tuesday 1,000, Wednesday 200, Thursday 1,000, Friday 1,000. The lowest point is Wednesday with 200 patients.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Patients seen at a health center, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"\",[600,1000,200,1000,1000]]],\"m\":1200,\"g\":200}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "Between which two months in a row did the number of permits rise the most?",
+  "choices": {
+   "A": "May to June",
+   "B": "April to May",
+   "C": "February to March",
+   "D": "March to April"
+  },
+  "correct_choice": "A",
+  "explanation": "Read the chart: February 50, March 125, April 50, May 25, June 125, July 100. From May to June the number changed by 100. No other step up is that large.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Permits issued by a municipal office, by month\",\"x\":[\"Feb\",\"Mar\",\"Apr\",\"May\",\"Jun\",\"Jul\"],\"s\":[[\"\",[50,125,50,25,125,100]]],\"m\":125,\"g\":25}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "Between which two months in a row did the number of calls rise the most?",
+  "choices": {
+   "A": "June to July",
+   "B": "October to November",
+   "C": "July to August",
+   "D": "September to October"
+  },
+  "correct_choice": "A",
+  "explanation": "Read the chart: June 40, July 80, August 80, September 40, October 20, November 40. From June to July the number changed by 40. No other step up is that large.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Calls answered by a help desk, by month\",\"x\":[\"Jun\",\"Jul\",\"Aug\",\"Sep\",\"Oct\",\"Nov\"],\"s\":[[\"\",[40,80,80,40,20,40]]],\"m\":100,\"g\":20}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "difficult",
+  "stem": "By what percent did the number of trees increase from May to October?",
+  "choices": {
+   "A": "195%",
+   "B": "205%",
+   "C": "185%",
+   "D": "200%"
+  },
+  "correct_choice": "D",
+  "explanation": "May had 20 and October had 60. The change is 40. Divide by the starting number: 40 ÷ 20 = 200%.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Trees planted by volunteers, by month\",\"x\":[\"May\",\"Jun\",\"Jul\",\"Aug\",\"Sep\",\"Oct\"],\"s\":[[\"\",[20,120,40,20,20,60]]],\"m\":120,\"g\":20}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "Between which two months in a row did the number of trees fall the most?",
+  "choices": {
+   "A": "March to April",
+   "B": "June to July",
+   "C": "July to August",
+   "D": "April to May"
+  },
+  "correct_choice": "B",
+  "explanation": "Read the chart: March 15, April 20, May 15, June 20, July 10, August 15. From June to July the number changed by 10. No other step down is that large.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Trees planted by volunteers, by month\",\"x\":[\"Mar\",\"Apr\",\"May\",\"Jun\",\"Jul\",\"Aug\"],\"s\":[[\"\",[15,20,15,20,10,15]]],\"m\":30,\"g\":5}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "How many months had more than 100 certificates?",
+  "choices": {
+   "A": "5",
+   "B": "2",
+   "C": "3",
+   "D": "4"
+  },
+  "correct_choice": "C",
+  "explanation": "Read the chart: July 250, August 250, September 100, October 100, November 50, December 200. Count only the values above 100: July, August, December. That is 3.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Certificates printed by a records office, by month\",\"x\":[\"Jul\",\"Aug\",\"Sep\",\"Oct\",\"Nov\",\"Dec\"],\"s\":[[\"\",[250,250,100,100,50,200]]],\"m\":250,\"g\":50}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "Between which two days in a row did the number of permits rise the most?",
+  "choices": {
+   "A": "Monday to Tuesday",
+   "B": "Thursday to Friday",
+   "C": "Wednesday to Thursday",
+   "D": "Tuesday to Wednesday"
+  },
+  "correct_choice": "A",
+  "explanation": "Read the chart: Monday 25, Tuesday 100, Wednesday 100, Thursday 50, Friday 50. From Monday to Tuesday the number changed by 75. No other step up is that large.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Permits issued by a municipal office, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"\",[25,100,100,50,50]]],\"m\":125,\"g\":25}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "How many months had more than 20 patients?",
+  "choices": {
+   "A": "5",
+   "B": "4",
+   "C": "2",
+   "D": "6"
+  },
+  "correct_choice": "B",
+  "explanation": "Read the chart: May 40, June 20, July 40, August 40, September 30, October 10. Count only the values above 20: May, July, August, September. That is 4.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Patients seen at a health center, by month\",\"x\":[\"May\",\"Jun\",\"Jul\",\"Aug\",\"Sep\",\"Oct\"],\"s\":[[\"\",[40,20,40,40,30,10]]],\"m\":50,\"g\":10}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "Between which two days in a row did the number of applications rise the most?",
+  "choices": {
+   "A": "Monday to Tuesday",
+   "B": "Thursday to Friday",
+   "C": "Tuesday to Wednesday",
+   "D": "Wednesday to Thursday"
+  },
+  "correct_choice": "D",
+  "explanation": "Read the chart: Monday 20, Tuesday 20, Wednesday 40, Thursday 100, Friday 40. From Wednesday to Thursday the number changed by 60. No other step up is that large.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Applications received by a city hall, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"\",[20,20,40,100,40]]],\"m\":100,\"g\":20}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "Which month had the fewest applications?",
+  "choices": {
+   "A": "July",
+   "B": "May",
+   "C": "February",
+   "D": "April"
+  },
+  "correct_choice": "C",
+  "explanation": "Read the chart: February 50, March 300, April 400, May 150, June 150, July 400. The lowest point is February with 50 applications.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Applications received by a city hall, by month\",\"x\":[\"Feb\",\"Mar\",\"Apr\",\"May\",\"Jun\",\"Jul\"],\"s\":[[\"\",[50,300,400,150,150,400]]],\"m\":400,\"g\":50}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "What is the total number of permits for the 5 days?",
+  "choices": {
+   "A": "475",
+   "B": "550",
+   "C": "525",
+   "D": "600"
+  },
+  "correct_choice": "C",
+  "explanation": "Read the chart: Monday 100, Tuesday 125, Wednesday 50, Thursday 200, Friday 50. Add them: 100 + 125 + 50 + 200 + 50 = 525.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Permits issued by a municipal office, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"\",[100,125,50,200,50]]],\"m\":200,\"g\":25}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "What is the average number of trees per month?",
+  "choices": {
+   "A": "50",
+   "B": "40",
+   "C": "48",
+   "D": "44"
+  },
+  "correct_choice": "B",
+  "explanation": "Read the chart: February 50, March 10, April 60, May 20, June 50, July 50. The total is 240. Divide by 6 months: 240 ÷ 6 = 40.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Trees planted by volunteers, by month\",\"x\":[\"Feb\",\"Mar\",\"Apr\",\"May\",\"Jun\",\"Jul\"],\"s\":[[\"\",[50,10,60,20,50,50]]],\"m\":60,\"g\":10}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "Between which two days in a row did the number of certificates rise the most?",
+  "choices": {
+   "A": "Thursday to Friday",
+   "B": "Wednesday to Thursday",
+   "C": "Monday to Tuesday",
+   "D": "Tuesday to Wednesday"
+  },
+  "correct_choice": "D",
+  "explanation": "Read the chart: Monday 1,200, Tuesday 800, Wednesday 1,600, Thursday 200, Friday 400. From Tuesday to Wednesday the number changed by 800. No other step up is that large.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Certificates printed by a records office, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"\",[1200,800,1600,200,400]]],\"m\":1600,\"g\":200}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "How many months had more than 600 trees?",
+  "choices": {
+   "A": "4",
+   "B": "6",
+   "C": "2",
+   "D": "5"
+  },
+  "correct_choice": "A",
+  "explanation": "Read the chart: June 1,000, July 600, August 1,000, September 800, October 800, November 600. Count only the values above 600: June, August, September, October. That is 4.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Trees planted by volunteers, by month\",\"x\":[\"Jun\",\"Jul\",\"Aug\",\"Sep\",\"Oct\",\"Nov\"],\"s\":[[\"\",[1000,600,1000,800,800,600]]],\"m\":1000,\"g\":200}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "Which month had the most permits?",
+  "choices": {
+   "A": "April",
+   "B": "February",
+   "C": "January",
+   "D": "March"
+  },
+  "correct_choice": "A",
+  "explanation": "Read the chart: January 250, February 200, March 150, April 400, May 300. The highest point is April with 400 permits.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Permits issued by a municipal office, by month\",\"x\":[\"Jan\",\"Feb\",\"Mar\",\"Apr\",\"May\"],\"s\":[[\"\",[250,200,150,400,300]]],\"m\":400,\"g\":50}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "Which day had the fewest books?",
+  "choices": {
+   "A": "Friday",
+   "B": "Wednesday",
+   "C": "Monday",
+   "D": "Tuesday"
+  },
+  "correct_choice": "C",
+  "explanation": "Read the chart: Monday 400, Tuesday 700, Wednesday 600, Thursday 600, Friday 500. The lowest point is Monday with 400 books.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Books borrowed from a public library, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"\",[400,700,600,600,500]]],\"m\":800,\"g\":100}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "What is the total number of permits for the 5 days?",
+  "choices": {
+   "A": "3,600",
+   "B": "3,800",
+   "C": "3,400",
+   "D": "3,200"
+  },
+  "correct_choice": "B",
+  "explanation": "Read the chart: Monday 800, Tuesday 1,000, Wednesday 1,200, Thursday 600, Friday 200. Add them: 800 + 1,000 + 1,200 + 600 + 200 = 3,800.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Permits issued by a municipal office, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"\",[800,1000,1200,600,200]]],\"m\":1600,\"g\":200}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "Between which two days in a row did the number of meals fall the most?",
+  "choices": {
+   "A": "Thursday to Friday",
+   "B": "Wednesday to Thursday",
+   "C": "Monday to Tuesday",
+   "D": "Tuesday to Wednesday"
+  },
+  "correct_choice": "D",
+  "explanation": "Read the chart: Monday 5, Tuesday 25, Wednesday 5, Thursday 5, Friday 15. From Tuesday to Wednesday the number changed by 20. No other step down is that large.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Meals served by a school canteen, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"\",[5,25,5,5,15]]],\"m\":25,\"g\":5}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "What is the ratio of the certificates of Monday to the certificates of Friday?",
+  "choices": {
+   "A": "1:4",
+   "B": "4:1",
+   "C": "4:5",
+   "D": "5:1"
+  },
+  "correct_choice": "B",
+  "explanation": "Monday had 80 and Friday had 20. Divide both by 20: 4:1. Keep the same order as in the question.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Certificates printed by a records office, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"\",[80,40,40,40,20]]],\"m\":100,\"g\":20}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "difficult",
+  "stem": "By what percent did the number of certificates increase from May to June?",
+  "choices": {
+   "A": "185%",
+   "B": "195%",
+   "C": "200%",
+   "D": "190%"
+  },
+  "correct_choice": "C",
+  "explanation": "May had 40 and June had 120. The change is 80. Divide by the starting number: 80 ÷ 40 = 200%.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Certificates printed by a records office, by month\",\"x\":[\"Feb\",\"Mar\",\"Apr\",\"May\",\"Jun\",\"Jul\"],\"s\":[[\"\",[100,100,100,40,120,120]]],\"m\":160,\"g\":20}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "What is the ratio of the calls of January to the calls of June?",
+  "choices": {
+   "A": "3:2",
+   "B": "2:5",
+   "C": "5:3",
+   "D": "2:3"
+  },
+  "correct_choice": "D",
+  "explanation": "January had 200 and June had 300. Divide both by 100: 2:3. Keep the same order as in the question.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Calls answered by a help desk, by month\",\"x\":[\"Jan\",\"Feb\",\"Mar\",\"Apr\",\"May\",\"Jun\"],\"s\":[[\"\",[200,400,600,300,100,300]]],\"m\":600,\"g\":100}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "What is the average number of visitors per day?",
+  "choices": {
+   "A": "400",
+   "B": "200",
+   "C": "500",
+   "D": "320"
+  },
+  "correct_choice": "A",
+  "explanation": "Read the chart: Monday 200, Tuesday 800, Wednesday 200, Thursday 600, Friday 200. The total is 2,000. Divide by 5 days: 2,000 ÷ 5 = 400.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Visitors at a provincial museum, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"\",[200,800,200,600,200]]],\"m\":1200,\"g\":200}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "What is the ratio of the trees of August to the trees of June?",
+  "choices": {
+   "A": "1:5",
+   "B": "5:6",
+   "C": "5:1",
+   "D": "6:1"
+  },
+  "correct_choice": "C",
+  "explanation": "August had 1,000 and June had 200. Divide both by 200: 5:1. Keep the same order as in the question.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Trees planted by volunteers, by month\",\"x\":[\"Jun\",\"Jul\",\"Aug\",\"Sep\",\"Oct\"],\"s\":[[\"\",[200,800,1000,1000,600]]],\"m\":1000,\"g\":200}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "What is the total number of patients for the 5 days?",
+  "choices": {
+   "A": "275",
+   "B": "375",
+   "C": "400",
+   "D": "350"
+  },
+  "correct_choice": "B",
+  "explanation": "Read the chart: Monday 100, Tuesday 50, Wednesday 100, Thursday 25, Friday 100. Add them: 100 + 50 + 100 + 25 + 100 = 375.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Patients seen at a health center, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"\",[100,50,100,25,100]]],\"m\":125,\"g\":25}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "What is the average number of applications per day?",
+  "choices": {
+   "A": "250",
+   "B": "180",
+   "C": "170",
+   "D": "200"
+  },
+  "correct_choice": "D",
+  "explanation": "Read the chart: Monday 100, Tuesday 300, Wednesday 250, Thursday 200, Friday 150. The total is 1,000. Divide by 5 days: 1,000 ÷ 5 = 200.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Applications received by a city hall, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"\",[100,300,250,200,150]]],\"m\":400,\"g\":50}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "What is the total number of calls for the 5 days?",
+  "choices": {
+   "A": "340",
+   "B": "300",
+   "C": "360",
+   "D": "320"
+  },
+  "correct_choice": "A",
+  "explanation": "Read the chart: Monday 80, Tuesday 80, Wednesday 100, Thursday 40, Friday 40. Add them: 80 + 80 + 100 + 40 + 40 = 340.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Calls answered by a help desk, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"\",[80,80,100,40,40]]],\"m\":100,\"g\":20}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "How many months had more than 50 patients?",
+  "choices": {
+   "A": "3",
+   "B": "1",
+   "C": "4",
+   "D": "2"
+  },
+  "correct_choice": "B",
+  "explanation": "Read the chart: July 50, August 25, September 175, October 50, November 25. Count only the values above 50: September. That is 1.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Patients seen at a health center, by month\",\"x\":[\"Jul\",\"Aug\",\"Sep\",\"Oct\",\"Nov\"],\"s\":[[\"\",[50,25,175,50,25]]],\"m\":200,\"g\":25}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "difficult",
+  "stem": "By what percent did the number of meals decrease from Tuesday to Friday?",
+  "choices": {
+   "A": "60%",
+   "B": "55%",
+   "C": "40%",
+   "D": "50%"
+  },
+  "correct_choice": "C",
+  "explanation": "Tuesday had 1,000 and Friday had 600. The change is 400. Divide by the starting number: 400 ÷ 1,000 = 40%.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Meals served by a school canteen, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"\",[200,1000,1000,800,600]]],\"m\":1000,\"g\":200}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "Between which two days in a row did the number of calls rise the most?",
+  "choices": {
+   "A": "Wednesday to Thursday",
+   "B": "Thursday to Friday",
+   "C": "Tuesday to Wednesday",
+   "D": "Monday to Tuesday"
+  },
+  "correct_choice": "A",
+  "explanation": "Read the chart: Monday 30, Tuesday 30, Wednesday 20, Thursday 25, Friday 5. From Wednesday to Thursday the number changed by 5. No other step up is that large.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Calls answered by a help desk, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"\",[30,30,20,25,5]]],\"m\":30,\"g\":5}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "Between which two days in a row did the number of books fall the most?",
+  "choices": {
+   "A": "Thursday to Friday",
+   "B": "Monday to Tuesday",
+   "C": "Wednesday to Thursday",
+   "D": "Tuesday to Wednesday"
+  },
+  "correct_choice": "D",
+  "explanation": "Read the chart: Monday 50, Tuesday 200, Wednesday 50, Thursday 200, Friday 300. From Tuesday to Wednesday the number changed by 150. No other step down is that large.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Books borrowed from a public library, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"\",[50,200,50,200,300]]],\"m\":300,\"g\":50}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "What is the average number of visitors per month?",
+  "choices": {
+   "A": "600",
+   "B": "775",
+   "C": "620",
+   "D": "580"
+  },
+  "correct_choice": "C",
+  "explanation": "Read the chart: August 400, September 600, October 800, November 500, December 800. The total is 3,100. Divide by 5 months: 3,100 ÷ 5 = 620.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Visitors at a provincial museum, by month\",\"x\":[\"Aug\",\"Sep\",\"Oct\",\"Nov\",\"Dec\"],\"s\":[[\"\",[400,600,800,500,800]]],\"m\":800,\"g\":100}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "What is the ratio of the trees of June to the trees of September?",
+  "choices": {
+   "A": "1:6",
+   "B": "6:1",
+   "C": "6:7",
+   "D": "7:1"
+  },
+  "correct_choice": "B",
+  "explanation": "June had 600 and September had 100. Divide both by 100: 6:1. Keep the same order as in the question.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Trees planted by volunteers, by month\",\"x\":[\"Jun\",\"Jul\",\"Aug\",\"Sep\",\"Oct\"],\"s\":[[\"\",[600,400,100,100,800]]],\"m\":800,\"g\":100}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "Between which two days in a row did the number of trees rise the most?",
+  "choices": {
+   "A": "Wednesday to Thursday",
+   "B": "Tuesday to Wednesday",
+   "C": "Thursday to Friday",
+   "D": "Monday to Tuesday"
+  },
+  "correct_choice": "A",
+  "explanation": "Read the chart: Monday 100, Tuesday 80, Wednesday 80, Thursday 100, Friday 60. From Wednesday to Thursday the number changed by 20. No other step up is that large.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Trees planted by volunteers, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"\",[100,80,80,100,60]]],\"m\":100,\"g\":20}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "Which day had the most certificates?",
+  "choices": {
+   "A": "Tuesday",
+   "B": "Wednesday",
+   "C": "Friday",
+   "D": "Thursday"
+  },
+  "correct_choice": "D",
+  "explanation": "Read the chart: Monday 100, Tuesday 300, Wednesday 100, Thursday 500, Friday 300. The highest point is Thursday with 500 certificates.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Certificates printed by a records office, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"\",[100,300,100,500,300]]],\"m\":500,\"g\":100}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "What is the ratio of the applications of Thursday to the applications of Tuesday?",
+  "choices": {
+   "A": "7:8",
+   "B": "8:15",
+   "C": "15:7",
+   "D": "8:7"
+  },
+  "correct_choice": "D",
+  "explanation": "Thursday had 40 and Tuesday had 35. Divide both by 5: 8:7. Keep the same order as in the question.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Applications received by a city hall, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"\",[30,35,20,40,35]]],\"m\":40,\"g\":5}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "difficult",
+  "stem": "By what percent did the number of applications increase from May to June?",
+  "choices": {
+   "A": "50%",
+   "B": "85%",
+   "C": "100%",
+   "D": "110%"
+  },
+  "correct_choice": "C",
+  "explanation": "May had 800 and June had 1,600. The change is 800. Divide by the starting number: 800 ÷ 800 = 100%.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Applications received by a city hall, by month\",\"x\":[\"Apr\",\"May\",\"Jun\",\"Jul\",\"Aug\"],\"s\":[[\"\",[400,800,1600,1600,800]]],\"m\":1600,\"g\":200}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "Which day had the fewest patients?",
+  "choices": {
+   "A": "Tuesday",
+   "B": "Wednesday",
+   "C": "Monday",
+   "D": "Friday"
+  },
+  "correct_choice": "B",
+  "explanation": "Read the chart: Monday 150, Tuesday 200, Wednesday 100, Thursday 250, Friday 250. The lowest point is Wednesday with 100 patients.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Patients seen at a health center, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"\",[150,200,100,250,250]]],\"m\":300,\"g\":50}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "Between which two months in a row did the number of books fall the most?",
+  "choices": {
+   "A": "May to June",
+   "B": "April to May",
+   "C": "June to July",
+   "D": "March to April"
+  },
+  "correct_choice": "A",
+  "explanation": "Read the chart: February 600, March 400, April 300, May 400, June 100, July 400. From May to June the number changed by 300. No other step down is that large.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Books borrowed from a public library, by month\",\"x\":[\"Feb\",\"Mar\",\"Apr\",\"May\",\"Jun\",\"Jul\"],\"s\":[[\"\",[600,400,300,400,100,400]]],\"m\":600,\"g\":100}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "difficult",
+  "stem": "What percent of all trees in August came from Team A?",
+  "choices": {
+   "A": "60%",
+   "B": "35%",
+   "C": "40%",
+   "D": "25%"
+  },
+  "correct_choice": "C",
+  "explanation": "August: Team A had 40 and Team B had 60, so the total is 100. 40 ÷ 100 = 40%.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Trees planted by two teams, by month\",\"x\":[\"Mar\",\"Apr\",\"May\",\"Jun\",\"Jul\",\"Aug\"],\"s\":[[\"Team A\",[50,10,20,40,40,40]],[\"Team B\",[30,40,40,30,50,60]]],\"m\":60,\"g\":10}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "What is the total number of permits of Office A for the 6 months?",
+  "choices": {
+   "A": "450",
+   "B": "500",
+   "C": "475",
+   "D": "400"
+  },
+  "correct_choice": "A",
+  "explanation": "Use only the Office A color: 75 + 100 + 25 + 50 + 125 + 75 = 450.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Permits issued by two offices, by month\",\"x\":[\"Feb\",\"Mar\",\"Apr\",\"May\",\"Jun\",\"Jul\"],\"s\":[[\"Office A\",[75,100,25,50,125,75]],[\"Office B\",[100,75,125,125,25,50]]],\"m\":125,\"g\":25}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "On how many days did Branch A have more books than Branch B?",
+  "choices": {
+   "A": "4",
+   "B": "1",
+   "C": "2",
+   "D": "3"
+  },
+  "correct_choice": "B",
+  "explanation": "Branch A is higher on Tuesday. That is 1.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Books borrowed at two library branches, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"Branch A\",[20,60,100,60,60]],[\"Branch B\",[100,40,120,140,120]]],\"m\":160,\"g\":20}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "How many patients did Branch A and Branch B have together on Tuesday?",
+  "choices": {
+   "A": "600",
+   "B": "300",
+   "C": "800",
+   "D": "900"
+  },
+  "correct_choice": "D",
+  "explanation": "Tuesday: Branch A had 600 and Branch B had 300. 600 + 300 = 900.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Patients seen at two clinic branches, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"Branch A\",[100,600,300,200,500]],[\"Branch B\",[300,300,500,600,300]]],\"m\":600,\"g\":100}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "On how many days did Branch A have more visitors than Branch B?",
+  "choices": {
+   "A": "2",
+   "B": "4",
+   "C": "1",
+   "D": "3"
+  },
+  "correct_choice": "D",
+  "explanation": "Branch A is higher on Tuesday, Wednesday, Friday. That is 3.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Visitors at two museum branches, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"Branch A\",[40,100,100,60,140]],[\"Branch B\",[100,20,40,140,100]]],\"m\":160,\"g\":20}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "How many permits did Office A and Office B have together on Wednesday?",
+  "choices": {
+   "A": "80",
+   "B": "50",
+   "C": "20",
+   "D": "70"
+  },
+  "correct_choice": "A",
+  "explanation": "Wednesday: Office A had 50 and Office B had 30. 50 + 30 = 80.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Permits issued by two offices, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"Office A\",[30,80,50,80,80]],[\"Office B\",[50,60,30,40,30]]],\"m\":80,\"g\":10}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "How many permits did Office A and Office B have together on Monday?",
+  "choices": {
+   "A": "250",
+   "B": "350",
+   "C": "150",
+   "D": "400"
+  },
+  "correct_choice": "B",
+  "explanation": "Monday: Office A had 250 and Office B had 100. 250 + 100 = 350.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Permits issued by two offices, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"Office A\",[250,200,200,300,300]],[\"Office B\",[100,350,350,100,400]]],\"m\":400,\"g\":50}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "What is the total number of patients of Branch B for the 5 days?",
+  "choices": {
+   "A": "300",
+   "B": "160",
+   "C": "220",
+   "D": "180"
+  },
+  "correct_choice": "C",
+  "explanation": "Use only the Branch B color: 40 + 20 + 80 + 20 + 60 = 220.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Patients seen at two clinic branches, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"Branch A\",[60,60,40,100,40]],[\"Branch B\",[40,20,80,20,60]]],\"m\":100,\"g\":20}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "On how many days did Branch A have more books than Branch B?",
+  "choices": {
+   "A": "1",
+   "B": "5",
+   "C": "4",
+   "D": "3"
+  },
+  "correct_choice": "C",
+  "explanation": "Branch A is higher on Monday, Tuesday, Wednesday, Friday. That is 4.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Books borrowed at two library branches, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"Branch A\",[30,25,25,5,35]],[\"Branch B\",[10,20,10,40,5]]],\"m\":40,\"g\":5}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "What is the total number of certificates of Office A for the 5 days?",
+  "choices": {
+   "A": "650",
+   "B": "1,200",
+   "C": "1,050",
+   "D": "1,150"
+  },
+  "correct_choice": "B",
+  "explanation": "Use only the Office A color: 250 + 200 + 300 + 150 + 300 = 1,200.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Certificates printed by two offices, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"Office A\",[250,200,300,150,300]],[\"Office B\",[50,400,50,100,50]]],\"m\":400,\"g\":50}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "What is the total number of certificates of Office A for the 5 days?",
+  "choices": {
+   "A": "525",
+   "B": "300",
+   "C": "575",
+   "D": "500"
+  },
+  "correct_choice": "A",
+  "explanation": "Use only the Office A color: 100 + 125 + 75 + 100 + 125 = 525.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Certificates printed by two offices, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"Office A\",[100,125,75,100,125]],[\"Office B\",[75,25,125,50,25]]],\"m\":125,\"g\":25}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "On how many days did Branch A have more patients than Branch B?",
+  "choices": {
+   "A": "1",
+   "B": "5",
+   "C": "3",
+   "D": "4"
+  },
+  "correct_choice": "D",
+  "explanation": "Branch A is higher on Monday, Wednesday, Thursday, Friday. That is 4.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Patients seen at two clinic branches, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"Branch A\",[25,15,25,25,15]],[\"Branch B\",[5,25,5,5,5]]],\"m\":25,\"g\":5}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "What is the total number of applications of Office A for the 5 days?",
+  "choices": {
+   "A": "900",
+   "B": "800",
+   "C": "650",
+   "D": "750"
+  },
+  "correct_choice": "B",
+  "explanation": "Use only the Office A color: 100 + 100 + 150 + 250 + 200 = 800.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Applications received by two offices, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"Office A\",[100,100,150,250,200]],[\"Office B\",[50,400,200,200,50]]],\"m\":400,\"g\":50}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "difficult",
+  "stem": "What percent of all permits on Monday came from Office A?",
+  "choices": {
+   "A": "20%",
+   "B": "400%",
+   "C": "80%",
+   "D": "65%"
+  },
+  "correct_choice": "C",
+  "explanation": "Monday: Office A had 80 and Office B had 20, so the total is 100. 80 ÷ 100 = 80%.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Permits issued by two offices, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"Office A\",[80,40,100,40,60]],[\"Office B\",[20,60,40,100,100]]],\"m\":100,\"g\":20}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "What is the total number of books of Branch A for the 5 days?",
+  "choices": {
+   "A": "100",
+   "B": "90",
+   "C": "95",
+   "D": "85"
+  },
+  "correct_choice": "D",
+  "explanation": "Use only the Branch A color: 20 + 10 + 15 + 15 + 25 = 85.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Books borrowed at two library branches, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"Branch A\",[20,10,15,15,25]],[\"Branch B\",[30,5,30,5,30]]],\"m\":30,\"g\":5}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "In how many months did Office A have more permits than Office B?",
+  "choices": {
+   "A": "2",
+   "B": "3",
+   "C": "4",
+   "D": "1"
+  },
+  "correct_choice": "A",
+  "explanation": "Office A is higher in April, June. That is 2.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Permits issued by two offices, by month\",\"x\":[\"Apr\",\"May\",\"Jun\",\"Jul\",\"Aug\"],\"s\":[[\"Office A\",[100,25,125,50,100]],[\"Office B\",[50,50,75,125,125]]],\"m\":125,\"g\":25}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "Which day had the largest difference between Office A and Office B?",
+  "choices": {
+   "A": "Monday",
+   "B": "Friday",
+   "C": "Thursday",
+   "D": "Wednesday"
+  },
+  "correct_choice": "A",
+  "explanation": "Find the difference for each day: Monday 150, Tuesday 50, Wednesday 100, Thursday 50, Friday 50. The largest is Monday.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Permits issued by two offices, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"Office A\",[100,100,50,200,100]],[\"Office B\",[250,150,150,250,50]]],\"m\":250,\"g\":50}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "On how many days did Office A have more certificates than Office B?",
+  "choices": {
+   "A": "1",
+   "B": "3",
+   "C": "4",
+   "D": "5"
+  },
+  "correct_choice": "C",
+  "explanation": "Office A is higher on Monday, Tuesday, Wednesday, Friday. That is 4.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Certificates printed by two offices, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"Office A\",[80,80,60,20,60]],[\"Office B\",[20,40,40,40,20]]],\"m\":120,\"g\":20}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "In how many months did Team A have more trees than Team B?",
+  "choices": {
+   "A": "4",
+   "B": "2",
+   "C": "3",
+   "D": "1"
+  },
+  "correct_choice": "D",
+  "explanation": "Team A is higher in May. That is 1.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Trees planted by two teams, by month\",\"x\":[\"Feb\",\"Mar\",\"Apr\",\"May\",\"Jun\"],\"s\":[[\"Team A\",[75,75,50,175,50]],[\"Team B\",[200,175,200,50,125]]],\"m\":200,\"g\":25}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "On how many days did Team A have more trees than Team B?",
+  "choices": {
+   "A": "3",
+   "B": "2",
+   "C": "5",
+   "D": "4"
+  },
+  "correct_choice": "B",
+  "explanation": "Team A is higher on Monday, Thursday. That is 2.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Trees planted by two teams, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"Team A\",[500,300,100,500,400]],[\"Team B\",[300,500,200,100,500]]],\"m\":500,\"g\":100}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "On how many days did Office A have more applications than Office B?",
+  "choices": {
+   "A": "3",
+   "B": "2",
+   "C": "1",
+   "D": "4"
+  },
+  "correct_choice": "B",
+  "explanation": "Office A is higher on Monday, Wednesday. That is 2.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Applications received by two offices, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"Office A\",[40,30,30,10,10]],[\"Office B\",[30,40,20,40,30]]],\"m\":60,\"g\":10}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "In how many months did Office A have more applications than Office B?",
+  "choices": {
+   "A": "4",
+   "B": "5",
+   "C": "2",
+   "D": "1"
+  },
+  "correct_choice": "C",
+  "explanation": "Office A is higher in June, August. That is 2.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Applications received by two offices, by month\",\"x\":[\"Mar\",\"Apr\",\"May\",\"Jun\",\"Jul\",\"Aug\"],\"s\":[[\"Office A\",[40,20,10,60,20,50]],[\"Office B\",[60,50,40,40,50,30]]],\"m\":60,\"g\":10}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "What is the total number of meals of Branch B for the 5 months?",
+  "choices": {
+   "A": "475",
+   "B": "425",
+   "C": "400",
+   "D": "375"
+  },
+  "correct_choice": "D",
+  "explanation": "Use only the Branch B color: 50 + 25 + 150 + 125 + 25 = 375.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Meals served by two canteen branches, by month\",\"x\":[\"Mar\",\"Apr\",\"May\",\"Jun\",\"Jul\"],\"s\":[[\"Branch A\",[25,125,175,50,100]],[\"Branch B\",[50,25,150,125,25]]],\"m\":200,\"g\":25}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "What is the total number of applications of Office B for the 6 months?",
+  "choices": {
+   "A": "290",
+   "B": "260",
+   "C": "310",
+   "D": "280"
+  },
+  "correct_choice": "A",
+  "explanation": "Use only the Office B color: 60 + 40 + 40 + 60 + 50 + 40 = 290.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Applications received by two offices, by month\",\"x\":[\"Jan\",\"Feb\",\"Mar\",\"Apr\",\"May\",\"Jun\"],\"s\":[[\"Office A\",[40,20,30,70,70,30]],[\"Office B\",[60,40,40,60,50,40]]],\"m\":80,\"g\":10}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "On how many days did Team A have more calls than Team B?",
+  "choices": {
+   "A": "3",
+   "B": "2",
+   "C": "4",
+   "D": "5"
+  },
+  "correct_choice": "A",
+  "explanation": "Team A is higher on Monday, Tuesday, Wednesday. That is 3.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Calls answered by two teams, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"Team A\",[30,60,60,40,20]],[\"Team B\",[20,40,50,50,30]]],\"m\":60,\"g\":10}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "Which month had the largest difference between Office A and Office B?",
+  "choices": {
+   "A": "December",
+   "B": "November",
+   "C": "August",
+   "D": "September"
+  },
+  "correct_choice": "B",
+  "explanation": "Find the difference for each month: August 400, September 100, October 400, November 500, December 200. The largest is November.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Applications received by two offices, by month\",\"x\":[\"Aug\",\"Sep\",\"Oct\",\"Nov\",\"Dec\"],\"s\":[[\"Office A\",[600,500,700,300,600]],[\"Office B\",[200,600,300,800,800]]],\"m\":800,\"g\":100}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "How many certificates did Office A and Office B have together on Wednesday?",
+  "choices": {
+   "A": "75",
+   "B": "25",
+   "C": "150",
+   "D": "125"
+  },
+  "correct_choice": "D",
+  "explanation": "Wednesday: Office A had 50 and Office B had 75. 50 + 75 = 125.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Certificates printed by two offices, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"Office A\",[50,50,50,150,100]],[\"Office B\",[100,125,75,50,150]]],\"m\":150,\"g\":25}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "Which day had the largest difference between Office A and Office B?",
+  "choices": {
+   "A": "Tuesday",
+   "B": "Thursday",
+   "C": "Wednesday",
+   "D": "Friday"
+  },
+  "correct_choice": "C",
+  "explanation": "Find the difference for each day: Monday 10, Tuesday 20, Wednesday 30, Thursday 20, Friday 20. The largest is Wednesday.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Certificates printed by two offices, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"Office A\",[60,20,40,50,20]],[\"Office B\",[50,40,10,30,40]]],\"m\":60,\"g\":10}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "Which day had the largest difference between Branch A and Branch B?",
+  "choices": {
+   "A": "Wednesday",
+   "B": "Tuesday",
+   "C": "Friday",
+   "D": "Monday"
+  },
+  "correct_choice": "D",
+  "explanation": "Find the difference for each day: Monday 20, Tuesday 10, Wednesday 15, Thursday 5, Friday 5. The largest is Monday.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Patients seen at two clinic branches, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"Branch A\",[5,15,20,25,15]],[\"Branch B\",[25,5,5,20,20]]],\"m\":25,\"g\":5}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "How many certificates did Office A and Office B have together on Thursday?",
+  "choices": {
+   "A": "40",
+   "B": "20",
+   "C": "60",
+   "D": "80"
+  },
+  "correct_choice": "C",
+  "explanation": "Thursday: Office A had 20 and Office B had 40. 20 + 40 = 60.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Certificates printed by two offices, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"Office A\",[40,80,40,20,100]],[\"Office B\",[60,100,100,40,20]]],\"m\":100,\"g\":20}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "What is the total number of certificates of Office B for the 5 months?",
+  "choices": {
+   "A": "500",
+   "B": "575",
+   "C": "550",
+   "D": "625"
+  },
+  "correct_choice": "B",
+  "explanation": "Use only the Office B color: 175 + 25 + 25 + 175 + 175 = 575.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Certificates printed by two offices, by month\",\"x\":[\"Aug\",\"Sep\",\"Oct\",\"Nov\",\"Dec\"],\"s\":[[\"Office A\",[125,75,100,50,150]],[\"Office B\",[175,25,25,175,175]]],\"m\":200,\"g\":25}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "How many trees did Team A and Team B have together in May?",
+  "choices": {
+   "A": "60",
+   "B": "50",
+   "C": "40",
+   "D": "70"
+  },
+  "correct_choice": "A",
+  "explanation": "May: Team A had 10 and Team B had 50. 10 + 50 = 60.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Trees planted by two teams, by month\",\"x\":[\"Mar\",\"Apr\",\"May\",\"Jun\",\"Jul\"],\"s\":[[\"Team A\",[40,30,10,40,20]],[\"Team B\",[50,40,50,20,50]]],\"m\":50,\"g\":10}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "Which month had the largest difference between Branch A and Branch B?",
+  "choices": {
+   "A": "February",
+   "B": "March",
+   "C": "January",
+   "D": "June"
+  },
+  "correct_choice": "D",
+  "explanation": "Find the difference for each month: January 200, February 100, March 300, April 300, May 300, June 400. The largest is June.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Books borrowed at two library branches, by month\",\"x\":[\"Jan\",\"Feb\",\"Mar\",\"Apr\",\"May\",\"Jun\"],\"s\":[[\"Branch A\",[400,600,100,100,200,200]],[\"Branch B\",[600,500,400,400,500,600]]],\"m\":600,\"g\":100}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "Which day had the largest difference between Branch A and Branch B?",
+  "choices": {
+   "A": "Friday",
+   "B": "Monday",
+   "C": "Tuesday",
+   "D": "Wednesday"
+  },
+  "correct_choice": "B",
+  "explanation": "Find the difference for each day: Monday 200, Tuesday 100, Wednesday 150, Thursday 50, Friday 100. The largest is Monday.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Books borrowed at two library branches, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"Branch A\",[50,200,50,150,100]],[\"Branch B\",[250,300,200,100,200]]],\"m\":300,\"g\":50}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "What is the total number of calls of Team B for the 6 months?",
+  "choices": {
+   "A": "575",
+   "B": "350",
+   "C": "500",
+   "D": "625"
+  },
+  "correct_choice": "A",
+  "explanation": "Use only the Team B color: 50 + 100 + 125 + 125 + 50 + 125 = 575.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Calls answered by two teams, by month\",\"x\":[\"Jun\",\"Jul\",\"Aug\",\"Sep\",\"Oct\",\"Nov\"],\"s\":[[\"Team A\",[125,25,25,75,25,75]],[\"Team B\",[50,100,125,125,50,125]]],\"m\":125,\"g\":25}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "What is the total number of visitors of Branch A for the 5 days?",
+  "choices": {
+   "A": "70",
+   "B": "75",
+   "C": "80",
+   "D": "65"
+  },
+  "correct_choice": "C",
+  "explanation": "Use only the Branch A color: 10 + 15 + 10 + 25 + 20 = 80.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Visitors at two museum branches, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"Branch A\",[10,15,10,25,20]],[\"Branch B\",[15,10,20,10,15]]],\"m\":25,\"g\":5}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "How many calls did Team A and Team B have together on Wednesday?",
+  "choices": {
+   "A": "80",
+   "B": "40",
+   "C": "90",
+   "D": "120"
+  },
+  "correct_choice": "D",
+  "explanation": "Wednesday: Team A had 80 and Team B had 40. 80 + 40 = 120.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Calls answered by two teams, by day\",\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"s\":[[\"Team A\",[10,60,80,40,70]],[\"Team B\",[70,10,40,10,50]]],\"m\":80,\"g\":10}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "What is the total number of meals of Branch B for the 5 months?",
+  "choices": {
+   "A": "400",
+   "B": "325",
+   "C": "375",
+   "D": "450"
+  },
+  "correct_choice": "C",
+  "explanation": "Use only the Branch B color: 75 + 75 + 25 + 125 + 75 = 375.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Meals served by two canteen branches, by month\",\"x\":[\"Aug\",\"Sep\",\"Oct\",\"Nov\",\"Dec\"],\"s\":[[\"Branch A\",[125,25,100,25,125]],[\"Branch B\",[75,75,25,125,75]]],\"m\":125,\"g\":25}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "What is the total number of patients of Branch B for the 6 months?",
+  "choices": {
+   "A": "180",
+   "B": "310",
+   "C": "170",
+   "D": "150"
+  },
+  "correct_choice": "A",
+  "explanation": "Use only the Branch B color: 50 + 20 + 20 + 10 + 40 + 40 = 180.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Patients seen at two clinic branches, by month\",\"x\":[\"Mar\",\"Apr\",\"May\",\"Jun\",\"Jul\",\"Aug\"],\"s\":[[\"Branch A\",[80,50,70,20,80,10]],[\"Branch B\",[50,20,20,10,40,40]]],\"m\":80,\"g\":10}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "How many visitors did Branch A and Branch B have together in July?",
+  "choices": {
+   "A": "175",
+   "B": "325",
+   "C": "25",
+   "D": "400"
+  },
+  "correct_choice": "B",
+  "explanation": "July: Branch A had 175 and Branch B had 150. 175 + 150 = 325.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"line\",\"c\":\"Visitors at two museum branches, by month\",\"x\":[\"Jun\",\"Jul\",\"Aug\",\"Sep\",\"Oct\"],\"s\":[[\"Branch A\",[25,175,75,25,125]],[\"Branch B\",[150,150,50,50,100]]],\"m\":200,\"g\":25}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "The whole circle is ₱20,000. How much is the share of Travel?",
+  "choices": {
+   "A": "₱14,000",
+   "B": "₱7,000",
+   "C": "₱6,000",
+   "D": "₱5,000"
+  },
+  "correct_choice": "C",
+  "explanation": "Travel is 30% of the circle. 30% of ₱20,000 = 0.3 × 20,000 = ₱6,000.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"pie\",\"c\":\"Monthly budget of a family\",\"x\":[\"Travel\",\"Food\",\"School\",\"Rent\"],\"v\":[30,20,25,25]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "The whole circle is 200 students. How much is the share of Volleyball?",
+  "choices": {
+   "A": "130 students",
+   "B": "70 students",
+   "C": "100 students",
+   "D": "90 students"
+  },
+  "correct_choice": "B",
+  "explanation": "Volleyball is 35% of the circle. 35% of 200 students = 0.35 × 200 = 70 students.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"pie\",\"c\":\"Favorite sport of students\",\"x\":[\"Badminton\",\"Basketball\",\"Volleyball\",\"Swimming\"],\"v\":[35,10,35,20]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "The whole circle is 200 students. How much is the share of Basketball?",
+  "choices": {
+   "A": "30 students",
+   "B": "170 students",
+   "C": "50 students",
+   "D": "40 students"
+  },
+  "correct_choice": "A",
+  "explanation": "Basketball is 15% of the circle. 15% of 200 students = 0.15 × 200 = 30 students.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"pie\",\"c\":\"Favorite sport of students\",\"x\":[\"Swimming\",\"Chess\",\"Volleyball\",\"Basketball\"],\"v\":[10,35,40,15]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "The whole circle is 300 students. How much is the share of Swimming?",
+  "choices": {
+   "A": "240 students",
+   "B": "75 students",
+   "C": "105 students",
+   "D": "60 students"
+  },
+  "correct_choice": "D",
+  "explanation": "Swimming is 20% of the circle. 20% of 300 students = 0.2 × 300 = 60 students.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"pie\",\"c\":\"Favorite sport of students\",\"x\":[\"Volleyball\",\"Chess\",\"Swimming\",\"Badminton\"],\"v\":[30,40,20,10]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "How many degrees is the angle of the School slice?",
+  "choices": {
+   "A": "20°",
+   "B": "72°",
+   "C": "108°",
+   "D": "90°"
+  },
+  "correct_choice": "B",
+  "explanation": "The full circle is 360°. School is 20%, and 20% of 360° = 0.2 × 360 = 72°.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"pie\",\"c\":\"Monthly budget of a family\",\"x\":[\"School\",\"Rent\",\"Savings\",\"Food\"],\"v\":[20,25,35,20]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "What percent of the whole do Volleyball and Badminton take together?",
+  "choices": {
+   "A": "80%",
+   "B": "5%",
+   "C": "20%",
+   "D": "15%"
+  },
+  "correct_choice": "C",
+  "explanation": "Volleyball is 10% and Badminton is 10%. 10 + 10 = 20%.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"pie\",\"c\":\"Favorite sport of students\",\"x\":[\"Badminton\",\"Basketball\",\"Volleyball\",\"Swimming\"],\"v\":[10,40,10,40]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "difficult",
+  "stem": "The share of Food is 240 kilograms. How much is the whole circle?",
+  "choices": {
+   "A": "960 kilograms",
+   "B": "1,440 kilograms",
+   "C": "840 kilograms",
+   "D": "1,200 kilograms"
+  },
+  "correct_choice": "D",
+  "explanation": "Food is 20% of the circle. Divide the share by its percent: 240 ÷ 0.2 = 1,200 kilograms.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"pie\",\"c\":\"Waste collected in a barangay\",\"x\":[\"Plastic\",\"Glass\",\"Paper\",\"Food\"],\"v\":[30,40,10,20]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "The whole circle is ₱60,000. How much is the share of Safety?",
+  "choices": {
+   "A": "₱15,000",
+   "B": "₱45,000",
+   "C": "₱21,000",
+   "D": "₱24,000"
+  },
+  "correct_choice": "A",
+  "explanation": "Safety is 25% of the circle. 25% of ₱60,000 = 0.25 × 60,000 = ₱15,000.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"pie\",\"c\":\"Budget of a town fiesta\",\"x\":[\"Safety\",\"Food\",\"Prizes\",\"Stage\"],\"v\":[25,25,30,20]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "The whole circle is 600 kilograms. How much larger is the share of Glass than the share of Plastic?",
+  "choices": {
+   "A": "120 kilograms",
+   "B": "180 kilograms",
+   "C": "60 kilograms",
+   "D": "30 kilograms"
+  },
+  "correct_choice": "C",
+  "explanation": "Glass is 20% and Plastic is 10%. The difference is 10%. 10% of 600 kilograms = 60 kilograms.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"pie\",\"c\":\"Waste collected in a barangay\",\"x\":[\"Plastic\",\"Food\",\"Metal\",\"Glass\"],\"v\":[10,25,45,20]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "How many degrees is the angle of the Chess slice?",
+  "choices": {
+   "A": "20°",
+   "B": "72°",
+   "C": "108°",
+   "D": "90°"
+  },
+  "correct_choice": "B",
+  "explanation": "The full circle is 360°. Chess is 20%, and 20% of 360° = 0.2 × 360 = 72°.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"pie\",\"c\":\"Favorite sport of students\",\"x\":[\"Basketball\",\"Volleyball\",\"Badminton\",\"Chess\"],\"v\":[40,10,30,20]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "What percent of the whole do Food and Safety take together?",
+  "choices": {
+   "A": "40%",
+   "B": "60%",
+   "C": "55%",
+   "D": "30%"
+  },
+  "correct_choice": "A",
+  "explanation": "Food is 30% and Safety is 10%. 30 + 10 = 40%.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"pie\",\"c\":\"Budget of a town fiesta\",\"x\":[\"Music\",\"Prizes\",\"Food\",\"Stage\",\"Safety\"],\"v\":[20,10,30,30,10]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "The whole circle is ₱500,000. How much is the share of Training?",
+  "choices": {
+   "A": "₱450,000",
+   "B": "₱125,000",
+   "C": "₱75,000",
+   "D": "₱50,000"
+  },
+  "correct_choice": "D",
+  "explanation": "Training is 10% of the circle. 10% of ₱500,000 = 0.1 × 500,000 = ₱50,000.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"pie\",\"c\":\"Yearly budget of a small office\",\"x\":[\"Training\",\"Travel\",\"Repairs\",\"Salaries\",\"Supplies\"],\"v\":[10,20,25,30,15]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "difficult",
+  "stem": "The share of Plastic is 150 kilograms. How much is the whole circle?",
+  "choices": {
+   "A": "850 kilograms",
+   "B": "1,150 kilograms",
+   "C": "1,000 kilograms",
+   "D": "1,100 kilograms"
+  },
+  "correct_choice": "C",
+  "explanation": "Plastic is 15% of the circle. Divide the share by its percent: 150 ÷ 0.15 = 1,000 kilograms.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"pie\",\"c\":\"Waste collected in a barangay\",\"x\":[\"Metal\",\"Glass\",\"Food\",\"Plastic\",\"Paper\"],\"v\":[30,25,10,15,20]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "difficult",
+  "stem": "The share of Food is ₱6,000. How much is the whole circle?",
+  "choices": {
+   "A": "₱18,000",
+   "B": "₱30,000",
+   "C": "₱19,200",
+   "D": "₱24,000"
+  },
+  "correct_choice": "D",
+  "explanation": "Food is 25% of the circle. Divide the share by its percent: 6,000 ÷ 0.25 = ₱24,000.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"pie\",\"c\":\"Monthly budget of a family\",\"x\":[\"Food\",\"Travel\",\"Rent\",\"Savings\"],\"v\":[25,20,35,20]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "The whole circle is ₱120,000. How much is the share of Prizes?",
+  "choices": {
+   "A": "₱30,000",
+   "B": "₱90,000",
+   "C": "₱12,000",
+   "D": "₱48,000"
+  },
+  "correct_choice": "A",
+  "explanation": "Prizes is 25% of the circle. 25% of ₱120,000 = 0.25 × 120,000 = ₱30,000.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"pie\",\"c\":\"Budget of a town fiesta\",\"x\":[\"Prizes\",\"Music\",\"Safety\",\"Stage\"],\"v\":[25,15,20,40]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "What percent of the whole do Train and Bus take together?",
+  "choices": {
+   "A": "60%",
+   "B": "40%",
+   "C": "50%",
+   "D": "30%"
+  },
+  "correct_choice": "B",
+  "explanation": "Train is 25% and Bus is 15%. 25 + 15 = 40%.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"pie\",\"c\":\"How employees go to work\",\"x\":[\"Bus\",\"Jeepney\",\"Train\",\"Walk\"],\"v\":[15,40,25,20]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "What percent of the whole do Jeepney and Bus take together?",
+  "choices": {
+   "A": "40%",
+   "B": "60%",
+   "C": "30%",
+   "D": "25%"
+  },
+  "correct_choice": "A",
+  "explanation": "Jeepney is 30% and Bus is 10%. 30 + 10 = 40%.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"pie\",\"c\":\"How employees go to work\",\"x\":[\"Train\",\"Jeepney\",\"Car\",\"Bus\"],\"v\":[45,30,15,10]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "The whole circle is ₱100,000. How much is the share of Safety?",
+  "choices": {
+   "A": "₱90,000",
+   "B": "₱25,000",
+   "C": "₱10,000",
+   "D": "₱15,000"
+  },
+  "correct_choice": "C",
+  "explanation": "Safety is 10% of the circle. 10% of ₱100,000 = 0.1 × 100,000 = ₱10,000.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"pie\",\"c\":\"Budget of a town fiesta\",\"x\":[\"Stage\",\"Prizes\",\"Food\",\"Music\",\"Safety\"],\"v\":[30,15,30,15,10]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "difficult",
+  "stem": "The share of Swimming is 20 students. How much is the whole circle?",
+  "choices": {
+   "A": "180 students",
+   "B": "200 students",
+   "C": "220 students",
+   "D": "140 students"
+  },
+  "correct_choice": "B",
+  "explanation": "Swimming is 10% of the circle. Divide the share by its percent: 20 ÷ 0.1 = 200 students.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"pie\",\"c\":\"Favorite sport of students\",\"x\":[\"Swimming\",\"Chess\",\"Basketball\",\"Badminton\"],\"v\":[10,40,10,40]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "How many degrees is the angle of the Plastic slice?",
+  "choices": {
+   "A": "20°",
+   "B": "108°",
+   "C": "54°",
+   "D": "72°"
+  },
+  "correct_choice": "D",
+  "explanation": "The full circle is 360°. Plastic is 20%, and 20% of 360° = 0.2 × 360 = 72°.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"pie\",\"c\":\"Waste collected in a barangay\",\"x\":[\"Glass\",\"Paper\",\"Plastic\",\"Food\"],\"v\":[50,20,20,10]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "What percent of the whole do Metal and Glass take together?",
+  "choices": {
+   "A": "30%",
+   "B": "65%",
+   "C": "55%",
+   "D": "70%"
+  },
+  "correct_choice": "D",
+  "explanation": "Metal is 60% and Glass is 10%. 60 + 10 = 70%.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"pie\",\"c\":\"Waste collected in a barangay\",\"x\":[\"Glass\",\"Food\",\"Metal\",\"Plastic\",\"Paper\"],\"v\":[10,10,60,10,10]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "The whole circle is ₱400,000. How much is the share of Training?",
+  "choices": {
+   "A": "₱160,000",
+   "B": "₱200,000",
+   "C": "₱260,000",
+   "D": "₱220,000"
+  },
+  "correct_choice": "B",
+  "explanation": "Training is 50% of the circle. 50% of ₱400,000 = 0.5 × 400,000 = ₱200,000.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"pie\",\"c\":\"Yearly budget of a small office\",\"x\":[\"Salaries\",\"Travel\",\"Supplies\",\"Training\"],\"v\":[15,20,15,50]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "difficult",
+  "stem": "The share of Savings is ₱12,600. How much is the whole circle?",
+  "choices": {
+   "A": "₱36,000",
+   "B": "₱23,400",
+   "C": "₱48,600",
+   "D": "₱43,200"
+  },
+  "correct_choice": "A",
+  "explanation": "Savings is 35% of the circle. Divide the share by its percent: 12,600 ÷ 0.35 = ₱36,000.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"pie\",\"c\":\"Monthly budget of a family\",\"x\":[\"Travel\",\"School\",\"Savings\",\"Food\",\"Rent\"],\"v\":[10,20,35,20,15]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "The whole circle is 400 employees. How much is the share of Jeepney?",
+  "choices": {
+   "A": "280 employees",
+   "B": "180 employees",
+   "C": "120 employees",
+   "D": "160 employees"
+  },
+  "correct_choice": "C",
+  "explanation": "Jeepney is 30% of the circle. 30% of 400 employees = 0.3 × 400 = 120 employees.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"pie\",\"c\":\"How employees go to work\",\"x\":[\"Walk\",\"Bus\",\"Car\",\"Jeepney\"],\"v\":[30,25,15,30]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "How many degrees is the angle of the Supplies slice?",
+  "choices": {
+   "A": "45°",
+   "B": "18°",
+   "C": "162°",
+   "D": "144°"
+  },
+  "correct_choice": "C",
+  "explanation": "The full circle is 360°. Supplies is 45%, and 45% of 360° = 0.45 × 360 = 162°.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"pie\",\"c\":\"Yearly budget of a small office\",\"x\":[\"Travel\",\"Repairs\",\"Supplies\",\"Salaries\",\"Training\"],\"v\":[10,10,45,25,10]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "The whole circle is 600 employees. How much is the share of Train?",
+  "choices": {
+   "A": "120 employees",
+   "B": "480 employees",
+   "C": "60 employees",
+   "D": "30 employees"
+  },
+  "correct_choice": "A",
+  "explanation": "Train is 20% of the circle. 20% of 600 employees = 0.2 × 600 = 120 employees.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"pie\",\"c\":\"How employees go to work\",\"x\":[\"Walk\",\"Bus\",\"Car\",\"Train\"],\"v\":[15,55,10,20]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "The whole circle is ₱36,000. How much is the share of Travel?",
+  "choices": {
+   "A": "₱32,400",
+   "B": "₱3,600",
+   "C": "₱9,000",
+   "D": "₱5,400"
+  },
+  "correct_choice": "B",
+  "explanation": "Travel is 10% of the circle. 10% of ₱36,000 = 0.1 × 36,000 = ₱3,600.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"pie\",\"c\":\"Monthly budget of a family\",\"x\":[\"School\",\"Food\",\"Savings\",\"Rent\",\"Travel\"],\"v\":[15,30,20,25,10]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "How many degrees is the angle of the Swimming slice?",
+  "choices": {
+   "A": "10°",
+   "B": "144°",
+   "C": "54°",
+   "D": "36°"
+  },
+  "correct_choice": "D",
+  "explanation": "The full circle is 360°. Swimming is 10%, and 10% of 360° = 0.1 × 360 = 36°.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"pie\",\"c\":\"Favorite sport of students\",\"x\":[\"Chess\",\"Volleyball\",\"Swimming\",\"Basketball\"],\"v\":[45,25,10,20]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "How many degrees is the angle of the Prizes slice?",
+  "choices": {
+   "A": "20°",
+   "B": "72°",
+   "C": "108°",
+   "D": "18°"
+  },
+  "correct_choice": "B",
+  "explanation": "The full circle is 360°. Prizes is 20%, and 20% of 360° = 0.2 × 360 = 72°.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"pie\",\"c\":\"Budget of a town fiesta\",\"x\":[\"Stage\",\"Safety\",\"Food\",\"Prizes\"],\"v\":[40,20,20,20]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "What percent of the whole do Car and Bus take together?",
+  "choices": {
+   "A": "55%",
+   "B": "30%",
+   "C": "35%",
+   "D": "45%"
+  },
+  "correct_choice": "D",
+  "explanation": "Car is 10% and Bus is 35%. 10 + 35 = 45%.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"pie\",\"c\":\"How employees go to work\",\"x\":[\"Car\",\"Walk\",\"Train\",\"Bus\"],\"v\":[10,40,15,35]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "The whole circle is ₱800,000. How much is the share of Travel?",
+  "choices": {
+   "A": "₱520,000",
+   "B": "₱360,000",
+   "C": "₱280,000",
+   "D": "₱160,000"
+  },
+  "correct_choice": "C",
+  "explanation": "Travel is 35% of the circle. 35% of ₱800,000 = 0.35 × 800,000 = ₱280,000.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"pie\",\"c\":\"Yearly budget of a small office\",\"x\":[\"Repairs\",\"Supplies\",\"Salaries\",\"Training\",\"Travel\"],\"v\":[25,20,10,10,35]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "How many degrees is the angle of the Plastic slice?",
+  "choices": {
+   "A": "72°",
+   "B": "20°",
+   "C": "108°",
+   "D": "18°"
+  },
+  "correct_choice": "A",
+  "explanation": "The full circle is 360°. Plastic is 20%, and 20% of 360° = 0.2 × 360 = 72°.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"pie\",\"c\":\"Waste collected in a barangay\",\"x\":[\"Metal\",\"Food\",\"Glass\",\"Plastic\"],\"v\":[20,20,40,20]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "How many degrees is the angle of the Car slice?",
+  "choices": {
+   "A": "35°",
+   "B": "126°",
+   "C": "54°",
+   "D": "162°"
+  },
+  "correct_choice": "B",
+  "explanation": "The full circle is 360°. Car is 35%, and 35% of 360° = 0.35 × 360 = 126°.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"pie\",\"c\":\"How employees go to work\",\"x\":[\"Car\",\"Bus\",\"Train\",\"Jeepney\"],\"v\":[35,35,10,20]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "The whole circle is 1,000 kilograms. How much is the share of Plastic?",
+  "choices": {
+   "A": "750 kilograms",
+   "B": "400 kilograms",
+   "C": "350 kilograms",
+   "D": "250 kilograms"
+  },
+  "correct_choice": "D",
+  "explanation": "Plastic is 25% of the circle. 25% of 1,000 kilograms = 0.25 × 1,000 = 250 kilograms.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"pie\",\"c\":\"Waste collected in a barangay\",\"x\":[\"Food\",\"Plastic\",\"Paper\",\"Metal\",\"Glass\"],\"v\":[15,25,30,10,20]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "How many degrees is the angle of the Food slice?",
+  "choices": {
+   "A": "20°",
+   "B": "108°",
+   "C": "72°",
+   "D": "36°"
+  },
+  "correct_choice": "C",
+  "explanation": "The full circle is 360°. Food is 20%, and 20% of 360° = 0.2 × 360 = 72°.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"pie\",\"c\":\"Waste collected in a barangay\",\"x\":[\"Metal\",\"Paper\",\"Food\",\"Glass\"],\"v\":[35,35,20,10]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "difficult",
+  "stem": "The share of Train is 80 employees. How much is the whole circle?",
+  "choices": {
+   "A": "400 employees",
+   "B": "320 employees",
+   "C": "480 employees",
+   "D": "280 employees"
+  },
+  "correct_choice": "A",
+  "explanation": "Train is 20% of the circle. Divide the share by its percent: 80 ÷ 0.2 = 400 employees.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"pie\",\"c\":\"How employees go to work\",\"x\":[\"Car\",\"Bus\",\"Walk\",\"Train\"],\"v\":[10,15,55,20]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "difficult",
+  "stem": "The share of Salaries is ₱125,000. How much is the whole circle?",
+  "choices": {
+   "A": "₱375,000",
+   "B": "₱500,000",
+   "C": "₱625,000",
+   "D": "₱450,000"
+  },
+  "correct_choice": "B",
+  "explanation": "Salaries is 25% of the circle. Divide the share by its percent: 125,000 ÷ 0.25 = ₱500,000.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"pie\",\"c\":\"Yearly budget of a small office\",\"x\":[\"Supplies\",\"Training\",\"Repairs\",\"Salaries\",\"Travel\"],\"v\":[35,10,20,25,10]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "The whole circle is ₱120,000. How much is the share of Stage?",
+  "choices": {
+   "A": "₱18,000",
+   "B": "₱102,000",
+   "C": "₱36,000",
+   "D": "₱12,000"
+  },
+  "correct_choice": "A",
+  "explanation": "Stage is 15% of the circle. 15% of ₱120,000 = 0.15 × 120,000 = ₱18,000.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"pie\",\"c\":\"Budget of a town fiesta\",\"x\":[\"Stage\",\"Safety\",\"Prizes\",\"Music\",\"Food\"],\"v\":[15,15,25,25,20]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "The whole circle is ₱60,000. How much is the share of Safety?",
+  "choices": {
+   "A": "₱45,000",
+   "B": "₱21,000",
+   "C": "₱12,000",
+   "D": "₱15,000"
+  },
+  "correct_choice": "D",
+  "explanation": "Safety is 25% of the circle. 25% of ₱60,000 = 0.25 × 60,000 = ₱15,000.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"pie\",\"c\":\"Budget of a town fiesta\",\"x\":[\"Music\",\"Prizes\",\"Safety\",\"Stage\",\"Food\"],\"v\":[35,15,25,10,15]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "The whole circle is 300 students. How much is the share of Volleyball?",
+  "choices": {
+   "A": "225 students",
+   "B": "120 students",
+   "C": "75 students",
+   "D": "30 students"
+  },
+  "correct_choice": "C",
+  "explanation": "Volleyball is 25% of the circle. 25% of 300 students = 0.25 × 300 = 75 students.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"pie\",\"c\":\"Favorite sport of students\",\"x\":[\"Volleyball\",\"Chess\",\"Badminton\",\"Swimming\",\"Basketball\"],\"v\":[25,40,15,10,10]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "What is the total number of certificates in January?",
+  "choices": {
+   "A": "435",
+   "B": "250",
+   "C": "430",
+   "D": "460"
+  },
+  "correct_choice": "C",
+  "explanation": "Add the January column: 100 + 115 + 35 + 180 = 430.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"table\",\"c\":\"Number of certificates by branch and month\",\"h\":[\"Branch\",\"Jan\",\"Feb\",\"Mar\"],\"r\":[[\"Branch A\",100,145,190],[\"Branch B\",115,65,150],[\"Branch C\",35,120,185],[\"Branch D\",180,50,140]]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "By how much did the total number of permits rise from October to December?",
+  "choices": {
+   "A": "115",
+   "B": "230",
+   "C": "200",
+   "D": "210"
+  },
+  "correct_choice": "D",
+  "explanation": "Total for October: 310. Total for December: 520. The difference is 210.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"table\",\"c\":\"Number of permits by branch and month\",\"h\":[\"Branch\",\"Oct\",\"Nov\",\"Dec\"],\"r\":[[\"Branch A\",80,135,195],[\"Branch B\",60,160,105],[\"Branch C\",95,35,160],[\"Branch D\",75,135,60]]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "Which team had the highest total?",
+  "choices": {
+   "A": "Team B",
+   "B": "Team A",
+   "C": "Team C",
+   "D": "Team D"
+  },
+  "correct_choice": "B",
+  "explanation": "Add the numbers of each team: Team A 410, Team B 370, Team C 325, Team D 370. The highest is Team A.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"table\",\"c\":\"Number of permits by team and day\",\"h\":[\"Team\",\"Mon\",\"Tue\",\"Wed\"],\"r\":[[\"Team A\",195,115,100],[\"Team B\",180,145,45],[\"Team C\",20,200,105],[\"Team D\",170,110,90]]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "Which day had the lowest total?",
+  "choices": {
+   "A": "Thursday",
+   "B": "Monday",
+   "C": "Tuesday",
+   "D": "Wednesday"
+  },
+  "correct_choice": "A",
+  "explanation": "Add the numbers of each day: Monday 390, Tuesday 650, Wednesday 490, Thursday 315. The lowest is Thursday.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"table\",\"c\":\"Number of calls by team and day\",\"h\":[\"Team\",\"Mon\",\"Tue\",\"Wed\",\"Thu\"],\"r\":[[\"Team A\",75,195,195,65],[\"Team B\",130,160,105,45],[\"Team C\",105,115,95,70],[\"Team D\",80,180,95,135]]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "Which branch had the highest total?",
+  "choices": {
+   "A": "Branch A",
+   "B": "Branch D",
+   "C": "Branch B",
+   "D": "Branch C"
+  },
+  "correct_choice": "B",
+  "explanation": "Add the numbers of each branch: Branch A 320, Branch B 205, Branch C 265, Branch D 390. The highest is Branch D.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"table\",\"c\":\"Number of permits by branch and day\",\"h\":[\"Branch\",\"Mon\",\"Tue\",\"Wed\"],\"r\":[[\"Branch A\",40,165,115],[\"Branch B\",35,30,140],[\"Branch C\",120,45,100],[\"Branch D\",45,165,180]]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "By how much did the total number of visitors fall from May to July?",
+  "choices": {
+   "A": "20",
+   "B": "160",
+   "C": "130",
+   "D": "150"
+  },
+  "correct_choice": "D",
+  "explanation": "Total for May: 555. Total for July: 405. The difference is 150.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"table\",\"c\":\"Number of visitors by branch and month\",\"h\":[\"Branch\",\"May\",\"Jun\",\"Jul\"],\"r\":[[\"Branch A\",145,25,165],[\"Branch B\",135,110,25],[\"Branch C\",115,165,60],[\"Branch D\",160,135,155]]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "What is the total number of applications in July?",
+  "choices": {
+   "A": "535",
+   "B": "270",
+   "C": "370",
+   "D": "545"
+  },
+  "correct_choice": "A",
+  "explanation": "Add the July column: 155 + 65 + 150 + 165 = 535.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"table\",\"c\":\"Number of applications by office and month\",\"h\":[\"Office\",\"Jul\",\"Aug\",\"Sep\"],\"r\":[[\"Office A\",155,50,65],[\"Office B\",65,100,20],[\"Office C\",150,175,100],[\"Office D\",165,50,80]]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "By how much did the total number of trees fall from April to July?",
+  "choices": {
+   "A": "50",
+   "B": "25",
+   "C": "15",
+   "D": "45"
+  },
+  "correct_choice": "C",
+  "explanation": "Total for April: 485. Total for July: 470. The difference is 15.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"table\",\"c\":\"Number of trees by office and month\",\"h\":[\"Office\",\"Apr\",\"May\",\"Jun\",\"Jul\"],\"r\":[[\"Office A\",195,155,125,145],[\"Office B\",60,70,145,150],[\"Office C\",50,130,60,90],[\"Office D\",180,55,150,85]]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "What is the total number of trees on Wednesday?",
+  "choices": {
+   "A": "240",
+   "B": "505",
+   "C": "425",
+   "D": "525"
+  },
+  "correct_choice": "B",
+  "explanation": "Add the Wednesday column: 195 + 105 + 125 + 80 = 505.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"table\",\"c\":\"Number of trees by team and day\",\"h\":[\"Team\",\"Mon\",\"Tue\",\"Wed\"],\"r\":[[\"Team A\",160,135,195],[\"Team B\",160,120,105],[\"Team C\",60,55,125],[\"Team D\",175,105,80]]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "By how much did the total number of patients rise from Monday to Thursday?",
+  "choices": {
+   "A": "20",
+   "B": "95",
+   "C": "85",
+   "D": "105"
+  },
+  "correct_choice": "C",
+  "explanation": "Total for Monday: 550. Total for Thursday: 635. The difference is 85.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"table\",\"c\":\"Number of patients by office and day\",\"h\":[\"Office\",\"Mon\",\"Tue\",\"Wed\",\"Thu\"],\"r\":[[\"Office A\",185,140,130,165],[\"Office B\",125,190,90,165],[\"Office C\",170,140,200,135],[\"Office D\",70,160,185,170]]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "By how much did the total number of permits rise from May to August?",
+  "choices": {
+   "A": "65",
+   "B": "170",
+   "C": "160",
+   "D": "140"
+  },
+  "correct_choice": "D",
+  "explanation": "Total for May: 295. Total for August: 435. The difference is 140.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"table\",\"c\":\"Number of permits by branch and month\",\"h\":[\"Branch\",\"May\",\"Jun\",\"Jul\",\"Aug\"],\"r\":[[\"Branch A\",85,45,60,150],[\"Branch B\",95,85,195,140],[\"Branch C\",45,195,30,70],[\"Branch D\",70,175,155,75]]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "difficult",
+  "stem": "What percent of all applications in the table came from Team B?",
+  "choices": {
+   "A": "25%",
+   "B": "75%",
+   "C": "35%",
+   "D": "20%"
+  },
+  "correct_choice": "A",
+  "explanation": "Team B had 420 and the whole table has 1,680. 420 ÷ 1,680 = 25%.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"table\",\"c\":\"Number of applications by team and month\",\"h\":[\"Team\",\"Aug\",\"Sep\",\"Oct\",\"Nov\"],\"r\":[[\"Team A\",145,95,65,35],[\"Team B\",150,70,80,120],[\"Team C\",140,175,175,115],[\"Team D\",70,100,45,100]]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "What is the total number of certificates in March?",
+  "choices": {
+   "A": "375",
+   "B": "110",
+   "C": "280",
+   "D": "250"
+  },
+  "correct_choice": "D",
+  "explanation": "Add the March column: 55 + 20 + 35 + 140 = 250.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"table\",\"c\":\"Number of certificates by branch and month\",\"h\":[\"Branch\",\"Mar\",\"Apr\",\"May\"],\"r\":[[\"Branch A\",55,145,175],[\"Branch B\",20,175,190],[\"Branch C\",35,195,80],[\"Branch D\",140,65,105]]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "Which branch had the lowest total?",
+  "choices": {
+   "A": "Branch A",
+   "B": "Branch B",
+   "C": "Branch C",
+   "D": "Branch D"
+  },
+  "correct_choice": "C",
+  "explanation": "Add the numbers of each branch: Branch A 235, Branch B 485, Branch C 220, Branch D 460. The lowest is Branch C.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"table\",\"c\":\"Number of visitors by branch and day\",\"h\":[\"Branch\",\"Mon\",\"Tue\",\"Wed\"],\"r\":[[\"Branch A\",35,145,55],[\"Branch B\",160,125,200],[\"Branch C\",100,45,75],[\"Branch D\",150,175,135]]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "Which office had the highest total?",
+  "choices": {
+   "A": "Office A",
+   "B": "Office B",
+   "C": "Office C",
+   "D": "Office D"
+  },
+  "correct_choice": "A",
+  "explanation": "Add the numbers of each office: Office A 470, Office B 430, Office C 330, Office D 200. The highest is Office A.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"table\",\"c\":\"Number of applications by office and month\",\"h\":[\"Office\",\"May\",\"Jun\",\"Jul\"],\"r\":[[\"Office A\",125,190,155],[\"Office B\",190,105,135],[\"Office C\",35,195,100],[\"Office D\",60,110,30]]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "What is the total number of trees in June?",
+  "choices": {
+   "A": "285",
+   "B": "520",
+   "C": "340",
+   "D": "550"
+  },
+  "correct_choice": "B",
+  "explanation": "Add the June column: 145 + 75 + 120 + 180 = 520.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"table\",\"c\":\"Number of trees by team and month\",\"h\":[\"Team\",\"May\",\"Jun\",\"Jul\"],\"r\":[[\"Team A\",80,145,135],[\"Team B\",25,75,185],[\"Team C\",85,120,30],[\"Team D\",55,180,65]]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "What is the total number of books in April?",
+  "choices": {
+   "A": "360",
+   "B": "340",
+   "C": "435",
+   "D": "425"
+  },
+  "correct_choice": "C",
+  "explanation": "Add the April column: 140 + 125 + 75 + 95 = 435.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"table\",\"c\":\"Number of books by team and month\",\"h\":[\"Team\",\"Mar\",\"Apr\",\"May\"],\"r\":[[\"Team A\",35,140,160],[\"Team B\",145,125,90],[\"Team C\",35,75,160],[\"Team D\",180,95,70]]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "Which branch had the highest total?",
+  "choices": {
+   "A": "Branch B",
+   "B": "Branch A",
+   "C": "Branch C",
+   "D": "Branch D"
+  },
+  "correct_choice": "B",
+  "explanation": "Add the numbers of each branch: Branch A 385, Branch B 205, Branch C 330, Branch D 215. The highest is Branch A.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"table\",\"c\":\"Number of trees by branch and month\",\"h\":[\"Branch\",\"Aug\",\"Sep\",\"Oct\"],\"r\":[[\"Branch A\",70,165,150],[\"Branch B\",90,80,35],[\"Branch C\",90,85,155],[\"Branch D\",30,65,120]]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "What is the total number of permits in November?",
+  "choices": {
+   "A": "350",
+   "B": "225",
+   "C": "335",
+   "D": "345"
+  },
+  "correct_choice": "D",
+  "explanation": "Add the November column: 30 + 120 + 75 + 120 = 345.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"table\",\"c\":\"Number of permits by office and month\",\"h\":[\"Office\",\"Oct\",\"Nov\",\"Dec\"],\"r\":[[\"Office A\",135,30,180],[\"Office B\",70,120,160],[\"Office C\",175,75,185],[\"Office D\",195,120,25]]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "Which branch had the highest total?",
+  "choices": {
+   "A": "Branch B",
+   "B": "Branch A",
+   "C": "Branch C",
+   "D": "Branch D"
+  },
+  "correct_choice": "A",
+  "explanation": "Add the numbers of each branch: Branch A 355, Branch B 500, Branch C 385, Branch D 475. The highest is Branch B.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"table\",\"c\":\"Number of meals by branch and day\",\"h\":[\"Branch\",\"Mon\",\"Tue\",\"Wed\",\"Thu\"],\"r\":[[\"Branch A\",150,55,35,115],[\"Branch B\",110,165,30,195],[\"Branch C\",170,95,95,25],[\"Branch D\",180,75,190,30]]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "Which branch had the highest total?",
+  "choices": {
+   "A": "Branch A",
+   "B": "Branch B",
+   "C": "Branch C",
+   "D": "Branch D"
+  },
+  "correct_choice": "B",
+  "explanation": "Add the numbers of each branch: Branch A 295, Branch B 585, Branch C 565, Branch D 500. The highest is Branch B.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"table\",\"c\":\"Number of patients by branch and month\",\"h\":[\"Branch\",\"Apr\",\"May\",\"Jun\",\"Jul\"],\"r\":[[\"Branch A\",60,35,30,170],[\"Branch B\",190,135,180,80],[\"Branch C\",195,150,25,195],[\"Branch D\",200,85,75,140]]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "What is the average number of trees per month for Office D?",
+  "choices": {
+   "A": "80",
+   "B": "65",
+   "C": "90",
+   "D": "75"
+  },
+  "correct_choice": "D",
+  "explanation": "Office D: 85 + 55 + 85 = 225. Divide by 3: 225 ÷ 3 = 75.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"table\",\"c\":\"Number of trees by office and month\",\"h\":[\"Office\",\"Oct\",\"Nov\",\"Dec\"],\"r\":[[\"Office A\",105,105,200],[\"Office B\",50,120,110],[\"Office C\",165,75,95],[\"Office D\",85,55,85]]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "Which month had the lowest total?",
+  "choices": {
+   "A": "October",
+   "B": "November",
+   "C": "September",
+   "D": "December"
+  },
+  "correct_choice": "C",
+  "explanation": "Add the numbers of each month: September 390, October 400, November 480, December 480. The lowest is September.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"table\",\"c\":\"Number of books by team and month\",\"h\":[\"Team\",\"Sep\",\"Oct\",\"Nov\",\"Dec\"],\"r\":[[\"Team A\",165,70,155,180],[\"Team B\",50,105,65,125],[\"Team C\",100,150,175,145],[\"Team D\",75,75,85,30]]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "By how much did the total number of applications fall from Monday to Wednesday?",
+  "choices": {
+   "A": "185",
+   "B": "20",
+   "C": "215",
+   "D": "165"
+  },
+  "correct_choice": "A",
+  "explanation": "Total for Monday: 660. Total for Wednesday: 475. The difference is 185.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"table\",\"c\":\"Number of applications by office and day\",\"h\":[\"Office\",\"Mon\",\"Tue\",\"Wed\"],\"r\":[[\"Office A\",150,175,130],[\"Office B\",165,30,25],[\"Office C\",160,120,190],[\"Office D\",185,170,130]]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "Which month had the lowest total?",
+  "choices": {
+   "A": "June",
+   "B": "July",
+   "C": "August",
+   "D": "September"
+  },
+  "correct_choice": "C",
+  "explanation": "Add the numbers of each month: June 580, July 435, August 385, September 530. The lowest is August.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"table\",\"c\":\"Number of meals by branch and month\",\"h\":[\"Branch\",\"Jun\",\"Jul\",\"Aug\",\"Sep\"],\"r\":[[\"Branch A\",125,175,145,45],[\"Branch B\",100,125,90,135],[\"Branch C\",195,55,55,195],[\"Branch D\",160,80,95,155]]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "Which team had the highest total?",
+  "choices": {
+   "A": "Team B",
+   "B": "Team A",
+   "C": "Team C",
+   "D": "Team D"
+  },
+  "correct_choice": "A",
+  "explanation": "Add the numbers of each team: Team A 435, Team B 645, Team C 405, Team D 330. The highest is Team B.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"table\",\"c\":\"Number of visitors by team and month\",\"h\":[\"Team\",\"Apr\",\"May\",\"Jun\",\"Jul\"],\"r\":[[\"Team A\",190,70,110,65],[\"Team B\",165,180,185,115],[\"Team C\",75,20,190,120],[\"Team D\",85,125,85,35]]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "By how much did the total number of certificates fall from August to October?",
+  "choices": {
+   "A": "30",
+   "B": "35",
+   "C": "25",
+   "D": "5"
+  },
+  "correct_choice": "D",
+  "explanation": "Total for August: 485. Total for October: 480. The difference is 5.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"table\",\"c\":\"Number of certificates by branch and month\",\"h\":[\"Branch\",\"Aug\",\"Sep\",\"Oct\"],\"r\":[[\"Branch A\",105,140,135],[\"Branch B\",185,70,175],[\"Branch C\",105,180,20],[\"Branch D\",90,200,150]]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "What is the average number of patients per month for Office D?",
+  "choices": {
+   "A": "140",
+   "B": "130",
+   "C": "120",
+   "D": "135"
+  },
+  "correct_choice": "B",
+  "explanation": "Office D: 60 + 155 + 175 = 390. Divide by 3: 390 ÷ 3 = 130.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"table\",\"c\":\"Number of patients by office and month\",\"h\":[\"Office\",\"May\",\"Jun\",\"Jul\"],\"r\":[[\"Office A\",70,90,195],[\"Office B\",145,95,75],[\"Office C\",120,160,25],[\"Office D\",60,155,175]]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "By how much did the total number of visitors fall from March to May?",
+  "choices": {
+   "A": "10",
+   "B": "75",
+   "C": "55",
+   "D": "35"
+  },
+  "correct_choice": "C",
+  "explanation": "Total for March: 480. Total for May: 425. The difference is 55.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"table\",\"c\":\"Number of visitors by branch and month\",\"h\":[\"Branch\",\"Mar\",\"Apr\",\"May\"],\"r\":[[\"Branch A\",135,105,145],[\"Branch B\",185,55,105],[\"Branch C\",85,155,90],[\"Branch D\",75,155,85]]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "Which month had the lowest total?",
+  "choices": {
+   "A": "March",
+   "B": "April",
+   "C": "May",
+   "D": "June"
+  },
+  "correct_choice": "D",
+  "explanation": "Add the numbers of each month: March 300, April 420, May 455, June 270. The lowest is June.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"table\",\"c\":\"Number of certificates by team and month\",\"h\":[\"Team\",\"Mar\",\"Apr\",\"May\",\"Jun\"],\"r\":[[\"Team A\",150,140,195,130],[\"Team B\",105,90,20,45],[\"Team C\",20,170,175,65],[\"Team D\",25,20,65,30]]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "Which branch had the lowest total?",
+  "choices": {
+   "A": "Branch A",
+   "B": "Branch C",
+   "C": "Branch B",
+   "D": "Branch D"
+  },
+  "correct_choice": "B",
+  "explanation": "Add the numbers of each branch: Branch A 355, Branch B 410, Branch C 310, Branch D 385. The lowest is Branch C.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"table\",\"c\":\"Number of meals by branch and month\",\"h\":[\"Branch\",\"Jul\",\"Aug\",\"Sep\"],\"r\":[[\"Branch A\",180,140,35],[\"Branch B\",180,110,120],[\"Branch C\",180,75,55],[\"Branch D\",75,145,165]]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "By how much did the total number of visitors fall from June to September?",
+  "choices": {
+   "A": "115",
+   "B": "30",
+   "C": "125",
+   "D": "105"
+  },
+  "correct_choice": "A",
+  "explanation": "Total for June: 545. Total for September: 430. The difference is 115.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"table\",\"c\":\"Number of visitors by team and month\",\"h\":[\"Team\",\"Jun\",\"Jul\",\"Aug\",\"Sep\"],\"r\":[[\"Team A\",130,25,55,160],[\"Team B\",195,110,120,150],[\"Team C\",185,65,105,55],[\"Team D\",35,150,195,65]]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "Which team had the highest total?",
+  "choices": {
+   "A": "Team B",
+   "B": "Team C",
+   "C": "Team A",
+   "D": "Team D"
+  },
+  "correct_choice": "C",
+  "explanation": "Add the numbers of each team: Team A 445, Team B 335, Team C 350, Team D 350. The highest is Team A.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"table\",\"c\":\"Number of calls by team and day\",\"h\":[\"Team\",\"Mon\",\"Tue\",\"Wed\",\"Thu\"],\"r\":[[\"Team A\",155,90,95,105],[\"Team B\",35,100,135,65],[\"Team C\",20,75,195,60],[\"Team D\",85,120,55,90]]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "Which team had the highest total?",
+  "choices": {
+   "A": "Team C",
+   "B": "Team A",
+   "C": "Team B",
+   "D": "Team D"
+  },
+  "correct_choice": "A",
+  "explanation": "Add the numbers of each team: Team A 520, Team B 425, Team C 595, Team D 430. The highest is Team C.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"table\",\"c\":\"Number of certificates by team and month\",\"h\":[\"Team\",\"Aug\",\"Sep\",\"Oct\",\"Nov\"],\"r\":[[\"Team A\",65,140,155,160],[\"Team B\",75,165,45,140],[\"Team C\",195,145,60,195],[\"Team D\",55,120,95,160]]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "By how much did the total number of applications rise from July to October?",
+  "choices": {
+   "A": "125",
+   "B": "95",
+   "C": "85",
+   "D": "115"
+  },
+  "correct_choice": "D",
+  "explanation": "Total for July: 400. Total for October: 515. The difference is 115.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"table\",\"c\":\"Number of applications by team and month\",\"h\":[\"Team\",\"Jul\",\"Aug\",\"Sep\",\"Oct\"],\"r\":[[\"Team A\",160,175,30,35],[\"Team B\",70,105,145,90],[\"Team C\",40,100,135,195],[\"Team D\",130,60,25,195]]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "easy",
+  "stem": "What is the total number of trees on Thursday?",
+  "choices": {
+   "A": "325",
+   "B": "460",
+   "C": "385",
+   "D": "430"
+  },
+  "correct_choice": "B",
+  "explanation": "Add the Thursday column: 60 + 130 + 195 + 75 = 460.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"table\",\"c\":\"Number of trees by branch and day\",\"h\":[\"Branch\",\"Mon\",\"Tue\",\"Wed\",\"Thu\"],\"r\":[[\"Branch A\",145,85,120,60],[\"Branch B\",150,140,85,130],[\"Branch C\",185,85,90,195],[\"Branch D\",80,55,115,75]]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "Which branch had the highest total?",
+  "choices": {
+   "A": "Branch D",
+   "B": "Branch A",
+   "C": "Branch B",
+   "D": "Branch C"
+  },
+  "correct_choice": "A",
+  "explanation": "Add the numbers of each branch: Branch A 465, Branch B 430, Branch C 455, Branch D 495. The highest is Branch D.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"table\",\"c\":\"Number of books by branch and month\",\"h\":[\"Branch\",\"Mar\",\"Apr\",\"May\",\"Jun\"],\"r\":[[\"Branch A\",25,190,60,190],[\"Branch B\",140,125,110,55],[\"Branch C\",135,105,60,155],[\"Branch D\",160,170,80,85]]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "Which month had the lowest total?",
+  "choices": {
+   "A": "September",
+   "B": "December",
+   "C": "October",
+   "D": "November"
+  },
+  "correct_choice": "B",
+  "explanation": "Add the numbers of each month: September 440, October 450, November 615, December 300. The lowest is December.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"table\",\"c\":\"Number of calls by office and month\",\"h\":[\"Office\",\"Sep\",\"Oct\",\"Nov\",\"Dec\"],\"r\":[[\"Office A\",115,40,190,120],[\"Office B\",150,195,155,90],[\"Office C\",85,45,180,30],[\"Office D\",90,170,90,60]]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "Which team had the highest total?",
+  "choices": {
+   "A": "Team A",
+   "B": "Team B",
+   "C": "Team C",
+   "D": "Team D"
+  },
+  "correct_choice": "C",
+  "explanation": "Add the numbers of each team: Team A 370, Team B 350, Team C 485, Team D 340. The highest is Team C.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"table\",\"c\":\"Number of permits by team and month\",\"h\":[\"Team\",\"Jul\",\"Aug\",\"Sep\",\"Oct\"],\"r\":[[\"Team A\",20,40,125,185],[\"Team B\",55,130,105,60],[\"Team C\",115,100,125,145],[\"Team D\",175,95,45,25]]}}"
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Data Interpretation",
+  "difficulty": "moderate",
+  "stem": "Which office had the highest total?",
+  "choices": {
+   "A": "Office B",
+   "B": "Office C",
+   "C": "Office D",
+   "D": "Office A"
+  },
+  "correct_choice": "D",
+  "explanation": "Add the numbers of each office: Office A 390, Office B 225, Office C 320, Office D 370. The highest is Office A.",
+  "in_diagnostic": false,
+  "figure": "{\"q\":{\"t\":\"table\",\"c\":\"Number of meals by office and month\",\"h\":[\"Office\",\"Mar\",\"Apr\",\"May\"],\"r\":[[\"Office A\",25,200,165],[\"Office B\",25,150,50],[\"Office C\",95,110,115],[\"Office D\",115,170,85]]}}"
+ }
+]

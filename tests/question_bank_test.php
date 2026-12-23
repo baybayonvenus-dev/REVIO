@@ -7,7 +7,10 @@ $topics = [
     'numerical' => ['Numerical Ability', ['Basic Operations', 'Fractions and Percent', 'Word Problems']],
     'analytical' => ['Analytical Ability', ['Number and Letter Series', 'Logical Reasoning', 'Data Interpretation']],
     'clerical' => ['Clerical Ability', ['Alphabetical Filing', 'Spelling', 'Clerical Checking']],
-    'logic' => ['3D Logic', ['Cube Counting', 'Mental Rotation', 'Odd One Out', 'Cube Nets', 'Dice Logic', 'Views of a Solid', '3D Pattern Series', '3D Matrix Patterns']],
+    'logic' => ['3D Logic', ['Cube Counting', 'Mental Rotation', 'Odd One Out', 'Cube Nets', 'Dice Logic', 'Views of a Solid', '3D Pattern Series', '3D Matrix Patterns',
+        'Missing Piece', 'Painted Block', 'Paper Folding', 'Cut the Solid']],
+    'charts' => ['Analytical Ability', ['Data Interpretation']],
+    'assumptions' => ['Analytical Ability', ['Assumptions and Conclusions']],
     'general' => ['General Information', ['Philippine Constitution', 'RA 6713 (Code of Conduct)', 'Peace and Human Rights', 'Environmental Management']],
 ];
 $failures = [];

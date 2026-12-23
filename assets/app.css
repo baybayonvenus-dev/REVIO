@@ -250,8 +250,42 @@ fieldset.question{min-width:0;margin-left:0;margin-right:0}
 .choices:has(.figure) .choice{position:relative}
 .choices:has(.figure) .choice input{position:absolute;top:13px;left:12px;margin:0}
 .choices:has(.figure) .choice>span{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:space-between;gap:8px;width:100%}
-.logic-card{display:flex;align-items:center;gap:20px}.logic-card>div{flex:1}.logic-card h2{margin-bottom:4px}.logic-card .figure{flex:none;width:112px}
-@media (max-width:720px){.choices:has(.figure){grid-template-columns:repeat(2,minmax(0,1fr))}.logic-card{flex-wrap:wrap;gap:12px}.logic-card>div{min-width:180px}.logic-card .figure{width:84px}.logic-card form,.logic-card .button{width:100%}}
+.question-figure:has(.figure+.figure){display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px 40px}
+.question-figure.chart .figure{width:min(100%,540px)}
+.figure-table{width:auto;min-width:min(100%,460px);margin:0 auto;font-variant-numeric:tabular-nums}
+.figure-table caption{padding-bottom:8px;color:var(--navy);font-weight:800;font-size:15px}
+.figure-table th,.figure-table td{padding:10px 14px;text-align:right}
+.figure-table th:first-child{text-align:left}
+.figure-table tbody th{color:var(--navy);font-size:15px;letter-spacing:0;text-transform:none}
+.figure-table tbody tr:last-child>*{border-bottom:0}
+/* Solids that turn after a test (turn.js) */
+.figure[data-solid]{overflow:visible;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.figure[data-solid]:active{cursor:grabbing}
+.figure[data-solid]:focus{outline:none}
+.figure[data-solid]:focus-visible{outline:3px solid var(--primary-line);outline-offset:4px;border-radius:12px}
+.turn-hint{margin:0 0 12px;color:var(--muted);font-size:13px;font-weight:700;text-align:center}
+/* Special exams and the 3D logic page */
+.section-title{display:flex;align-items:center;gap:8px;margin:8px 0 12px}
+.section-title .icon{color:var(--primary)}
+.special-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px}
+.special-card{display:flex;flex-direction:column;gap:12px;margin:0}
+.special-top{display:flex;align-items:center;gap:16px}
+.special-top .figure{flex:none;width:84px;height:84px}
+.special-top h3{margin-bottom:4px;font-size:18px}
+.special-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:auto}
+.special-actions .button{min-height:40px;padding:0 16px;font-size:15px}
+.logic-setup{display:flex;flex-wrap:wrap;align-items:end;gap:16px 32px}
+.logic-setup h2{margin-bottom:8px;font-size:16px}
+.logic-setup>.button{margin-left:auto}
+.logic-setup>small{flex-basis:100%}
+.type-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.type-card{display:flex;flex-direction:column;gap:4px;padding:16px;border:1.5px solid var(--line);border-radius:20px;background:#fff;color:var(--muted);font:600 14px var(--sans);text-align:left;cursor:pointer}
+.type-card:hover,.type-card:focus-visible{border-color:var(--primary);box-shadow:var(--shadow-soft)}
+.type-card>strong{color:var(--navy);font-size:16px}
+.type-card .subject-meta{margin-top:auto;padding-top:8px}
+.type-art{display:grid;place-items:center;height:128px;margin-bottom:8px;padding:10px;border-radius:14px;background:var(--canvas)}
+.type-art .figure{width:auto;height:auto;max-width:100%;max-height:108px}
+@media (max-width:720px){.choices:has(.figure){grid-template-columns:repeat(2,minmax(0,1fr))}.logic-setup>.button{width:100%;margin:0}.type-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.type-card{padding:12px}.type-art{height:104px}.type-art .figure{max-height:88px}.figure-table{min-width:100%}.figure-table th,.figure-table td{padding:10px 8px}}
 .explanation{margin-top:12px;padding:12px 16px;border-left:4px solid var(--primary);border-radius:var(--radius-sm);background:var(--canvas);font-size:15px;color:var(--navy)}
 .exam-layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:16px;align-items:start}
 .exam-side{position:sticky;top:16px;display:grid;gap:16px}

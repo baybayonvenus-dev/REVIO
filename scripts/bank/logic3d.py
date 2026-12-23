@@ -1,7 +1,9 @@
 """3D Logic: picture questions about cubes, nets, dice, views, and patterns.
 
 Question types follow the usual spatial and abstract reasoning formats: block counting, mental rotation with mirror-image
-choices (Shepard and Metzler; Vandenberg and Kuse), cube nets, dice, front/side/top views, series, and 3 x 3 matrices.
+choices (Shepard and Metzler; Vandenberg and Kuse), cube nets, dice, front/side/top views, series, 3 x 3 matrices, assembly,
+painted blocks, cross-sections, and paper folding.
+New types go at the end of build(): the questions before them then stay the same, so a new import does not repeat them.
 Every item is generated here and its answer is computed. The picture data is drawn by src/figures.php.
 tests/logic_bank_test.php solves every item again with separate code.
 """
@@ -11,6 +13,7 @@ import json
 
 COUNT, TURN, ODD, NET, DICE, VIEW, SERIES, MATRIX = (
     'Cube Counting', 'Mental Rotation', 'Odd One Out', 'Cube Nets', 'Dice Logic', 'Views of a Solid', '3D Pattern Series', '3D Matrix Patterns')
+PIECE, PAINT, CUT, PAPER = 'Missing Piece', 'Painted Block', 'Cut the Solid', 'Paper Folding'
 PER_TOPIC = 50
 SYMBOLS = {'circle': 'Circle', 'ring': 'Ring', 'square': 'Square', 'diamond': 'Diamond', 'plus': 'Plus sign', 'cross': 'X mark', 'star': 'Star', 'dots': 'Four dots'}
 
@@ -585,7 +588,193 @@ def matrix(b):
         f'{lines} So the missing cell has {answer["n"]} {color} {answer["s"]}{"s" if answer["n"] > 1 else ""}: Figure {{L}}.', dict(t='grid', i=[cell(i) for i in range(8)]))
 
 
+# ---------- Missing piece and painted block ----------
+
+def piece(b):
+    r = b.rng
+    w, d, high = r.choice([(3, 3, 2), (3, 2, 3), (2, 3, 3), (3, 3, 3), (4, 3, 2), (4, 2, 3)])
+    h = stack(r, w, d, high, down=True)
+    cubes = stack_cubes(h)
+    gap = [c for c in product(range(w), range(d), range(high)) if c not in cubes]
+    if not 4 <= len(gap) <= 6 or not joined(gap) or not stack_clear(h):
+        return
+    gap = norm(gap)
+    turned = r.random() < 0.6
+    answer = pose(r, gap, [gap]) if turned else gap if clear(gap) else None
+    used = [answer]
+    for k in range(3):
+        other = mirror(gap) if k == 0 and mirror(gap) not in poses(gap) else moved_cube(r, gap)
+        used.append(other and pose(r, other, used))
+    if None in used:
+        return
+    add(b, PIECE, 'difficult' if turned and len(gap) > 4 else 'moderate' if turned or len(gap) > 5 else 'easy',
+        f'Which piece fills the empty space and makes a full block {w} wide, {d} deep and {high} high? The piece may be turned. No cubes are hidden in the pieces, and the stack has no holes inside.',
+        fig(answer, 'o'), [fig(u, 'o') for u in used[1:]],
+        f'The full block has {w} × {d} × {high} = {w * d * high} cubes and the stack has {len(cubes)}, so the piece needs {len(gap)} cubes in the shape of the empty space. Only Figure {{L}} has that shape. '
+        'The other pieces have a cube in a different place or are mirror images.', fig(cubes, f=[w, d], b=high))
+
+
+def painted(b):
+    r = b.rng
+    w, d, high = (r.randint(2, 5) for _ in range(3))
+    floor = r.random() < 0.35   # the bottom stays without paint
+    k = r.choice([0, 1, 1, 2, 2, 3])
+    faces = lambda x, y, z: (x == 0) + (x == w - 1) + (y == 0) + (y == d - 1) + (z == high - 1) + (z == 0 and not floor)
+    counts = [0] * 7
+    for c in product(range(w), range(d), range(high)):
+        counts[faces(*c)] += 1
+    n = counts[k]
+    if n == 0 or w * d * high < 12:
+        return
+    where = {0: 'inside the block, away from every painted face', 1: 'in the middle of the painted faces, away from the edges',
+             2: 'along the edges between two painted faces, without the corners', 3: 'at the corners where three painted faces meet'}[k]
+    sides = 'on the top and the four sides, but not on the bottom' if floor else 'on every outside face, including the bottom'
+    add(b, PAINT, 'difficult' if floor or k == 0 else 'easy' if k == 3 else 'moderate',
+        f'This block is made of {w * d * high} small cubes. It is painted {sides}, then taken apart. How many small cubes have {"no painted face" if k == 0 else f"exactly {k} painted face" + ("s" if k > 1 else "")}?',
+        n, numbers(r, n, [c for i, c in enumerate(counts) if i != k and c]),
+        f'The block is {w} wide, {d} deep and {high} high. The cubes with {k or "no"} painted face{"" if k == 1 else "s"} are {where}. There are {n} of them. '
+        f'Check: {" + ".join(f"{c} with {i}" for i, c in enumerate(counts) if c)} = {w * d * high} cubes.', fig(product(range(w), range(d), range(high)), 'o'))
+
+
+# ---------- Cut the solid: the measures of the solids are in solid_faces() in src/figures.php ----------
+
+NAMES3D = dict(cube='cube', box='rectangular box', cylinder='cylinder', cone='cone', pyramid='pyramid with a square base', ball='ball',
+               prism3='standing prism with a triangle base', prism6='standing prism with a six-sided base', dome='half ball', tent='tent-shaped prism')
+FLAT, DOWN, LONG, SLANT, CORNER, DIAGONAL = 'flat', 'down', 'long', 'slant', 'corner', 'diagonal'
+HOW = {FLAT: 'level with the floor', DOWN: 'straight down through the middle', LONG: 'straight down along its length', SLANT: 'at a slant, from side to side',
+       CORNER: 'across one corner', DIAGONAL: 'straight down from corner to corner'}
+HIGH = dict(cube=2, box=1.4, cylinder=2.8, cone=2.2, pyramid=2, ball=2, prism3=2.4, prism6=2.2, dome=1, tent=1.8)
+SECTIONS = [
+    ('cube', FLAT, 'square'), ('cube', DOWN, 'square'), ('cube', CORNER, 'triangle'), ('cube', DIAGONAL, 'rectangle'),
+    ('box', FLAT, 'rectangle'), ('box', LONG, 'rectangle'), ('cylinder', FLAT, 'circle'), ('cylinder', DOWN, 'rectangle'), ('cylinder', SLANT, 'oval'),
+    ('cone', FLAT, 'circle'), ('cone', DOWN, 'triangle'), ('cone', SLANT, 'oval'), ('pyramid', FLAT, 'square'), ('pyramid', DOWN, 'triangle'),
+    ('ball', FLAT, 'circle'), ('ball', DOWN, 'circle'), ('ball', SLANT, 'circle'), ('prism3', FLAT, 'triangle'), ('prism6', FLAT, 'hexagon'), ('prism6', DOWN, 'rectangle'),
+    ('dome', FLAT, 'circle'), ('dome', DOWN, 'half circle'), ('tent', FLAT, 'rectangle'), ('tent', DOWN, 'triangle'), ('tent', LONG, 'rectangle'),
+]
+SECTION = {(s, p): a for s, p, a in SECTIONS}
+
+
+def plane(p, z):
+    """The cut as [normal x, y, z, distance]. The normal points toward the viewer."""
+    if p == FLAT:
+        return [0, 0, 1, round(z, 2)]
+    if p in (DOWN, LONG):
+        return [0, 1, 0, 0]
+    if p == DIAGONAL:
+        return [0.707, 0.707, 0, 0]
+    if p == CORNER:
+        return [0.577, 0.577, 0.577, 2.0]   # near the top front right corner (1, 1, 2)
+    return [0.4, 0, 0.917, round(0.917 * z, 2)]
+
+
+def cut_items():
+    """(solids from bottom to top, plane, answer from bottom to top, how it is cut, difficulty)"""
+    for s, p, a in SECTIONS:
+        if s == 'tent' and p == DOWN:
+            yield [s], [1, 0, 0, 0], [a], 'straight down across its length', 'easy'
+            continue
+        yield [s], plane(p, HIGH[s] * (0.45 if s != 'dome' else 0.4)), [a], HOW[p], 'easy' if p == FLAT else 'difficult' if p in (SLANT, CORNER, DIAGONAL) else 'moderate'
+    for low, top in product(('cube', 'cylinder', 'prism6'), ('cone', 'pyramid', 'ball', 'dome')):
+        yield [low, top], plane(DOWN, 0), [SECTION[low, DOWN], SECTION[top, DOWN]], HOW[DOWN], 'moderate'
+        yield [low, top], plane(FLAT, HIGH[low] + 0.45 * HIGH[top]), [SECTION[top, FLAT]], HOW[FLAT] + ', through the top part', 'moderate'
+        if top in ('cone', 'ball'):
+            yield [low, top], plane(FLAT, HIGH[low] * 0.5), [SECTION[low, FLAT]], HOW[FLAT] + ', through the bottom part', 'moderate'
+
+
+def cuts(b):
+    r = b.rng
+    for solids, p, answer, how, difficulty in cut_items():
+        if len(solids) == 1:
+            pool = [['circle'], ['oval'], ['square'], ['rectangle'], ['triangle'], ['hexagon'], ['half circle']]
+            # Square and rectangle appear together only for the cube, where the name of the solid tells them apart.
+            if solids != ['cube']:
+                pool = [s for s in pool if s != (['rectangle'] if answer == ['square'] else ['square'])]
+        elif len(answer) == 1:
+            pool = [['circle'], ['square'], ['triangle'], ['hexagon'], [SECTION[solids[0], DOWN], SECTION[solids[1], DOWN]]]
+        else:
+            pool = [[answer[0], t] for t in ('triangle', 'circle', 'half circle', answer[0])] + [answer[::-1], answer[:1], answer[1:]]
+        pool = [s for i, s in enumerate(pool) if s != answer and s not in pool[:i]]
+        name = NAMES3D[solids[0]] if len(solids) == 1 else f'{NAMES3D[solids[1]]} on top of a {NAMES3D[solids[0]]}'
+        shape = answer[0] if len(answer) == 1 else f'{answer[1]} on top of a {answer[0]}'
+        flat = lambda s: dict(t='flat', s=s)
+        add(b, CUT, difficulty, f'The red sheet cuts through this {name}. What shape is the cut face?', flat(answer), [flat(s) for s in r.sample(pool, 3)],
+            f'The sheet cuts the {name} {how}. The cut face is a {shape}, as in Figure {{L}}.'.replace('a oval', 'an oval'), dict(t='cut', s=solids, p=p))
+
+
+# ---------- Paper folding: a 4 x 4 sheet, columns x from the left and rows y from the top ----------
+
+FOLDS = dict(R='left half over the right half', L='right half over the left half', D='top half down', U='bottom half up', X='top left corner to the bottom right corner')
+
+
+def fold_sheet(area, code):
+    """New area (x0, y0, x1, y1, is it a triangle) and the mirror rule of the fold."""
+    x0, y0, x1, y1, tri = area
+    if tri:
+        return None
+    if code in 'RL':
+        if x1 - x0 < 2:
+            return None
+        mid = (x0 + x1) // 2
+        return ((mid, y0, x1, y1, False) if code == 'R' else (x0, y0, mid, y1, False)), lambda x, y: (x0 + x1 - 1 - x, y)
+    if code in 'DU':
+        if y1 - y0 < 2:
+            return None
+        mid = (y0 + y1) // 2
+        return ((x0, mid, x1, y1, False) if code == 'D' else (x0, y0, x1, mid, False)), lambda x, y: (x, y0 + y1 - 1 - y)
+    if x1 - x0 != y1 - y0 or x1 - x0 < 2:
+        return None
+    return (x0, y0, x1, y1, True), lambda x, y: (x0 + y1 - 1 - y, y0 + x1 - 1 - x)
+
+
+def paper(b):
+    r = b.rng
+    area, folds, mirrors = (0, 0, 4, 4, False), '', []
+    for _ in range(r.choice([1, 2, 2, 3])):
+        code = r.choice('RLDUX')
+        step = fold_sheet(area, code)
+        if not step:
+            return
+        area, rule = step
+        folds += code
+        mirrors.append(rule)
+    x0, y0, x1, y1, tri = area
+    spots = [(x, y) for x in range(x0, x1) for y in range(y0, y1) if not tri or (x - x0) + (y - y0) > x1 - x0 - 1]
+    punched = r.sample(spots, min(len(spots), r.choice([1, 1, 2])))
+
+    def opened(rules):
+        holes = set(punched)
+        for rule in reversed(rules):
+            holes |= {rule(*h) for h in holes}
+        return frozenset(holes)
+
+    answer = opened(mirrors)
+    if len(answer) > 8:
+        return
+    pool = [opened(mirrors[1:]), opened(mirrors[:-1]), frozenset((3 - x, y) for x, y in answer), frozenset((x, 3 - y) for x, y in answer),
+            frozenset((3 - y, x) for x, y in answer), frozenset((y, x) for x, y in answer), frozenset(((x + 2) % 4, y) for x, y in answer), frozenset((x, (y + 2) % 4) for x, y in answer)]
+    for _ in range(6):   # one hole in the wrong place
+        gone = r.choice(sorted(answer))
+        pool.append((answer - {gone}) | {r.choice([(x, y) for x in range(4) for y in range(4) if (x, y) not in answer])})
+    pool = [p for i, p in enumerate(pool) if p != answer and p not in pool[:i]]
+    same = [p for p in pool if len(p) == len(answer)]
+    wrong = (r.sample(same, min(3, len(same))) + [p for p in pool if p not in same])[:3]
+    if len(wrong) < 3:
+        return
+    sheet = lambda holes: dict(t='sheet', h=[list(h) for h in sorted(holes)])
+    steps = [dict(t='paper', d=folds[:i + 1]) for i in range(len(folds))] + [dict(t='paper', d=folds, h=[list(h) for h in sorted(punched)])]
+    counts = [len(punched)]
+    for i in range(len(mirrors)):
+        counts.append(len(opened(mirrors[len(mirrors) - 1 - i:])))
+    many = len(punched) > 1
+    add(b, PAPER, {1: 'easy', 2: 'moderate', 3: 'difficult'}[len(folds)],
+        f'A square sheet is folded as shown. Then {"two holes are" if many else "one hole is"} punched through all the layers. How does the sheet look when it is opened?',
+        sheet(answer), [sheet(w) for w in wrong],
+        f'The folds are: {", then ".join(FOLDS[f] for f in folds)}. Open them in reverse order. Each time, copy the holes like a mirror across the fold line: '
+        f'{", then ".join(map(str, counts))} holes. That is Figure {{L}}.', dict(t='row', w=[f'Fold {i + 1}' for i in range(len(folds))] + ['Punch'], i=steps))
+
+
 def build(bank):
     for topic, makers in ((COUNT, [cube_count]), (TURN, [turn]), (ODD, [odd]), (NET, [net]), (DICE, [dice]), (VIEW, [views]),
-                          (SERIES, [growth, spinning, moving]), (MATRIX, [matrix])):
+                          (SERIES, [growth, spinning, moving]), (MATRIX, [matrix]), (PIECE, [piece]), (PAINT, [painted]), (PAPER, [paper])):
         bank.fill(topic, PER_TOPIC, makers)
+    cuts(bank)   # a fixed list: every solid with every clear cut

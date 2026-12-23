@@ -37,7 +37,7 @@ function portal_nav(string $role): array
 function subnav_groups(): array
 {
     return [
-        '/exams' => ['/exams' => ['Practice Tests', 'target'], '/mock' => ['Mock Exam', 'monitor'], '/mistakes' => ['Mistakes', 'x-circle'], '/bookmarks' => ['Saved', 'bookmark']],
+        '/exams' => ['/exams' => ['Practice Tests', 'target'], '/mock' => ['Mock Exam', 'monitor'], '/logic' => ['3D Logic', 'cube'], '/mistakes' => ['Mistakes', 'x-circle'], '/bookmarks' => ['Saved', 'bookmark']],
         '/analytics' => ['/analytics' => ['Analytics', 'chart'], '/readiness' => ['Readiness', 'shield'], '/history' => ['History', 'clock'], '/achievements' => ['Badges', 'award']],
         '/profile' => ['/profile' => ['Profile', 'user']] + (payment_on() ? ['/payment' => ['Payment', 'wallet']] : []) + ['/notifications' => ['Notifications', 'bell'], '/feedback' => ['Feedback', 'flag']],
         '/admin/users' => ['/admin/users' => ['Users', 'users'], '/admin/map' => ['Map', 'map'], '/admin/attempts' => ['Exam records', 'clock'], '/admin/payments' => ['Payments', 'wallet']],
@@ -157,12 +157,12 @@ function ago(?string $ts): string
 
 function kind_label(string $kind): string
 {
-    return ['diagnostic' => 'Diagnostic test', 'practice' => 'Practice test', 'mock' => 'Mock examination', 'adaptive' => 'Adaptive set', 'mistakes' => 'Mistake review', 'bookmarks' => 'Saved questions', 'logic' => '3D logic test'][$kind] ?? ucfirst($kind);
+    return ['diagnostic' => 'Diagnostic test', 'practice' => 'Practice test', 'mock' => 'Mock examination', 'adaptive' => 'Adaptive set', 'mistakes' => 'Mistake review', 'bookmarks' => 'Saved questions', 'logic' => '3D logic test', 'charts' => 'Chart exam', 'assumptions' => 'Assumptions exam'][$kind] ?? ucfirst($kind);
 }
 
 function kind_style(string $kind): array
 {
-    return ['diagnostic' => ['target', 'violet'], 'practice' => ['clipboard', 'red'], 'mock' => ['clock', 'amber'], 'adaptive' => ['zap', 'orange'], 'mistakes' => ['x-circle', 'red'], 'bookmarks' => ['bookmark', 'blue'], 'logic' => ['cube', 'violet']][$kind] ?? ['clipboard', 'blue'];
+    return ['diagnostic' => ['target', 'violet'], 'practice' => ['clipboard', 'red'], 'mock' => ['clock', 'amber'], 'adaptive' => ['zap', 'orange'], 'mistakes' => ['x-circle', 'red'], 'bookmarks' => ['bookmark', 'blue'], 'logic' => ['cube', 'violet'], 'charts' => ['chart', 'blue'], 'assumptions' => ['help', 'green']][$kind] ?? ['clipboard', 'blue'];
 }
 
 /** Icon and color for a subject category, by name. */

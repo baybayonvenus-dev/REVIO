@@ -10,7 +10,7 @@ function expect_review(bool $condition, string $message): void
     $checks++;
 }
 try {
-    $counts = rows('select c.name, count(*) as n from questions q join topics t on t.id = q.topic_id join categories c on c.id = t.category_id where q.is_active group by c.name');
+    $counts = rows('select c.name, count(*) as n from questions q join topics t on t.id = q.topic_id join categories c on c.id = t.category_id where q.is_active and c.name <> ? group by c.name', [LOGIC_CATEGORY]);
     expect_review(count($counts) === 5, 'All five subject categories must be present.');
     foreach ($counts as $c) expect_review((int)$c['n'] >= 120, $c['name'] . ' has fewer than 120 questions.');
     foreach (['professional' => 170, 'subprofessional' => 165] as $level => $size) {

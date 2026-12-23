@@ -212,4 +212,6 @@ if(chat){
   // First visit this session: Revi says hi next to the button for a few seconds.
   if(!sessionStorage.getItem('revio-chat-seen')){setTimeout(()=>chat.classList.add('tip'),1500);setTimeout(()=>chat.classList.remove('tip'),9000);}
 }
+// Phones: the section tabs scroll sideways, so bring the open one into view.
+const tab=document.querySelector('.subnav a.active');if(tab)tab.parentElement.scrollLeft=tab.offsetLeft-(tab.parentElement.clientWidth-tab.offsetWidth)/2;
 })();

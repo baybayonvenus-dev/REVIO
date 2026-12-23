@@ -9,7 +9,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / 'bank'))
 from common import Bank, existing_keys, write  # noqa: E402
-import analytical, clerical, general, logic3d, numerical, verbal  # noqa: E402
+import analytical, assumptions, charts, clerical, general, logic3d, numerical, verbal  # noqa: E402
 
 SUBJECTS = {
     'verbal': ('Verbal Ability', verbal, 20261201),
@@ -18,6 +18,8 @@ SUBJECTS = {
     'clerical': ('Clerical Ability', clerical, 20261204),
     'general': ('General Information', general, 20261205),
     'logic': ('3D Logic', logic3d, 20261224),
+    'charts': ('Analytical Ability', charts, 20261225),
+    'assumptions': ('Analytical Ability', assumptions, 20261226),
 }
 
 existing = existing_keys()

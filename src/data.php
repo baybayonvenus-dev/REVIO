@@ -10,6 +10,8 @@ const BACKUP_TABLES = ['users', 'payments', 'categories', 'topics', 'questions',
 // The 3D logic test. Its category belongs to no exam level, so its questions stay out of mock exams, mastery, and readiness.
 const LOGIC_CATEGORY = '3D Logic';
 const LOGIC_ITEMS = 100;
+// Special exams: attempt kind => the category (logic) or topic (the others) its questions come from.
+const SPECIAL = ['logic' => LOGIC_CATEGORY, 'charts' => 'Data Interpretation', 'assumptions' => 'Assumptions and Conclusions'];
 
 function level_column(string $level): string
 {
@@ -126,14 +128,24 @@ function pick_by_category(string $level, int $count, bool $diagnostic): array
     return $ids;
 }
 
-/** 3D logic test: random questions, spread evenly over the question types; ones this examinee has not answered recently come first. */
-function pick_logic(int $n = LOGIC_ITEMS): array
+/** SQL condition for the questions of a special exam. The chart exam uses only questions with a drawn chart. */
+function special_filter(string $kind, string $level): string
+{
+    return match ($kind) {
+        'logic' => 'c.name = :name',
+        'charts' => level_column($level) . ' and t.name = :name and q.figure is not null',
+        'assumptions' => level_column($level) . ' and t.name = :name',
+    };
+}
+
+/** Special exam: random questions, spread evenly over the question types; ones this examinee has not answered recently come first. */
+function pick_special(string $kind, string $level, int $n, int $topicId = 0, string $difficulty = ''): array
 {
     $ids = array_map('intval', array_column(rows('select id from (
             select q.id, row_number() over (partition by q.topic_id order by q.id = any(:seen::bigint[]), random()) as turn
             from questions q join topics t on t.id = q.topic_id join categories c on c.id = t.category_id
-            where q.is_active and c.name = :cat
-        ) x order by turn, random() limit :lim', ['seen' => pg_array(recent_question_ids()), 'cat' => LOGIC_CATEGORY, 'lim' => $n]), 'id'));
+            where q.is_active and ' . special_filter($kind, $level) . " and :topic::bigint in (0, t.id) and :diff::text in ('', q.difficulty)
+        ) x order by turn, random() limit :lim", ['seen' => pg_array(recent_question_ids()), 'name' => SPECIAL[$kind], 'topic' => $topicId, 'diff' => $difficulty, 'lim' => $n]), 'id'));
     shuffle($ids);
     return $ids;
 }
@@ -252,17 +264,17 @@ function reshuffled_ids(array $attempt, array $user): array
 {
     $old = pg_ids($attempt['question_ids']);
     $n = count($old);
-    if ($attempt['kind'] === 'practice') {
+    if ($attempt['kind'] === 'practice' || isset(SPECIAL[$attempt['kind']])) {
         // The attempt stores only the category. A topic or difficulty shared by all its questions is the one that was chosen.
         $same = row('select case when count(distinct topic_id) = 1 then min(topic_id) end as topic,
             case when count(distinct difficulty) = 1 then min(difficulty) end as difficulty from questions where id = any(?::bigint[])', [pg_array($old)]);
-        [$where, $params] = practice_filter($attempt['level'], (int)$attempt['category_id'], (int)$same['topic'], (string)$same['difficulty']);
+        if ($attempt['kind'] === 'practice') [$where, $params] = practice_filter($attempt['level'], (int)$attempt['category_id'], (int)$same['topic'], (string)$same['difficulty']);
     }
     $new = match ($attempt['kind']) {
         'diagnostic', 'mock' => pick_by_category($attempt['level'], $n, $attempt['kind'] === 'diagnostic'),
         'adaptive' => pick_adaptive($user),
         'practice' => pick($where, $params, $n),
-        'logic' => pick_logic($n),
+        'logic', 'charts', 'assumptions' => pick_special($attempt['kind'], $attempt['level'], $n, (int)$same['topic'], (string)$same['difficulty']),
         default => [],
     };
     if (count($new) < $n) $new = $old;

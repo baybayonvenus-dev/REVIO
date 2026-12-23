@@ -5,6 +5,8 @@ $uid = (int)$user['id'];
 $r = rules();
 $diag = exam_config('diagnostic', $user['level']);
 $cats = level_categories($user['level']);
+$specialCounts = implode(' union all ', array_map(fn($k) => "select '$k' as kind, count(*) as n from questions q join topics t on t.id = q.topic_id join categories c on c.id = t.category_id
+    where q.is_active and " . str_replace(':name', ":$k", special_filter($k, $user['level'])), array_keys(SPECIAL)));
 // One round trip for the lists on this page (fast on slow networks and in HTTPS mode).
 $d = row("select
     (select coalesce(json_object_agg(category_id, n), '{}') from (select t.category_id, count(*) as n from questions q
@@ -16,12 +18,22 @@ $d = row("select
         order by started_at desc limit 3) o) as open,
     (select coalesce(json_agg(x), '[]') from (select a.id, a.kind, a.percent, a.total, a.submitted_at, c.name as category from attempts a
         left join categories c on c.id = a.category_id where a.user_id = :u and a.submitted_at is not null order by a.submitted_at desc limit 4) x) as recent,
-    (select count(*) from questions q join topics t on t.id = q.topic_id join categories c on c.id = t.category_id where q.is_active and c.name = :logic) as logic,
+    (select json_object_agg(kind, n) from ($specialCounts) k) as special,
     (select count(distinct attempt_id) from answers where user_id = :u) as sets,
     (select count(*) from answers where user_id = :u and is_correct) as correct,
     (select count(*) from answers where user_id = :u and not is_correct) as wrong_answers,
-    (select coalesce(round(avg(percent)), 0) from attempts where user_id = :u and submitted_at is not null and kind <> 'diagnostic') as avg", ['u' => $uid, 'logic' => LOGIC_CATEGORY]);
+    (select coalesce(round(avg(percent)), 0) from attempts where user_id = :u and submitted_at is not null and kind <> 'diagnostic') as avg", ['u' => $uid] + SPECIAL);
 $qCount = jsonv($d['q_count']);
+$special = array_filter(jsonv($d['special']));   // only exams that have questions for this level
+$art = fn(string $svg) => '<svg class="figure" viewBox="0 0 96 96" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">' . $svg . '</svg>';
+$cards = [
+    'logic' => ['3D Logic Test', 'Turn, fold, cut and count solids. 12 kinds of picture puzzles.', 'Extra practice. It does not change your exam readiness.',
+        figure_svg(figure_draw(['t' => 'cubes', 'k' => 'b', 'c' => [[0, 0, 0], [1, 0, 0], [2, 0, 0], [0, 1, 0], [0, 0, 1], [0, 0, 2], [1, 0, 1, 'o'], [2, 1, 0, 'w']]]), 'Solid made of cubes')],
+    'charts' => ['Chart Exam', 'Read bar, line and pie charts and tables.', 'Counts as Analytical Ability.',
+        $art('<path d="M12 84h74" stroke="#8a97b8" stroke-width="3"/><path d="M18 82V58q0-4 4-4h6q4 0 4 4v24zM40 82V38q0-4 4-4h6q4 0 4 4v44zM62 82V48q0-4 4-4h6q4 0 4 4v34z" fill="#2a5fe0"/><path d="M25 38 47 18 69 28 86 12" fill="none" stroke="#eb6834" stroke-width="4"/><g fill="#eb6834" stroke="#fff" stroke-width="2"><circle cx="25" cy="38" r="5.5"/><circle cx="47" cy="18" r="5.5"/><circle cx="69" cy="28" r="5.5"/></g>')],
+    'assumptions' => ['Assumptions and Conclusions', 'Find what an argument needs, what weakens it, and what must be true.', 'Counts as Analytical Ability.',
+        $art('<path d="M16 12h42q8 0 8 8v20q0 8-8 8H36L22 60V48h-6q-8 0-8-8V20q0-8 8-8z" fill="#8db0ff" stroke="#16307d" stroke-width="2.5"/><path d="M20 26h34M20 36h22" stroke="#fff" stroke-width="5"/><circle cx="66" cy="66" r="22" fill="#1baf7a" stroke="#0c6b48" stroke-width="2.5"/><path d="m56 67 7 7 14-15" fill="none" stroke="#fff" stroke-width="5.5"/>')],
+];
 $mastery = category_rollup(topic_mastery($uid, $user['level']));
 $wrong = (int)$d['wrong'];
 $hasDiag = truthy($d['has_diag']);
@@ -44,11 +56,23 @@ $tileForm = fn(string $kind, string $class, string $ic, string $label, string $s
   <a class="tile tile-amber" href="/mock"><?= icon('clock', 30) ?>Mock Exam<small>Full &amp; timed</small></a>
   <?= $wrong ? $tileForm('mistakes', 'tile-red', 'x-circle', 'Fix Mistakes', "$wrong to retry") : '<a class="tile tile-red" href="/mistakes">' . icon('x-circle', 30) . 'Mistakes<small>None yet</small></a>' ?>
 </div>
-<?php if ($d['logic'] > 0): ?>
-<section class="card logic-card">
-  <?= figure_svg(figure_draw(['t' => 'cubes', 'k' => 'b', 'c' => [[0, 0, 0], [1, 0, 0], [2, 0, 0], [0, 1, 0], [0, 0, 1], [0, 0, 2], [1, 0, 1, 'o'], [2, 1, 0, 'w']]]), 'Solid made of cubes') ?>
-  <div><h2>3D Logic Test</h2><p>Turning solids, cube nets, dice, views and patterns. New random questions each time.</p><small>Extra practice. It does not change your exam readiness.</small></div>
-  <form method="post" action="/start"><?= csrf_field() ?><input type="hidden" name="kind" value="logic"><button class="button button-lg"><?= icon('play', 20) ?>Start <?= min(LOGIC_ITEMS, (int)$d['logic']) ?> items</button></form>
+<?php if ($special): ?>
+<section>
+  <h2 class="section-title"><?= icon('star') ?>Special exams</h2>
+  <div class="special-grid">
+  <?php foreach ($special as $kind => $n): [$name, $text, $note, $art] = $cards[$kind]; ?>
+    <form method="post" action="/start" class="card special-card">
+      <?= csrf_field() ?><input type="hidden" name="kind" value="<?= $kind ?>">
+      <div class="special-top"><?= $art ?><div><h3><?= e($name) ?></h3><p><?= e($text) ?></p></div></div>
+      <small><?= e($note) ?></small>
+      <div class="special-actions">
+        <select name="count" aria-label="Items" class="mini-select"><?php foreach ([20, 50, 100] as $c): if ($c > 20 && $c > $n) continue; ?><option value="<?= $c ?>" <?= $c === ($kind === 'logic' ? LOGIC_ITEMS : 20) ? 'selected' : '' ?>><?= min($c, $n) ?> items</option><?php endforeach; ?></select>
+        <button class="button"><?= icon('play', 18) ?>Start</button>
+        <?php if ($kind === 'logic'): ?><a class="button button-secondary" href="/logic">Choose a type</a><?php endif; ?>
+      </div>
+    </form>
+  <?php endforeach; ?>
+  </div>
 </section>
 <?php endif; ?>
 <?php if ($open): [$ic, $tone] = kind_style($open[0]['kind']); ?>

@@ -46,7 +46,7 @@ function chat_retrieve(string $message, ?string $level): array
                 case qu.correct_choice when 'A' then qu.choice_a when 'B' then qu.choice_b when 'C' then qu.choice_c else qu.choice_d end as answer,
                 ts_rank_cd(to_tsvector('english', qu.stem || ' ' || coalesce(qu.explanation, '')), q.t) as rank
             from questions qu join topics t on t.id = qu.topic_id join categories c on c.id = t.category_id, q
-            where numnode(q.t) > 0 and qu.is_active and $lv
+            where numnode(q.t) > 0 and qu.is_active and qu.figure is null and $lv
               and to_tsvector('english', qu.stem || ' ' || coalesce(qu.explanation, '')) @@ q.t
             order by rank desc limit 2)
         select 'lesson' as kind, l.id, l.title,

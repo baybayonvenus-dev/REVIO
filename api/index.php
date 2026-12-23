@@ -30,6 +30,7 @@ const ROUTES = [
     '/profile' => ['profile', 'examinee'],
     '/exams' => ['exams', 'examinee'],
     '/mock' => ['mock', 'examinee'],
+    '/logic' => ['logic', 'examinee'],
     '/start' => ['start', 'examinee'],
     '/exam' => ['exam', 'examinee'],
     '/result' => ['result', 'user'],

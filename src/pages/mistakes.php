@@ -26,13 +26,14 @@ $shown = $cat !== '' ? array_values(array_filter($list, fn($q) => $q['category']
   <article class="mistake">
     <div class="mistake-top"><span class="qnum"><?= $i + 1 ?></span><?= pill($q['category'], $tone === 'orange' ? 'amber' : $tone) ?></div>
     <p class="question-stem"><?= e($q['stem']) ?></p>
-    <?= question_figure($q) ?>
+    <?= question_figure($q, true) ?>
     <div class="answer-pair">
-      <div class="answer bad"><?= icon('x-circle', 18) ?><span><small>You</small><?= $mine ? '<b>' . $mine . '.</b> ' . choice_html($q, $mine) : 'No answer' ?></span></div>
-      <div class="answer ok"><?= icon('check', 18) ?><span><small>Correct</small><b><?= $q['correct_choice'] ?>.</b> <?= choice_html($q, $q['correct_choice']) ?></span></div>
+      <div class="answer bad"><?= icon('x-circle', 18) ?><span><small>You</small><?= $mine ? '<b>' . $mine . '.</b> ' . choice_html($q, $mine, true) : 'No answer' ?></span></div>
+      <div class="answer ok"><?= icon('check', 18) ?><span><small>Correct</small><b><?= $q['correct_choice'] ?>.</b> <?= choice_html($q, $q['correct_choice'], true) ?></span></div>
     </div>
     <?php if ($q['explanation']): ?><details class="why"><summary><?= icon('help', 16) ?>Why?</summary><p><?= e($q['explanation']) ?></p></details><?php endif; ?>
   </article>
 <?php endforeach; ?>
 </div>
+<script src="<?= asset('turn.js') ?>" defer></script>
 <?php endif; ?>

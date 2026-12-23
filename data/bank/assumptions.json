@@ -1,0 +1,1502 @@
+[
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "easy",
+  "stem": "The public library added two hours to its weekday schedule. More people will now visit the library.\n\nWhich assumption does this argument need?",
+  "choices": {
+   "A": "The library has more books than the school library.",
+   "B": "Some people did not visit because the old hours did not fit them.",
+   "C": "All residents of the town have a library card.",
+   "D": "The library will also open on Sundays."
+  },
+  "correct_choice": "B",
+  "explanation": "If the old hours kept no one away, longer hours would bring no new visitors.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "easy",
+  "stem": "The public library added two hours to its weekday schedule. More people will now visit the library.\n\nWhich fact, if true, weakens this argument the most?",
+  "choices": {
+   "A": "The library staff agreed to work for two more hours, and they will get extra pay for the work.",
+   "B": "Other offices in the town also have long hours.",
+   "C": "People who do not visit say that they have no interest in the library, whatever its hours.",
+   "D": "The library building is more than ten years old."
+  },
+  "correct_choice": "C",
+  "explanation": "Longer hours do not help when the hours were never the reason for staying away.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "moderate",
+  "stem": "Sales of the canteen fell in the month when a food stall opened across the street. The stall took customers away from the canteen.\n\nWhich assumption does this argument need?",
+  "choices": {
+   "A": "Nothing else that month explains the drop in sales.",
+   "B": "The canteen has fewer tables and chairs than the food stall.",
+   "C": "The food stall will stay open for many years.",
+   "D": "The canteen sells better food than the stall."
+  },
+  "correct_choice": "A",
+  "explanation": "The argument moves from \"at the same time\" to \"because of\". It needs the other causes to be ruled out.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "moderate",
+  "stem": "Sales of the canteen fell in the month when a food stall opened across the street. The stall took customers away from the canteen.\n\nWhich fact, if true, weakens this argument the most?",
+  "choices": {
+   "A": "The canteen has been open for five years.",
+   "B": "The stall is painted in the same color as the canteen and the gate.",
+   "C": "Some workers bring lunch from home all year.",
+   "D": "Half of the employees were away for training during that month."
+  },
+  "correct_choice": "D",
+  "explanation": "The absent employees give another cause for the lower sales.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "moderate",
+  "stem": "All new clerks finished an online course, and their reports now have fewer errors. The course improved their work.\n\nWhich assumption does this argument need?",
+  "choices": {
+   "A": "The course was cheaper than a seminar in a hotel.",
+   "B": "Every clerk enjoyed the online course.",
+   "C": "The older clerks will also take the course.",
+   "D": "The reports did not become easier to write at the same time."
+  },
+  "correct_choice": "D",
+  "explanation": "If the reports became easier, the lower number of errors could have nothing to do with the course.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "moderate",
+  "stem": "All new clerks finished an online course, and their reports now have fewer errors. The course improved their work.\n\nWhich fact, if true, weakens this argument the most?",
+  "choices": {
+   "A": "The online course lasted for three weeks.",
+   "B": "In the same month, the office began to use software that corrects errors.",
+   "C": "Some clerks took the online course in the evening, and others took it early in the morning.",
+   "D": "The supervisor reads all the reports."
+  },
+  "correct_choice": "B",
+  "explanation": "The software gives another cause for the fewer errors.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "easy",
+  "stem": "The road in front of the school should have speed bumps. Drivers will slow down, and fewer accidents will happen.\n\nWhich assumption does this argument need?",
+  "choices": {
+   "A": "Speed bumps cost less than traffic lights.",
+   "B": "The school in front of the road has more students than last year.",
+   "C": "Fast driving causes some of the accidents on that road.",
+   "D": "All drivers on that road live in the town."
+  },
+  "correct_choice": "C",
+  "explanation": "Slower driving prevents accidents only if speed is one of their causes.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "easy",
+  "stem": "The road in front of the school should have speed bumps. Drivers will slow down, and fewer accidents will happen.\n\nWhich fact, if true, weakens this argument the most?",
+  "choices": {
+   "A": "Records show that the accidents happen because parked cars block the view, even at low speed.",
+   "B": "The town already has speed bumps near the market, and drivers there got used to them in about two weeks.",
+   "C": "The road was paved again two years ago.",
+   "D": "Many students go to school by tricycle."
+  },
+  "correct_choice": "A",
+  "explanation": "If low speed does not prevent these accidents, speed bumps will not help much.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "easy",
+  "stem": "Ana has the highest typing speed among the applicants. Ana should be hired as the encoder.\n\nWhich assumption does this argument need?",
+  "choices": {
+   "A": "Typing speed is the most important skill for the job.",
+   "B": "Ana lives near the office.",
+   "C": "The other applicants cannot type at all.",
+   "D": "The office needs more than one encoder."
+  },
+  "correct_choice": "A",
+  "explanation": "The argument uses only speed to choose. It needs speed to matter more than the other skills.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "easy",
+  "stem": "Ana has the highest typing speed among the applicants. Ana should be hired as the encoder.\n\nWhich fact, if true, weakens this argument the most?",
+  "choices": {
+   "A": "Ana learned to type in high school.",
+   "B": "Ten people applied for the job.",
+   "C": "The office bought new computers this year and will give one of them to the new encoder.",
+   "D": "The work of Ana had three times more typing errors than the work of the others."
+  },
+  "correct_choice": "D",
+  "explanation": "Many errors make the speed less useful, so the choice of Ana is in doubt.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "moderate",
+  "stem": "The barangay gave free seedlings last year, and many yards now have vegetables. If it gives seedlings again, more families will plant.\n\nWhich assumption does this argument need?",
+  "choices": {
+   "A": "Vegetables are expensive in every market.",
+   "B": "The families that planted last year sold their harvest.",
+   "C": "Some families that do not plant yet would use free seedlings.",
+   "D": "The barangay has a large garden of its own."
+  },
+  "correct_choice": "C",
+  "explanation": "If no other family would use the seedlings, the number of families that plant could not grow.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "moderate",
+  "stem": "The barangay gave free seedlings last year, and many yards now have vegetables. If it gives seedlings again, more families will plant.\n\nWhich fact, if true, weakens this argument the most?",
+  "choices": {
+   "A": "Most of the seedlings last year were eggplant, okra and bitter gourd.",
+   "B": "The families without a garden have no space or soil for plants.",
+   "C": "The seedlings were given on a Saturday.",
+   "D": "Some families shared their harvest with neighbors."
+  },
+  "correct_choice": "B",
+  "explanation": "Free seedlings do not help families that have no place to plant.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "difficult",
+  "stem": "The office got 40 complaints about long lines in May. It opened a second window in June and got only 10. The second window made the lines shorter.\n\nWhich assumption does this argument need?",
+  "choices": {
+   "A": "The second window will stay open next year.",
+   "B": "All the complaints came from the same clients.",
+   "C": "The office will open a third window soon.",
+   "D": "Clients could complain as easily in June as in May."
+  },
+  "correct_choice": "D",
+  "explanation": "Fewer complaints show shorter lines only if clients had the same chance to complain.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "difficult",
+  "stem": "The office got 40 complaints about long lines in May. It opened a second window in June and got only 10. The second window made the lines shorter.\n\nWhich fact, if true, weakens this argument the most?",
+  "choices": {
+   "A": "The second window is near the main door.",
+   "B": "A new clerk works at the second window.",
+   "C": "The complaint box was removed from the lobby on the first day of June.",
+   "D": "The office opens at eight in the morning and closes at five in the afternoon."
+  },
+  "correct_choice": "C",
+  "explanation": "Without the box, complaints would fall even if the lines stayed long.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "moderate",
+  "stem": "Students who eat breakfast get higher scores than students who do not. If all students eat breakfast, the scores of the school will rise.\n\nWhich assumption does this argument need?",
+  "choices": {
+   "A": "Breakfast is one of the causes of the higher scores.",
+   "B": "All students like the same kind of breakfast.",
+   "C": "Breakfast at school is better than breakfast at home.",
+   "D": "Students with low scores often arrive late."
+  },
+  "correct_choice": "A",
+  "explanation": "If breakfast only goes together with high scores and does not cause them, more breakfast will not raise the scores.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "moderate",
+  "stem": "Students who eat breakfast get higher scores than students who do not. If all students eat breakfast, the scores of the school will rise.\n\nWhich fact, if true, weakens this argument the most?",
+  "choices": {
+   "A": "Some students eat their breakfast at school, and the others eat it at home with their family.",
+   "B": "Students who eat breakfast also study two hours more each night than the others.",
+   "C": "The school gives four big tests each year.",
+   "D": "Most students eat rice for breakfast."
+  },
+  "correct_choice": "B",
+  "explanation": "The extra study gives another cause for the higher scores.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "easy",
+  "stem": "The bus company raised its fare by ₱5. It will earn more money next month.\n\nWhich assumption does this argument need?",
+  "choices": {
+   "A": "The company has the newest buses in the province.",
+   "B": "The passengers think that the old fare was fair.",
+   "C": "The drivers will get a higher salary.",
+   "D": "The number of passengers will not drop by much."
+  },
+  "correct_choice": "D",
+  "explanation": "A higher fare brings more money only if most passengers still ride.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "easy",
+  "stem": "The bus company raised its fare by ₱5. It will earn more money next month.\n\nWhich fact, if true, weakens this argument the most?",
+  "choices": {
+   "A": "The company last raised its fare three years ago, when the price of fuel went up.",
+   "B": "Another company on the same route kept its lower fare and has many empty seats.",
+   "C": "The drivers were told about the new fare.",
+   "D": "The buses leave every thirty minutes."
+  },
+  "correct_choice": "B",
+  "explanation": "Passengers can move to the cheaper bus, so the company may lose income.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "easy",
+  "stem": "No one reported a lost item this week. So no one lost an item in the building this week.\n\nWhich assumption does this argument need?",
+  "choices": {
+   "A": "The guard checks every bag at the gate.",
+   "B": "All lost items go back to their owners.",
+   "C": "People who lose an item always report it.",
+   "D": "More items were lost in the building last week than this week."
+  },
+  "correct_choice": "C",
+  "explanation": "No report means no loss only if every loss is reported.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "easy",
+  "stem": "No one reported a lost item this week. So no one lost an item in the building this week.\n\nWhich fact, if true, weakens this argument the most?",
+  "choices": {
+   "A": "Many employees do not know where to report a lost item.",
+   "B": "The building has two gates, one lobby and a small parking area.",
+   "C": "Three items were reported last week.",
+   "D": "The guards work in two shifts."
+  },
+  "correct_choice": "A",
+  "explanation": "Items may be lost without a report, so the missing reports prove little.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "easy",
+  "stem": "The town will plant mangroves along the coast. This will protect the houses from storm waves.\n\nWhich assumption does this argument need?",
+  "choices": {
+   "A": "Mangroves can make storm waves weaker.",
+   "B": "The houses are made of strong materials.",
+   "C": "Mangroves grow faster than coconut trees.",
+   "D": "No storm will reach the town this year."
+  },
+  "correct_choice": "A",
+  "explanation": "Mangroves protect the houses only if they reduce the force of the waves.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "easy",
+  "stem": "The town will plant mangroves along the coast. This will protect the houses from storm waves.\n\nWhich fact, if true, weakens this argument the most?",
+  "choices": {
+   "A": "The town planted trees in the plaza last year.",
+   "B": "The waves that hit the houses come from the lake, not from the coast.",
+   "C": "Volunteers from the schools of the town will plant the mangroves on weekends.",
+   "D": "Some fishers keep their boats near the coast."
+  },
+  "correct_choice": "B",
+  "explanation": "Mangroves on the coast cannot stop waves that come from another side.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "moderate",
+  "stem": "The old form had four pages. The new form has only one page. Clients will finish the new form faster.\n\nWhich assumption does this argument need?",
+  "choices": {
+   "A": "The new form costs less to print.",
+   "B": "Most clients liked the old form.",
+   "C": "The office will soon put all its forms online.",
+   "D": "The new form does not need much more time per page."
+  },
+  "correct_choice": "D",
+  "explanation": "A single page saves time only if it is not much slower to answer.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "moderate",
+  "stem": "The old form had four pages. The new form has only one page. Clients will finish the new form faster.\n\nWhich fact, if true, weakens this argument the most?",
+  "choices": {
+   "A": "The new form is printed on white paper.",
+   "B": "The old form was used for six years.",
+   "C": "The one page asks for details that clients must first get from other offices.",
+   "D": "Some clients need two copies of the form, one for the office and one for their own files."
+  },
+  "correct_choice": "C",
+  "explanation": "Getting the details takes time, so the short form may take longer.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "easy",
+  "stem": "Team Alpha won its last five games. It will win the game on Saturday.\n\nWhich assumption does this argument need?",
+  "choices": {
+   "A": "The next opponent is not much stronger than the last five.",
+   "B": "Team Alpha practices every morning.",
+   "C": "Many people from other towns will watch the game on Saturday.",
+   "D": "Team Alpha has never lost a game."
+  },
+  "correct_choice": "A",
+  "explanation": "Past wins point to the next win only if the next game is about as hard.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "easy",
+  "stem": "Team Alpha won its last five games. It will win the game on Saturday.\n\nWhich fact, if true, weakens this argument the most?",
+  "choices": {
+   "A": "The last five games were played in the city gym, and the next one will be there too.",
+   "B": "Team Alpha has a new uniform.",
+   "C": "The three best players of Team Alpha are injured and cannot play on Saturday.",
+   "D": "The tickets for Saturday are sold out."
+  },
+  "correct_choice": "C",
+  "explanation": "Without its best players, the team on Saturday is not the team that won before.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "moderate",
+  "stem": "The electric bill of the office went down after LED lamps replaced the old lamps. The LED lamps saved electricity.\n\nWhich assumption does this argument need?",
+  "choices": {
+   "A": "LED lamps are sold in every store in the city.",
+   "B": "The old lamps were more than ten years old.",
+   "C": "The employees like the light of the new lamps.",
+   "D": "The office did not use other equipment much less in that time."
+  },
+  "correct_choice": "D",
+  "explanation": "If other equipment was used less, the lower bill could come from that change.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "moderate",
+  "stem": "The electric bill of the office went down after LED lamps replaced the old lamps. The LED lamps saved electricity.\n\nWhich fact, if true, weakens this argument the most?",
+  "choices": {
+   "A": "The maintenance staff installed the lamps.",
+   "B": "In the same month, the office turned off half of its air conditioners.",
+   "C": "The office pays its electric bill in cash on the first Monday of each month.",
+   "D": "The new lamps have a one-year warranty."
+  },
+  "correct_choice": "B",
+  "explanation": "The air conditioners give another cause for the lower bill.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "moderate",
+  "stem": "The page of the mayor on social media has 50,000 followers. The mayor must be popular with the voters of the town.\n\nWhich assumption does this argument need?",
+  "choices": {
+   "A": "Many of the followers are voters of the town.",
+   "B": "The mayor writes all the posts without help from the staff.",
+   "C": "Mayors of other towns do not have a page.",
+   "D": "Voters use only one social media site."
+  },
+  "correct_choice": "A",
+  "explanation": "Followers say something about the voters only if many of them are voters there.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "moderate",
+  "stem": "The page of the mayor on social media has 50,000 followers. The mayor must be popular with the voters of the town.\n\nWhich fact, if true, weakens this argument the most?",
+  "choices": {
+   "A": "The page is two years old.",
+   "B": "Most of the followers live in other provinces or in other countries.",
+   "C": "The mayor posts a message every day.",
+   "D": "The page has photos of town projects."
+  },
+  "correct_choice": "B",
+  "explanation": "Followers from other places do not show what the voters of the town think.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "moderate",
+  "stem": "The price of rice rose after the typhoon. The typhoon caused the higher price.\n\nWhich assumption does this argument need?",
+  "choices": {
+   "A": "The typhoon was the strongest of the year.",
+   "B": "Rice is the only food that became expensive.",
+   "C": "The price will go down before the next harvest.",
+   "D": "The price was not already rising for another reason."
+  },
+  "correct_choice": "D",
+  "explanation": "\"After\" does not always mean \"because of\". The argument needs the other reasons to be ruled out.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "moderate",
+  "stem": "The price of rice rose after the typhoon. The typhoon caused the higher price.\n\nWhich fact, if true, weakens this argument the most?",
+  "choices": {
+   "A": "The typhoon passed through the town at night and left early in the morning.",
+   "B": "People were warned about the typhoon.",
+   "C": "The price had risen at the same rate for three months before the typhoon.",
+   "D": "Some families buy rice once a month."
+  },
+  "correct_choice": "C",
+  "explanation": "The price was already rising, so the typhoon may not be the cause.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "moderate",
+  "stem": "The records section should scan all its files. Then employees will find a document in seconds.\n\nWhich assumption does this argument need?",
+  "choices": {
+   "A": "The section has more files than the other sections.",
+   "B": "The scanned files will be arranged so that people can search them.",
+   "C": "The paper files will be thrown away a few months after the scan.",
+   "D": "Employees would like to work from home."
+  },
+  "correct_choice": "B",
+  "explanation": "A scanned file is found fast only if there is a way to search for it.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "moderate",
+  "stem": "The records section should scan all its files. Then employees will find a document in seconds.\n\nWhich fact, if true, weakens this argument the most?",
+  "choices": {
+   "A": "The scan of all files will take four months of work.",
+   "B": "The section has two scanners.",
+   "C": "The files will be saved without names, dates or labels.",
+   "D": "Some of the files have color pictures."
+  },
+  "correct_choice": "C",
+  "explanation": "Without names or labels, people must open the files one by one.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "easy",
+  "stem": "Few people attended the free seminar. People are not interested in its topic.\n\nWhich assumption does this argument need?",
+  "choices": {
+   "A": "People knew about the seminar and were able to attend.",
+   "B": "The speaker was an expert on the topic.",
+   "C": "The seminar should have been longer.",
+   "D": "People attend seminars only when there is food."
+  },
+  "correct_choice": "A",
+  "explanation": "Low attendance shows low interest only if people had the chance to come.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "easy",
+  "stem": "Few people attended the free seminar. People are not interested in its topic.\n\nWhich fact, if true, weakens this argument the most?",
+  "choices": {
+   "A": "The seminar was held in a large hall with chairs for two hundred people.",
+   "B": "The speaker used slides and a video.",
+   "C": "The seminar lasted for two hours.",
+   "D": "The notice about the seminar was posted one day after the seminar."
+  },
+  "correct_choice": "D",
+  "explanation": "People could not attend a seminar that they did not know about.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "moderate",
+  "stem": "Liza studied for two months and passed the examination. If Carlo studies for two months, Carlo will pass too.\n\nWhich assumption does this argument need?",
+  "choices": {
+   "A": "Carlo and Liza went to the same school.",
+   "B": "Carlo starts with about the same knowledge as Liza.",
+   "C": "Liza got the highest score in the last examination.",
+   "D": "The examination is given twice each year."
+  },
+  "correct_choice": "B",
+  "explanation": "The same study time gives the same result only if the two start at about the same level.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "moderate",
+  "stem": "Liza studied for two months and passed the examination. If Carlo studies for two months, Carlo will pass too.\n\nWhich fact, if true, weakens this argument the most?",
+  "choices": {
+   "A": "Liza had worked in the field for ten years, and Carlo is new to it.",
+   "B": "Carlo and Liza have been friends for years.",
+   "C": "Liza studied in the public library.",
+   "D": "Carlo bought a new review book."
+  },
+  "correct_choice": "A",
+  "explanation": "Liza had an advantage that Carlo does not have, so the comparison is weak.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "moderate",
+  "stem": "The store began to give a free bag for every purchase of ₱500, and its sales went up. The free bag brought the higher sales.\n\nWhich assumption does this argument need?",
+  "choices": {
+   "A": "The free bag is made in the Philippines.",
+   "B": "The store has the lowest prices in town.",
+   "C": "Sales did not go up for another reason.",
+   "D": "Shoppers will buy even more next month."
+  },
+  "correct_choice": "C",
+  "explanation": "The argument names one cause. It needs the other causes to be ruled out.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "moderate",
+  "stem": "The store began to give a free bag for every purchase of ₱500, and its sales went up. The free bag brought the higher sales.\n\nWhich fact, if true, weakens this argument the most?",
+  "choices": {
+   "A": "The bag is blue, shows the name of the store and can be used many times.",
+   "B": "The store is open until nine in the evening.",
+   "C": "Each bag costs the store ₱20.",
+   "D": "The offer began in the week before Christmas, when sales go up every year."
+  },
+  "correct_choice": "D",
+  "explanation": "The season gives another cause for the higher sales.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "easy",
+  "stem": "The guard sees wet umbrellas in the lobby. It must be raining outside.\n\nWhich assumption does this argument need?",
+  "choices": {
+   "A": "Everyone who works in the building has an umbrella.",
+   "B": "The guard has been on duty since six.",
+   "C": "The umbrellas did not get wet in another way.",
+   "D": "It rained in the same place yesterday."
+  },
+  "correct_choice": "C",
+  "explanation": "Wet umbrellas are a sign of rain only if nothing else made them wet.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "easy",
+  "stem": "The guard sees wet umbrellas in the lobby. It must be raining outside.\n\nWhich fact, if true, weakens this argument the most?",
+  "choices": {
+   "A": "A cleaner washed the umbrellas a few minutes ago.",
+   "B": "The umbrellas have different colors.",
+   "C": "The lobby has a stand for umbrellas near the main door.",
+   "D": "The guard does not own an umbrella."
+  },
+  "correct_choice": "A",
+  "explanation": "The washing explains the wet umbrellas without rain.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "easy",
+  "stem": "The clinic will send text reminders to its patients. Missed appointments will drop.\n\nWhich assumption does this argument need?",
+  "choices": {
+   "A": "Text messages are free for the clinic.",
+   "B": "All patients of the clinic live near it and can walk there.",
+   "C": "The clinic will hire another doctor.",
+   "D": "Some patients miss appointments because they forget them."
+  },
+  "correct_choice": "D",
+  "explanation": "A reminder helps only the patients who forget.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "easy",
+  "stem": "The clinic will send text reminders to its patients. Missed appointments will drop.\n\nWhich fact, if true, weakens this argument the most?",
+  "choices": {
+   "A": "The reminders will be sent at four in the afternoon on the day before the appointment.",
+   "B": "Patients say that they miss appointments because they have no money for the fare.",
+   "C": "The clinic is open six days a week.",
+   "D": "Some patients come with a family member."
+  },
+  "correct_choice": "B",
+  "explanation": "A reminder does not solve the problem of the fare.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "moderate",
+  "stem": "Barangay Uno has fewer reported thefts than Barangay Dos. So fewer thefts happen in Barangay Uno.\n\nWhich assumption does this argument need?",
+  "choices": {
+   "A": "Thefts are reported about as often in Uno as in Dos.",
+   "B": "Barangay Uno has more street lights than Dos.",
+   "C": "The two barangays have the same number of police officers.",
+   "D": "No theft will happen in Barangay Uno this year."
+  },
+  "correct_choice": "A",
+  "explanation": "Reports can be compared only if people in both places report thefts at about the same rate.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "moderate",
+  "stem": "Barangay Uno has fewer reported thefts than Barangay Dos. So fewer thefts happen in Barangay Uno.\n\nWhich fact, if true, weakens this argument the most?",
+  "choices": {
+   "A": "The two barangays are next to each other.",
+   "B": "The two barangay halls open at the same hour.",
+   "C": "The thefts in the two barangays were counted from January to June this year.",
+   "D": "Barangay Uno has no police desk, so most thefts there are never reported."
+  },
+  "correct_choice": "D",
+  "explanation": "Fewer reports in Uno may only mean that people there do not report.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "difficult",
+  "stem": "The company allowed work from home on Fridays, and its output did not fall. It can allow work from home every day without a loss of output.\n\nWhich assumption does this argument need?",
+  "choices": {
+   "A": "All employees of the company want to work from home on the other days.",
+   "B": "The rent of the office is high.",
+   "C": "The other days are like Fridays in the ways that matter for output.",
+   "D": "Output is always highest on Mondays."
+  },
+  "correct_choice": "C",
+  "explanation": "The argument moves from one day to all days. It needs those days to be alike.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "difficult",
+  "stem": "The company allowed work from home on Fridays, and its output did not fall. It can allow work from home every day without a loss of output.\n\nWhich fact, if true, weakens this argument the most?",
+  "choices": {
+   "A": "The company started the Friday rule in March.",
+   "B": "Friday tasks are done alone, but the tasks on other days need the whole team in one room.",
+   "C": "Most employees own a laptop.",
+   "D": "The company has sixty employees."
+  },
+  "correct_choice": "B",
+  "explanation": "The other days differ from Friday, so the result of Friday may not hold for them.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "easy",
+  "stem": "The water of the town is clear. So it is safe to drink.\n\nWhich assumption does this argument need?",
+  "choices": {
+   "A": "The town has enough water for everyone.",
+   "B": "Clear water has nothing harmful in it.",
+   "C": "Bottled water is also clear.",
+   "D": "The water of the town comes from a spring."
+  },
+  "correct_choice": "B",
+  "explanation": "The argument uses only the look of the water. It needs clear water to be safe water.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "easy",
+  "stem": "The water of the town is clear. So it is safe to drink.\n\nWhich fact, if true, weakens this argument the most?",
+  "choices": {
+   "A": "The water is cooler in the morning.",
+   "B": "The water system was built in 2010.",
+   "C": "Each family in the town pays for its water at the start of the month.",
+   "D": "Tests found harmful germs in clear water from the same wells."
+  },
+  "correct_choice": "D",
+  "explanation": "The tests show that clear water can still be unsafe.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "moderate",
+  "stem": "In a survey at a gym, 90% of the people said that they exercise each week. So most people in the city exercise each week.\n\nWhich assumption does this argument need?",
+  "choices": {
+   "A": "The people at the gym are like the other people in the city.",
+   "B": "The gym is the largest in the city.",
+   "C": "The other 10% will start to exercise soon.",
+   "D": "The city needs more gyms because many people want to exercise."
+  },
+  "correct_choice": "A",
+  "explanation": "A survey speaks for the city only if the people asked are like the people of the city.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "moderate",
+  "stem": "In a survey at a gym, 90% of the people said that they exercise each week. So most people in the city exercise each week.\n\nWhich fact, if true, weakens this argument the most?",
+  "choices": {
+   "A": "The survey had five questions.",
+   "B": "The gym opened three years ago.",
+   "C": "Most people in the city have never been to a gym and rarely exercise.",
+   "D": "The people wrote their answers on paper."
+  },
+  "correct_choice": "C",
+  "explanation": "People at a gym are a special group, so the survey does not describe the city.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "moderate",
+  "stem": "The new highway will cut the travel time to the port by half. More companies will build factories in our province.\n\nWhich assumption does this argument need?",
+  "choices": {
+   "A": "Companies care about travel time to the port when they choose a place.",
+   "B": "The highway will be one of the longest and widest in the whole country.",
+   "C": "The province has no factory today.",
+   "D": "The port will be made larger next year."
+  },
+  "correct_choice": "A",
+  "explanation": "A faster trip brings factories only if the trip matters to the companies.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "moderate",
+  "stem": "The new highway will cut the travel time to the port by half. More companies will build factories in our province.\n\nWhich fact, if true, weakens this argument the most?",
+  "choices": {
+   "A": "The highway will have four lanes.",
+   "B": "Companies say that they avoid the province only because its electricity often fails.",
+   "C": "Work on the highway began last year.",
+   "D": "Large ships use the port."
+  },
+  "correct_choice": "B",
+  "explanation": "The highway does not remove the reason that keeps companies away.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "easy",
+  "stem": "Nobody complained about the new uniform. The employees must like it.\n\nWhich assumption does this argument need?",
+  "choices": {
+   "A": "The uniform is cheap and easy to wash.",
+   "B": "All offices have the same uniform.",
+   "C": "Employees who do not like the uniform would complain.",
+   "D": "The employees chose the color of the uniform."
+  },
+  "correct_choice": "C",
+  "explanation": "Silence shows approval only if unhappy employees would speak.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "easy",
+  "stem": "Nobody complained about the new uniform. The employees must like it.\n\nWhich fact, if true, weakens this argument the most?",
+  "choices": {
+   "A": "The uniform was given in January.",
+   "B": "The uniform has a pocket for an ID card.",
+   "C": "Employees wear the uniform from Monday to Thursday and choose their own clothes on Friday.",
+   "D": "The employees were told that no complaint about the uniform would be accepted."
+  },
+  "correct_choice": "D",
+  "explanation": "The employees had a reason to stay silent, so silence does not show that they like it.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "easy",
+  "stem": "The market banned plastic bags. There will be less plastic trash in the river.\n\nWhich assumption does this argument need?",
+  "choices": {
+   "A": "The river is the only source of water in the town.",
+   "B": "Some of the plastic in the river came from market bags.",
+   "C": "Paper bags are stronger than plastic bags of the same size.",
+   "D": "Other towns have banned plastic bags too."
+  },
+  "correct_choice": "B",
+  "explanation": "The ban helps the river only if bags from the market reached it.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "easy",
+  "stem": "The market banned plastic bags. There will be less plastic trash in the river.\n\nWhich fact, if true, weakens this argument the most?",
+  "choices": {
+   "A": "The ban began on the first day of the year.",
+   "B": "The market has two hundred stalls.",
+   "C": "A study found that all the plastic in the river comes from a factory.",
+   "D": "Some shoppers bring a basket to the market."
+  },
+  "correct_choice": "C",
+  "explanation": "If the plastic comes from the factory, the ban at the market changes nothing in the river.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "moderate",
+  "stem": "Nora finished a report in two days. The next report has the same number of pages, so Nora will finish it in two days.\n\nWhich assumption does this argument need?",
+  "choices": {
+   "A": "Each page of the next report needs about the same work.",
+   "B": "Nora writes faster than the other employees.",
+   "C": "The first report had no errors.",
+   "D": "The next report is more important to the director than the first."
+  },
+  "correct_choice": "A",
+  "explanation": "The number of pages predicts the time only if the pages are about equally hard.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "moderate",
+  "stem": "Nora finished a report in two days. The next report has the same number of pages, so Nora will finish it in two days.\n\nWhich fact, if true, weakens this argument the most?",
+  "choices": {
+   "A": "Nora has a new desk near the window.",
+   "B": "The first report was about the budget, and the next one is about the training plan.",
+   "C": "Both reports will go to the director.",
+   "D": "The data for the next report must first be collected from twelve offices."
+  },
+  "correct_choice": "D",
+  "explanation": "The collection of data adds work that the first report did not have.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "easy",
+  "stem": "Everyone with a red ID may enter the server room. Marco may not enter the server room.\n\nWhich conclusion must be true?",
+  "choices": {
+   "A": "Marco is not an employee.",
+   "B": "Marco has a blue ID.",
+   "C": "Only people with a red ID may enter.",
+   "D": "Marco does not have a red ID."
+  },
+  "correct_choice": "D",
+  "explanation": "With a red ID, Marco could enter. Marco cannot enter, so Marco has no red ID. The color of the real ID is not given.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "easy",
+  "stem": "If the permit is approved, the work starts on Monday. The work did not start on Monday.\n\nWhich conclusion must be true?",
+  "choices": {
+   "A": "The permit was not approved.",
+   "B": "The permit will be approved next week.",
+   "C": "The work will start on Tuesday.",
+   "D": "The permit was lost."
+  },
+  "correct_choice": "A",
+  "explanation": "Approval always leads to a start on Monday. There was no start, so there was no approval.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "moderate",
+  "stem": "Every late report is returned. Some reports of Team B are late.\n\nWhich conclusion must be true?",
+  "choices": {
+   "A": "All reports of Team B are returned.",
+   "B": "Only Team B has late reports.",
+   "C": "Some reports of Team B are returned.",
+   "D": "Reports that are on time are never returned."
+  },
+  "correct_choice": "C",
+  "explanation": "The late reports of Team B are returned. Nothing is said about the other reports.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "moderate",
+  "stem": "No temporary worker can sign checks. Some cashiers are temporary workers.\n\nWhich conclusion must be true?",
+  "choices": {
+   "A": "No cashier can sign checks.",
+   "B": "Some cashiers cannot sign checks.",
+   "C": "All cashiers are temporary workers.",
+   "D": "Some temporary workers can sign checks."
+  },
+  "correct_choice": "B",
+  "explanation": "The cashiers who are temporary workers cannot sign. The other cashiers may be able to sign.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "easy",
+  "stem": "The meeting is on Tuesday or on Thursday. It is not on Thursday.\n\nWhich conclusion must be true?",
+  "choices": {
+   "A": "There is no meeting this week.",
+   "B": "The meeting was moved to Friday.",
+   "C": "The meeting is on both days.",
+   "D": "The meeting is on Tuesday."
+  },
+  "correct_choice": "D",
+  "explanation": "Only two days are possible. One is ruled out, so the other one is right.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "easy",
+  "stem": "Clients who arrive before 5:00 are served on the same day. Dan arrived at 4:50.\n\nWhich conclusion must be true?",
+  "choices": {
+   "A": "Dan was the last client of the day.",
+   "B": "Dan waited for ten minutes.",
+   "C": "Dan was served on the same day.",
+   "D": "Clients who arrive at 5:10 are never served."
+  },
+  "correct_choice": "C",
+  "explanation": "4:50 is before 5:00, so the rule covers Dan. The rule says nothing about later clients.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "easy",
+  "stem": "All scholars have an average of 90 or higher. The average of Rina is 88.\n\nWhich conclusion must be true?",
+  "choices": {
+   "A": "Rina will be a scholar next year.",
+   "B": "Rina is not a scholar.",
+   "C": "Rina has the lowest average.",
+   "D": "All students with an average of 90 are scholars."
+  },
+  "correct_choice": "B",
+  "explanation": "A scholar needs at least 90. Rina has 88. An average of 90 is needed, but it may not be enough.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "easy",
+  "stem": "Everyone who finished the training got a certificate. Everyone with a certificate may apply for the post.\n\nWhich conclusion must be true?",
+  "choices": {
+   "A": "Everyone who finished the training may apply for the post.",
+   "B": "Everyone who applied for the post finished the training.",
+   "C": "Only people with a certificate may apply for the post.",
+   "D": "Everyone with a certificate got the post."
+  },
+  "correct_choice": "A",
+  "explanation": "Join the two facts: training leads to a certificate, and a certificate gives the right to apply.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "moderate",
+  "stem": "Some farmers in the town grow corn. All corn growers in the town belong to the cooperative.\n\nWhich conclusion must be true?",
+  "choices": {
+   "A": "All farmers in the town belong to the cooperative.",
+   "B": "All members of the cooperative grow corn.",
+   "C": "Some farmers in the town belong to the cooperative.",
+   "D": "Some farmers in the town do not belong to the cooperative."
+  },
+  "correct_choice": "C",
+  "explanation": "The farmers who grow corn are members. The facts do not say anything about the other farmers.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "easy",
+  "stem": "Bus A leaves before Bus B. Bus C leaves after Bus B.\n\nWhich conclusion must be true?",
+  "choices": {
+   "A": "Bus C leaves one hour after Bus A.",
+   "B": "Bus A leaves before Bus C.",
+   "C": "Bus B is the fastest bus.",
+   "D": "Bus A arrives before the other buses."
+  },
+  "correct_choice": "B",
+  "explanation": "The order of leaving is A, B, C. The facts give no hours, speeds or arrival times.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "difficult",
+  "stem": "The office destroys files about meetings after two years. It keeps files about land for ten years. The office follows these rules. It still has a file that is five years old.\n\nWhich conclusion must be true?",
+  "choices": {
+   "A": "The file is about land.",
+   "B": "The file will be destroyed next year.",
+   "C": "All files that are five years old are about land.",
+   "D": "The file is not about a meeting."
+  },
+  "correct_choice": "D",
+  "explanation": "A file about a meeting would be gone after two years. The file may be about land, but it may also be of another kind.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "easy",
+  "stem": "Only members may borrow books from the center. Tess borrowed a book from the center and broke no rule.\n\nWhich conclusion must be true?",
+  "choices": {
+   "A": "Tess is a member.",
+   "B": "All members borrow books.",
+   "C": "Tess borrows a book each week.",
+   "D": "Members may borrow only one book."
+  },
+  "correct_choice": "A",
+  "explanation": "\"Only members\" means that every borrower who follows the rule is a member.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "difficult",
+  "stem": "Only drivers with a clean record are promoted. Ben is a driver with a clean record.\n\nWhich conclusion must be true?",
+  "choices": {
+   "A": "Ben will be promoted.",
+   "B": "Ben has one thing that a promotion needs.",
+   "C": "Ben is the only driver with a clean record.",
+   "D": "Every driver with a clean record is promoted."
+  },
+  "correct_choice": "B",
+  "explanation": "A clean record is needed, but the facts do not say that it is enough.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "difficult",
+  "stem": "If the alarm rings, the guards check the building. The guards are checking the building now.\n\nWhich conclusion must be true?",
+  "choices": {
+   "A": "The alarm may have rung, but this is not certain.",
+   "B": "The alarm rang.",
+   "C": "The alarm did not ring.",
+   "D": "The guards check every floor of the building once an hour."
+  },
+  "correct_choice": "A",
+  "explanation": "The guards may check the building for another reason. The rule works in one direction only.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "easy",
+  "stem": "No item in the storeroom is broken. This chair is broken.\n\nWhich conclusion must be true?",
+  "choices": {
+   "A": "All items outside the storeroom are broken.",
+   "B": "This chair was in the storeroom before.",
+   "C": "There are no chairs in the storeroom.",
+   "D": "This chair is not in the storeroom."
+  },
+  "correct_choice": "D",
+  "explanation": "Everything in the storeroom is in good condition, so a broken chair must be in another place.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "difficult",
+  "stem": "There are 50 applicants. More than half are graduates. More than half are women.\n\nWhich conclusion must be true?",
+  "choices": {
+   "A": "Most of the women are graduates.",
+   "B": "All of the graduates are women.",
+   "C": "At least one applicant is a woman who is a graduate.",
+   "D": "Half of the applicants are women who are graduates."
+  },
+  "correct_choice": "C",
+  "explanation": "At least 26 are graduates and at least 26 are women. That makes 52, but there are only 50 people, so at least 2 are in both groups.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "difficult",
+  "stem": "An office has 30 employees. Of these, 20 speak Cebuano and 18 speak Ilocano.\n\nWhich conclusion must be true?",
+  "choices": {
+   "A": "At least 8 employees speak both languages.",
+   "B": "Exactly 8 employees speak both languages.",
+   "C": "Every employee speaks at least one of the two languages.",
+   "D": "More than 18 employees speak both languages."
+  },
+  "correct_choice": "A",
+  "explanation": "20 + 18 = 38, which is 8 more than 30, so at least 8 people are counted twice. The number can be higher if some speak neither language.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "easy",
+  "stem": "All offices on the second floor have air conditioning. The records office has no air conditioning.\n\nWhich conclusion must be true?",
+  "choices": {
+   "A": "The records office is on the first floor.",
+   "B": "The records office is not on the second floor.",
+   "C": "No office on the first floor has air conditioning.",
+   "D": "The records office is the oldest office."
+  },
+  "correct_choice": "B",
+  "explanation": "On the second floor it would have air conditioning. The facts do not say on which other floor it is.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "moderate",
+  "stem": "If Ella attends, Fred attends. If Fred attends, Gina does not attend. Ella attends.\n\nWhich conclusion must be true?",
+  "choices": {
+   "A": "Gina attends.",
+   "B": "Fred does not attend.",
+   "C": "Ella is the only one who attends.",
+   "D": "Gina does not attend."
+  },
+  "correct_choice": "D",
+  "explanation": "Ella attends, so Fred attends. Fred attends, so Gina does not.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "moderate",
+  "stem": "If the budget passes, the clinic gets a new roof. If the clinic gets a new roof, it closes for a week. The clinic did not close for a week.\n\nWhich conclusion must be true?",
+  "choices": {
+   "A": "The budget passed.",
+   "B": "The clinic closed for one day.",
+   "C": "The budget did not pass.",
+   "D": "The clinic has no roof."
+  },
+  "correct_choice": "C",
+  "explanation": "Go back step by step: no closing, so no new roof, so the budget did not pass.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "easy",
+  "stem": "Every member of Team Blue is an engineer. Paolo is not an engineer.\n\nWhich conclusion must be true?",
+  "choices": {
+   "A": "Paolo is a member of Team Red.",
+   "B": "All engineers are members of Team Blue.",
+   "C": "Paolo is not a member of Team Blue.",
+   "D": "Paolo does not have a team."
+  },
+  "correct_choice": "C",
+  "explanation": "A member of Team Blue must be an engineer. Paolo is not, so Paolo is outside Team Blue.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "moderate",
+  "stem": "All the winners were students. No student paid an entrance fee.\n\nWhich conclusion must be true?",
+  "choices": {
+   "A": "All the students were winners.",
+   "B": "No winner paid an entrance fee.",
+   "C": "Some winners were teachers who are not students.",
+   "D": "Everyone who did not pay a fee was a winner."
+  },
+  "correct_choice": "B",
+  "explanation": "Every winner is a student, and no student paid. So no winner paid.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "moderate",
+  "stem": "Some nurses in the hospital are trainers. All trainers in the hospital have a second license.\n\nWhich conclusion must be true?",
+  "choices": {
+   "A": "Some nurses in the hospital have a second license.",
+   "B": "All nurses in the hospital have a second license.",
+   "C": "Everyone with a second license is a trainer.",
+   "D": "Some nurses in the hospital do not have a second license."
+  },
+  "correct_choice": "A",
+  "explanation": "The nurses who are trainers have it. The facts do not say anything about the other nurses.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "easy",
+  "stem": "The shop gives a discount to every senior citizen and to no one else. Ramon got a discount in the shop.\n\nWhich conclusion must be true?",
+  "choices": {
+   "A": "Ramon asked for the discount.",
+   "B": "Ramon buys in the shop every day.",
+   "C": "All customers of the shop are senior citizens.",
+   "D": "Ramon is a senior citizen."
+  },
+  "correct_choice": "D",
+  "explanation": "No one else gets the discount, so a person with the discount is a senior citizen.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "moderate",
+  "stem": "In 2024, 30% of the permits were late. In 2025, 10% were late. The office released the same number of permits in both years.\n\nWhich conclusion do the facts support best?",
+  "choices": {
+   "A": "No permit will be late in 2026.",
+   "B": "The office got new employees in 2025.",
+   "C": "Fewer permits were late in 2025 than in 2024.",
+   "D": "The permits in 2024 were harder to check than in 2025."
+  },
+  "correct_choice": "C",
+  "explanation": "With the same number of permits, 10% is fewer than 30%. The facts do not give the reason or the future.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "moderate",
+  "stem": "San Jose has 40,000 people and 4 health centers. San Roque has 40,000 people and 8 health centers.\n\nWhich conclusion do the facts support best?",
+  "choices": {
+   "A": "San Roque has fewer people for each health center.",
+   "B": "People in San Roque are healthier.",
+   "C": "San Jose has no money for health centers.",
+   "D": "Every health center has the same number of nurses."
+  },
+  "correct_choice": "A",
+  "explanation": "San Jose: 40,000 ÷ 4 = 10,000 for each center. San Roque: 40,000 ÷ 8 = 5,000.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "difficult",
+  "stem": "A survey asked 1,000 commuters. 600 said that they ride the bus, and 450 said that they ride the train.\n\nWhich conclusion do the facts support best?",
+  "choices": {
+   "A": "Most of these commuters own a car.",
+   "B": "The bus is cheaper than the train.",
+   "C": "Every commuter in the survey rides the bus or the train.",
+   "D": "Some of these commuters ride both the bus and the train."
+  },
+  "correct_choice": "D",
+  "explanation": "600 + 450 = 1,050, which is more than 1,000. So at least 50 people gave both answers.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "difficult",
+  "stem": "The price of a ticket rose from ₱50 to ₱60. The number of riders fell from 1,000 to 900 a day.\n\nWhich conclusion do the facts support best?",
+  "choices": {
+   "A": "The daily income from tickets fell.",
+   "B": "The daily income from tickets rose.",
+   "C": "The riders moved to another bus company.",
+   "D": "The price will rise again next year."
+  },
+  "correct_choice": "B",
+  "explanation": "Before: 50 × 1,000 = ₱50,000. After: 60 × 900 = ₱54,000.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "moderate",
+  "stem": "In June, a store sells more umbrellas and fewer sunglasses than in May. The same thing happened in each of the last five years.\n\nWhich conclusion do the facts support best?",
+  "choices": {
+   "A": "People who buy umbrellas never buy sunglasses.",
+   "B": "The store sells more umbrellas than sunglasses in all months.",
+   "C": "Umbrellas cost more in June than in May.",
+   "D": "The sales of some items change with the time of the year."
+  },
+  "correct_choice": "D",
+  "explanation": "The same change comes back each year at the same time. The facts do not compare prices or total sales.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "moderate",
+  "stem": "Three plants of the same kind and size were tested for a month. Plant A got water and light. Plant B got only water. Plant C got only light. Only Plant A stayed healthy.\n\nWhich conclusion do the facts support best?",
+  "choices": {
+   "A": "This kind of plant needs water more than light.",
+   "B": "Plant B will be healthy again next month.",
+   "C": "This kind of plant needs both water and light.",
+   "D": "All kinds of plants need the same amount of water."
+  },
+  "correct_choice": "C",
+  "explanation": "The plant that missed water failed, and the plant that missed light failed. Only the one with both stayed healthy.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "moderate",
+  "stem": "Four offices share a printer and printed 1,000 pages. Office 1 printed 200 pages, Office 2 printed 300, and Office 3 printed 100.\n\nWhich conclusion do the facts support best?",
+  "choices": {
+   "A": "Office 4 printed more pages than each of the other offices.",
+   "B": "Office 4 has the most employees.",
+   "C": "Office 3 does not need a printer as much as the other offices.",
+   "D": "Each office printed 250 pages."
+  },
+  "correct_choice": "A",
+  "explanation": "200 + 300 + 100 = 600. Office 4 printed 1,000 − 600 = 400 pages, the highest number.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "difficult",
+  "stem": "On average, a museum has 900 visitors on a Sunday and 200 visitors on each of the other days.\n\nWhich conclusion do the facts support best?",
+  "choices": {
+   "A": "Visitors come on Sunday because the entrance is free.",
+   "B": "An average Sunday has more visitors than four other days together.",
+   "C": "The museum loses money on the other days.",
+   "D": "More than half of the visitors in a week come on Sunday."
+  },
+  "correct_choice": "B",
+  "explanation": "Four other days: 4 × 200 = 800, which is less than 900. Six other days: 1,200, so Sunday has less than half of the week.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "moderate",
+  "stem": "Every employee who joined before 2020 has finished the safety course. Jun is an employee who has not finished it.\n\nWhich conclusion must be true?",
+  "choices": {
+   "A": "Jun joined in 2020.",
+   "B": "Jun will finish the course this year.",
+   "C": "No one who joined after 2020 has finished the course.",
+   "D": "Jun did not join before 2020."
+  },
+  "correct_choice": "D",
+  "explanation": "If Jun had joined before 2020, the course would be finished. The exact year is not given.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "moderate",
+  "stem": "A test has 50 items. Kim got 45 items right. Lito got more right than Kim. No one got all items right.\n\nWhich conclusion must be true?",
+  "choices": {
+   "A": "Lito got 46 to 49 items right.",
+   "B": "Lito got 46 items right.",
+   "C": "Kim got the second highest score.",
+   "D": "Lito got the highest score."
+  },
+  "correct_choice": "A",
+  "explanation": "More than 45 and less than 50 gives 46, 47, 48 or 49. Other people may have taken the test too.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "difficult",
+  "stem": "Route 1 is shorter than Route 2, but a trip on Route 1 takes more time.\n\nWhich conclusion must be true?",
+  "choices": {
+   "A": "Route 1 has more traffic lights and more turns than Route 2.",
+   "B": "Route 2 is the better choice for everyone.",
+   "C": "The average speed on Route 1 is lower than on Route 2.",
+   "D": "Route 1 is older than Route 2."
+  },
+  "correct_choice": "C",
+  "explanation": "Speed is distance divided by time. A shorter distance in a longer time means a lower speed. The reason is not given.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "difficult",
+  "stem": "In a contest with many songs, every judge gave Song A a higher score than Song B. The song with the highest total wins alone.\n\nWhich conclusion must be true?",
+  "choices": {
+   "A": "Song A won.",
+   "B": "Song B did not win.",
+   "C": "Song B got the lowest total.",
+   "D": "Song A and Song B were the best songs."
+  },
+  "correct_choice": "B",
+  "explanation": "The total of Song A is higher than the total of Song B, so Song B cannot be the highest. Another song may have beaten Song A.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "easy",
+  "stem": "A factory uses 100 liters of water for each table. It made 50 tables last month and 80 tables this month.\n\nWhich conclusion must be true?",
+  "choices": {
+   "A": "It wasted water this month.",
+   "B": "It sold more tables and earned more money this month than last month.",
+   "C": "It used more water for tables this month than last month.",
+   "D": "It will make 110 tables next month."
+  },
+  "correct_choice": "C",
+  "explanation": "Last month: 50 × 100 = 5,000 liters. This month: 80 × 100 = 8,000 liters.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "easy",
+  "stem": "All towns near the river were flooded. San Isidro was not flooded.\n\nWhich conclusion must be true?",
+  "choices": {
+   "A": "San Isidro is not near the river.",
+   "B": "San Isidro is on a mountain.",
+   "C": "Only towns near the river were flooded.",
+   "D": "San Isidro had no rain."
+  },
+  "correct_choice": "A",
+  "explanation": "A town near the river would be flooded. The facts do not say where San Isidro is or how much it rained there.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "moderate",
+  "stem": "Rosa arrived after Sam but before Tina. Uri arrived after Tina.\n\nWhich conclusion must be true?",
+  "choices": {
+   "A": "Uri was late.",
+   "B": "Two of these four people arrived after Rosa.",
+   "C": "Sam arrived one hour before Rosa.",
+   "D": "Tina arrived last."
+  },
+  "correct_choice": "B",
+  "explanation": "The order is Sam, Rosa, Tina, Uri. Tina and Uri came after Rosa.",
+  "in_diagnostic": false
+ },
+ {
+  "category": "Analytical Ability",
+  "topic": "Assumptions and Conclusions",
+  "difficulty": "difficult",
+  "stem": "A document without a signature is not valid. This document has a signature.\n\nWhich conclusion must be true?",
+  "choices": {
+   "A": "The document is valid.",
+   "B": "The document is not valid.",
+   "C": "Every document with a signature on it is a valid document.",
+   "D": "The document may be valid, but this is not certain."
+  },
+  "correct_choice": "D",
+  "explanation": "A signature is needed, but other things may be needed too.",
+  "in_diagnostic": false
+ }
+]

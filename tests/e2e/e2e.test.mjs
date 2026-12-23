@@ -124,6 +124,11 @@ const expectStatus = (r, status, what) => assert.equal(r.status, status, `${what
 const expectText = (r, text) => assert.ok(text.test(r.html), `page should show ${text}`);   // assert.match would print the whole page
 const attemptId = r => Number(r.to?.match(/^\/exam\?id=(\d+)$/)?.[1]);
 
+/** Adds a question bank with the real script. The bridge runs in this process, so the script must not block it. */
+const importBank = async name => (await promisify(execFile)('php', ['scripts/import-bank.php', name], { cwd: REPO, env: appEnv })).stdout;
+/** Questions of an attempt, in the order the examinee gets them. */
+const served = id => sql('select q.id, q.correct_choice, q.figure, t.name as topic, c.name as category from attempts a, unnest(a.question_ids) with ordinality s(id, no) join questions q on q.id = s.id join topics t on t.id = q.topic_id join categories c on c.id = t.category_id where a.id = $1 order by s.no', [id]);
+
 /** Starts a 10-item practice set and returns its answer form: 7 right, 1 wrong, 2 blank. */
 async function startPractice(v, form = {}) {
   const id = attemptId(await v.post('/start', { kind: 'practice', count: '10', ...form }));
@@ -530,22 +535,20 @@ test('payment: off by default; when on, an approved reference number opens acces
 test('the 3D logic test gives 100 random picture questions and stays out of the exam subjects', async () => {
   const v = await member('logic@example.test'), admin = await member('logic-admin@example.test', { role: 'admin' });
   assert.ok(!(await v.get('/exams')).html.includes('3D Logic Test'), 'hidden while the bank has no logic questions');
-  assert.equal((await v.post('/start', { kind: 'logic' })).to, '/exams');
+  assert.equal((await v.post('/start', { kind: 'logic' })).to, '/logic');
+  expectText(await v.get('/logic'), /No 3D questions yet/);
 
-  // The bridge runs in this process, so the import must not block it.
-  const load = async () => (await promisify(execFile)('php', ['scripts/import-bank.php', 'logic'], { cwd: REPO, env: appEnv })).stdout;
-  assert.match(await load(), /Added 400 questions/);
-  assert.match(await load(), /Added 0 questions/);
+  assert.match(await importBank('logic'), /Added 605 questions/);
+  assert.match(await importBank('logic'), /Added 0 questions/);
   expectText(await v.get('/exams'), /3D Logic Test/);
 
-  const served = id => sql('select q.id, q.correct_choice, q.figure, t.name as topic, c.name as category from attempts a, unnest(a.question_ids) with ordinality s(id, no) join questions q on q.id = s.id join topics t on t.id = q.topic_id join categories c on c.id = t.category_id where a.id = $1 order by s.no', [id]);
   const id = attemptId(await v.post('/start', { kind: 'logic' })), url = `/exam?id=${id}`;
   const items = await served(id);
   assert.equal(new Set(items.map(q => q.id)).size, 100);
   assert.ok(items.every(q => q.category === '3D Logic'));
   const perType = Object.values(Object.groupBy(items, q => q.topic)).map(list => list.length);
-  assert.equal(perType.length, 8);
-  assert.ok(Math.min(...perType) >= 12 && Math.max(...perType) <= 13, `even mix, got ${perType}`);
+  assert.equal(perType.length, 12);
+  assert.ok(Math.min(...perType) >= 8 && Math.max(...perType) <= 9, `even mix, got ${perType}`);
   assert.equal(attemptId(await v.post('/start', { kind: 'logic' })), id, 'an unfinished test opens again');
 
   await v.post(url, { action: 'begin', minutes: '60' });
@@ -553,6 +556,7 @@ test('the 3D logic test gives 100 random picture questions and stays out of the 
   const pictures = items.reduce((n, q) => n + Object.keys(JSON.parse(q.figure)).length, 0);
   assert.equal(exam.html.match(/<svg[^>]*class="figure"/g).length, pictures, 'every picture is on the page');
   assert.ok(!exam.html.includes('Figure A</span>'), 'picture choices do not fall back to text');
+  assert.ok(!/data-solid|turn\.js/.test(exam.html), 'solids cannot be turned during the test');
 
   expectStatus(await v.post(url, { action: 'reset' }), 204, 'reset');
   const fresh = await served(id);
@@ -566,6 +570,7 @@ test('the 3D logic test gives 100 random picture questions and stays out of the 
   expectText(result, /By question type/);
   expectText(result, /Mental Rotation/);
   expectText(result, /class="figure"/);
+  expectText(result, /data-solid="[^"]+"[\s\S]*turn\.js/);   // after the test, solids can be turned
   for (const page of ['/mistakes', '/history?kind=logic']) expectText(await v.get(page), page === '/mistakes' ? /class="figure"/ : /3D logic test/);
   expectText(await admin.get('/admin/attempts?kind=logic'), /logic@example\.test/);
   expectText(await admin.get(`/admin/questions?edit=${fresh[0].id}`), /class="figure"/);
@@ -580,5 +585,66 @@ test('the 3D logic test gives 100 random picture questions and stays out of the 
     const other = await member(`logic-${kind}@example.test`);
     assert.ok((await served(attemptId(await other.post('/start', { kind, count: '50' })))).every(q => q.category !== '3D Logic'), `${kind} has no logic questions`);
   }
-  assert.ok(!(await v.get('/readiness')).html.includes('3D Logic'));
+  const readiness = (await v.get('/readiness')).html.replace(/<(a|nav)\b[\s\S]*?<\/\1>/g, '');   // without the menu links
+  assert.ok(/Analytical Ability/.test(readiness) && !readiness.includes('3D Logic'));
+});
+
+test('the 3D logic page starts a short test of one question type and difficulty', async () => {
+  await importBank('logic');
+  const v = await member('quick@example.test');
+  const page = await v.get('/logic');
+  const types = await sql("select t.id, t.name from topics t join categories c on c.id = t.category_id where c.name = '3D Logic'");
+  assert.equal(types.length, 12);
+  for (const t of types) assert.ok(page.html.includes(`value="${t.id}"`) && page.html.includes(t.name), `${t.name} is on the page`);
+  assert.ok(page.html.match(/class="figure"/g).length >= 12, 'every type shows a sample picture');
+
+  const full = attemptId(await v.post('/start', { kind: 'logic', count: '100' }));
+  const paper = types.find(t => t.name === 'Paper Folding');
+  const form = { kind: 'logic', count: '20', topic_id: paper.id, difficulty: 'moderate' };
+  const id = attemptId(await v.post('/start', form));
+  assert.notEqual(id, full, 'a short test does not reopen the full one');
+  const chosen = async list => assert.deepEqual(await one("select count(*)::int as n, min(q.topic_id)::int as low, max(q.topic_id)::int as high, string_agg(distinct q.difficulty, ',') as difficulty from questions q where q.id = any($1)", [list.map(q => q.id)]),
+    { n: 20, low: Number(paper.id), high: Number(paper.id), difficulty: 'moderate' });
+  await chosen(await served(id));
+  await v.post(`/exam?id=${id}`, { action: 'begin', minutes: '20' });
+  await v.post(`/exam?id=${id}`, { action: 'reset' });
+  await chosen(await served(id));   // a reset keeps the type and the difficulty
+
+  const mixed = await served(attemptId(await v.post('/start', { kind: 'logic', count: '20' })));
+  assert.equal(new Set(mixed.map(q => q.topic)).size, 12, 'a mixed short test has every type');
+  const dice = types.find(t => t.name === 'Dice Logic');
+  assert.equal((await v.post('/start', { kind: 'logic', topic_id: dice.id, difficulty: 'easy' })).to, '/logic');   // the bank has none
+  assert.equal(attemptId(await v.post('/start', { kind: 'logic', count: '100' })), full, 'the unfinished full test opens again');
+});
+
+test('the chart exam and the assumptions exam use Professional questions and count as Analytical Ability', async () => {
+  const v = await member('charts@example.test'), sub = await member('charts-sub@example.test', { level: 'subprofessional' }), admin = await member('charts-admin@example.test', { role: 'admin' });
+  const before = (await v.get('/exams')).html;
+  assert.ok(!/Chart Exam|Assumptions and Conclusions/.test(before), 'hidden while the bank has no such questions');
+  assert.match(await importBank('charts'), /Added 240 questions/);
+  assert.match(await importBank('assumptions'), /Added 100 questions/);
+  for (const name of ['charts', 'assumptions']) assert.match(await importBank(name), /Added 0 questions/);
+
+  const page = await v.get('/exams');
+  for (const text of [/Chart Exam/, /Assumptions and Conclusions/]) {
+    expectText(page, text);
+    assert.ok(!text.test((await sub.get('/exams')).html), `${text} is a Professional topic`);
+  }
+  for (const [kind, topic, label] of [['charts', 'Data Interpretation', 'Chart exam'], ['assumptions', 'Assumptions and Conclusions', 'Assumptions exam']]) {
+    assert.equal((await sub.post('/start', { kind })).to, '/exams');
+    const id = attemptId(await v.post('/start', { kind, count: '50' })), url = `/exam?id=${id}`;
+    const items = await served(id);
+    assert.equal(new Set(items.map(q => q.id)).size, 50);
+    assert.ok(items.every(q => q.topic === topic && q.category === 'Analytical Ability' && (kind !== 'charts' || q.figure)), kind);
+    await v.post(url, { action: 'begin', minutes: '60' });
+    const exam = (await v.get(url)).html;
+    assert.equal((exam.match(/class="figure"|class="figure-table"/g) ?? []).length, kind === 'charts' ? 50 : 0, `${kind}: every chart is on the page`);
+    assert.equal((await v.post(url, Object.fromEntries(items.map(q => [`q[${q.id}]`, q.correct_choice])))).to, `/result?id=${id}`);
+    expectText(await v.get(`/result?id=${id}`), /By difficulty/);
+    expectText(await v.get(`/history?kind=${kind}`), new RegExp(label));
+    expectText(await admin.get(`/admin/attempts?kind=${kind}`), /charts@example\.test/);
+    const next = await served(attemptId(await v.post('/start', { kind, count: '50' })));
+    assert.ok(next.every(q => !items.some(old => old.id === q.id)), `${kind}: new questions first`);
+  }
+  expectText(await v.get('/analytics'), /Assumptions and Conclusions/);
 });

@@ -3,7 +3,7 @@
 $title = 'History';
 $per = 15;
 $page = page_num();
-$kind = in_array(get('kind'), ['diagnostic', 'practice', 'mock', 'adaptive', 'mistakes', 'bookmarks', 'logic'], true) ? get('kind') : '';
+$kind = in_array(get('kind'), ['diagnostic', 'practice', 'mock', 'adaptive', 'mistakes', 'bookmarks', 'logic', 'charts', 'assumptions'], true) ? get('kind') : '';
 $params = ['u' => $user['id']];
 $where = 'a.user_id = :u' . ($kind ? ' and a.kind = :k' : '');
 if ($kind) $params['k'] = $kind;
@@ -24,7 +24,7 @@ $tone = fn(float $p) => $p >= $r['strong'] ? 'green' : ($p >= $r['weak'] ? 'ambe
 </div>
 <nav class="chips filter-chips">
   <a class="chip <?= $kind === '' ? 'on' : '' ?>" href="/history">All</a>
-  <?php foreach (['practice', 'mock', 'adaptive', 'diagnostic', 'mistakes', 'logic'] as $k): ?><a class="chip <?= $kind === $k ? 'on' : '' ?>" href="?kind=<?= $k ?>"><?= e(kind_label($k)) ?></a><?php endforeach; ?>
+  <?php foreach (['practice', 'mock', 'adaptive', 'diagnostic', 'mistakes', 'logic', 'charts', 'assumptions'] as $k): ?><a class="chip <?= $kind === $k ? 'on' : '' ?>" href="?kind=<?= $k ?>"><?= e(kind_label($k)) ?></a><?php endforeach; ?>
 </nav>
 <?php if (!$list): ?>
   <div class="card"><div class="empty"><?= mascot_img('fox-study', 110) ?><p>No attempts yet.</p><a class="button" href="/exams"><?= icon('play', 18) ?>Start practicing</a></div></div>
