@@ -7,6 +7,10 @@ const BACKUP_TABLES = ['users', 'payments', 'categories', 'topics', 'questions',
     'attempts', 'answers', 'bookmarks', 'feedback', 'announcements', 'achievements', 'user_achievements',
     'mascot_messages', 'audit_logs'];
 
+// The 3D logic test. Its category belongs to no exam level, so its questions stay out of mock exams, mastery, and readiness.
+const LOGIC_CATEGORY = '3D Logic';
+const LOGIC_ITEMS = 100;
+
 function level_column(string $level): string
 {
     return $level === 'subprofessional' ? 'c.for_subprofessional' : 'c.for_professional';
@@ -119,6 +123,18 @@ function pick_by_category(string $level, int $count, bool $diagnostic): array
         $order = $diagnostic ? 'q.in_diagnostic desc, random()' : 'random()';
         $ids = array_merge($ids, pick('c.id = :cat', ['cat' => $catId], $n, $ids, $order));
     }
+    return $ids;
+}
+
+/** 3D logic test: random questions, spread evenly over the question types; ones this examinee has not answered recently come first. */
+function pick_logic(int $n = LOGIC_ITEMS): array
+{
+    $ids = array_map('intval', array_column(rows('select id from (
+            select q.id, row_number() over (partition by q.topic_id order by q.id = any(:seen::bigint[]), random()) as turn
+            from questions q join topics t on t.id = q.topic_id join categories c on c.id = t.category_id
+            where q.is_active and c.name = :cat
+        ) x order by turn, random() limit :lim', ['seen' => pg_array(recent_question_ids()), 'cat' => LOGIC_CATEGORY, 'lim' => $n]), 'id'));
+    shuffle($ids);
     return $ids;
 }
 
@@ -246,6 +262,7 @@ function reshuffled_ids(array $attempt, array $user): array
         'diagnostic', 'mock' => pick_by_category($attempt['level'], $n, $attempt['kind'] === 'diagnostic'),
         'adaptive' => pick_adaptive($user),
         'practice' => pick($where, $params, $n),
+        'logic' => pick_logic($n),
         default => [],
     };
     if (count($new) < $n) $new = $old;

@@ -95,24 +95,32 @@ function lesson_blocks(string $body): array
     return $blocks;
 }
 
-/** Adds the generated bank (data/bank/*.json) in batches; re-running inserts only questions that are missing. */
-function import_question_bank(int $batch = 250): int
+/** Adds the generated bank (data/bank/*.json, or only the named file) in batches; re-running inserts only questions that are missing. */
+function import_question_bank(string $only = '*', int $batch = 250): int
 {
     $before = (int)val('select count(*) from questions');
-    foreach (glob(ROOT . '/data/bank/*.json') ?: [] as $file) {
+    foreach (glob(ROOT . "/data/bank/$only.json") ?: [] as $file) {
         $items = json_decode((string)file_get_contents($file), true, 512, JSON_THROW_ON_ERROR);
+        if ($items[0]['category'] === LOGIC_CATEGORY) {
+            q("insert into categories (name, description, for_professional, for_subprofessional, sort_order)
+                values (?, 'Picture puzzles for the 3D logic test. Not part of the exam subjects.', false, false, 6) on conflict (name) do nothing", [LOGIC_CATEGORY]);
+            foreach (array_unique(array_column($items, 'topic')) as $topic) {
+                q('insert into topics (category_id, name) select id, ? from categories where name = ? on conflict (category_id, name) do nothing', [$topic, LOGIC_CATEGORY]);
+            }
+        }
         foreach (array_chunk($items, $batch) as $chunk) {
             $values = [];
             foreach ($chunk as $q) {
-                $fields = [$q['category'], $q['topic'], $q['difficulty'], $q['stem'], ...array_values($q['choices']), $q['correct_choice'], $q['explanation']];
+                $fields = [$q['category'], $q['topic'], $q['difficulty'], $q['stem'], ...array_values($q['choices']), $q['correct_choice'], $q['explanation'], $q['figure'] ?? null];
                 $values[] = '(' . implode(', ', array_map('sql_literal', $fields)) . ')';
             }
-            db()->exec('insert into questions (topic_id, difficulty, stem, choice_a, choice_b, choice_c, choice_d, correct_choice, explanation)
-                select t.id, v.difficulty, v.stem, v.a, v.b, v.c, v.d, v.correct, v.explanation
-                from (values ' . implode(",\n", $values) . ') as v(category, topic, difficulty, stem, a, b, c, d, correct, explanation)
+            db()->exec('insert into questions (topic_id, difficulty, stem, choice_a, choice_b, choice_c, choice_d, correct_choice, explanation, figure)
+                select t.id, v.difficulty, v.stem, v.a, v.b, v.c, v.d, v.correct, v.explanation, v.figure
+                from (values ' . implode(",\n", $values) . ') as v(category, topic, difficulty, stem, a, b, c, d, correct, explanation, figure)
                 join categories c on c.name = v.category join topics t on t.category_id = c.id and t.name = v.topic
                 where not exists (select 1 from questions e where e.topic_id = t.id and e.stem = v.stem
-                    and e.choice_a = v.a and e.choice_b = v.b and e.choice_c = v.c and e.choice_d = v.d)');
+                    and e.choice_a = v.a and e.choice_b = v.b and e.choice_c = v.c and e.choice_d = v.d
+                    and e.figure is not distinct from v.figure)');
         }
     }
     cache_clear();

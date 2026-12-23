@@ -2,7 +2,7 @@
 
 An Adaptive Web-Based Civil Service Examination Review and Self-Assessment Platform.
 
-- **Examinee portal:** diagnostic test, review materials, category practice, timed mock exams, adaptive sets, analytics, study plan, readiness score, bookmarks, mistake review, badges, and the Revi mascot.
+- **Examinee portal:** diagnostic test, review materials, category practice, timed mock exams, adaptive sets, a random 100-item 3D logic test, analytics, study plan, readiness score, bookmarks, mistake review, badges, and the Revi mascot.
 - **Admin portal:** users and admin roles, a map of examinees per city, payments (off by default), categories, topics, question bank, materials, exam settings, smart rules, records, feedback, reports (CSV and PDF), achievements, mascot messages, audit logs, settings, and backup.
 
 The full feature map is in [docs/PLAN.md](docs/PLAN.md).
@@ -134,7 +134,7 @@ npm install                    # first time only; needs Node.js 20.11+
 npm test
 ```
 
-The end-to-end test takes about 20 seconds. It starts the app against a temporary in-memory Postgres and checks sign-up, sign-in, every page, exams, scoring, admin saves, password reset, admin codes and roles, the user map, payments, and the rate limits. It never touches Supabase, email, or Gemini, so it is safe to run at any time. The other files in `tests/` check the question bank, reviewers, lessons, and chatbot.
+The end-to-end test takes about 20 seconds. It starts the app against a temporary in-memory Postgres and checks sign-up, sign-in, every page, exams, scoring, admin saves, password reset, admin codes and roles, the user map, payments, and the rate limits. It never touches Supabase, email, or Gemini, so it is safe to run at any time. The other files in `tests/` check the question bank, the 3D logic answers, reviewers, lessons, and chatbot.
 
 ## Reviewer bank and PDF library
 
@@ -180,6 +180,22 @@ php scripts/import-bank.php             # safe to re-run; set $env:DB_MODE = 'ht
 ```
 
 Practice sets, mocks, and adaptive sets draw random questions and put the ones the examinee has not answered recently first.
+
+### 3D logic test
+
+Practice & Exams > **3D Logic Test** gives 100 random picture questions out of 400, spread evenly over 8 types: cube counting, mental rotation, odd one out, cube nets, dice, views, pattern series, and 3 × 3 matrices. A new test uses questions the examinee has not answered yet while some are left.
+
+The test is extra practice. The published CSC exam scope that we found does not list picture puzzles, so the "3D Logic" category belongs to no exam level. Its questions stay out of mock exams, mastery, and readiness.
+
+`scripts/bank/logic3d.py` makes the questions and computes the answers. `src/figures.php` draws the pictures as SVG from the JSON in `questions.figure`, so there are no image files.
+
+```powershell
+python scripts/build-question-bank.py logic   # only after editing logic3d.py
+php tests/logic_bank_test.php                 # solves every question again with separate code
+php scripts/import-bank.php logic             # existing database; run supabase/schema.sql first
+```
+
+`start.bat` does the last step by itself the first time it finds an older database.
 
 ## Known limits
 

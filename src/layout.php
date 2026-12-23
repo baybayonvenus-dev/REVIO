@@ -157,12 +157,12 @@ function ago(?string $ts): string
 
 function kind_label(string $kind): string
 {
-    return ['diagnostic' => 'Diagnostic test', 'practice' => 'Practice test', 'mock' => 'Mock examination', 'adaptive' => 'Adaptive set', 'mistakes' => 'Mistake review', 'bookmarks' => 'Saved questions'][$kind] ?? ucfirst($kind);
+    return ['diagnostic' => 'Diagnostic test', 'practice' => 'Practice test', 'mock' => 'Mock examination', 'adaptive' => 'Adaptive set', 'mistakes' => 'Mistake review', 'bookmarks' => 'Saved questions', 'logic' => '3D logic test'][$kind] ?? ucfirst($kind);
 }
 
 function kind_style(string $kind): array
 {
-    return ['diagnostic' => ['target', 'violet'], 'practice' => ['clipboard', 'red'], 'mock' => ['clock', 'amber'], 'adaptive' => ['zap', 'orange'], 'mistakes' => ['x-circle', 'red'], 'bookmarks' => ['bookmark', 'blue']][$kind] ?? ['clipboard', 'blue'];
+    return ['diagnostic' => ['target', 'violet'], 'practice' => ['clipboard', 'red'], 'mock' => ['clock', 'amber'], 'adaptive' => ['zap', 'orange'], 'mistakes' => ['x-circle', 'red'], 'bookmarks' => ['bookmark', 'blue'], 'logic' => ['cube', 'violet']][$kind] ?? ['clipboard', 'blue'];
 }
 
 /** Icon and color for a subject category, by name. */
@@ -175,6 +175,7 @@ function cat_style(string $name): array
         str_contains($n, 'numer') => ['calculator', 'red'],
         str_contains($n, 'analyt') => ['cube', 'violet'],
         str_contains($n, 'cleric') => ['users', 'green'],
+        str_contains($n, 'logic') => ['cube', 'violet'],
         default => ['layers', 'blue'],
     };
 }

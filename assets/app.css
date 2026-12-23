@@ -242,6 +242,16 @@ fieldset.question{min-width:0;margin-left:0;margin-right:0}
 .choice input{margin-top:5px}
 .choice-correct{border-color:var(--green);background:var(--green-soft)}
 .choice-wrong{border-color:var(--red);background:var(--red-soft)}
+.question-figure{margin:0 0 16px;text-align:center}
+.figure{max-width:100%;height:auto;vertical-align:middle}
+.figure text{font-family:var(--sans)}
+.choices:has(.figure){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:8px}
+.choices:has(.figure) .choice{flex-direction:column;align-items:center;margin:0;padding:10px}
+.choices:has(.figure) .choice{position:relative}
+.choices:has(.figure) .choice input{position:absolute;top:13px;left:12px;margin:0}
+.choices:has(.figure) .choice>span{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:space-between;gap:8px;width:100%}
+.logic-card{display:flex;align-items:center;gap:20px}.logic-card>div{flex:1}.logic-card h2{margin-bottom:4px}.logic-card .figure{flex:none;width:112px}
+@media (max-width:720px){.choices:has(.figure){grid-template-columns:repeat(2,minmax(0,1fr))}.logic-card{flex-wrap:wrap;gap:12px}.logic-card>div{min-width:180px}.logic-card .figure{width:84px}.logic-card form,.logic-card .button{width:100%}}
 .explanation{margin-top:12px;padding:12px 16px;border-left:4px solid var(--primary);border-radius:var(--radius-sm);background:var(--canvas);font-size:15px;color:var(--navy)}
 .exam-layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:16px;align-items:start}
 .exam-side{position:sticky;top:16px;display:grid;gap:16px}
@@ -250,6 +260,7 @@ fieldset.question{min-width:0;margin-left:0;margin-right:0}
 .timer.low{animation:pulse 1s infinite}
 @keyframes pulse{50%{opacity:.7}}
 .qnav{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+@media (min-width:1181px){.exam-side .qnav{max-height:max(126px,calc(100vh - 590px));overflow-y:auto}}   /* keeps Submit on screen in long tests */
 .qnav a{display:grid;place-items:center;height:36px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--navy);font-size:13px;font-weight:800}
 .qnav a:hover{border-color:var(--primary);text-decoration:none}
 .qnav a.done{border-color:var(--green);background:linear-gradient(160deg,#3fd38b,#12a15e);color:#fff}

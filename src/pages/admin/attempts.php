@@ -12,7 +12,7 @@ if (is_post() && post('action') === 'delete') {
 $where = ['a.submitted_at is not null'];
 $params = [];
 if (get('q') !== '') { $where[] = '(u.full_name ilike :q or u.email ilike :q)'; $params['q'] = '%' . get('q') . '%'; }
-if (in_array(get('kind'), ['diagnostic', 'practice', 'mock', 'adaptive', 'mistakes', 'bookmarks'], true)) { $where[] = 'a.kind = :kind'; $params['kind'] = get('kind'); }
+if (in_array(get('kind'), ['diagnostic', 'practice', 'mock', 'adaptive', 'mistakes', 'bookmarks', 'logic'], true)) { $where[] = 'a.kind = :kind'; $params['kind'] = get('kind'); }
 if (isset(LEVELS[get('level')])) { $where[] = 'a.level = :level'; $params['level'] = get('level'); }
 $w = implode(' and ', $where);
 $per = 25;
@@ -25,7 +25,7 @@ $back = $_SERVER['REQUEST_URI'] ?? '/admin/attempts';
 <?= heading('clock', 'Exam records', "$total completed attempts", '<a class="button button-secondary" href="/admin/export?type=attempts">' . icon('download') . 'Export CSV</a>') ?>
 <form class="toolbar">
   <div class="search"><?= icon('search', 18) ?><input name="q" value="<?= e(get('q')) ?>" placeholder="Examinee name or email" aria-label="Search"></div>
-  <select name="kind" aria-label="Type"><option value="">All types</option><?php foreach (['diagnostic', 'practice', 'mock', 'adaptive', 'mistakes', 'bookmarks'] as $k): ?><option value="<?= $k ?>" <?= get('kind') === $k ? 'selected' : '' ?>><?= e(kind_label($k)) ?></option><?php endforeach; ?></select>
+  <select name="kind" aria-label="Type"><option value="">All types</option><?php foreach (['diagnostic', 'practice', 'mock', 'adaptive', 'mistakes', 'bookmarks', 'logic'] as $k): ?><option value="<?= $k ?>" <?= get('kind') === $k ? 'selected' : '' ?>><?= e(kind_label($k)) ?></option><?php endforeach; ?></select>
   <select name="level" aria-label="Level"><option value="">All levels</option><?php foreach (LEVELS as $k => $n): ?><option value="<?= $k ?>" <?= get('level') === $k ? 'selected' : '' ?>><?= $n ?></option><?php endforeach; ?></select>
   <button class="button button-secondary">Filter</button>
 </form>

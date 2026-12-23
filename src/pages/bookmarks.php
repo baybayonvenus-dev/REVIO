@@ -11,9 +11,12 @@ $startBtn = $ids ? '<form method="post" action="/start">' . csrf_field() . '<inp
 <article class="question">
   <div class="question-meta"><?= pill($q['category'] . ' · ' . $q['topic'], 'gray') ?><?= pill(ucfirst($q['difficulty']), 'blue') ?></div>
   <p class="question-stem"><?= e($q['stem']) ?></p>
+  <?= question_figure($q) ?>
+  <div class="choices">
   <?php foreach (CHOICES as $c): ?>
-    <div class="choice <?= $c === $q['correct_choice'] ? 'choice-correct' : '' ?>"><span><b><?= $c ?>.</b> <?= e($q['choice_' . strtolower($c)]) ?></span></div>
+    <div class="choice <?= $c === $q['correct_choice'] ? 'choice-correct' : '' ?>"><span><b><?= $c ?>.</b> <?= choice_html($q, $c) ?></span></div>
   <?php endforeach; ?>
+  </div>
   <?php if ($q['explanation']): ?><div class="explanation"><strong>Explanation:</strong> <?= e($q['explanation']) ?></div><?php endif; ?>
   <form method="post" action="/bookmark" data-confirm="Remove this bookmark?" style="margin-top:12px"><?= csrf_field() ?><input type="hidden" name="question_id" value="<?= (int)$q['id'] ?>"><input type="hidden" name="back" value="/bookmarks">
     <button class="button button-secondary button-small"><?= icon('trash', 18) ?>Remove</button></form>

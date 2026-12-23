@@ -10,6 +10,7 @@ const DUMMY_HASH = '$2y$12$eicxuvwYJ7eLHDcFFdlu0.UeBZOZgPdmMpoFnVzG9EoZy6d.XaAVi
 
 date_default_timezone_set('Asia/Manila');
 require __DIR__ . '/engine.php';
+require __DIR__ . '/figures.php';
 require __DIR__ . '/data.php';
 require __DIR__ . '/reviewers.php';
 if (is_file(ROOT . '/vendor/autoload.php')) require ROOT . '/vendor/autoload.php';   // PHPMailer (composer)

@@ -7,6 +7,7 @@ $topics = [
     'numerical' => ['Numerical Ability', ['Basic Operations', 'Fractions and Percent', 'Word Problems']],
     'analytical' => ['Analytical Ability', ['Number and Letter Series', 'Logical Reasoning', 'Data Interpretation']],
     'clerical' => ['Clerical Ability', ['Alphabetical Filing', 'Spelling', 'Clerical Checking']],
+    'logic' => ['3D Logic', ['Cube Counting', 'Mental Rotation', 'Odd One Out', 'Cube Nets', 'Dice Logic', 'Views of a Solid', '3D Pattern Series', '3D Matrix Patterns']],
     'general' => ['General Information', ['Philippine Constitution', 'RA 6713 (Code of Conduct)', 'Peace and Human Rights', 'Environmental Management']],
 ];
 $failures = [];
@@ -28,7 +29,7 @@ foreach ($topics as $file => [$category, $allowed]) {
         $answers[$q['correct_choice']] = ($answers[$q['correct_choice']] ?? 0) + 1;
         $check(strlen(trim($q['stem'])) >= 10 && strlen(trim($q['explanation'])) >= 20, "$label stem or explanation too short");
         sort($norm);
-        $key = mb_strtolower(trim($q['stem'])) . '|' . implode('|', $norm);
+        $key = mb_strtolower(trim($q['stem'])) . '|' . implode('|', $norm) . ($q['figure'] ?? '');
         $check(!isset($keys[$key]), "$label duplicates another question");
         $keys[$key] = true;
         $seenTopics[$q['topic']] = true;

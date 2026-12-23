@@ -21,11 +21,12 @@ $questions = array_values(array_filter(array_map(fn($id) => $byId[$id] ?? null, 
 $answers = array_column(array_map(fn($q) => ['question_id' => $q['id'], 'chosen' => $q['chosen'], 'is_correct' => $q['is_correct']], $questions), null, 'question_id');
 $marked = array_flip(array_column(array_filter($questions, fn($q) => truthy($q['bookmarked'])), 'id'));
 
+$group = $attempt['kind'] === 'logic' ? 'topic' : 'category';   // the logic test has one category, so show its question types
 $byCat = [];
 foreach ($questions as $q) {
-    $byCat[$q['category']] ??= [0, 0];
-    $byCat[$q['category']][1]++;
-    if (truthy($answers[$q['id']]['is_correct'] ?? false)) $byCat[$q['category']][0]++;
+    $byCat[$q[$group]] ??= [0, 0];
+    $byCat[$q[$group]][1]++;
+    if (truthy($answers[$q['id']]['is_correct'] ?? false)) $byCat[$q[$group]][0]++;
 }
 $wrongOnly = get('wrong') === '1';
 $minutes = (int)round((strtotime($attempt['submitted_at']) - strtotime($attempt['started_at'])) / 60);
@@ -49,7 +50,7 @@ $back = '/result?id=' . (int)$attempt['id'] . ($wrongOnly ? '&wrong=1' : '');
     </div>
   </section>
   <section class="card">
-    <h2><?= icon('chart') ?>By category</h2>
+    <h2><?= icon('chart') ?><?= $group === 'topic' ? 'By question type' : 'By category' ?></h2>
     <?php foreach ($byCat as $name => [$ok, $n]): ?><?= bar($name, $n ? 100 * $ok / $n : null) ?><?php endforeach; ?>
   </section>
 </div>
@@ -62,10 +63,13 @@ $back = '/result?id=' . (int)$attempt['id'] . ($wrongOnly ? '&wrong=1' : '');
   <article class="question">
     <div class="question-meta"><?= pill('No. ' . ($i + 1), 'blue') ?><?= pill($q['category'] . ' · ' . $q['topic'], 'gray') ?><?= truthy($ans['is_correct']) ? pill('Correct', 'green') : pill($ans['chosen'] ? 'Wrong' : 'No answer', 'red') ?></div>
     <p class="question-stem"><?= e($q['stem']) ?></p>
+    <?= question_figure($q) ?>
+    <div class="choices">
     <?php foreach (CHOICES as $c):
         $cls = $c === $q['correct_choice'] ? 'choice-correct' : ($c === $ans['chosen'] ? 'choice-wrong' : ''); ?>
-      <div class="choice <?= $cls ?>"><span><b><?= $c ?>.</b> <?= e($q['choice_' . strtolower($c)]) ?></span></div>
+      <div class="choice <?= $cls ?>"><span><b><?= $c ?>.</b> <?= choice_html($q, $c) ?></span></div>
     <?php endforeach; ?>
+    </div>
     <?php if ($q['explanation']): ?><div class="explanation"><strong>Explanation:</strong> <?= e($q['explanation']) ?></div><?php endif; ?>
     <?php if ($user['role'] === 'examinee'): ?>
     <div class="actions" style="margin-top:12px">

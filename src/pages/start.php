@@ -10,6 +10,9 @@ switch ($kind) {
         $cfg = exam_config($kind, $level);
         $ids = pick_by_category($level, (int)$cfg['question_count'], $kind === 'diagnostic');
         break;
+    case 'logic':
+        $ids = pick_logic();
+        break;
     case 'adaptive':
         $ids = pick_adaptive($user);
         break;
@@ -33,8 +36,8 @@ switch ($kind) {
     default:
         redirect('/exams');
 }
-// Diagnostic and mock: reopen an unfinished one of this level instead of piling up new copies.
-if (in_array($kind, ['diagnostic', 'mock'], true)) {
+// Diagnostic, mock and logic: reopen an unfinished one of this level instead of piling up new copies.
+if (in_array($kind, ['diagnostic', 'mock', 'logic'], true)) {
     $openId = val("select id from attempts where user_id = ? and kind = ? and level = ? and submitted_at is null order by started_at desc limit 1", [$user['id'], $kind, $level]);
     if ($openId) redirect('/exam?id=' . (int)$openId);
 }

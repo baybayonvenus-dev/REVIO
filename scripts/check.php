@@ -85,5 +85,10 @@ if (!val("select to_regclass('public.payments')::text")) {
     db()->exec(file_get_contents(ROOT . '/supabase/schema.sql'));
     ok('Database updated with the new REVIO tables');
 }
+// Update of 24 December 2026: the 3D logic test.
+if (!val("select 1 from information_schema.columns where table_schema = 'public' and table_name = 'questions' and column_name = 'figure'")) {
+    db()->exec(file_get_contents(ROOT . '/supabase/schema.sql'));
+    ok('Added ' . import_question_bank('logic') . ' questions for the 3D logic test');
+}
 ok('Database ready: ' . val('select count(*) from questions') . ' questions, ' . val("select count(*) from users where role = 'admin'") . ' admin account(s)');
 exit($mode === 'https' ? 3 : 0);

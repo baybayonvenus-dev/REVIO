@@ -225,6 +225,7 @@ $multipart = in_array('file', array_column($fields, 'type'), true);
   <?php if (isset($errors['_'])): ?><div class="errors"><?= e($errors['_']) ?></div><?php elseif ($errors): ?><div class="errors">Please fix the fields marked below.</div><?php endif; ?>
   <form method="post" <?= $multipart ? 'enctype="multipart/form-data"' : '' ?>>
     <?= csrf_field() ?><input type="hidden" name="action" value="save"><input type="hidden" name="id" value="<?= (int)($editing['id'] ?? 0) ?: '' ?>">
+    <?php if (!empty($editing['figure'])): ?><?= question_figure($editing) ?><div class="choices"><?php foreach (CHOICES as $c): ?><div class="choice"><span><b><?= $c ?>.</b> <?= choice_html($editing, $c) ?></span></div><?php endforeach; ?></div><?php endif; ?>
     <div class="form-grid">
     <?php foreach ($fields as $k => $f): $v = $editing[$k] ?? ''; $err = isset($errors[$k]) ? '<span class="field-error">' . e($errors[$k]) . '</span>' : ''; ?>
       <?php if ($f['type'] === 'bool'): ?>

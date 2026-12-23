@@ -3,13 +3,14 @@
 // Run: cd tests/e2e, then npm install (first time only), then npm test
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { execFileSync, spawn } from 'node:child_process';
+import { execFile, execFileSync, spawn } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import http from 'node:http';
 import net from 'node:net';
 import os from 'node:os';
 import path from 'node:path';
+import { promisify } from 'node:util';
 import { PGlite } from '@electric-sql/pglite';
 
 const REPO = path.resolve(import.meta.dirname, '../..');
@@ -17,7 +18,7 @@ const PASSWORD = 'review-2026';
 const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'revio-e2e-'));   // the app's file cache goes here too
 const db = new PGlite();
 const servers = [], ports = [];   // PHP's local server handles one request at a time, so parallel requests need several
-let passwordHash;
+let passwordHash, appEnv;
 let fault = null;   // { match, ran }: lose the next query that matches, before it runs or after (only the reply is lost)
 let slow = null;    // queries that match wait 40 ms first, which widens any gap between "check" and "write"
 
@@ -51,7 +52,7 @@ before(async () => {
   await db.exec("insert into settings (key, value) values ('admin_email_code', '0') on conflict (key) do update set value = '0'");   // its own test turns it on
   passwordHash = execFileSync('php', ['-r', `echo password_hash('${PASSWORD}', PASSWORD_BCRYPT, ['cost' => 4]);`]).toString();
   // Every key .env may hold is set here, because a real environment variable wins over .env.
-  const env = { ...process.env, DB_MODE: 'https', DATABASE_URL: 'postgresql://none:none@127.0.0.1:1/none',
+  const env = appEnv = { ...process.env, DB_MODE: 'https', DATABASE_URL: 'postgresql://none:none@127.0.0.1:1/none',
     SUPABASE_URL: `http://127.0.0.1:${await listen(bridge)}`, SUPABASE_SERVICE_KEY: 'test', APP_SECRET: crypto.randomBytes(32).toString('hex'), APP_DEBUG: '1',
     SMTP_HOST: '127.0.0.1', SMTP_PORT: String(await listen(mail)), SMTP_USER: 'test@example.test', SMTP_PASS: 'test', GEMINI_API_KEY: '',
     TMP: temp, TEMP: temp, TMPDIR: temp };
@@ -524,4 +525,60 @@ test('payment: off by default; when on, an approved reference number opens acces
     await saveSettings(admin, '/admin/payment-setup', { payment_on: '0' });
   }
   assert.ok(attemptId(await start(rival)), 'free again when switched off');
+});
+
+test('the 3D logic test gives 100 random picture questions and stays out of the exam subjects', async () => {
+  const v = await member('logic@example.test'), admin = await member('logic-admin@example.test', { role: 'admin' });
+  assert.ok(!(await v.get('/exams')).html.includes('3D Logic Test'), 'hidden while the bank has no logic questions');
+  assert.equal((await v.post('/start', { kind: 'logic' })).to, '/exams');
+
+  // The bridge runs in this process, so the import must not block it.
+  const load = async () => (await promisify(execFile)('php', ['scripts/import-bank.php', 'logic'], { cwd: REPO, env: appEnv })).stdout;
+  assert.match(await load(), /Added 400 questions/);
+  assert.match(await load(), /Added 0 questions/);
+  expectText(await v.get('/exams'), /3D Logic Test/);
+
+  const served = id => sql('select q.id, q.correct_choice, q.figure, t.name as topic, c.name as category from attempts a, unnest(a.question_ids) with ordinality s(id, no) join questions q on q.id = s.id join topics t on t.id = q.topic_id join categories c on c.id = t.category_id where a.id = $1 order by s.no', [id]);
+  const id = attemptId(await v.post('/start', { kind: 'logic' })), url = `/exam?id=${id}`;
+  const items = await served(id);
+  assert.equal(new Set(items.map(q => q.id)).size, 100);
+  assert.ok(items.every(q => q.category === '3D Logic'));
+  const perType = Object.values(Object.groupBy(items, q => q.topic)).map(list => list.length);
+  assert.equal(perType.length, 8);
+  assert.ok(Math.min(...perType) >= 12 && Math.max(...perType) <= 13, `even mix, got ${perType}`);
+  assert.equal(attemptId(await v.post('/start', { kind: 'logic' })), id, 'an unfinished test opens again');
+
+  await v.post(url, { action: 'begin', minutes: '60' });
+  const exam = await v.get(url);
+  const pictures = items.reduce((n, q) => n + Object.keys(JSON.parse(q.figure)).length, 0);
+  assert.equal(exam.html.match(/<svg[^>]*class="figure"/g).length, pictures, 'every picture is on the page');
+  assert.ok(!exam.html.includes('Figure A</span>'), 'picture choices do not fall back to text');
+
+  expectStatus(await v.post(url, { action: 'reset' }), 204, 'reset');
+  const fresh = await served(id);
+  assert.equal(fresh.length, 100);
+  assert.notDeepEqual(fresh.map(q => q.id), items.map(q => q.id), 'a reset brings other questions');
+
+  const answers = Object.fromEntries(fresh.map((q, i) => [`q[${q.id}]`, i < 90 ? q.correct_choice : 'ABCD'['ABCD'.indexOf(q.correct_choice) ^ 1]]));
+  assert.equal((await v.post(url, answers)).to, `/result?id=${id}`);
+  assert.deepEqual(await one('select score, total from attempts where id = $1', [id]), { score: 90, total: 100 });
+  const result = await v.get(`/result?id=${id}`);
+  expectText(result, /By question type/);
+  expectText(result, /Mental Rotation/);
+  expectText(result, /class="figure"/);
+  for (const page of ['/mistakes', '/history?kind=logic']) expectText(await v.get(page), page === '/mistakes' ? /class="figure"/ : /3D logic test/);
+  expectText(await admin.get('/admin/attempts?kind=logic'), /logic@example\.test/);
+  expectText(await admin.get(`/admin/questions?edit=${fresh[0].id}`), /class="figure"/);
+
+  // The next test starts with questions this examinee has not answered yet.
+  const next = await served(attemptId(await v.post('/start', { kind: 'logic' })));
+  const answered = new Set(fresh.map(q => q.id));
+  assert.ok(next.every(q => !answered.has(q.id)), 'no repeats while new questions are left');
+
+  // Exam sets, readiness, and subject practice do not change.
+  for (const kind of ['diagnostic', 'mock', 'practice']) {
+    const other = await member(`logic-${kind}@example.test`);
+    assert.ok((await served(attemptId(await other.post('/start', { kind, count: '50' })))).every(q => q.category !== '3D Logic'), `${kind} has no logic questions`);
+  }
+  assert.ok(!(await v.get('/readiness')).html.includes('3D Logic'));
 });

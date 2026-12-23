@@ -16,10 +16,11 @@ $d = row("select
         order by started_at desc limit 3) o) as open,
     (select coalesce(json_agg(x), '[]') from (select a.id, a.kind, a.percent, a.total, a.submitted_at, c.name as category from attempts a
         left join categories c on c.id = a.category_id where a.user_id = :u and a.submitted_at is not null order by a.submitted_at desc limit 4) x) as recent,
+    (select count(*) from questions q join topics t on t.id = q.topic_id join categories c on c.id = t.category_id where q.is_active and c.name = :logic) as logic,
     (select count(distinct attempt_id) from answers where user_id = :u) as sets,
     (select count(*) from answers where user_id = :u and is_correct) as correct,
     (select count(*) from answers where user_id = :u and not is_correct) as wrong_answers,
-    (select coalesce(round(avg(percent)), 0) from attempts where user_id = :u and submitted_at is not null and kind <> 'diagnostic') as avg", ['u' => $uid]);
+    (select coalesce(round(avg(percent)), 0) from attempts where user_id = :u and submitted_at is not null and kind <> 'diagnostic') as avg", ['u' => $uid, 'logic' => LOGIC_CATEGORY]);
 $qCount = jsonv($d['q_count']);
 $mastery = category_rollup(topic_mastery($uid, $user['level']));
 $wrong = (int)$d['wrong'];
@@ -43,6 +44,13 @@ $tileForm = fn(string $kind, string $class, string $ic, string $label, string $s
   <a class="tile tile-amber" href="/mock"><?= icon('clock', 30) ?>Mock Exam<small>Full &amp; timed</small></a>
   <?= $wrong ? $tileForm('mistakes', 'tile-red', 'x-circle', 'Fix Mistakes', "$wrong to retry") : '<a class="tile tile-red" href="/mistakes">' . icon('x-circle', 30) . 'Mistakes<small>None yet</small></a>' ?>
 </div>
+<?php if ($d['logic'] > 0): ?>
+<section class="card logic-card">
+  <?= figure_svg(figure_draw(['t' => 'cubes', 'k' => 'b', 'c' => [[0, 0, 0], [1, 0, 0], [2, 0, 0], [0, 1, 0], [0, 0, 1], [0, 0, 2], [1, 0, 1, 'o'], [2, 1, 0, 'w']]]), 'Solid made of cubes') ?>
+  <div><h2>3D Logic Test</h2><p>Turning solids, cube nets, dice, views and patterns. New random questions each time.</p><small>Extra practice. It does not change your exam readiness.</small></div>
+  <form method="post" action="/start"><?= csrf_field() ?><input type="hidden" name="kind" value="logic"><button class="button button-lg"><?= icon('play', 20) ?>Start <?= min(LOGIC_ITEMS, (int)$d['logic']) ?> items</button></form>
+</section>
+<?php endif; ?>
 <?php if ($open): [$ic, $tone] = kind_style($open[0]['kind']); ?>
 <div class="resume-bar">
   <?= tone_tile($ic, $tone, 18) ?>
