@@ -40,6 +40,13 @@ document.querySelectorAll('input[data-strength]').forEach(i=>{const m=document.q
   i.addEventListener('input',()=>{const v=i.value;let sc=0;if(v.length>=8)sc++;if(v.length>=12)sc++;if(/[a-z]/i.test(v)&&/\d/.test(v))sc++;if(/[^a-z0-9]/i.test(v))sc++;
     const lv=[['',0,'Password strength'],['weak',25,'Weak'],['fair',50,'Fair'],['good',75,'Good'],['strong',100,'Strong']][v?Math.max(1,sc):0];
     m.className='pw-meter '+lv[0];bar.style.width=lv[1]+'%';lab.textContent=lv[2];});});
+// Location form: the city list follows the chosen province.
+const province=document.getElementById('loc-province');
+if(province){const city=document.getElementById('loc-city');let places=null;
+  const load=()=>places??=fetch(province.dataset.places).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();});
+  province.addEventListener('change',async()=>{city.replaceChildren(new Option('Loading…',''));
+    try{const p=(await load())[province.value]||{};city.replaceChildren(new Option('Choose your city',''),...Object.keys(p).map(n=>new Option(n,n)));}
+    catch(_){places=null;city.replaceChildren(new Option('Could not load the list. Choose the province again.',''));}});}
 // Password show/hide.
 document.querySelectorAll('.pw-toggle').forEach(b=>b.addEventListener('click',()=>{const i=b.previousElementSibling;i.type=i.type==='password'?'text':'password';b.setAttribute('aria-pressed',i.type==='text');}));
 // Close the menu drawer after choosing a link.
@@ -48,15 +55,21 @@ document.querySelectorAll('.sidebar a,.more-sheet a').forEach(a=>a.addEventListe
 const exam=document.getElementById('exam-form');
 if(exam){
   const key='revio-attempt-'+exam.dataset.attempt,count=document.getElementById('answered'),saved=JSON.parse(localStorage.getItem(key)||'{}');
+  // Warnings used in this run. A reset gives the exam a new start time, so the count starts over with it.
+  // shortcut: counted in this browser only; move the count to the attempts table if scores ever become official.
+  const warnKey=key+'-warn',allowed=+exam.dataset.warnings||0;
+  const warned=()=>{const [run,n]=(localStorage.getItem(warnKey)||'').split(':');return run===exam.dataset.started?+n:0;};
+  const forget=()=>{localStorage.removeItem(key);localStorage.removeItem(warnKey);};
   const mark=i=>{const n=document.getElementById('nav-'+i.closest('fieldset').id);if(n)n.classList.add('done');};
   const update=()=>{count.textContent=exam.querySelectorAll('input[type=radio]:checked').length;};
   Object.entries(saved).forEach(([n,v])=>{const i=exam.querySelector(`input[name="${n}"][value="${v}"]`);if(i){i.checked=true;mark(i);}});
   exam.addEventListener('change',e=>{if(e.target.type==='radio'){saved[e.target.name]=e.target.value;localStorage.setItem(key,JSON.stringify(saved));mark(e.target);update();}});
-  exam.addEventListener('submit',e=>{if(e.defaultPrevented)return;exam.dataset.done=1;localStorage.removeItem(key);const ov=document.getElementById('busy-overlay');if(ov)ov.hidden=false;});
+  exam.addEventListener('submit',e=>{if(e.defaultPrevented)return;exam.dataset.done=1;forget();const ov=document.getElementById('busy-overlay');if(ov)ov.hidden=false;});
   window.addEventListener('beforeunload',e=>{if(!exam.dataset.done&&Object.keys(saved).length){e.preventDefault();e.returnValue='';}});
   update();
   // Clock: ring empties, seconds hand ticks, amber under 20%, red and pulsing in the last minute.
-  let left=parseInt(exam.dataset.remaining||'-1',10);
+  // It counts to a fixed end time: browsers slow down timers in hidden tabs, so counting seconds would run late.
+  let left=parseInt(exam.dataset.remaining||'-1',10),timer=0;const end=Date.now()+left*1000;
   const clocks=[...document.querySelectorAll('[data-clock]')];
   // Sound: start audio on page load (browsers allow it after the click that opened the exam),
   // and retry on any tap, click, or key, so the alarm works even if the user never tapped the page.
@@ -76,28 +89,39 @@ if(exam){
       tri.connect(lp);saw.connect(grit).connect(lp);lp.connect(env).connect(comp);
       [tri,saw,lfo].forEach(o=>{o.start(at);o.stop(at+len+0.05);});};
     howl(t0,640,2.6);howl(t0+0.9,780,2.4);howl(t0+2.9,600,2.8);};
-  const finish=()=>{exam.dataset.done=1;exam.dataset.ok=1;localStorage.removeItem(key);exam.querySelectorAll('input:disabled').forEach(i=>i.disabled=false);
+  const finish=()=>{exam.dataset.done=1;exam.dataset.ok=1;forget();exam.querySelectorAll('input:disabled').forEach(i=>i.disabled=false);
     const ov=document.getElementById('busy-overlay');if(ov)ov.hidden=false;exam.submit();};
   const timeUp=()=>{exam.classList.add('locked');exam.querySelectorAll('input[type=radio]').forEach(i=>i.disabled=true);alarm();
     const box=document.getElementById('timeup');box.hidden=false;let n=15;const c=document.getElementById('timeup-count');
     document.getElementById('timeup-go').onclick=finish;const cd=()=>{c.textContent='('+n+')';if(n--<=0){finish();return;}setTimeout(cd,1000);};cd();};
-  // Anti-cheat: switching tabs, going back, or leaving resets the exam (new questions, fresh clock) and sounds the alarm.
+  // Anti-cheat: switching tabs, going back, or leaving uses a warning. After the last one the exam resets
+  // (new questions, fresh clock) and the alarm sounds.
   let violated=false,resetReq=null;
-  const violate=()=>{if(exam.dataset.done||violated||exam.classList.contains('locked'))return;violated=true;
-    localStorage.removeItem(key);Object.keys(saved).forEach(k=>delete saved[k]);
+  const violate=()=>{if(exam.dataset.done||violated||exam.classList.contains('locked'))return;violated=true;document.getElementById('warn-box').hidden=true;
+    forget();Object.keys(saved).forEach(k=>delete saved[k]);
     exam.classList.add('locked');exam.querySelectorAll('input[type=radio]').forEach(i=>{i.checked=false;i.disabled=true;});
     const fd=new FormData();fd.append('_csrf',exam.querySelector('[name=_csrf]').value);fd.append('action','reset');
     resetReq=fetch(location.href,{method:'POST',body:fd,keepalive:true,credentials:'same-origin'}).catch(()=>{});
     document.getElementById('reset-box').hidden=false;
     document.getElementById('reset-go').onclick=async()=>{const b=document.getElementById('reset-go');b.disabled=true;await resetReq;exam.dataset.done=1;location.reload();};};
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)violate();else if(violated)alarm();});
+  const chip=()=>{const n=warned();if(n)document.getElementById('stay-text').textContent='Warning '+n+' of '+allowed;};
+  const leave=()=>{if(exam.dataset.done||violated||exam.classList.contains('locked'))return;
+    const n=warned()+1;if(n>allowed){violate();return;}
+    localStorage.setItem(warnKey,exam.dataset.started+':'+n);chip();
+    document.getElementById('warn-count').textContent='Warning '+n+' of '+allowed;
+    document.getElementById('warn-next').textContent=n<allowed?'Leave '+(allowed-n+1)+' more times and the exam resets.':'If you leave again, the exam resets.';
+    document.getElementById('warn-box').hidden=false;};
+  document.getElementById('warn-go').onclick=()=>{document.getElementById('warn-box').hidden=true;};
+  chip();
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)leave();else if(violated)alarm();else if(timer){clearTimeout(timer);tick();}});
   history.pushState({revioExam:1},'',location.href);
-  window.addEventListener('popstate',()=>{history.pushState({revioExam:1},'',location.href);if(!violated){violate();alarm();}});
-  if(left>=0&&clocks.length){const tick=()=>{if(violated)return;const h=Math.floor(left/3600),m=Math.floor(left%3600/60),s=left%60;
+  window.addEventListener('popstate',()=>{history.pushState({revioExam:1},'',location.href);if(!violated){leave();if(violated)alarm();}});
+  const tick=()=>{if(violated||exam.classList.contains('locked'))return;left=Math.max(0,Math.round((end-Date.now())/1000));const h=Math.floor(left/3600),m=Math.floor(left%3600/60),s=left%60;
     const txt=(h?h+':'+String(m).padStart(2,'0'):String(m).padStart(2,'0'))+':'+String(s).padStart(2,'0');
     clocks.forEach(k=>{const total=+k.dataset.total||1,p=Math.max(0,left/total);k.style.setProperty('--p',p);k.style.setProperty('--sec',(60-s)%60);k.style.setProperty('--sdeg',left*6);k.style.setProperty('--mdeg',left*0.1);k.style.setProperty('--hdeg',left/120);
       k.querySelector('[data-clock-text]').textContent=txt;k.classList.toggle('warn',p<0.2&&left>60);k.classList.toggle('danger',left<=60);});
-    if(left<=0){timeUp();return;}left--;setTimeout(tick,1000);};tick();}
+    if(left<=0){document.getElementById('warn-box').hidden=true;timeUp();return;}timer=setTimeout(tick,1000);};
+  if(left>=0&&clocks.length)tick();
 }
 // Reviewer reader: tapping a choice checks it and opens the explanation; the switch shows every answer.
 document.addEventListener('click',e=>{const b=e.target.closest('.rq-choice');if(!b)return;const w=b.closest('.rq').querySelector('.why');if(w.open)return;

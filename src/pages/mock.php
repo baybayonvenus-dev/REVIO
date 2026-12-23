@@ -8,6 +8,7 @@ $spread = spread(array_column($cats, 'id'), (int)$cfg['question_count']);
 $names = array_column($cats, 'name', 'id');
 $open = row("select id from attempts where user_id = ? and kind = 'mock' and level = ? and submitted_at is null order by started_at desc limit 1", [$uid, $user['level']]);
 $results = rows("select id, score, total, percent, submitted_at from attempts where user_id = ? and kind = 'mock' and submitted_at is not null order by submitted_at desc limit 5", [$uid]);
+$warnings = setting_int('exam_warnings', 2);
 $mins = (int)($cfg['time_limit_minutes'] ?? 0);
 $colors = ['blue' => '#1f5af0', 'amber' => '#f5a400', 'red' => '#e8394a', 'violet' => '#7048e8', 'green' => '#12a15e', 'orange' => '#f7761f'];
 // Conic-gradient donut: one segment per category, sized by item count.
@@ -50,6 +51,7 @@ $startForm = '<form method="post" action="/start" data-confirm="Start now? The t
       <li><?= tone_tile('clock', 'amber', 18) ?><span>Timer can't pause</span></li>
       <li><?= tone_tile('zap', 'orange', 18) ?><span>Auto-submits at 00:00</span></li>
       <li><?= tone_tile('x-circle', 'red', 18) ?><span>Blank = wrong</span></li>
+      <li><?= tone_tile('lock', 'violet', 18) ?><span>Leaving the page: <?= $warnings ? "$warnings warning" . ($warnings === 1 ? '' : 's') . ', then a reset' : 'the exam resets' ?></span></li>
       <li><?= tone_tile('check', 'green', 18) ?><span>Answers saved as you go</span></li>
     </ul>
   </section>

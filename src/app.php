@@ -269,11 +269,35 @@ function csp_nonce(): string
 function b64url(string $s): string { return rtrim(strtr(base64_encode($s), '+/', '-_'), '='); }
 function sign(string $data): string { return hash_hmac('sha256', $data, secret()); }
 
+/** Signed token that names a user. $use is part of it, so a token made for one use never works for another. */
+function user_token(array $user, int $ttl, string $use = ''): string
+{
+    $payload = b64url(json_encode(['u' => (int)$user['id'], 'v' => (int)$user['session_version'], 'e' => time() + $ttl, 's' => $use]));
+    return $payload . '.' . sign($payload);
+}
+
+function token_user(string $token, string $use = ''): ?array
+{
+    [$payload, $sig] = array_pad(explode('.', $token, 2), 2, '');
+    if ($payload === '' || !hash_equals(sign($payload), $sig)) return null;
+    $d = json_decode(base64_decode(strtr($payload, '-_', '+/')), true);
+    if (!is_array($d) || ($d['e'] ?? 0) <= time() || ($d['s'] ?? '') !== $use) return null;
+    return row('select * from users where id = ? and is_active and session_version = ?', [(int)$d['u'], (int)$d['v']]);
+}
+
 function login_user(array $user, bool $remember = false): void
 {
     $ttl = $remember ? 30 * 86400 : max(1, (int)setting('session_hours', '12')) * 3600;
-    $payload = b64url(json_encode(['u' => (int)$user['id'], 'v' => (int)$user['session_version'], 'e' => time() + $ttl]));
-    setcookie('revio_session', $payload . '.' . sign($payload), cookie_opts(time() + $ttl));
+    setcookie('revio_session', user_token($user, $ttl), cookie_opts(time() + $ttl));
+}
+
+/** Last step of an admin sign-in. The audit log keeps the address it came from. */
+function enter_admin(array $user): never
+{
+    login_user($user);
+    setcookie('revio_admin_step', '', cookie_opts(1));
+    q('insert into audit_logs (admin_id, action, details) values (?, ?, ?)', [$user['id'], 'Signed in', 'from ' . client_ip()]);
+    redirect('/admin');
 }
 
 function logout_user(): void { setcookie('revio_session', '', cookie_opts(1)); }
@@ -282,15 +306,8 @@ function current_user(): ?array
 {
     static $user = false;
     if ($user !== false) return $user;
-    $user = null;
-    [$payload, $sig] = array_pad(explode('.', (string)($_COOKIE['revio_session'] ?? ''), 2), 2, '');
-    if ($payload !== '' && hash_equals(sign($payload), $sig)) {
-        $d = json_decode(base64_decode(strtr($payload, '-_', '+/')), true);
-        if (is_array($d) && ($d['e'] ?? 0) > time()) {
-            $user = row('select * from users where id = ? and is_active and session_version = ?', [(int)$d['u'], (int)$d['v']]);
-            if ($user) $user['streak_days'] = current_streak($user['last_active_date'], date('Y-m-d'), (int)$user['streak_days']);
-        }
-    }
+    $user = token_user((string)($_COOKIE['revio_session'] ?? ''));
+    if ($user) $user['streak_days'] = current_streak($user['last_active_date'], date('Y-m-d'), (int)$user['streak_days']);
     return $user;
 }
 
@@ -397,7 +414,7 @@ function asset(string $file): string
 
 function serve_asset(string $path): never
 {
-    $types = ['webp' => 'image/webp', 'png' => 'image/png', 'svg' => 'image/svg+xml', 'woff2' => 'font/woff2', 'pdf' => 'application/pdf',
+    $types = ['webp' => 'image/webp', 'png' => 'image/png', 'svg' => 'image/svg+xml', 'woff2' => 'font/woff2', 'pdf' => 'application/pdf', 'json' => 'application/json',
         'css' => 'text/css; charset=utf-8', 'js' => 'text/javascript; charset=utf-8'];
     $base = realpath(ROOT . '/assets');
     $file = realpath(ROOT . $path);
@@ -474,6 +491,8 @@ function icon(string $name, int $size = 20): string
         'mail' => '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
         'log-in' => '<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/>',
         'user-plus' => '<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M19 8v6M16 11h6"/>',
+        'map' => '<path d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+        'wallet' => '<path d="M4 7a2 2 0 0 1 2-2h12v4"/><path d="M4 7v11a2 2 0 0 0 2 2h14V9H6a2 2 0 0 1-2-2zM16 14.5h.01"/>',
         'key' => '<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M14 9l2 2"/>',
         'more' => '<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>',
     ];

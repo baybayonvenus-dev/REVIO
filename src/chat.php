@@ -4,11 +4,11 @@
 declare(strict_types=1);
 
 const CHAT_FAQ = <<<'TXT'
-REVIO is a free Adaptive Web-Based Civil Service Examination (CSE) Review and Self-Assessment Platform for Filipino examinees. It runs in any web browser on a computer, tablet or phone; nothing to install.
+REVIO is an Adaptive Web-Based Civil Service Examination (CSE) Review and Self-Assessment Platform for Filipino examinees. It runs in any web browser on a computer, tablet or phone; nothing to install.
 Sign up: create an account with your email, enter the 6-digit code REVIO emails you (it expires in 10 minutes and can be re-sent once a minute), then choose Professional or Subprofessional. You can change the level later on the Dashboard. "Forgot password?" on the login page emails a reset code.
 Subjects. Professional: Verbal Ability, Numerical Ability, Analytical Ability, General Information. Subprofessional: Verbal Ability, Numerical Ability, Clerical Ability, General Information. General Information covers the 1987 Philippine Constitution, RA 6713 (Code of Conduct and Ethical Standards for Public Officials and Employees), peace and human rights, and environmental management and protection.
 Features: a diagnostic test across all subjects that sets your starting mastery; adaptive sets built from your own answers (most items from weak and new topics, missed questions come back, difficulty rises as you improve); category practice by difficulty and number of items; full timed mock exams that follow the exam format with an 80% passing mark, countdown timer, question navigator and auto-submit; analytics and a readiness score; a 14-day study plan with daily focus topics and mock exam days; review lessons for every subject; saved questions and mistake review; study streaks, badges, and Revi the fox.
-During a practice test or mock exam, switching tabs, going back or leaving the page resets the exam with new questions.
+During a practice test or mock exam, switching tabs, going back or leaving the page first gives a warning; leaving too often resets the exam with new questions.
 Mastery per topic comes from your latest answers: Weak is below 60% (gets most adaptive questions, easier items first), Developing is 60% to 79%, Strong is 80% and up.
 Readiness: you are Ready when all four are met: at least 2 mock exams taken; an average of 80% or more on your last 3 mock exams; scores that vary by 10 points or less; every subject at 70% mastery or higher. The Readiness page lists what to improve.
 REVIO questions are practice questions written to follow the CSE subject areas, not actual exam questions.
@@ -94,7 +94,7 @@ function chat_profile(array $user): array
 }
 
 /** System prompt: persona, rules, REVIO facts, retrieved notes, and the examinee profile (null = guest). */
-function chat_system(?string $profile, array $notes): string
+function chat_system(?string $profile, array $notes, string $price = "It's free."): string
 {
     $pages = $profile === null
         ? '/ (home), /features, /how-it-works, /about, /register (create a free account), /login'
@@ -119,6 +119,7 @@ $who
 
 REVIO FACTS:
 " . CHAT_FAQ . "
+Price of REVIO: $price
 
 STUDY NOTES (retrieved for this question; may be empty or off-topic, ignore if not relevant):" . ($kb ?: "\n(none)") . ($profile === null ? '' : "\n\nEXAMINEE PROGRESS:\n$profile");
 }

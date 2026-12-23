@@ -2,8 +2,9 @@
 // Public How It Works page.
 $layout = 'public';
 $title = 'How It Works';
+try { $price = payment_on() ? 'You can try it first: ' . price_note() : ''; } catch (Throwable) { $price = ''; }   // this page also works while the database is down
 $faq = [
-    ['Is REVIO free?', 'Yes. Create an account with your email, confirm the 6-digit code, and start reviewing.'],
+    ['Is REVIO free?', $price ?: 'Yes. Create an account with your email, confirm the 6-digit code, and start reviewing.'],
     ['Which exam levels does REVIO cover?', 'Both the Professional and Subprofessional Civil Service Examination. You choose your level after signing up and can change it later.'],
     ['Do I need to install anything?', 'No. REVIO runs in your web browser on a computer, tablet, or phone.'],
     ['Why do I need a 6-digit code?', 'The code proves the email is yours. It keeps accounts safe and lets you reset your password if you forget it.'],

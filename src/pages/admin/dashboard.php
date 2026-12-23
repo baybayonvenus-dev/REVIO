@@ -3,9 +3,9 @@
 $title = 'Admin dashboard';
 $s = row("select
     (select count(*) from users where role = 'examinee') as examinees,
-    (select count(*) from users where role = 'examinee' and last_active_date >= current_date - 7) as active,
+    (select count(*) from users where role = 'examinee' and last_active_date > (now() at time zone 'Asia/Manila')::date - 7) as active,
     (select count(*) from attempts where submitted_at is not null) as attempts,
-    (select count(*) from attempts where submitted_at >= current_date) as today,
+    (select count(*) from attempts where submitted_at >= date_trunc('day', now() at time zone 'Asia/Manila') at time zone 'Asia/Manila') as today,
     (select round(avg(percent), 1) from attempts where kind = 'mock' and submitted_at is not null) as mock_avg,
     (select count(*) from questions where is_active) as questions,
     (select count(*) from feedback where status = 'open') as open_feedback");

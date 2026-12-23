@@ -3,7 +3,9 @@
 $title = 'Exam settings';
 $kinds = ['diagnostic' => 'Diagnostic test', 'mock' => 'Mock exam'];
 $errors = [];
+$warnings = is_post() ? post('exam_warnings') : setting('exam_warnings', '2');
 if (is_post()) {
+    if (!preg_match('/^\d+$/', $warnings) || (int)$warnings > 10) $errors[] = 'Warnings must be 0 to 10.';
     $rowsIn = is_array($_POST['cfg'] ?? null) ? $_POST['cfg'] : [];
     $save = [];
     foreach ($kinds as $kind => $kname) {
@@ -24,6 +26,7 @@ if (is_post()) {
                on conflict (kind, level) do update set question_count = excluded.question_count,
                time_limit_minutes = excluded.time_limit_minutes, passing_score = excluded.passing_score', $s);
         }
+        q("insert into settings (key, value) values ('exam_warnings', ?) on conflict (key) do update set value = excluded.value", [$warnings]);
         audit('Updated exam settings');
         flash('Exam settings saved.');
         redirect('/admin/exam-settings');
@@ -60,6 +63,11 @@ foreach (rows('select c.for_professional, c.for_subprofessional, count(q.id) as 
     </section>
   <?php endforeach; ?>
   </div>
+  <section class="card" style="margin-top:16px">
+    <h2><?= icon('lock') ?>Leaving an exam</h2>
+    <div class="form-grid"><label>Warnings before the exam resets<input type="number" min="0" max="10" name="exam_warnings" value="<?= e($warnings) ?>" required></label></div>
+    <p><small>Switching tabs, going back, or refreshing uses one warning, and answers stay safe. The next time clears the answers and gives new questions. With 0, the first time already resets the exam.</small></p>
+  </section>
   <p style="margin:16px 0"><small>Items are spread evenly across the level's categories. The diagnostic uses questions marked "Use in diagnostic test" first.</small></p>
   <button class="button"><?= icon('check') ?>Save exam settings</button>
 </form>

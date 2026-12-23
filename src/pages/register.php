@@ -25,7 +25,7 @@ if ($open && is_post()) {
 $err = fn($k) => $errors[$k] ?? '';
 ?>
 <h1>Create your <span class="brand-text">REV<b>IO</b></span> account</h1>
-<p class="lead">Start your Civil Service Exam review today. It's free.</p>
+<p class="lead">Start your Civil Service Exam review today. <?= e(price_note()) ?></p>
 <?php if (!$open): ?>
   <div class="errors">Registration is closed right now. Please check back later.</div>
 <?php else: ?>

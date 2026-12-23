@@ -8,7 +8,10 @@ $range = ['from' => $from, 'to' => $to];
 $summary = row("select
     (select count(*) from users where role = 'examinee' and created_at >= (:from::date::timestamp at time zone 'Asia/Manila') and created_at < ((:to::date + 1)::timestamp at time zone 'Asia/Manila')) as new_users,
     (select count(*) from attempts where submitted_at >= (:from::date::timestamp at time zone 'Asia/Manila') and submitted_at < ((:to::date + 1)::timestamp at time zone 'Asia/Manila')) as sets,
-    (select count(distinct user_id) from attempts where submitted_at >= (:from::date::timestamp at time zone 'Asia/Manila') and submitted_at < ((:to::date + 1)::timestamp at time zone 'Asia/Manila')) as active", $range);
+    (select count(distinct user_id) from attempts where submitted_at >= (:from::date::timestamp at time zone 'Asia/Manila') and submitted_at < ((:to::date + 1)::timestamp at time zone 'Asia/Manila')) as active,
+    (select round(100.0 * count(*) filter (where a.percent >= c.passing_score) / nullif(count(*), 0)) from attempts a
+        join exam_configs c on c.kind = 'mock' and c.level = a.level where a.kind = 'mock'
+        and a.submitted_at >= (:from::date::timestamp at time zone 'Asia/Manila') and a.submitted_at < ((:to::date + 1)::timestamp at time zone 'Asia/Manila')) as mock_pass", $range);
 [, $kinds] = report_data('kinds', $from, $to);
 [, $cats] = report_data('categories', $from, $to);
 [, $hard] = report_data('questions', $from, $to);
@@ -28,7 +31,7 @@ $export = fn(string $type, string $label = 'CSV') => '<a class="button button-se
   <div class="stat stat-blue"><span class="stat-icon"><?= icon('users') ?></span><strong><?= (int)$summary['new_users'] ?></strong><span>New examinees</span></div>
   <div class="stat stat-green"><span class="stat-icon"><?= icon('zap') ?></span><strong><?= (int)$summary['active'] ?></strong><span>Active examinees</span></div>
   <div class="stat stat-violet"><span class="stat-icon"><?= icon('clipboard') ?></span><strong><?= (int)$summary['sets'] ?></strong><span>Sets taken</span></div>
-  <div class="stat stat-navy"><span class="stat-icon"><?= icon('layers') ?></span><strong><?= count($levels) ?></strong><span>Level groups</span></div>
+  <div class="stat stat-navy"><span class="stat-icon"><?= icon('target') ?></span><strong><?= $summary['mock_pass'] === null ? '—' : (int)$summary['mock_pass'] . '%' ?></strong><span>Mock exams passed</span></div>
 </div>
 <div class="grid">
   <section class="card">

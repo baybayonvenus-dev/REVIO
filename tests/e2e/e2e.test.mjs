@@ -48,6 +48,7 @@ before(async () => {
   await db.exec(`create role anon; create role authenticated; create role service_role; create schema extensions; create schema storage;
     create table storage.buckets (id text primary key, name text, public boolean);`);
   for (const file of ['schema.sql', 'https-bridge.sql', 'seed.sql']) await db.exec(fs.readFileSync(path.join(REPO, 'supabase', file), 'utf8'));
+  await db.exec("insert into settings (key, value) values ('admin_email_code', '0') on conflict (key) do update set value = '0'");   // its own test turns it on
   passwordHash = execFileSync('php', ['-r', `echo password_hash('${PASSWORD}', PASSWORD_BCRYPT, ['cost' => 4]);`]).toString();
   // Every key .env may hold is set here, because a real environment variable wins over .env.
   const env = { ...process.env, DB_MODE: 'https', DATABASE_URL: 'postgresql://none:none@127.0.0.1:1/none',
@@ -108,10 +109,10 @@ class Visitor {
   flash() { return decodeURIComponent(this.cookies.get('revio_flash') ?? ''); }
 }
 
-/** Creates a verified account and signs in through the real login form. */
-async function member(email, { role = 'examinee', level = 'professional' } = {}) {
-  const { id } = await one('insert into users (full_name, email, password_hash, role, level, email_verified_at) values ($1, $2, $3, $4, $5, now()) returning id',
-    ['Test Member', email, passwordHash, role, level]);
+/** Creates a verified account and signs in through the real login form. located: false = never asked for a city. */
+async function member(email, { role = 'examinee', level = 'professional', located = true } = {}) {
+  const { id } = await one('insert into users (full_name, email, password_hash, role, level, email_verified_at, location_at) values ($1, $2, $3, $4, $5, now(), case when $6 then now() end) returning id',
+    ['Test Member', email, passwordHash, role, level, located]);
   const v = new Visitor();
   const r = await v.post(role === 'admin' ? '/admin/login' : '/login', { email, password: PASSWORD });
   assert.equal(r.to, role === 'admin' ? '/admin' : '/dashboard');
@@ -150,18 +151,31 @@ test('sign-up: register, confirm the emailed code, pick a level, sign in again',
   expectText(r, /That code is not correct/);
   assert.equal((await v.post('/verify', { code })).to, '/level');
   assert.equal((await v.post('/level', { level: 'professional', exam_date: '' })).to, '/exams');
+  assert.equal((await v.get('/exams')).to, '/location', 'asked once where they live');
+  assert.equal((await v.post('/location', { action: 'skip' })).to, '/exams');
+  expectStatus(await v.get('/exams'), 200, 'practice page');
   await v.post('/logout', {});
   assert.equal((await v.get('/dashboard')).to, '/login');
   expectText(await v.post('/login', { email: 'ana@example.test', password: 'wrong-password' }), /Wrong email or password/);
   assert.equal((await v.post('/login', { email: 'ana@example.test', password: PASSWORD })).to, '/dashboard');
 });
 
+test('/ping reaches the database every time, so the free Supabase project stays active', async () => {
+  const guest = new Visitor();
+  expectText(await guest.get('/ping'), /^ok$/);
+  fault = { match: /from settings/, ran: false };
+  expectStatus(await guest.get('/ping'), 500, 'ping while the database is down');
+  fault = null;
+  const { crons } = JSON.parse(fs.readFileSync(path.join(REPO, 'vercel.json'), 'utf8'));
+  assert.ok(crons.length >= 3 && crons.every(c => c.path === '/ping' && /^\d+ \d+ \* \* \*$/.test(c.schedule)), 'a few calls a day, each once a day (Hobby plan limit)');
+});
+
 test('every page opens for the right people only', async () => {
   const guest = new Visitor(), examinee = await member('pages@example.test'), admin = await member('pages-admin@example.test', { role: 'admin' });
   const pages = [
     [guest, ['/', '/features', '/how-it-works', '/about', '/login', '/register', '/forgot', '/reset', '/admin/login']],
-    [examinee, ['/dashboard', '/exams', '/mock', '/materials', '/analytics', '/readiness', '/study-plan', '/history', '/mistakes', '/bookmarks', '/profile', '/achievements', '/feedback', '/notifications']],
-    [admin, ['', '/users', '/questions', '/categories', '/topics', '/materials', '/announcements', '/achievements', '/mascot', '/exam-settings', '/rules', '/settings', '/attempts', '/feedback', '/reports', '/audit', '/backup'].map(p => '/admin' + p)],
+    [examinee, ['/dashboard', '/exams', '/mock', '/materials', '/analytics', '/readiness', '/study-plan', '/history', '/mistakes', '/bookmarks', '/profile', '/achievements', '/feedback', '/notifications', '/location', '/payment']],
+    [admin, ['', '/users', '/questions', '/categories', '/topics', '/materials', '/announcements', '/achievements', '/mascot', '/exam-settings', '/rules', '/settings', '/attempts', '/feedback', '/reports', '/audit', '/backup', '/map', '/payments', '/payment-setup', '/account'].map(p => '/admin' + p)],
   ];
   await Promise.all(pages.flatMap(([v, urls]) => urls.map(async url => expectStatus(await v.get(url), 200, url))));
   assert.equal((await guest.get('/dashboard')).to, '/login');
@@ -339,4 +353,175 @@ test('guests get 15 chat messages an hour', async () => {
   const statuses = [];
   for (let i = 0; i < 16; i++) statuses.push((await v.post('/chat', { message: 'What is REVIO?' })).status);
   assert.deepEqual(statuses, [...Array(15).fill(503), 429]);   // 503: no Gemini key in this test, the message still counts
+});
+
+/** Fills in the real settings form with the values it shows, plus changes. */
+async function saveSettings(admin, url, changes) {
+  const { html } = await admin.get(url);
+  const values = {};
+  for (const [tag] of html.matchAll(/<input[^>]*>/g)) {
+    const at = name => tag.match(new RegExp(`\\b${name}="([^"]*)"`))?.[1];
+    if (!at('name') || at('type') === 'hidden' || at('type') === 'file' || (at('type') === 'checkbox' && !/ checked/.test(tag))) continue;
+    values[at('name')] = at('value') ?? '';
+  }
+  return admin.post(url, { ...values, ...changes });
+}
+
+test('a question that was answered cannot be deleted, a new one can', async () => {
+  const v = await member('answered@example.test'), admin = await member('answered-admin@example.test', { role: 'admin' });
+  const set = await startPractice(v);
+  await v.post(set.url, set.answers);
+  const { question_id: id } = await one('select question_id from answers where attempt_id = $1 limit 1', [set.id]);
+  assert.equal((await admin.post('/admin/questions', { action: 'delete', id })).to, `/admin/questions?edit=${id}`, 'opens the question, where it can be turned off');
+  assert.match(admin.flash(), /already answered/);
+  assert.equal(await savedAnswers(set.id), 10);
+  const fresh = (await one("insert into questions (topic_id, stem, choice_a, choice_b, choice_c, choice_d, correct_choice) select id, 'New', 'a', 'b', 'c', 'd', 'A' from topics limit 1 returning id")).id;
+  await admin.post('/admin/questions', { action: 'delete', id: fresh });
+  assert.equal(await one('select 1 from questions where id = $1', [fresh]), undefined);
+});
+
+test('the admin sets how many warnings come before an exam resets', async () => {
+  const v = await member('warnings@example.test'), admin = await member('warnings-admin@example.test', { role: 'admin' });
+  const { url } = await startPractice(v);
+  expectText(await v.get(url), /data-warnings="2"/);
+  assert.equal((await saveSettings(admin, '/admin/exam-settings', { exam_warnings: '11' })).to, null, '11 is refused');
+  assert.equal((await saveSettings(admin, '/admin/exam-settings', { exam_warnings: '3' })).to, '/admin/exam-settings');
+  expectText(await v.get(url), /data-warnings="3"/);
+  await saveSettings(admin, '/admin/exam-settings', { exam_warnings: '2' });
+});
+
+test('the dashboard counts "today" in Manila time', async () => {
+  const v = await member('today@example.test'), admin = await member('today-admin@example.test', { role: 'admin' });
+  const today = async () => Number((await admin.get('/admin')).html.match(/(\d+) today/)[1]);
+  const finishedAt = minutes => sql(`insert into attempts (user_id, kind, level, question_ids, submitted_at, score, total, percent)
+    values ($1, 'practice', 'professional', '{}', (date_trunc('day', now() at time zone 'Asia/Manila') + $2 * interval '1 minute') at time zone 'Asia/Manila', 1, 1, 100)`, [v.id, minutes]);
+  const start = await today();
+  await finishedAt(1);
+  assert.equal(await today(), start + 1, 'one minute after midnight in Manila');
+  await finishedAt(-1);
+  assert.equal(await today(), start + 1, 'one minute before midnight is yesterday');
+});
+
+test('an admin can change their own name and password', async () => {
+  const admin = await member('account-admin@example.test', { role: 'admin' });
+  const other = new Visitor();
+  await other.post('/admin/login', { email: 'account-admin@example.test', password: PASSWORD });
+  expectText(await admin.post('/admin/account', { form: 'password', current_password: 'nope', new_password: 'better-pass-1', new_password_confirm: 'better-pass-1' }), /Current password is wrong/);
+  assert.equal((await admin.post('/admin/account', { form: 'password', current_password: PASSWORD, new_password: 'better-pass-1', new_password_confirm: 'better-pass-1' })).to, '/admin/account');
+  expectStatus(await admin.get('/admin'), 200, 'still signed in');
+  assert.equal((await other.get('/admin')).to, '/admin/login', 'other devices are signed out');
+  await admin.post('/admin/account', { form: 'details', full_name: 'Ada Admin' });
+  assert.equal((await one('select full_name from users where id = $1', [admin.id])).full_name, 'Ada Admin');
+});
+
+test('making or removing an admin needs your own password', async () => {
+  const admin = await member('roles-admin@example.test', { role: 'admin' }), v = await member('roles@example.test');
+  const role = async id => (await one('select role from users where id = $1', [id])).role;
+  expectText(await admin.get(`/admin/users?manage=${v.id}`), /Make admin/);
+  await admin.post('/admin/users', { action: 'role', id: v.id, role: 'admin', password: 'wrong' });
+  assert.equal(await role(v.id), 'examinee');
+  await v.post('/admin/users', { action: 'role', id: v.id, role: 'admin', password: PASSWORD });
+  assert.equal(await role(v.id), 'examinee', 'an examinee cannot promote themselves');
+  await admin.post('/admin/users', { action: 'role', id: v.id, role: 'admin', password: PASSWORD });
+  assert.equal(await role(v.id), 'admin');
+  assert.equal((await v.get('/dashboard')).to, '/login', 'signed out, to come back through the admin sign-in');
+  await admin.post('/admin/users', { action: 'role', id: admin.id, role: 'examinee', password: PASSWORD });
+  assert.equal(await role(admin.id), 'admin', 'not on yourself');
+  await admin.post('/admin/users', { action: 'role', id: v.id, role: 'examinee', password: PASSWORD });
+  assert.equal(await role(v.id), 'examinee');
+  assert.equal(Number((await one("select count(*) as n from audit_logs where details like $1", [`#${v.id} %`])).n), 2, 'both changes are logged');
+  const { id } = await one("insert into users (full_name, email, password_hash) values ('Not Verified', 'unverified@example.test', 'x') returning id");
+  await admin.post('/admin/users', { action: 'role', id, role: 'admin', password: PASSWORD });
+  assert.equal(await role(id), 'examinee', 'the email must be confirmed first');
+});
+
+test('admin sign-in needs the emailed code', async () => {
+  const boss = await member('code-admin@example.test', { role: 'admin' });
+  await saveSettings(boss, '/admin/settings', { admin_email_code: '1' });
+  try {
+    const v = new Visitor();
+    assert.equal((await v.post('/admin/login', { email: 'code-admin@example.test', password: PASSWORD, remember: '1' })).to, '/admin/code');
+    assert.equal((await v.get('/admin')).to, '/admin/login', 'the password alone does not open the portal');
+    const forged = new Visitor();
+    forged.cookies.set('revio_session', v.cookies.get('revio_admin_step'));
+    assert.equal((await forged.get('/admin')).to, '/admin/login', 'the half-way cookie is not a session');
+    expectText(await v.post('/admin/code', { code: v.code === '000000' ? '111111' : '000000' }), /not correct/);
+    assert.equal((await v.post('/admin/code', { code: v.code })).to, '/admin');
+    expectStatus(await v.get('/admin'), 200, 'admin dashboard');
+    assert.equal((await new Visitor().get('/admin/code')).to, '/admin/login', 'no password, no code page');
+    assert.match((await one("select details from audit_logs where action = 'Signed in' order by id desc limit 1")).details, /203\.0\.113\.1/);
+  } finally {
+    await saveSettings(boss, '/admin/settings', { admin_email_code: '0' });
+  }
+});
+
+test('location: asked once, only with consent, shown on the admin map', async () => {
+  const v = await member('place@example.test', { located: false }), admin = await member('place-admin@example.test', { role: 'admin' });
+  assert.equal((await v.get('/dashboard')).to, '/location');
+  assert.match((await v.post('/start', { kind: 'practice' })).to, /^\/exam\?id=/, 'forms and running exams are never interrupted');
+  const manila = { action: 'save', province: 'Metro Manila', city: 'Quezon City' };
+  expectText(await v.post('/location', manila), /tick the box/);
+  expectText(await v.post('/location', { ...manila, city: 'Atlantis', agree: '1' }), /Choose your province and city/);
+  assert.equal((await one('select location_at from users where id = $1', [v.id])).location_at, null);
+  assert.equal((await v.post('/location', { ...manila, agree: '1' })).to, '/exams');
+  await sql("update users set full_name = 'Pin </script><b>Test' where id = $1", [v.id]);
+
+  const map = await admin.get('/admin/map');
+  const data = JSON.parse(map.html.match(/<script type="application\/json" id="map-data">(.*?)<\/script>/s)[1]);
+  const pin = data.find(p => p.city === 'Quezon City');
+  assert.deepEqual([pin.province, pin.n, pin.people], ['Metro Manila', 1, [{ id: v.id, name: 'Pin </script><b>Test' }]]);
+  assert.ok(Math.abs(pin.at[0] - 14.63) < 0.1 && Math.abs(pin.at[1] - 121.03) < 0.1);
+  expectText(await admin.get('/admin/users?province=Metro+Manila&city=Quezon+City'), /place@example\.test/);
+  assert.equal((await v.get('/admin/map')).to, '/dashboard', 'examinees cannot open the map');
+
+  await v.post('/location', { action: 'skip' });
+  const { province, city, location_at } = await one('select province, city, location_at from users where id = $1', [v.id]);
+  assert.deepEqual([province, city, location_at !== null], [null, null, true], 'removed when they change their mind');
+});
+
+test('payment: off by default; when on, an approved reference number opens access', async () => {
+  const admin = await member('pay-admin@example.test', { role: 'admin' }), v = await member('pay@example.test'), rival = await member('pay-rival@example.test');
+  const start = who => who.post('/start', { kind: 'practice', count: '10' });
+  const pay = (who, reference) => who.post('/payment', { method: 'gcash', reference });
+  const status = async () => (await sql('select status from payments where user_id = $1 order by id', [v.id])).map(p => p.status);
+  expectText(await v.get('/payment'), /REVIO is free right now/);
+  await pay(v, '1234567890123');
+  assert.deepEqual(await status(), [], 'no payments while it is off');
+
+  assert.equal((await saveSettings(admin, '/admin/payment-setup', { payment_on: '1' })).to, null, 'cannot switch on without an account to pay to');
+  assert.equal((await saveSettings(admin, '/admin/payment-setup', { payment_on: '1', payment_price: '149', payment_days: '30', payment_free_days: '1', gcash_name: 'Juan D.', gcash_number: '09171234567' })).to, '/admin/payment-setup');
+  try {
+    assert.ok(attemptId(await start(v)), 'the free day still works');
+    const running = await startPractice(v);
+    await sql("update users set created_at = now() - interval '2 days' where id = any($1)", [[v.id, rival.id]]);
+    assert.equal((await start(v)).to, '/payment');
+    assert.equal((await v.get('/material?id=1')).to, '/payment');
+    assert.equal((await v.post(running.url, running.answers)).to, `/result?id=${running.id}`, 'an exam that already started can be finished');
+    expectText(await v.get('/payment'), /149[\s\S]*09171234567/);
+    expectText(await pay(v, 'x!'), /reference number/);
+    assert.equal((await pay(v, '1234 567 890 123')).to, '/payment');
+    assert.deepEqual(await one('select reference, amount, days from payments where user_id = $1', [v.id]), { reference: '1234567890123', amount: 149, days: 30 });
+    await pay(v, '9999999999999');
+    assert.deepEqual(await status(), ['pending'], 'one waiting payment at a time');
+    expectText(await pay(rival, '1234567890123'), /already used/);
+    assert.equal((await start(v)).to, '/payment', 'waiting for approval is not access');
+
+    expectText(await admin.get('/admin/payments'), /1234567890123/);
+    const { id } = await one('select id from payments where user_id = $1', [v.id]);
+    assert.equal((await v.post('/admin/payments', { id, status: 'approved' })).to, '/dashboard', 'an examinee cannot approve');
+    assert.deepEqual(await status(), ['pending']);
+    await Promise.all([admin.post('/admin/payments', { id, status: 'approved' }), admin.post('/admin/payments', { id, status: 'approved' })]);
+    assert.deepEqual(await status(), ['approved']);
+    assert.equal((await one("select round(extract(epoch from paid_until - now()) / 86400)::int as days from users where id = $1", [v.id])).days, 30, 'a double click adds the days once');
+    assert.ok(attemptId(await start(v)));
+
+    await pay(rival, '5555555555555');
+    const second = (await one("select id from payments where reference = '5555555555555'")).id;
+    await admin.post('/admin/payments', { id: second, status: 'rejected', note: 'Not found in GCash' });
+    expectText(await rival.get('/payment'), /Not found in GCash/);
+    assert.equal((await start(rival)).to, '/payment');
+  } finally {
+    await saveSettings(admin, '/admin/payment-setup', { payment_on: '0' });
+  }
+  assert.ok(attemptId(await start(rival)), 'free again when switched off');
 });

@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 // Tables in foreign-key order. Used by Admin > Backup and scripts/restore.php.
-const BACKUP_TABLES = ['users', 'categories', 'topics', 'questions', 'materials', 'exam_configs', 'settings',
+const BACKUP_TABLES = ['users', 'payments', 'categories', 'topics', 'questions', 'materials', 'exam_configs', 'settings',
     'attempts', 'answers', 'bookmarks', 'feedback', 'announcements', 'achievements', 'user_achievements',
     'mascot_messages', 'audit_logs'];
 
@@ -316,8 +316,11 @@ function send_mail(string $to, string $name, string $subject, string $html, stri
 /** Branded HTML email with a large 6-digit code. Inline styles only, for email clients. */
 function code_email(string $name, string $code, string $purpose): string
 {
-    $title = $purpose === 'reset' ? 'Reset your password' : 'Verify your email';
-    $line = $purpose === 'reset' ? 'Use this code to set a new password for your REVIO account.' : 'Welcome to REVIO! Enter this code to activate your account and start reviewing.';
+    [$title, $line] = [
+        'reset' => ['Reset your password', 'Use this code to set a new password for your REVIO account.'],
+        'verify' => ['Verify your email', 'Welcome to REVIO! Enter this code to activate your account and start reviewing.'],
+        'admin' => ['Admin sign-in', 'Someone entered your admin password. If it was you, enter this code to finish signing in. If not, change your password now.'],
+    ][$purpose];
     $digits = implode('', array_map(fn($d) => '<td style="width:44px;height:56px;border-radius:12px;background:#ebf1ff;border:2px solid #d4e0ff;color:#0d1f5c;font:900 30px Arial,sans-serif;text-align:center">' . $d . '</td><td style="width:8px"></td>', str_split($code)));
     return '<!doctype html><html><body style="margin:0;background:#f3f7fe;font-family:Arial,sans-serif">'
         . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f3f7fe;padding:32px 12px"><tr><td align="center">'
@@ -338,12 +341,13 @@ function code_email(string $name, string $code, string $purpose): string
 function send_code(array $user, string $purpose): string
 {
     if (val("select 1 from email_codes where user_id = ? and purpose = ? and created_at > now() - interval '60 seconds'", [$user['id'], $purpose])) return 'cooldown';
-    // 5 codes an hour per account slows down guessing (5 tries each). 100 a day per network protects the mailbox's daily sending limit.
-    if (!within_limit("code:$purpose:{$user['id']}", 5, '1 hour') || !within_limit('mail:ip:' . client_ip(), 100, '1 day')) return 'limit';
+    // 5 codes an hour per account slows down guessing (5 tries each). Admin codes need the password first, so 20 is safe there.
+    // 100 a day per network protects the mailbox's daily sending limit.
+    if (!within_limit("code:$purpose:{$user['id']}", $purpose === 'admin' ? 20 : 5, '1 hour') || !within_limit('mail:ip:' . client_ip(), 100, '1 day')) return 'limit';
     $code = str_pad((string)random_int(0, 999999), 6, '0', STR_PAD_LEFT);
     q('delete from email_codes where user_id = ? and purpose = ?', [$user['id'], $purpose]);
     q("insert into email_codes (user_id, purpose, code_hash, expires_at) values (?, ?, ?, now() + interval '10 minutes')", [$user['id'], $purpose, sign("code:$purpose:$code")]);
-    $subject = ($purpose === 'reset' ? 'Your REVIO password reset code: ' : 'Your REVIO verification code: ') . $code;
+    $subject = 'Your REVIO ' . ['reset' => 'password reset', 'verify' => 'verification', 'admin' => 'admin sign-in'][$purpose] . " code: $code";
     // Gmail sometimes drops the first connection on a cold or slow network, so try twice.
     for ($try = 1; $try <= 2; $try++) {
         try {
@@ -377,15 +381,84 @@ function check_code(int $userId, string $purpose, string $code): string
     return 'ok';
 }
 
+/** Saves a new password from the account forms. Returns field errors; [] means changed, and other devices are signed out. */
+function change_password(array $user): array
+{
+    if (!within_limit("password:{$user['id']}", 10, '1 hour')) return ['current_password' => 'Too many tries. Please try again in an hour.'];
+    $errors = [];
+    $new = (string)($_POST['new_password'] ?? '');
+    if (!password_verify((string)($_POST['current_password'] ?? ''), $user['password_hash'])) $errors['current_password'] = 'Current password is wrong.';
+    if (strlen($new) < 8 || strlen($new) > 72) $errors['new_password'] = 'Use 8 to 72 characters.';
+    if ($new !== ($_POST['new_password_confirm'] ?? '')) $errors['new_password_confirm'] = 'Passwords do not match.';
+    // Bumping session_version signs out every other device.
+    if (!$errors) login_user(row('update users set password_hash = ?, session_version = session_version + 1 where id = ? returning *', [password_hash($new, PASSWORD_DEFAULT), $user['id']]));
+    return $errors;
+}
+
+// ---------- Location ----------
+
+/** province => [city => [latitude, longitude]] (built by scripts/build-places.py). */
+function ph_places(): array
+{
+    return json_decode((string)file_get_contents(ROOT . '/assets/ph-places.json'), true, 512, JSON_THROW_ON_ERROR);
+}
+
+// ---------- Payment (GCash or Maya, checked by an admin). Off until Admin > System > Payment setup turns it on ----------
+
+function payment_on(): bool { return setting('payment_on', '0') === '1'; }
+
+/** Accounts to pay to: method => [label, account name, number, QR image URL]. Only the ones an admin filled in. */
+function payment_methods(): array
+{
+    $all = [];
+    foreach (['gcash' => 'GCash', 'maya' => 'Maya'] as $k => $label) $all[$k] = [$label, setting("{$k}_name"), setting("{$k}_number"), setting("{$k}_qr")];
+    return array_filter($all, fn($m) => $m[2] !== '' || $m[3] !== '');
+}
+
+function price_note(): string
+{
+    if (!payment_on()) return "It's free.";
+    $free = setting_int('payment_free_days', 0);
+    return ($free ? "$free free day" . ($free === 1 ? '' : 's') . ', then ' : '') . '₱' . setting('payment_price') . ' for ' . setting('payment_days') . ' days.';
+}
+
+/** When the examinee's free days or paid days end, whichever is later (Unix time). */
+function access_until(array $user): int
+{
+    return max(strtotime($user['created_at']) + 86400 * setting_int('payment_free_days', 0), strtotime($user['paid_until'] ?? '') ?: 0);
+}
+
+function has_access(array $user): bool { return !payment_on() || access_until($user) > time(); }
+
+/** [text, tone] for the access pill shown to admins and on the payment page. */
+function access_label(array $user): array
+{
+    $until = access_until($user);
+    if ($until <= time()) return ['Access ended', 'red'];
+    $paid = $until === (strtotime($user['paid_until'] ?? '') ?: 0);
+    return [($paid ? 'Paid' : 'Free') . ' until ' . date('M j, Y', $until), $paid ? 'green' : 'blue'];
+}
+
+/** Approves or rejects a waiting payment. One statement, so a double click or two admins cannot add the days twice. */
+function review_payment(int $id, string $status, string $note, int $adminId): void
+{
+    q("with p as (
+            update payments set status = :status, note = :note, reviewed_at = now(), reviewed_by = :admin
+            where id = :id and status = 'pending' returning user_id, days, status
+        )
+        update users u set paid_until = greatest(u.paid_until, now()) + p.days * interval '1 day'
+        from p where u.id = p.user_id and p.status = 'approved'", ['status' => $status, 'note' => $note ?: null, 'admin' => $adminId, 'id' => $id]);
+}
+
 // ---------- File storage ----------
 
-/** Upload a review-material file to Supabase Storage and return its public URL. */
-function storage_upload(array $file): string
+/** Upload a review-material file (or, with $imageOnly, a picture) to Supabase Storage and return its public URL. */
+function storage_upload(array $file, bool $imageOnly = false): string
 {
     $allowed = ['application/pdf' => 'pdf', 'image/png' => 'png', 'image/jpeg' => 'jpg', 'image/webp' => 'webp'];
     if ($file['size'] > 4 * 1024 * 1024) throw new RuntimeException('File is larger than 4 MB.');  // Vercel body limit is 4.5 MB
     $mime = (new finfo(FILEINFO_MIME_TYPE))->file($file['tmp_name']);
-    if (!isset($allowed[$mime])) throw new RuntimeException('Only PDF, PNG, JPG, or WEBP files are allowed.');
+    if (!isset($allowed[$mime]) || ($imageOnly && $mime === 'application/pdf')) throw new RuntimeException('Only ' . ($imageOnly ? '' : 'PDF, ') . 'PNG, JPG, or WEBP files are allowed.');
     $base = rtrim(env('SUPABASE_URL'), '/');
     $key = env('SUPABASE_SERVICE_KEY');
     $bucket = env('SUPABASE_BUCKET', 'materials');

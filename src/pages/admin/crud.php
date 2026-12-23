@@ -93,8 +93,14 @@ $editing = null;
 if (is_post()) {
     $id = (int)post('id');
     if (post('action') === 'delete') {
+        // Deleting an answered question would also delete its answers and change past results.
+        $keep = $table === 'questions' ? ' and not exists (select 1 from answers where question_id = questions.id)' : '';
         try {
-            q("delete from $table where id = ?", [$id]);
+            q("delete from $table where id = ?$keep", [$id]);
+            if ($keep && val('select 1 from questions where id = ?', [$id])) {
+                flash('This question was already answered, so deleting it would change past results. Turn off "Active" to hide it instead.', 'error');
+                redirect("$path?edit=$id");
+            }
             audit('Deleted ' . $cfg['one'], "#$id");
             flash(ucfirst($cfg['one']) . ' deleted.');
         } catch (PDOException $e) {

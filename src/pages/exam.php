@@ -7,6 +7,7 @@ if ($attempt['submitted_at']) redirect('/result?id=' . $attempt['id']);
 // time_limit_minutes: null = not started yet (show the intro), 0 = no timer, n = minutes.
 $isMock = $attempt['kind'] === 'mock';
 $official = $isMock ? (int)(exam_config('mock', $attempt['level'])['time_limit_minutes'] ?? 0) : null;
+$warnings = setting_int('exam_warnings', 2);   // times an examinee may leave the page before the exam resets
 $timerChoices = [1 => '1 min', 5 => '5 min', 20 => '20 min', 60 => '1 hour', 0 => 'No timer'];
 
 if (is_post() && post('action') === 'begin') {
@@ -22,7 +23,8 @@ $started = $attempt['time_limit_minutes'] !== null;
 $limit = (int)$attempt['time_limit_minutes'];
 $deadline = $started && $limit > 0 ? (int)$attempt['started_epoch'] + 60 * $limit : null;
 
-// Leaving the page (tab switch, back, refresh) resets the exam: new questions in a new order and a fresh clock.
+// Leaving the page (tab switch, back, refresh) too often resets the exam: new questions in a new order and a fresh clock.
+// The browser counts the warnings (assets/app.js) and sends this once they are used up.
 if (is_post() && post('action') === 'reset') {
     if ($started) {
         q('update attempts set question_ids = ?::bigint[], started_at = now() where id = ? and user_id = ? and submitted_at is null',
@@ -101,7 +103,7 @@ $clock = fn(string $size) => '<div class="clock clock-' . $size . '" data-clock 
       <span><?= icon('user', 18) ?><?= e(LEVELS[$attempt['level']] ?? '') ?></span>
     </div>
     <ul class="rule-list intro-rules">
-      <li><?= tone_tile('lock', 'violet', 18) ?><span>Stay on this page. Switching tabs or going back resets the exam</span></li>
+      <li><?= tone_tile('lock', 'violet', 18) ?><span>Stay on this page. <?= $warnings ? "You get $warnings warning" . ($warnings === 1 ? '' : 's') . ' for switching tabs or going back, then the exam resets' : 'Switching tabs or going back resets the exam' ?></span></li>
       <li><?= tone_tile('check', 'green', 18) ?><span>Pick one answer per item</span></li>
       <li><?= tone_tile('bell', 'amber', 18) ?><span>At 00:00 an alarm rings and answers lock</span></li>
       <li><?= tone_tile('x-circle', 'red', 18) ?><span>Blank items count as wrong</span></li>
@@ -121,6 +123,15 @@ $clock = fn(string $size) => '<div class="clock clock-' . $size . '" data-clock 
 </div>
 <?php else: ?>
 <div class="busy-overlay" id="busy-overlay" hidden><div><?= mascot_img('fox-study', 120, 'mascot-img', true) ?><strong>Checking your answers…</strong><small>Please keep this page open.</small><span class="busy-dots"><i></i><i></i><i></i></span></div></div>
+<div class="wizard-backdrop timeup" id="warn-box" hidden>
+  <div class="wizard timeup-card" role="alertdialog" aria-labelledby="warn-title" aria-describedby="warn-text">
+    <?= mascot_img(is_file(ROOT . '/assets/img/fox-sad.webp') ? 'fox-sad' : 'fox-study', 190, 'timeup-fox', true) ?>
+    <span class="reset-badge warn-badge"><?= icon('alert', 16) ?><span id="warn-count"></span></span>
+    <h2 id="warn-title">Please stay on this page</h2>
+    <p id="warn-text">Your answers are safe, but the clock kept running. <span id="warn-next"></span></p>
+    <button type="button" class="button button-yellow button-lg" id="warn-go"><?= icon('play', 20) ?>Continue my exam</button>
+  </div>
+</div>
 <div class="wizard-backdrop timeup" id="reset-box" hidden>
   <div class="wizard timeup-card reset-card" role="alertdialog" aria-labelledby="reset-title">
     <?= mascot_img(is_file(ROOT . '/assets/img/fox-sad.webp') ? 'fox-sad' : 'fox-study', 190, 'timeup-fox', true) ?>
@@ -138,13 +149,13 @@ $clock = fn(string $size) => '<div class="clock clock-' . $size . '" data-clock 
     <button type="button" class="button button-yellow button-lg" id="timeup-go"><?= icon('chart', 20) ?>See my results <span id="timeup-count">(15)</span></button>
   </div>
 </div>
-<form method="post" id="exam-form" data-attempt="<?= (int)$attempt['id'] ?>" data-remaining="<?= $remaining ?>" data-confirm="Submit your answers now? Unanswered items count as wrong.">
+<form method="post" id="exam-form" data-attempt="<?= (int)$attempt['id'] ?>" data-remaining="<?= $remaining ?>" data-started="<?= (int)$attempt['started_epoch'] ?>" data-warnings="<?= $warnings ?>" data-confirm="Submit your answers now? Unanswered items count as wrong.">
   <?= csrf_field() ?>
   <div class="exam-layout">
     <div>
       <div class="exam-bar">
         <div><strong style="color:var(--navy)"><?= e($title) ?></strong><span class="cell-sub"><?= e(LEVELS[$attempt['level']] ?? '') ?> · <span id="answered">0</span> of <?= count($questions) ?> answered</span></div>
-        <span class="stay-chip"><?= icon('lock', 16) ?>Stay on this tab</span>
+        <span class="stay-chip"><?= icon('lock', 16) ?><span id="stay-text">Stay on this tab</span></span>
         <?= $deadline ? $clock('sm') : pill('No timer', 'blue') ?>
       </div>
       <?php foreach ($questions as $i => $q): [$ic, $tone] = cat_style($q['category']); ?>

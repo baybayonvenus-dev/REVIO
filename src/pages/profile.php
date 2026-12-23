@@ -16,14 +16,8 @@ if (is_post() && post('form') === 'details') {
     }
 }
 if (is_post() && post('form') === 'password') {
-    $new = (string)($_POST['new_password'] ?? '');
-    if (!password_verify((string)($_POST['current_password'] ?? ''), $user['password_hash'])) $errors['current_password'] = 'Current password is wrong.';
-    if (strlen($new) < 8 || strlen($new) > 72) $errors['new_password'] = 'Use 8 to 72 characters.';
-    if ($new !== ($_POST['new_password_confirm'] ?? '')) $errors['new_password_confirm'] = 'Passwords do not match.';
+    $errors = change_password($user);
     if (!$errors) {
-        // Bumping session_version signs out every other device.
-        $u = row('update users set password_hash = ?, session_version = session_version + 1 where id = ? returning *', [password_hash($new, PASSWORD_DEFAULT), $user['id']]);
-        login_user($u);
         flash('Password changed. Other devices were signed out.');
         redirect('/profile');
     }
@@ -63,6 +57,8 @@ $daysLeft = $user['exam_date'] ? (int)(new DateTimeImmutable(date('Y-m-d')))->di
     <?php if ($err('level')): ?><span class="field-error"><?= e($err('level')) ?></span><?php endif; ?>
     <p class="field-label">Exam date <?php if ($daysLeft !== null && $daysLeft >= 0): ?><span class="days-left"><?= $daysLeft ?> days left</span><?php endif; ?></p>
     <?= field('date', 'exam_date', 'Exam date', 'calendar', $v('exam_date'), 'min="' . date('Y-m-d') . '"', $err('exam_date')) ?>
+    <p class="field-label">City <a class="days-left" href="/location"><?= $user['city'] ?? null ? 'Change' : 'Add' ?></a></p>
+    <p style="margin-bottom:16px"><?= $user['city'] ?? null ? e("{$user['city']}, {$user['province']}") : 'Not shared' ?></p>
     <button class="button button-block"><?= icon('check') ?>Save changes</button>
   </form>
   <form method="post" class="card form-card">

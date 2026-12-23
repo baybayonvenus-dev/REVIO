@@ -15,13 +15,17 @@ const ROUTES = [
     '/register' => ['register', 'guest'],
     '/login' => ['login', 'guest'],
     '/admin/login' => ['login', 'guest'],
+    '/admin/code' => ['admin/code', 'guest'],   // second step of the admin sign-in
     '/logout' => ['logout', 'user'],
     '/verify' => ['verify', 'examinee'],
     '/forgot' => ['forgot', 'guest'],
     '/reset' => ['reset', 'guest'],
+    '/ping' => ['ping', 'public'],   // called by Vercel on a schedule (vercel.json)
     '/chat' => ['chat', 'public'],   // Revi chatbot (JSON)
     // Examinee portal
     '/level' => ['level', 'examinee'],
+    '/location' => ['location', 'examinee'],
+    '/payment' => ['payment', 'examinee'],
     '/dashboard' => ['dashboard', 'examinee'],
     '/profile' => ['profile', 'examinee'],
     '/exams' => ['exams', 'examinee'],
@@ -45,6 +49,9 @@ const ROUTES = [
     '/admin' => ['admin/dashboard', 'admin'],
     '/admin/users' => ['admin/users', 'admin'],
     '/admin/user' => ['admin/user', 'admin'],
+    '/admin/map' => ['admin/map', 'admin'],
+    '/admin/payments' => ['admin/payments', 'admin'],
+    '/admin/account' => ['admin/account', 'admin'],
     '/admin/categories' => ['admin/crud', 'admin', 'categories'],
     '/admin/topics' => ['admin/crud', 'admin', 'topics'],
     '/admin/questions' => ['admin/crud', 'admin', 'questions'],
@@ -55,6 +62,7 @@ const ROUTES = [
     '/admin/exam-settings' => ['admin/exam_settings', 'admin'],
     '/admin/rules' => ['admin/settings', 'admin', 'rules'],
     '/admin/settings' => ['admin/settings', 'admin', 'system'],
+    '/admin/payment-setup' => ['admin/settings', 'admin', 'payment'],
     '/admin/attempts' => ['admin/attempts', 'admin'],
     '/admin/feedback' => ['admin/feedback', 'admin'],
     '/admin/reports' => ['admin/reports', 'admin'],
@@ -95,6 +103,12 @@ try {
     // New examinees confirm their email with the 6-digit code, then pick their exam level.
     if ($access === 'examinee' && !$user['email_verified_at'] && $path !== '/verify') redirect('/verify');
     if ($access === 'examinee' && $user['email_verified_at'] && !$user['level'] && !in_array($path, ['/level', '/verify'], true)) redirect('/level');
+    if ($access === 'examinee' && $user['email_verified_at'] && $user['level']) {
+        // Ask once for the city. Only when a page is opened: a form being sent, such as an exam, must never be lost.
+        if (!is_post() && array_key_exists('location_at', $user) && $user['location_at'] === null && !in_array($path, ['/location', '/level', '/exam'], true)) redirect('/location');
+        // While payment is on, new sets and lessons need access. A set that already started can still be finished.
+        if (in_array($path, ['/start', '/material'], true) && !has_access($user)) redirect('/payment');
+    }
 
     if (is_post()) check_csrf();
 

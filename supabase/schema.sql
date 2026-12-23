@@ -17,18 +17,44 @@ create table if not exists users (
   created_at       timestamptz not null default now()
 );
 alter table users add column if not exists email_verified_at timestamptz;   -- set after the 6-digit email code
+-- City the examinee chose to share, for Admin > Map. location_at = when they answered; it is set with no city when they declined.
+alter table users add column if not exists province    text;
+alter table users add column if not exists city        text;
+alter table users add column if not exists location_at timestamptz;
+alter table users add column if not exists paid_until  timestamptz;   -- end of approved payments; matters only while payment is on
 
--- One-time 6-digit codes sent by email: account verification and password reset. Only a hash is stored.
+-- One-time 6-digit codes sent by email: account verification, password reset, and admin sign-in. Only a hash is stored.
 create table if not exists email_codes (
   id         bigint generated always as identity primary key,
   user_id    bigint not null references users on delete cascade,
-  purpose    text not null check (purpose in ('verify', 'reset')),
+  purpose    text not null,
   code_hash  text not null,
   attempts   int not null default 0,
   expires_at timestamptz not null,
   created_at timestamptz not null default now()
 );
 create index if not exists email_codes_user_idx on email_codes (user_id, purpose, created_at desc);
+alter table email_codes drop constraint if exists email_codes_purpose_check;
+alter table email_codes add constraint email_codes_purpose_check check (purpose in ('verify', 'reset', 'admin'));
+
+-- GCash and Maya payments typed in by examinees and checked by an admin. amount and days are copied from the settings when sent.
+create table if not exists payments (
+  id          bigint generated always as identity primary key,
+  user_id     bigint not null references users on delete cascade,
+  method      text not null check (method in ('gcash', 'maya')),
+  reference   text not null,
+  amount      int not null,
+  days        int not null,
+  status      text not null default 'pending' check (status in ('pending', 'approved', 'rejected')),
+  note        text,
+  created_at  timestamptz not null default now(),
+  reviewed_at timestamptz,
+  reviewed_by bigint references users on delete set null
+);
+-- A reference number counts once, and an examinee has one payment waiting at a time.
+create unique index if not exists payments_reference_idx on payments (method, reference) where status <> 'rejected';
+create unique index if not exists payments_pending_idx on payments (user_id) where status = 'pending';
+create index if not exists payments_status_idx on payments (status, created_at desc);
 
 create table if not exists categories (
   id                  bigint generated always as identity primary key,
@@ -211,6 +237,7 @@ alter table settings          enable row level security;
 alter table audit_logs        enable row level security;
 alter table login_attempts    enable row level security;
 alter table email_codes       enable row level security;
+alter table payments          enable row level security;
 
 -- Public bucket for review-material files (PDF and images). Files are readable by URL.
 insert into storage.buckets (id, name, public)

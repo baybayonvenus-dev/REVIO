@@ -26,7 +26,7 @@ $contents[] = ['role' => 'user', 'parts' => [['text' => $message]]];
 
 try {
     $profile = $me ? chat_profile($me) : null;
-    $reply = gemini_reply(chat_system($profile['text'] ?? null, $notes), $contents);
+    $reply = gemini_reply(chat_system($profile['text'] ?? null, $notes, price_note()), $contents);
 } catch (Throwable $e) {
     error_log('chat: ' . $e->getMessage());
     $send($e->getCode() === 429 ? 429 : 503, ['error' => match ($e->getCode()) {

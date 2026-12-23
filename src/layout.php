@@ -39,13 +39,13 @@ function subnav_groups(): array
     return [
         '/exams' => ['/exams' => ['Practice Tests', 'target'], '/mock' => ['Mock Exam', 'monitor'], '/mistakes' => ['Mistakes', 'x-circle'], '/bookmarks' => ['Saved', 'bookmark']],
         '/analytics' => ['/analytics' => ['Analytics', 'chart'], '/readiness' => ['Readiness', 'shield'], '/history' => ['History', 'clock'], '/achievements' => ['Badges', 'award']],
-        '/profile' => ['/profile' => ['Profile', 'user'], '/notifications' => ['Notifications', 'bell'], '/feedback' => ['Feedback', 'flag']],
-        '/admin/users' => ['/admin/users' => ['Users', 'users'], '/admin/attempts' => ['Exam records', 'clock']],
+        '/profile' => ['/profile' => ['Profile', 'user']] + (payment_on() ? ['/payment' => ['Payment', 'wallet']] : []) + ['/notifications' => ['Notifications', 'bell'], '/feedback' => ['Feedback', 'flag']],
+        '/admin/users' => ['/admin/users' => ['Users', 'users'], '/admin/map' => ['Map', 'map'], '/admin/attempts' => ['Exam records', 'clock'], '/admin/payments' => ['Payments', 'wallet']],
         '/admin/reports' => ['/admin/reports' => ['Reports', 'chart'], '/admin/feedback' => ['Feedback', 'flag'], '/admin/audit' => ['Audit logs', 'list']],
         '/admin/questions' => ['/admin/questions' => ['Questions', 'help'], '/admin/categories' => ['Categories', 'layers'], '/admin/topics' => ['Topics', 'tag']],
         '/admin/materials' => ['/admin/materials' => ['Materials', 'book'], '/admin/announcements' => ['Announcements', 'megaphone'], '/admin/achievements' => ['Badges', 'award'], '/admin/mascot' => ['Mascot', 'smile']],
         '/admin/exam-settings' => ['/admin/exam-settings' => ['Exam settings', 'sliders'], '/admin/rules' => ['Smart rules', 'cpu']],
-        '/admin/settings' => ['/admin/settings' => ['Settings', 'settings'], '/admin/backup' => ['Backup', 'database']],
+        '/admin/settings' => ['/admin/settings' => ['Settings', 'settings'], '/admin/payment-setup' => ['Payment setup', 'wallet'], '/admin/account' => ['My account', 'user'], '/admin/backup' => ['Backup', 'database']],
     ];
 }
 
@@ -53,7 +53,7 @@ function subnav_groups(): array
 function nav_owner(string $path): string
 {
     foreach (subnav_groups() as $owner => $tabs) if (isset($tabs[$path])) return $owner;
-    return ['/material' => '/materials', '/exam' => '/exams', '/result' => '/exams', '/admin/user' => '/admin/users', '/level' => '/dashboard'][$path] ?? $path;
+    return ['/material' => '/materials', '/exam' => '/exams', '/result' => '/exams', '/admin/user' => '/admin/users', '/level' => '/dashboard', '/location' => '/profile', '/payment' => '/profile'][$path] ?? $path;
 }
 
 function subnav(string $path, array $badge = []): string
@@ -348,7 +348,11 @@ function render_layout(string $layout, string $title, string $content): void
         $flat = array_merge(...array_values($nav));
         $badge = [];
         try {
-            if ($isAdmin) $badge['/admin/feedback'] = $badge['/admin/reports'] = (int)val("select count(*) from feedback where status = 'open'");
+            if ($isAdmin) {
+                $n = row("select (select count(*) from feedback where status = 'open') as feedback, (select count(*) from payments where status = 'pending') as payments");
+                $badge['/admin/feedback'] = $badge['/admin/reports'] = (int)$n['feedback'];
+                $badge['/admin/payments'] = $badge['/admin/users'] = (int)$n['payments'];
+            }
             else $badge['/notifications'] = $badge['/profile'] = count(array_filter(cached('announcements', 120, fn() => rows('select title, body, created_at from announcements where is_published order by created_at desc limit 10')), fn($a) => strtotime($a['created_at']) > max(time() - 7 * 86400, (int)($_COOKIE['revio_notif_seen'] ?? 0))));
         } catch (Throwable) {}
         $owner = nav_owner($path);
@@ -393,7 +397,7 @@ function render_layout(string $layout, string $title, string $content): void
     <details class="menu">
       <summary class="user-pill"><span class="avatar"><?= e($initials) ?></span><span class="user-name"><strong><?= e($user['full_name']) ?></strong><small><?= $isAdmin ? 'Administrator' : e(LEVELS[$user['level']] ?? 'Examinee') ?></small></span><?= icon('chevron', 18) ?></summary>
       <div class="menu-panel">
-        <?php if (!$isAdmin): ?><a href="/profile"><?= icon('user', 18) ?>My Account</a><a href="/achievements"><?= icon('award', 18) ?>Badges</a><a href="/notifications"><?= icon('bell', 18) ?>Notifications</a><a href="/feedback"><?= icon('flag', 18) ?>Feedback</a><?php else: ?><a href="/admin/settings"><?= icon('settings', 18) ?>System</a><a href="/admin/feedback"><?= icon('flag', 18) ?>Feedback</a><?php endif; ?>
+        <?php if (!$isAdmin): ?><a href="/profile"><?= icon('user', 18) ?>My Account</a><a href="/achievements"><?= icon('award', 18) ?>Badges</a><a href="/notifications"><?= icon('bell', 18) ?>Notifications</a><a href="/feedback"><?= icon('flag', 18) ?>Feedback</a><?php else: ?><a href="/admin/account"><?= icon('user', 18) ?>My account</a><a href="/admin/settings"><?= icon('settings', 18) ?>System</a><a href="/admin/feedback"><?= icon('flag', 18) ?>Feedback</a><?php endif; ?>
         <form method="post" action="/logout" data-confirm="Log out of REVIO?"><?= csrf_field() ?><button class="menu-logout"><?= icon('logout', 18) ?>Log out</button></form>
       </div>
     </details>

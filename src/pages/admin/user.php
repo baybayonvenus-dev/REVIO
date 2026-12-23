@@ -9,7 +9,7 @@ $cats = category_rollup($topics);
 $ready = readiness_for($u + ['level' => $level]);
 $attempts = rows('select id, kind, percent, score, total, submitted_at from attempts where user_id = ? and submitted_at is not null order by submitted_at desc limit 15', [$u['id']]);
 ?>
-<?= heading('user', $u['full_name'], $u['email'] . ' · ' . (LEVELS[$u['level']] ?? 'No level'), '<a class="button button-secondary" href="/admin/users">' . icon('back') . 'Users</a>') ?>
+<?= heading('user', $u['full_name'], $u['email'] . ' · ' . (LEVELS[$u['level']] ?? 'No level') . ' · ' . ($u['city'] ?? null ? "{$u['city']}, {$u['province']}" : 'City not shared') . (payment_on() ? ' · ' . access_label($u)[0] : ''), '<a class="button button-secondary" href="/admin/users">' . icon('back') . 'Users</a>') ?>
 <div class="metrics">
   <div class="stat stat-blue"><span class="stat-icon"><?= icon('target') ?></span><strong><?= $ready['index'] ?>%</strong><span><?= e($ready['label']) ?></span></div>
   <div class="stat stat-violet"><span class="stat-icon"><?= icon('flame') ?></span><strong><?= current_streak($u['last_active_date'], date('Y-m-d'), (int)$u['streak_days']) ?></strong><span>Day streak</span></div>

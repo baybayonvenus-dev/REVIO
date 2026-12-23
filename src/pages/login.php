@@ -24,11 +24,16 @@ if (is_post()) {
         $error = 'Administrators sign in at /admin/login.';
     } else {
         q("delete from login_attempts where email = ? or created_at < now() - interval '1 day'", [$email]);
-        login_user($u, post('remember') === '1');
-        if ($isAdmin) {
-            q('insert into audit_logs (admin_id, action) values (?, ?)', [$u['id'], 'Signed in']);
-            redirect('/admin');
+        if ($isAdmin && setting('admin_email_code', '1') === '1') {
+            // The password alone does not open the admin portal: /admin/code finishes the sign-in.
+            $sent = send_code($u, 'admin');
+            if ($sent === 'limit') flash('Too many codes were requested. Please try again later.', 'error');
+            if ($sent === 'failed' && env('APP_DEBUG') !== '1') flash('The code could not be sent. Check the email settings (SMTP).', 'error');
+            setcookie('revio_admin_step', user_token($u, 600, 'admin-step'), cookie_opts(time() + 600));
+            redirect('/admin/code');
         }
+        if ($isAdmin) enter_admin($u);
+        login_user($u, post('remember') === '1');
         redirect(!$u['email_verified_at'] ? '/verify' : ($u['level'] ? '/dashboard' : '/level'));
     }
 }
@@ -41,7 +46,7 @@ if (is_post()) {
   <?= csrf_field() ?>
   <?= field('email', 'email', 'Email Address', 'mail', post('email'), 'autocomplete="username" required') ?>
   <?= field('password', 'password', 'Password', 'lock', '', 'autocomplete="current-password" required') ?>
-  <div class="form-row"><label class="check"><input type="checkbox" name="remember" value="1">Remember me</label><?php if (!$isAdmin): ?><a href="/forgot">Forgot Password?</a><?php endif; ?></div>
+  <div class="form-row"><?php if (!$isAdmin): ?><label class="check"><input type="checkbox" name="remember" value="1">Remember me</label><?php endif; ?><a href="/forgot">Forgot Password?</a></div>
   <button class="button"><?= icon('log-in') ?>Login</button>
 </form>
 <?php if (!$isAdmin): ?>

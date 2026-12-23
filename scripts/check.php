@@ -80,5 +80,10 @@ if ($mode === 'https') {
 
 $found = (int)val("select count(*) from information_schema.tables where table_schema = 'public' and table_name in ('users', 'categories', 'questions', 'email_codes')");
 if ($found < 4) { warn('REVIO tables not found. First-time setup is needed.'); exit($mode === 'https' ? 4 : 1); }
+// Update of December 2026: city, payments, and admin codes. schema.sql only adds what is missing.
+if (!val("select to_regclass('public.payments')::text")) {
+    db()->exec(file_get_contents(ROOT . '/supabase/schema.sql'));
+    ok('Database updated with the new REVIO tables');
+}
 ok('Database ready: ' . val('select count(*) from questions') . ' questions, ' . val("select count(*) from users where role = 'admin'") . ' admin account(s)');
 exit($mode === 'https' ? 3 : 0);

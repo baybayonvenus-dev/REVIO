@@ -11,7 +11,7 @@ require __DIR__ . '/../src/app.php';
 if ($email === '--ask') {
     [$email, $pass] = [null, null];
     while (true) {
-        echo '  Admin email (leave blank to skip): ';
+        echo '  Admin email, a real one because sign-in codes go there (leave blank to skip): ';
         $e = trim((string)fgets(STDIN));
         if ($e === '') break;
         if (!filter_var($e, FILTER_VALIDATE_EMAIL)) { echo "  That is not a valid email.

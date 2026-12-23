@@ -111,7 +111,10 @@ insert into settings (key, value) values
   ('almost_mock_avg', '70'),
   ('min_mocks', '2'),
   ('max_score_sd', '10'),
-  ('min_category', '70')
+  ('min_category', '70'),
+  ('exam_warnings', '2'),
+  ('admin_email_code', '1'),
+  ('payment_on', '0')
 on conflict (key) do nothing;
 
 insert into achievements (name, description, icon, rule, threshold) values
