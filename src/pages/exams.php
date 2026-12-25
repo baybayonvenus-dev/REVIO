@@ -19,7 +19,6 @@ $d = row("select
     (select coalesce(json_agg(x), '[]') from (select a.id, a.kind, a.percent, a.total, a.submitted_at, c.name as category from attempts a
         left join categories c on c.id = a.category_id where a.user_id = :u and a.submitted_at is not null order by a.submitted_at desc limit 4) x) as recent,
     (select json_object_agg(kind, n) from ($specialCounts) k) as special,
-    (select count(distinct attempt_id) from answers where user_id = :u) as sets,
     (select count(*) from answers where user_id = :u and is_correct) as correct,
     (select count(*) from answers where user_id = :u and not is_correct) as wrong_answers,
     (select coalesce(round(avg(percent)), 0) from attempts where user_id = :u and submitted_at is not null and kind <> 'diagnostic') as avg", ['u' => $uid] + SPECIAL);
@@ -36,26 +35,25 @@ $cards = [
 ];
 $mastery = category_rollup(topic_mastery($uid, $user['level']));
 $wrong = (int)$d['wrong'];
-$hasDiag = truthy($d['has_diag']);
 $open = jsonv($d['open']);
 $recent = jsonv($d['recent']);
-$stats = ['sets' => (int)$d['sets'], 'correct' => (int)$d['correct'], 'wrong' => (int)$d['wrong_answers']];
+$stats = ['correct' => (int)$d['correct'], 'wrong' => (int)$d['wrong_answers']];
 $avg = (int)$d['avg'];
 $recommend = array_filter($mastery, fn($c) => $c['pct'] === null || $c['pct'] < $r['strong']);
 uasort($recommend, fn($a, $b) => ($a['pct'] ?? -1) <=> ($b['pct'] ?? -1));
 $recommend = array_slice($recommend, 0, 3, true);
 $scoreTone = fn(float $p) => $p >= $r['strong'] ? 'green' : ($p >= $r['weak'] ? 'amber' : 'red');
-$tileForm = fn(string $kind, string $class, string $ic, string $label, string $sub, string $confirm = '') => '<form method="post" action="/start" class="tile-form"'
-    . ($confirm ? ' data-confirm="' . e($confirm) . '"' : '') . '>' . csrf_field() . '<input type="hidden" name="kind" value="' . $kind . '"><button class="tile ' . $class . '">'
-    . icon($ic, 30) . e($label) . '<small>' . e($sub) . '</small></button></form>';
+$launch = fn(string $kind, string $class, string $picture, string $label, string $sub) => '<form method="post" action="/start" class="tile-form">' . csrf_field()
+    . '<input type="hidden" name="kind" value="' . $kind . '"><button><span class="' . $class . '">' . $picture . '</span><strong>' . e($label) . '</strong><small>' . e($sub) . '</small></button></form>';
 ?>
 <?= heading('target', 'Practice Tests', 'Practice by subject or let REVIO pick for you.') ?>
-<div class="tiles">
-  <?= $tileForm('diagnostic', 'tile-violet', 'target', $hasDiag ? 'Diagnostic' : 'Start Diagnostic', $diag['question_count'] . ' items') ?>
-  <?= $tileForm('adaptive', 'tile-orange', 'cpu', 'Adaptive Set', setting_int('adaptive_size', 20) . ' items for you') ?>
-  <a class="tile tile-amber" href="/mock"><?= icon('clock', 30) ?>Mock Exam<small>Full &amp; timed</small></a>
-  <?= $wrong ? $tileForm('mistakes', 'tile-red', 'x-circle', 'Fix Mistakes', "$wrong to retry") : '<a class="tile tile-red" href="/mistakes">' . icon('x-circle', 30) . 'Mistakes<small>None yet</small></a>' ?>
-</div>
+<?= cover('blue', 'fox-coach', 'Ready to practice?', 'Pick a subject, or let REVIO choose for you.', stat_row([['chart', 'Average', $avg . '%'], ['check', 'Correct', $stats['correct']], ['x-circle', 'Wrong', $stats['wrong']]])) ?>
+<nav class="dash-launch" aria-label="Quick start">
+  <?= $launch('diagnostic', 'tile-violet', art('qa-practice', '', 64), 'Diagnostic', $diag['question_count'] . ' items') ?>
+  <?= $launch('adaptive', 'tile-orange', art('qa-adaptive', '', 64), 'Adaptive', setting_int('adaptive_size', 20) . ' items for you') ?>
+  <a href="/mock"><span class="tile-amber"><?= art('qa-mock', '', 64) ?></span><strong>Mock Exam</strong><small>Full and timed</small></a>
+  <?= $wrong ? $launch('mistakes', 'tile-red', icon('x-circle', 34), 'Mistakes', "$wrong to retry") : '<a href="/mistakes"><span class="tile-red">' . icon('x-circle', 34) . '</span><strong>Mistakes</strong><small>None yet</small></a>' ?>
+</nav>
 <?php if ($special): ?>
 <section>
   <h2 class="section-title"><?= icon('star') ?>Special exams</h2>
@@ -119,14 +117,6 @@ $tileForm = fn(string $kind, string $class, string $ic, string $label, string $s
     <?php endif; ?>
   </div>
   <div class="stack">
-    <section class="card overview-card">
-      <?= ring($avg, 'Average', 'amber', 120) ?>
-      <div class="overview-stats">
-        <div><strong><?= (int)$stats['sets'] ?></strong><span>Sets</span></div>
-        <div class="ok"><strong><?= (int)$stats['correct'] ?></strong><span>Correct</span></div>
-        <div class="bad"><strong><?= (int)$stats['wrong'] ?></strong><span>Wrong</span></div>
-      </div>
-    </section>
     <section class="card">
       <div class="card-head"><h2><?= icon('chart') ?>Recent</h2><?php if ($recent): ?><a href="/history">All</a><?php endif; ?></div>
       <?php if (!$recent): ?><div class="empty" style="padding:8px"><?= mascot_img('fox-study', 80) ?><p>No scores yet.</p></div>

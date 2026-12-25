@@ -18,15 +18,8 @@ $earned = count(array_filter($list, fn($a) => $a['earned_at']));
 $streak = (int)$user['streak_days'];
 ?>
 <?= heading('award', 'Achievements', "$earned of " . count($list) . ' badges') ?>
-<section class="badge-hero">
-  <div class="streak-flame"><?= icon('flame', 40) ?><strong><?= $streak ?></strong><span>day streak</span></div>
-  <div class="badge-progress">
-    <h2><?= $earned ? "You've earned $earned badge" . ($earned === 1 ? '' : 's') . '!' : 'Earn your first badge!' ?></h2>
-    <div class="bar"><span class="bar-amber" style="width:<?= count($list) ? max(3, (int)round(100 * $earned / count($list))) : 0 ?>%"></span></div>
-    <small><?= $earned ?> / <?= count($list) ?> collected · study every day to grow your streak</small>
-  </div>
-  <?= mascot_img('fox-cheer', 160, 'badge-fox') ?>
-</section>
+<?= cover('orange', 'fox-cheer', $earned ? "You've earned $earned badge" . ($earned === 1 ? '' : 's') . '!' : 'Earn your first badge!', 'Study every day to grow your streak.',
+    '<div class="bar"><span style="width:' . (count($list) ? max(3, (int)round(100 * $earned / count($list))) : 0) . '%"></span></div>' . stat_row([['flame', 'Day streak', $streak], ['award', 'Collected', "$earned / " . count($list)]])) ?>
 <div class="badge-grid">
 <?php foreach ($list as $a):
     $got = (bool)$a['earned_at'];

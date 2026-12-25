@@ -11,16 +11,13 @@ $shown = $cat !== '' ? array_values(array_filter($list, fn($q) => $q['category']
 ?>
 <?= heading('x-circle', 'Mistakes', count($ids) . ' to fix') ?>
 <?php if (!$list): ?>
-  <div class="card"><div class="empty"><?= mascot_img('fox-cheer', 120) ?><p>No mistakes to fix. Great job!</p><a class="button" href="/exams"><?= icon('play', 18) ?>Practice</a></div></div>
+<?= cover('green', 'fox-cheer', 'No mistakes to fix', 'Great job! Answer more questions to find new ones.', '<a class="button button-yellow button-lg" href="/exams">' . icon('play', 20) . 'Practice</a>') ?>
 <?php else: ?>
-<section class="mistake-hero">
-  <div class="mistake-count"><strong><?= count($ids) ?></strong><span>to fix</span></div>
-  <div class="chips">
-    <a class="chip <?= $cat === '' ? 'on' : '' ?>" href="/mistakes">All <b><?= count($list) ?></b></a>
-    <?php foreach ($bySubject as $name => $n): ?><a class="chip <?= $cat === $name ? 'on' : '' ?>" href="?subject=<?= urlencode($name) ?>"><?= e($name) ?> <b><?= $n ?></b></a><?php endforeach; ?>
-  </div>
-  <form method="post" action="/start"><?= csrf_field() ?><input type="hidden" name="kind" value="mistakes"><button class="button button-yellow button-lg"><?= icon('play', 20) ?>Retry all</button></form>
-</section>
+<?= cover('red', 'fox-study', count($ids) . ' to fix', 'Retry them until you get each one right.', '<form method="post" action="/start">' . csrf_field() . '<input type="hidden" name="kind" value="mistakes"><button class="button button-yellow button-lg">' . icon('play', 20) . 'Retry all</button></form>') ?>
+<nav class="chips filter-chips" aria-label="Subjects">
+  <a class="chip <?= $cat === '' ? 'on' : '' ?>" href="/mistakes">All <b><?= count($list) ?></b></a>
+  <?php foreach ($bySubject as $name => $n): ?><a class="chip <?= $cat === $name ? 'on' : '' ?>" href="?subject=<?= urlencode($name) ?>"><?= e($name) ?> <b><?= $n ?></b></a><?php endforeach; ?>
+</nav>
 <div class="mistake-list">
 <?php foreach ($shown as $i => $q): $mine = $chosen[$q['id']] ?? null; [$ic, $tone] = cat_style($q['category']); ?>
   <article class="mistake">

@@ -22,7 +22,7 @@ $fileAction = match (true) {
     default => 'Open attached file',
 };
 $summary = $meta['summary'] ?? $m['body'];
-$back = '<a class="button button-secondary" href="/materials">' . icon('back') . 'All materials</a>';
+$back = cover_back('/materials', 'All materials');
 
 // Original REVIO reviewers are read in the app from the same questions the PDF is built from.
 $bank = $m['file_url'] ? reviewer_bank($m['file_url']) : [];
@@ -39,33 +39,28 @@ if ($bank) {
 }
 ?>
 <?php if ($bank): ?>
-<?= heading('book', $m['title'], $questions[0]['category'] . ' · ' . count($questions) . ' questions', $back) ?>
-<section class="reader-hero">
-  <?= mascot_img('fox-study', 96, 'reader-fox') ?>
-  <div>
-    <h2><?= e($m['title']) ?></h2>
-    <p><?= e($summary) ?></p>
-    <div class="reader-stats">
-      <span><?= icon($subjectIcon, 16) ?><?= e($questions[0]['category']) ?></span>
-      <span><?= icon('list', 16) ?><?= count($questions) ?> questions</span>
-      <span><?= icon('layers', 16) ?><?= count($topics) ?> topics</span>
-      <span><?= icon('check', 16) ?>Answers explained</span>
-    </div>
+<?= heading('book', $m['title'], $questions[0]['category'] . ' · ' . count($questions) . ' questions') ?>
+<?php ob_start(); ?>
+  <div class="cover-chips">
+    <span><?= icon($subjectIcon, 16) ?><?= e($questions[0]['category']) ?></span>
+    <span><?= icon('list', 16) ?><?= count($questions) ?> questions</span>
+    <span><?= icon('layers', 16) ?><?= count($topics) ?> topics</span>
+    <span><?= icon('check', 16) ?>Answers explained</span>
   </div>
-  <?php if (count($bank) > 1): ?>
-  <nav class="chips" aria-label="Subjects">
-    <?php foreach ($bank as $s => $qs): ?><a class="chip <?= $s === $slug ? 'on' : '' ?>" href="/material?id=<?= (int)$m['id'] ?>&amp;s=<?= $s ?>"<?= $s === $slug ? ' aria-current="page"' : '' ?>><?= e($qs[0]['category']) ?> <b><?= count($qs) ?></b></a><?php endforeach; ?>
-  </nav>
-  <?php endif; ?>
   <div class="actions">
     <form method="post" action="/start">
       <?= csrf_field() ?><input type="hidden" name="kind" value="practice"><input type="hidden" name="count" value="20">
       <input type="hidden" name="category_id" value="<?= $m['category_id'] ? (int)$m['category_id'] : '' ?>">
       <button class="button button-yellow"><?= icon('play') ?>Practice 20 items</button>
     </form>
-    <a class="button button-secondary" href="<?= e($m['file_url']) ?>" download><?= icon('download') ?>Save PDF</a>
+    <a class="button button-glass" href="<?= e($m['file_url']) ?>" download><?= icon('download') ?>Save PDF</a>
   </div>
-</section>
+<?= cover('violet', 'fox-study', $m['title'], (string)$summary, ob_get_clean(), $back) ?>
+<?php if (count($bank) > 1): ?>
+<nav class="chips filter-chips" aria-label="Subjects">
+  <?php foreach ($bank as $s => $qs): ?><a class="chip <?= $s === $slug ? 'on' : '' ?>" href="/material?id=<?= (int)$m['id'] ?>&amp;s=<?= $s ?>"<?= $s === $slug ? ' aria-current="page"' : '' ?>><?= e($qs[0]['category']) ?> <b><?= count($qs) ?></b></a><?php endforeach; ?>
+</nav>
+<?php endif; ?>
 <div class="reader">
   <div class="reader-bar">
     <nav class="reader-topics" aria-label="Topics">
@@ -103,20 +98,9 @@ if ($bank) {
         . '<input type="hidden" name="topic_id" value="' . ($m['topic_id'] ? (int)$m['topic_id'] : '') . '">';
     $no = 0;
 ?>
-<?= heading('book', $m['title'], ($m['category'] ?? 'All subjects') . ($m['topic'] ? ' · ' . $m['topic'] : ''), $back) ?>
-<section class="reader-hero lesson-hero">
-  <?= tone_tile($ic, $tone, 34) ?>
-  <div>
-    <h2><?= e($m['title']) ?></h2>
-    <div class="reader-stats">
-      <span><?= icon($ic, 16) ?><?= e($m['category'] ?? 'All subjects') ?></span>
-      <?php if ($m['topic']): ?><span><?= icon('tag', 16) ?><?= e($m['topic']) ?></span><?php endif; ?>
-      <span><?= icon('clock', 16) ?><?= $minutes ?> min read</span>
-      <span><?= icon('list', 16) ?><?= count(array_filter($blocks, fn($b) => $b['type'] !== 'tip')) ?> key points</span>
-    </div>
-  </div>
-  <form class="actions" method="post" action="/start"><?= $practice ?><button class="button button-yellow"><?= icon('play') ?>Practice 10 items</button></form>
-</section>
+<?= heading('book', $m['title'], ($m['category'] ?? 'All subjects') . ($m['topic'] ? ' · ' . $m['topic'] : '')) ?>
+<?= cover($tone, 'fox-study', $m['title'], ($m['category'] ?? 'All subjects') . ($m['topic'] ? ' · ' . $m['topic'] : ''), '<div class="cover-chips"><span>' . icon('clock', 16) . $minutes . ' min read</span><span>' . icon('list', 16)
+    . count(array_filter($blocks, fn($b) => $b['type'] !== 'tip')) . ' key points</span></div><form class="actions" method="post" action="/start">' . $practice . '<button class="button button-yellow">' . icon('play') . 'Practice 10 items</button></form>', $back) ?>
 <div class="lesson-flow">
 <?php foreach ($blocks as $b): ?>
   <?php if ($b['type'] === 'tip'): ?>
@@ -147,12 +131,9 @@ if ($bank) {
   <button class="button"><?= icon('play') ?>Start 10-item practice</button>
 </form>
 <?php else: ?>
-<?= heading('book', $m['title'], ($m['category'] ?? 'All subjects') . ($m['topic'] ? ' · ' . $m['topic'] : ''), $back) ?>
+<?= heading('book', $m['title'], ($m['category'] ?? 'All subjects') . ($m['topic'] ? ' · ' . $m['topic'] : '')) ?>
+<?= cover('violet', 'fox-study', $m['title'], ($m['category'] ?? 'All subjects') . ($m['topic'] ? ' · ' . $m['topic'] : ''), '<div class="cover-chips"><span>' . icon('file', 16) . e($kind) . '</span>' . ($isPdf ? '<span>' . icon('download', 16) . 'PDF</span>' : '') . '</div>', $back) ?>
 <article class="card library-detail">
-  <div class="library-detail-heading">
-    <div class="lesson-tags"><?= pill($kind, $meta ? 'amber' : 'gray') ?><?= $isPdf ? pill('PDF', 'gray') : '' ?></div>
-    <h2><?= e($m['title']) ?></h2>
-  </div>
   <?php if ($summary): ?><div class="material-body"><?= e($summary) ?></div><?php endif; ?>
   <?php if ($meta): ?>
     <dl class="library-facts">

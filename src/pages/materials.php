@@ -48,70 +48,51 @@ $list = rows("select m.id, m.title, m.file_url, m.body, c.name as category, t.na
 $list = reviewer_filter_materials($list, $format, $year);
 ?>
 <?= heading('book', 'Review Materials', 'Browse lessons, practice reviewers, and Civil Service Commission references.') ?>
-<?php if ($showFeatured): ?>
-<section class="card library-feature" aria-labelledby="reviewer-feature-title">
-  <?= mascot_img('fox-study', 64, 'library-fox') ?>
-  <div>
-    <h2 id="reviewer-feature-title">600-question practice reviewer</h2>
-    <p>Original REVIO exercises across five subjects, with answers and explanations. Read it here or save the PDF.</p>
-  </div>
-  <div class="actions library-feature-actions">
-    <a class="button button-yellow" href="/material?id=<?= $featuredId ?>"><?= icon('book', 19) ?>Read now</a>
-    <a class="button button-secondary" href="<?= e($featuredUrl) ?>" download><?= icon('download', 19) ?>PDF</a>
-  </div>
-</section>
-<?php endif; ?>
-<form class="toolbar library-filters" method="get" action="/materials" aria-label="Filter review materials">
-  <label class="library-field library-search">
-    <span>Search</span>
-    <span class="search"><?= icon('search', 18) ?><input type="search" name="q" value="<?= e($search) ?>" placeholder="Search titles, topics, or keywords"></span>
-  </label>
-  <label class="library-field">
-    <span>Category</span>
-    <select name="category">
-      <option value="">All categories</option>
-      <?php foreach ($cats as $c): ?><option value="<?= (int)$c['id'] ?>" <?= $category === (string)$c['id'] ? 'selected' : '' ?>><?= e($c['name']) ?></option><?php endforeach; ?>
-    </select>
-  </label>
-  <label class="library-field">
-    <span>Format</span>
-    <select name="format">
-      <?php foreach ($formats as $value => $label): ?><option value="<?= e($value) ?>" <?= $format === $value ? 'selected' : '' ?>><?= e($label) ?></option><?php endforeach; ?>
-    </select>
-  </label>
-  <label class="library-field">
-    <span>Source year</span>
-    <select name="year">
-      <?php foreach ($years as $value => $label): ?><option value="<?= e((string)$value) ?>" <?= $year === (string)$value ? 'selected' : '' ?>><?= e($label) ?></option><?php endforeach; ?>
-    </select>
-  </label>
-  <button class="button button-secondary">Filter</button>
+<?php ob_start(); ?>
+<form class="cover-search" method="get" action="/materials" aria-label="Filter review materials" data-autosubmit>
+  <?php if ($category !== ''): ?><input type="hidden" name="category" value="<?= e($category) ?>"><?php endif; ?>
+  <span class="search"><?= icon('search', 18) ?><input type="search" name="q" value="<?= e($search) ?>" placeholder="Search lessons and topics" aria-label="Search titles, topics, or keywords"></span>
+  <button class="button button-yellow" aria-label="Search"><?= icon('search', 20) ?><span>Search</span></button>
+  <select name="format" aria-label="Format">
+    <?php foreach ($formats as $value => $label): ?><option value="<?= e($value) ?>" <?= $format === $value ? 'selected' : '' ?>><?= e($label) ?></option><?php endforeach; ?>
+  </select>
+  <select name="year" aria-label="Source year">
+    <?php foreach ($years as $value => $label): ?><option value="<?= e((string)$value) ?>" <?= $year === (string)$value ? 'selected' : '' ?>><?= e($label) ?></option><?php endforeach; ?>
+  </select>
 </form>
-<h2 class="library-categories"><?= icon('layers') ?>Categories</h2>
-<div class="grid grid-3 cat-scroll library-category-list">
+<?php $filters = ob_get_clean(); ?>
+<?= cover('violet', 'fox-study', 'Review Materials', "$totalLessons lesson" . ($totalLessons === 1 ? '' : 's') . " and $totalReferences reference" . ($totalReferences === 1 ? '' : 's') . ' for ' . LEVELS[$user['level']], $filters) ?>
+<nav class="cat-pops" aria-label="Subjects">
 <?php foreach ($cats as $c):
-    [$ic, $tone] = cat_style($c['name']);
     $n = (int)($perCat[$c['id']] ?? 0);
     $link = '/materials?' . http_build_query(array_filter(
         ['category' => $c['id'], 'q' => $search, 'format' => $format, 'year' => $year],
         fn($value) => $value !== ''
     ));
 ?>
-  <a class="cat-card" href="<?= e($link) ?>"<?= $category === (string)$c['id'] ? ' aria-current="true"' : '' ?>><?= tone_tile($ic, $tone) ?><div><strong><?= e($c['name']) ?></strong><small><?= $n ?> material<?= $n === 1 ? '' : 's' ?></small></div><span class="icon-arrow"><?= icon('arrow-right', 18) ?></span></a>
+  <a class="cat-pop hue-<?= cat_style($c['name'])[1] ?>" href="<?= e($link) ?>"<?= $category === (string)$c['id'] ? ' aria-current="true"' : '' ?>><?= subject_art($c['name']) ?><span><strong><?= e($c['name']) ?></strong><small><?= $n ?> material<?= $n === 1 ? '' : 's' ?></small></span></a>
 <?php endforeach; ?>
-</div>
-<section class="card library-results" aria-labelledby="library-results-title">
-  <div class="card-head">
-    <h2 id="library-results-title"><?= icon('book') ?><?= $filtered ? 'Results' : 'All materials' ?></h2>
+</nav>
+<?php if ($showFeatured && !$filtered): ?>
+<section class="library-feature hue-navy" aria-labelledby="reviewer-feature-title">
+  <?= art('feat-materials', '', 130) ?>
+  <div>
+    <h2 id="reviewer-feature-title">600-question practice reviewer</h2>
+    <p>Five subjects, with answers and explanations.</p>
+    <div class="actions">
+      <a class="button button-yellow" href="/material?id=<?= $featuredId ?>"><?= icon('book', 19) ?>Read now</a>
+      <a class="button button-glass" href="<?= e($featuredUrl) ?>" download><?= icon('download', 19) ?>PDF</a>
+    </div>
+  </div>
+</section>
+<?php endif; ?>
+<section class="library-results" aria-labelledby="library-results-title">
+  <div class="dash-head">
+    <h2 id="library-results-title"><?= $filtered ? count($list) . ' matching material' . (count($list) === 1 ? '' : 's') : 'All materials' ?></h2>
     <?php if ($filtered): ?><a href="/materials">Clear filters</a><?php endif; ?>
   </div>
-  <div class="library-overview">
-    <?php if ($filtered): ?><p><strong><?= count($list) ?> matching material<?= count($list) === 1 ? '' : 's' ?></strong></p><?php endif; ?>
-    <p><?= $totalMaterials ?> published for <?= e(LEVELS[$user['level']]) ?> <span aria-hidden="true">·</span> <?= $totalLessons ?> lesson<?= $totalLessons === 1 ? '' : 's' ?> <span aria-hidden="true">·</span> <?= $totalReferences ?> PDF/reference<?= $totalReferences === 1 ? '' : 's' ?></p>
-    <p>CSC records dated 2020–2025 document exam announcements, cancellations, or guidance. Practice reviewers have their own answer labels.</p>
-  </div>
   <?php if (!$list): ?>
-    <?= empty_state('book', $filtered ? 'No materials match these filters. Try a different search or clear the filters.' : 'No materials have been published for this level yet.') ?>
+    <div class="card"><?= empty_state('book', $filtered ? 'No materials match these filters. Try a different search or clear the filters.' : 'No materials have been published for this level yet.') ?></div>
   <?php else: ?>
     <div class="lesson-list">
       <?php foreach ($list as $m):
@@ -148,4 +129,5 @@ $list = reviewer_filter_materials($list, $format, $year);
       <?php endforeach; ?>
     </div>
   <?php endif; ?>
+  <p class="library-note"><?= icon('help', 16) ?>CSC records dated 2020–2025 are exam announcements, cancellations, or guidance. Practice reviewers have their own answer labels.</p>
 </section>

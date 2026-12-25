@@ -16,12 +16,8 @@ $r = rules();
 $tone = fn(float $p) => $p >= $r['strong'] ? 'green' : ($p >= $r['weak'] ? 'amber' : 'red');
 ?>
 <?= heading('clock', 'Examination History', "$total attempts") ?>
-<div class="mini-stats">
-  <div><?= tone_tile('clipboard', 'blue', 20) ?><span><strong><?= (int)$sum['done'] ?></strong><small>Finished</small></span></div>
-  <div><?= tone_tile('chart', 'violet', 20) ?><span><strong><?= (int)$sum['avg'] ?>%</strong><small>Average</small></span></div>
-  <div><?= tone_tile('award', 'amber', 20) ?><span><strong><?= number_format((float)$sum['best'], 0) ?>%</strong><small>Best</small></span></div>
-  <div><?= tone_tile('clock', 'orange', 20) ?><span><strong><?= $total - (int)$sum['done'] ?></strong><small>Unfinished</small></span></div>
-</div>
+<?= cover('blue', 'fox-clock', 'Exam history', $total === 0 ? 'Your finished sets will show here.' : "$total set" . ($total === 1 ? '' : 's') . ' so far. Tap one to review the answers.', stat_row([['clipboard', 'Finished', (int)$sum['done']], ['clock', 'Unfinished', $total - (int)$sum['done']],
+    ['chart', 'Average', (int)$sum['avg'] . '%'], ['award', 'Best', number_format((float)$sum['best'], 0) . '%']])) ?>
 <nav class="chips filter-chips">
   <a class="chip <?= $kind === '' ? 'on' : '' ?>" href="/history">All</a>
   <?php foreach (['practice', 'mock', 'adaptive', 'diagnostic', 'mistakes', 'logic', 'charts', 'assumptions'] as $k): ?><a class="chip <?= $kind === $k ? 'on' : '' ?>" href="?kind=<?= $k ?>"><?= e(kind_label($k)) ?></a><?php endforeach; ?>

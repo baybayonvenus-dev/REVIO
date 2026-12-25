@@ -18,6 +18,7 @@ $sample = function (array $t): string {
 };
 ?>
 <?= heading('cube', '3D Logic', 'Picture puzzles that train how you see shapes. New random questions each time.') ?>
+<?= cover('violet', 'fox-tip', '3D Logic', 'Picture puzzles that train how you see shapes.') ?>
 <?php if (!$types): ?><div class="card"><?= empty_state('cube', 'No 3D questions yet. Please come back later.') ?></div><?php return; endif; ?>
 <form method="post" action="/start" class="stack">
   <?= csrf_field() ?><input type="hidden" name="kind" value="logic">

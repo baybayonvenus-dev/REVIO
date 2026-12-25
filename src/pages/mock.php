@@ -26,24 +26,9 @@ $startForm = '<form method="post" action="/start" data-confirm="Start now? The t
     . '<input type="hidden" name="kind" value="mock"><button class="button button-yellow button-lg">' . icon('play', 22) . 'Start Mock Exam</button></form>';
 ?>
 <?= heading('monitor', 'Mock Examination', 'A full, timed practice exam.') ?>
-<section class="mock-hero">
-  <div class="mock-hero-copy">
-    <h2>Ready for your mock exam?</h2>
-    <div class="mock-chips">
-      <span><?= icon('grid', 18) ?><?= (int)$cfg['question_count'] ?> items</span>
-      <span><?= icon('clock', 18) ?><?= $mins ? intdiv($mins, 60) . 'h ' . ($mins % 60) . 'm' : 'No limit' ?></span>
-      <span><?= icon('target', 18) ?>Pass <?= (int)$cfg['passing_score'] ?>%</span>
-      <span><?= icon('user', 18) ?><?= e(LEVELS[$user['level']]) ?></span>
-    </div>
-    <div class="actions"><?= $startForm ?><?php if ($open): ?><a class="button button-secondary button-lg" href="/exam?id=<?= (int)$open['id'] ?>"><?= icon('play', 22) ?>Resume</a><?php endif; ?></div>
-  </div>
-  <div class="countdown" aria-label="Time limit">
-    <div><strong><?= sprintf('%02d', intdiv($mins, 60)) ?></strong><span>Hours</span></div><strong>:</strong>
-    <div><strong><?= sprintf('%02d', $mins % 60) ?></strong><span>Minutes</span></div><strong>:</strong>
-    <div><strong>00</strong><span>Seconds</span></div>
-  </div>
-  <?= mascot_img('fox-coach', 200, 'mock-fox') ?>
-</section>
+<?= cover('blue', 'fox-clock', 'Ready for your mock exam?', 'A full, timed practice exam.', '<div class="cover-chips"><span>' . icon('grid', 16) . (int)$cfg['question_count'] . ' items</span><span>' . icon('clock', 16) . ($mins ? intdiv($mins, 60) . 'h ' . ($mins % 60) . 'm' : 'No limit')
+    . '</span><span>' . icon('target', 16) . 'Pass ' . (int)$cfg['passing_score'] . '%</span><span>' . icon('user', 16) . e(LEVELS[$user['level']]) . '</span></div><div class="actions">' . $startForm
+    . ($open ? '<a class="button button-glass button-lg" href="/exam?id=' . (int)$open['id'] . '">' . icon('play', 22) . 'Resume</a>' : '') . '</div>') ?>
 <div class="grid grid-3">
   <section class="card">
     <h2><?= icon('shield') ?>Quick rules</h2>

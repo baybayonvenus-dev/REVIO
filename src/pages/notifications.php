@@ -8,6 +8,7 @@ $_COOKIE['revio_notif_seen'] = (string)time();
 setcookie('revio_notif_seen', $_COOKIE['revio_notif_seen'], cookie_opts(time() + 365 * 86400));
 ?>
 <?= heading('bell', 'Notifications', count($items) . ' items') ?>
+<?= cover('blue', 'fox-wave', $items ? count($items) . ' notification' . (count($items) === 1 ? '' : 's') : 'All caught up', 'Reminders and announcements for you.') ?>
 <div class="notif-list">
   <?php foreach ($items as $n): ?>
     <<?= $n[3] ? 'a href="' . e($n[3]) . '"' : 'div' ?> class="notif">

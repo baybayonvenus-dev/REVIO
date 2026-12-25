@@ -19,6 +19,7 @@ if (is_post()) {
 $mine = rows('select f.*, q.stem from feedback f left join questions q on q.id = f.question_id where f.user_id = ? order by f.created_at desc limit 30', [$user['id']]);
 ?>
 <?= heading('flag', 'Feedback', 'Report a question or tell us how to improve') ?>
+<?= cover('violet', 'fox-clipboard', 'Help us improve', 'Report a question or send a suggestion.') ?>
 <div class="grid">
   <form method="post" class="card">
     <?= csrf_field() ?>

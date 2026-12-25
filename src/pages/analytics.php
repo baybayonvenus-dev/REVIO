@@ -28,22 +28,14 @@ $tone = fn(?float $p) => $p === null ? 'blue' : ($p >= $r['strong'] ? 'green' : 
 $pts = [];
 $n = count($trend);
 foreach ($trend as $i => $t) {
-    $pts[] = [$n > 1 ? 60 + $i * 510 / ($n - 1) : 315, 190 - (float)$t['percent'] * 1.6, $t];
+    $pts[] = [$n > 1 ? 78 + $i * 422 / ($n - 1) : 280, 190 - (float)$t['percent'] * 1.6, $t];
 }
 $line = implode(' ', array_map(fn($p) => round($p[0], 1) . ',' . round($p[1], 1), $pts));
 $area = $n > 1 ? 'M' . round($pts[0][0], 1) . ',190 L' . str_replace(' ', ' L', $line) . ' L' . round($pts[$n - 1][0], 1) . ',190 Z' : '';
 ?>
 <?= heading('chart', 'Performance Analytics', "$answers answers recorded") ?>
-<section class="stat-hero">
-  <?= ring($accuracy, 'Accuracy', $tone((float)$accuracy), 128) ?>
-  <div class="stat-hero-grid">
-    <div><span><?= icon('check', 18) ?>Answers</span><strong><?= $answers ?></strong></div>
-    <div><span><?= icon('clipboard', 18) ?>Sets done</span><strong><?= (int)$s['sets'] ?></strong></div>
-    <div><span><?= icon('star', 18) ?>Best subject</span><strong class="sm"><?= $best ? e($best['name']) : '—' ?></strong></div>
-    <div><span><?= icon('alert', 18) ?>Focus on</span><strong class="sm"><?= $worst && $worst !== $best ? e($worst['name']) : '—' ?></strong></div>
-  </div>
-  <?= mascot_img($accuracy >= $r['strong'] ? 'fox-cheer' : 'fox-coach', 150, 'stat-hero-fox') ?>
-</section>
+<?= cover('blue', $accuracy >= $r['strong'] ? 'fox-cheer' : 'fox-coach', "$accuracy% accuracy", "$answers answers recorded", stat_row([['check', 'Correct', (int)$s['correct']], ['clipboard', 'Sets done', (int)$s['sets']],
+    ['star', 'Best subject', $best['name'] ?? '—'], ['alert', 'Focus on', $worst && $worst !== $best ? $worst['name'] : '—']])) ?>
 
 <div class="grid grid-wide">
   <section class="card">
@@ -66,12 +58,12 @@ $area = $n > 1 ? 'M' . round($pts[0][0], 1) . ',190 L' . str_replace(' ', ' L', 
       <svg class="trend-chart" viewBox="0 0 600 215" role="img" aria-label="Scores of your last <?= $n ?> sets">
         <defs><linearGradient id="trend-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f5af0" stop-opacity=".35"/><stop offset="1" stop-color="#1f5af0" stop-opacity="0"/></linearGradient></defs>
         <?php foreach ([0, 50, 100] as $g): ?><line class="grid-line" x1="46" x2="590" y1="<?= 190 - $g * 1.6 ?>" y2="<?= 190 - $g * 1.6 ?>"/><text class="axis" x="38" y="<?= 195 - $g * 1.6 ?>" text-anchor="end"><?= $g ?></text><?php endforeach; ?>
-        <line class="pass-line" x1="46" x2="590" y1="62" y2="62"/><text class="pass-label" x="590" y="54" text-anchor="end">Pass 80%</text>
+        <line class="pass-line" x1="46" x2="516" y1="62" y2="62"/><text class="pass-label" x="600" y="68" text-anchor="end">Pass 80%</text>
         <path d="<?= $area ?>" fill="url(#trend-fill)"/>
         <polyline points="<?= $line ?>" class="trend-line"/>
-        <?php foreach ($pts as [$x, $y, $t]): $p = (float)$t['percent']; ?>
+        <?php foreach ($pts as $i => [$x, $y, $t]): $p = (float)$t['percent']; ?>
           <circle cx="<?= round($x, 1) ?>" cy="<?= round($y, 1) ?>" r="6" class="dot dot-<?= $tone($p) ?>"><title><?= e(kind_label($t['kind']) . ' · ' . fmt_date($t['submitted_at'])) ?></title></circle>
-          <text x="<?= round($x, 1) ?>" y="<?= round($y - 14, 1) ?>" text-anchor="middle" class="pt-label"><?= number_format($p, 0) ?>%</text>
+          <?php if ($n <= 6 || ($n - 1 - $i) % 2 === 0): // every second label when there are many points ?><text x="<?= round($x, 1) ?>" y="<?= round($y + ($y < 40 || abs($y - 78) < 18 ? 30 : -14), 1) ?>" text-anchor="middle" class="pt-label"><?= number_format($p, 0) ?>%</text><?php endif; ?>
         <?php endforeach; ?>
       </svg>
     <?php endif; ?>

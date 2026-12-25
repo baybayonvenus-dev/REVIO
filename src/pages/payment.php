@@ -35,9 +35,8 @@ $pending = ($mine[0]['status'] ?? '') === 'pending';
 $tones = ['pending' => ['Waiting for approval', 'amber'], 'approved' => ['Approved', 'green'], 'rejected' => ['Not accepted', 'red']];
 ?>
 <?= heading('wallet', 'Payment', $on ? price_note() : 'REVIO is free') ?>
-<?php if (!$on): ?>
-<section class="card"><div class="empty"><?= mascot_img('fox-wave', 120) ?><h2>REVIO is free right now</h2><p>You do not need to pay for anything.</p><a class="button" href="/exams"><?= icon('play') ?>Start practicing</a></div></section>
-<?php else: ?>
+<?= cover('blue', 'fox-wave', $on ? 'Payment' : 'REVIO is free right now', $on ? price_note() : 'You do not need to pay for anything.', $on ? '' : '<a class="button button-yellow button-lg" href="/exams">' . icon('play', 20) . 'Start practicing</a>') ?>
+<?php if ($on): ?>
 <section class="card pay-status">
   <?= tone_tile('wallet', has_access($user) ? 'green' : 'red', 22) ?>
   <div><strong>Your access</strong><small><?= has_access($user) ? 'You can start sets and open lessons.' : 'Pay to start new sets and open lessons. Your progress is saved.' ?></small></div>

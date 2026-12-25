@@ -18,15 +18,9 @@ $fox = ['Ready' => 'fox-cheer', 'Almost Ready' => 'fox-coach', 'Not Ready' => 'f
 $line = ['Ready' => 'You are ready to take the exam!', 'Almost Ready' => 'Almost there. A few more steps!', 'Not Ready' => 'Keep practicing. You can do this!'][$ready['label']];
 ?>
 <?= heading('shield', 'Exam Readiness', "$met of 4 goals met") ?>
-<section class="ready-hero ready-<?= $tone ?>">
-  <?= ring($ready['index'], 'Ready', $tone === 'amber' ? 'blue' : $tone, 150) ?>
-  <div class="ready-copy">
-    <span class="ready-label"><?= e($ready['label']) ?></span>
-    <h2><?= e($line) ?></h2>
-    <div class="ready-steps"><?php for ($i = 0; $i < 4; $i++): ?><i class="<?= $i < $met ? 'on' : '' ?>"></i><?php endfor; ?><small><?= $met ?>/4 goals</small></div>
-  </div>
-  <?= mascot_img($fox, 170, 'ready-fox') ?>
-</section>
+<?php $steps = ''; for ($i = 0; $i < 4; $i++) $steps .= '<i' . ($i < $met ? ' class="on"' : '') . '></i>'; ?>
+<?= cover($tone === 'green' ? 'green' : 'blue', $fox, $line, $ready['label'] . " · $met of 4 goals met", '<div class="cover-ring">' . ring($ready['index'], 'Ready', $tone === 'amber' ? 'blue' : $tone, 112)
+    . '<div><div class="ready-steps">' . $steps . '</div><a class="button button-yellow" href="/mock">' . icon('play', 20) . 'Take a mock exam</a></div></div>') ?>
 
 <div class="criteria-grid">
   <?php foreach ($criteria as [$ic, $name, $value, $ok, $progress]): ?>
@@ -52,6 +46,5 @@ $line = ['Ready' => 'You are ready to take the exam!', 'Almost Ready' => 'Almost
       <div style="--w:25%"><span>Weakest subject</span><b>25%</b></div>
       <div style="--w:15%"><span>Consistency</span><b>15%</b></div>
     </div>
-    <a class="button button-small" href="/mock" style="margin-top:16px"><?= icon('play', 16) ?>Take a mock exam</a>
   </section>
 </div>

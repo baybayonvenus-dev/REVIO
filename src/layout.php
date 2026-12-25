@@ -60,6 +60,7 @@ function subnav(string $path, array $badge = []): string
 {
     $tabs = subnav_groups()[nav_owner($path)] ?? null;
     if (!$tabs || !isset($tabs[$path])) return '';
+    unset($badge[nav_owner($path)]);   // that number is the total for the menu; the tab it belongs to shows it
     $out = '<nav class="subnav" aria-label="Section">';
     foreach ($tabs as $href => [$label, $ic]) {
         $out .= '<a href="' . $href . '" class="' . ($href === $path ? 'active' : '') . '">' . icon($ic, 18) . e($label)
@@ -240,12 +241,41 @@ function subject_cards(): string
     return '<div class="pops pops-5">' . $html . '</div>';
 }
 
+/** Row of small numbers on a coloured page cover: [icon, label, value, optional link]. */
+function stat_row(array $items): string
+{
+    $html = '';
+    foreach ($items as $it) {
+        [$ic, $label, $value] = $it;
+        $tag = isset($it[3]) ? 'a' : 'div';
+        $html .= "<$tag" . (isset($it[3]) ? ' href="' . e($it[3]) . '"' : '') . '><span>' . icon($ic, 16) . e($label) . '</span><strong>' . e((string)$value) . "</strong></$tag>";
+    }
+    return '<div class="dash-stats" style="--n:' . count($items) . '">' . $html . '</div>';
+}
+
+/** Coloured cover at the top of a student page: title, one line, Revi, then $more (buttons, numbers, filters). $more and $top are HTML. */
+function cover(string $hue, string $fox, string $title, string $text, string $more = '', string $top = ''): string
+{
+    return '<section class="cover hue-' . $hue . '"><div class="cover-copy">' . $top . '<h2>' . e($title) . '</h2><p>' . e($text) . '</p></div>'
+        . mascot_img($fox, 200, 'cover-fox', true) . ($more !== '' ? '<div class="cover-more">' . $more . '</div>' : '') . '</section>';
+}
+
+/** Back link shown inside a cover. */
+function cover_back(string $href, string $label): string
+{
+    return '<a class="cover-back" href="' . e($href) . '">' . icon('back', 18) . e($label) . '</a>';
+}
+
+/** 3D picture of an exam subject. */
+function subject_art(string $name): string
+{
+    return art('sub-' . (['amber' => 'verbal', 'red' => 'numerical', 'violet' => 'analytical', 'green' => 'clerical'][cat_style($name)[1]] ?? 'general'), '', 120);
+}
+
 /** Colour button for one exam subject, placed inside a /start practice form. $pct is the mastery, null when not practised yet. */
 function subject_button(int $id, string $name, ?float $pct, string $note): string
 {
-    $tone = cat_style($name)[1];
-    $img = ['amber' => 'verbal', 'red' => 'numerical', 'violet' => 'analytical', 'green' => 'clerical'][$tone] ?? 'general';
-    return '<button class="learn hue-' . $tone . '" name="category_id" value="' . $id . '">' . art("sub-$img", '', 120)
+    return '<button class="learn hue-' . cat_style($name)[1] . '" name="category_id" value="' . $id . '">' . subject_art($name)
         . '<span class="learn-go">' . icon('play', 18) . '</span><strong>' . e($name) . '</strong><small>' . e($note) . '</small>'
         . '<span class="learn-score"><span class="bar"><span style="width:' . (int)$pct . '%"></span></span><b>' . ($pct === null ? 'New' : round($pct) . '%') . '</b></span></button>';
 }
@@ -470,7 +500,7 @@ function render_layout(string $layout, string $title, string $content): void
     $tones = ['blue', 'violet', 'green', 'amber', 'red', 'orange'];
     $i = 0;
     foreach ($sheet as $href => [$label, $ic]): ?>
-      <a href="<?= $href ?>" class="sheet-item <?= $path === $href ? 'on' : '' ?>"><?= tone_tile($ic, $tones[$i++ % 6], 22) ?><span><?= e($label) ?></span><?= !empty($badge[$href]) ? '<b class="count">' . $badge[$href] . '</b>' : '' ?></a>
+      <a href="<?= $href ?>" class="sheet-item <?= $path === $href ? 'on' : '' ?>"><?= tone_tile($ic, $tones[$i++ % 6], 22) ?><span><?= e($label) ?></span><?= !empty($badge[$href]) && !isset(subnav_groups()[$href]) ? '<b class="count">' . $badge[$href] . '</b>' : '' ?></a>
     <?php endforeach; ?>
   </div>
   <form method="post" action="/logout" data-confirm="Log out of REVIO?"><?= csrf_field() ?><button class="button button-secondary button-block sheet-logout"><?= icon('logout', 18) ?>Log out</button></form>

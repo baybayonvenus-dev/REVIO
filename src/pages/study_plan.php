@@ -7,11 +7,12 @@ $plan = study_plan($topics, $user['exam_date'], date('Y-m-d'), $r['weak'], $r['s
 $materialFor = array_column(rows('select distinct on (category_id) category_id, id from materials where is_published and category_id is not null order by category_id, id'), 'id', 'category_id');
 $sub = $user['exam_date'] ? 'Exam on ' . fmt_date($user['exam_date']) : 'Next 14 days · set your exam date in Profile';
 ?>
-<?= heading('calendar', 'Study plan', $sub, '<a class="button button-secondary" href="/profile">' . icon('calendar') . 'Exam date</a>') ?>
+<?= heading('calendar', 'Study plan', $sub) ?>
+<?= cover('green', 'fox-coach', 'Your 14-day plan', $user['exam_date'] ? $sub . '. Weak topics come first.' : 'Weak topics come first. Add your exam date for a better plan.', '<a class="button button-yellow button-lg" href="/profile">' . icon('calendar', 20) . ($user['exam_date'] ? 'Change exam date' : 'Set exam date') . '</a>') ?>
 <?php if (!$plan): ?><div class="card"><?= empty_state('calendar', 'No topics available yet.') ?></div><?php endif; ?>
 <div class="grid">
 <?php foreach ($plan as $i => $day): ?>
-  <section class="card">
+  <section class="card<?= $i === 0 ? ' plan-today' : '' ?>">
     <h2><?= icon($day['type'] === 'exam' ? 'flag' : ($day['type'] === 'mock' ? 'clock' : 'book')) ?><?= $i === 0 ? 'Today' : e(fmt_date($day['date'], 'D, M j')) ?>
       <?= pill(['study' => 'Study', 'mock' => 'Mock exam', 'exam' => 'Exam day'][$day['type']], ['study' => 'blue', 'mock' => 'violet', 'exam' => 'red'][$day['type']]) ?></h2>
     <?php if ($day['type'] === 'exam'): ?><p>Rest, review your notes lightly, and bring your requirements. Good luck!</p>

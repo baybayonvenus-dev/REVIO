@@ -41,11 +41,7 @@ $streak = (int)$user['streak_days'];
     </div>
     <?= mascot_img('fox-coach', 260, 'dash-fox', true) ?>
     <form method="post" action="/start"><?= csrf_field() ?><input type="hidden" name="kind" value="<?= $hasDiag ? 'adaptive' : 'diagnostic' ?>"><button class="button button-yellow"><?= $hasDiag ? icon('zap') . 'Continue learning' : icon('target') . 'Take diagnostic test' ?></button></form>
-    <div class="dash-stats">
-      <a href="/achievements"><span><?= icon('flame', 16) ?>Study streak</span><strong><?= $streak ?> day<?= $streak === 1 ? '' : 's' ?></strong></a>
-      <a href="/profile"><span><?= icon('calendar', 16) ?><?= $daysLeft > 0 ? 'Exam in' : 'Exam date' ?></span><strong><?= e($examIn) ?></strong></a>
-      <a href="/analytics"><span><?= icon('chart', 16) ?>Accuracy</span><strong><?= $overall ?>%</strong></a>
-    </div>
+    <?= stat_row([['flame', 'Study streak', $streak . ' day' . ($streak === 1 ? '' : 's'), '/achievements'], ['calendar', $daysLeft > 0 ? 'Exam in' : 'Exam date', $examIn, '/profile'], ['chart', 'Accuracy', $overall . '%', '/analytics']]) ?>
   </section>
 
   <nav class="dash-launch" aria-label="Quick actions">

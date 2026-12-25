@@ -35,26 +35,15 @@ $back = '/result?id=' . (int)$attempt['id'] . ($wrongOnly ? '&wrong=1' : '');
 ?>
 <?= heading('award', $title, ($user['role'] === 'admin' ? $attempt['full_name'] . ' · ' : '') . fmt_date($attempt['submitted_at'], 'M j, Y g:i A')) ?>
 <?php $backTo = $user['role'] === 'admin' ? ['/admin/attempts', 'Back to Exam records'] : ($attempt['kind'] === 'mock' ? ['/mock', 'Back to Mock Exam'] : ($attempt['kind'] === 'mistakes' ? ['/mistakes', 'Back to Mistakes'] : ['/exams', 'Back to Practice'])); ?>
-<div class="result-top">
-  <a class="button button-secondary" href="<?= $backTo[0] ?>"><?= icon('back', 20) ?><?= e($backTo[1]) ?></a>
-  <?php if ($user['role'] !== 'admin'): ?><a class="button" href="/exams"><?= icon('play', 20) ?>Practice again</a><?php endif; ?>
-</div>
-<?php if ($user['role'] === 'examinee'): ?><?php $ctx = $pct < $r['weak'] ? 'low_score' : ($pct >= $r['strong'] ? 'high_score' : 'tip'); ?><?= mascot_card(mascot($ctx), $ctx) ?><?php endif; ?>
-<div class="grid">
-  <section class="card score-card hue-<?= $pct >= $pass ? 'green' : 'navy' ?>">
-    <h2><?= icon('target') ?>Score</h2>
-    <div class="actions" style="gap:16px;margin-bottom:16px"><span class="big-number"><?= number_format($pct, 1) ?>%</span><?= $pct >= $pass ? pill("Passed ($pass%)", 'green') : pill("Below $pass%", 'red') ?></div>
-    <div class="facts">
-      <div><span>Correct</span><strong><?= (int)$attempt['score'] ?> / <?= (int)$attempt['total'] ?></strong></div>
-      <div><span>Time used</span><strong><?= $minutes ?> min</strong></div>
-      <div><span>Level</span><strong><?= e(LEVELS[$attempt['level']] ?? '') ?></strong></div>
-    </div>
-  </section>
-  <section class="card">
+<?php $ctx = $pct < $r['weak'] ? 'low_score' : ($pct >= $r['strong'] ? 'high_score' : 'tip'); ?>
+<?= cover($pct >= $pass ? 'green' : 'blue', ['low_score' => 'fox-study', 'high_score' => 'fox-cheer', 'tip' => 'fox-tip'][$ctx], number_format($pct, 1) . '%', $user['role'] === 'examinee' ? mascot($ctx) : $attempt['full_name'],
+    '<div class="cover-chips">' . ($pct >= $pass ? pill("Passed ($pass%)", 'green') : pill("Below $pass%", 'red')) . '<span>' . icon('award', 16) . e(LEVELS[$attempt['level']] ?? '') . '</span></div>'
+    . stat_row([['check', 'Correct', (int)$attempt['score'] . ' / ' . (int)$attempt['total']], ['clock', 'Time used', "$minutes min"]])
+    . ($user['role'] !== 'admin' ? '<a class="button button-yellow button-lg" href="/exams">' . icon('play', 20) . 'Practice again</a>' : ''), cover_back(...$backTo)) ?>
+<section class="card">
     <h2><?= icon('chart') ?><?= $groupTitle ?></h2>
-    <?php foreach ($byCat as $name => [$ok, $n]): ?><?= bar(ucfirst($name), $n ? 100 * $ok / $n : null) ?><?php endforeach; ?>
+    <div class="bar-cols"><?php foreach ($byCat as $name => [$ok, $n]): ?><?= bar(ucfirst($name), $n ? 100 * $ok / $n : null) ?><?php endforeach; ?></div>
   </section>
-</div>
 <section class="card">
   <div class="toolbar" style="justify-content:space-between"><h2 style="margin:0"><?= icon('list') ?>Answer review</h2>
     <div class="actions"><a class="button button-small <?= $wrongOnly ? 'button-secondary' : '' ?>" href="?id=<?= (int)$attempt['id'] ?>">All</a><a class="button button-small <?= $wrongOnly ? '' : 'button-secondary' ?>" href="?id=<?= (int)$attempt['id'] ?>&wrong=1">Wrong only</a></div></div>

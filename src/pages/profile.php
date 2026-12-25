@@ -30,19 +30,8 @@ $initials = strtoupper(implode('', array_map(fn($w) => mb_substr($w, 0, 1), arra
 $daysLeft = $user['exam_date'] ? (int)(new DateTimeImmutable(date('Y-m-d')))->diff(new DateTimeImmutable($user['exam_date']))->format('%r%a') : null;
 ?>
 <?= heading('user', 'My Account', 'Your profile and security') ?>
-<section class="profile-hero">
-  <span class="profile-avatar"><?= e($initials) ?></span>
-  <div class="profile-id">
-    <h2><?= e($user['full_name']) ?></h2>
-    <p><?= icon('mail', 16) ?><?= e($user['email']) ?></p>
-    <div class="actions"><span class="hero-chip"><?= icon('award', 16) ?><?= e(LEVELS[$user['level']] ?? '') ?></span><span class="hero-chip"><?= icon('calendar', 16) ?>Joined <?= e(fmt_date($user['created_at'], 'M Y')) ?></span></div>
-  </div>
-  <div class="profile-stats">
-    <div><?= icon('flame', 20) ?><strong><?= (int)$user['streak_days'] ?></strong><span>Streak</span></div>
-    <div><?= icon('clipboard', 20) ?><strong><?= (int)$st['sets'] ?></strong><span>Sets</span></div>
-    <div><?= icon('award', 20) ?><strong><?= (int)$st['badges'] ?></strong><span>Badges</span></div>
-  </div>
-</section>
+<?= cover('blue', 'fox-wave', $user['full_name'], $user['email'], '<div class="cover-chips"><span>' . icon('award', 16) . e(LEVELS[$user['level']] ?? '') . '</span><span>' . icon('calendar', 16) . 'Joined ' . e(fmt_date($user['created_at'], 'M Y')) . '</span></div>'
+    . stat_row([['flame', 'Streak', (int)$user['streak_days'], '/achievements'], ['clipboard', 'Sets', (int)$st['sets'], '/history'], ['award', 'Badges', (int)$st['badges'], '/achievements']]), '<span class="profile-avatar">' . e($initials) . '</span>') ?>
 <div class="grid">
   <form method="post" class="card form-card">
     <?= csrf_field() ?><input type="hidden" name="form" value="details">
