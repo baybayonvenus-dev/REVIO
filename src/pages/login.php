@@ -51,6 +51,7 @@ if (is_post()) {
 </form>
 <?php if (!$isAdmin): ?>
   <div class="or">or</div>
+  <?= google_button() ?>
   <a class="button button-outline" style="width:100%" href="/register"><?= icon('user-plus') ?>Create Account</a>
 <?php else: ?>
   <div class="auth-links"><a href="/login"><?= icon('back', 18) ?>Examinee sign in</a></div>

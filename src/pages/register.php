@@ -39,4 +39,5 @@ $err = fn($k) => $errors[$k] ?? '';
 </form>
 <?php endif; ?>
 <div class="or">or</div>
+<?php if ($open) echo google_button(); ?>
 <a class="button button-outline" style="width:100%" href="/login"><?= icon('log-in') ?>I already have an account</a>

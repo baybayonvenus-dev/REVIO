@@ -95,6 +95,17 @@ New examinees get a 6-digit code by email and must enter it at `/verify` before 
 
 Email is sent with PHPMailer over SMTP. Set the `SMTP_*` values from `.env.example`. For Gmail or Google Workspace, use an App Password. Run `composer install` once after cloning to get PHPMailer.
 
+## Google sign-in
+
+"Continue with Google" is on the landing, sign-in, and registration pages. It appears only when `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` are set.
+
+1. In [Google Cloud Console](https://console.cloud.google.com/auth/clients), create a project and set up **Google Auth Platform** with the audience **External**.
+2. Create a client of type **Web application**. Add `https://YOUR-DOMAIN/google/callback` and `http://localhost:8000/google/callback` as authorized redirect URIs.
+3. Put the client ID and secret in `.env`, and in Vercel's environment variables.
+4. In **Audience**, publish the app. Google asks for a complete **Branding** page first.
+
+A Google account opens the REVIO account with the same email, or creates one that needs no emailed code. If that email was registered but never confirmed, the old password stops working, because its owner was never proven. Only Gmail and Google Workspace addresses are accepted, and admins always use `/admin/login`. Someone who signed up with Google can set a password through "Forgot password?". The code is in `src/pages/google.php`.
+
 ## User map
 
 REVIO asks each examinee once for a province and city. They can choose "Don't share", and they can change or remove the city later in My Account. Nothing is saved without a ticked consent box, and only admins see the result (Data Privacy Act, RA 10173). Exact addresses and GPS positions are never collected.
@@ -220,4 +231,3 @@ php scripts/import-bank.php assumptions
 - Warnings for leaving an exam are counted in the examinee's browser, so a determined person can clear them.
 - Reports export PDF through the browser's "Save as PDF". There is no server-side PDF library.
 - Study reminders appear in the app only. Email is used for verification, password-reset, and admin sign-in codes.
-- "Continue with Google" is not included. It needs a Google OAuth client.

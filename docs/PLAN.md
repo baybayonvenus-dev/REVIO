@@ -137,7 +137,6 @@ This is a rule-based method. It needs no training data, admins can tune every nu
 ## Not included (next phase)
 
 - Email study reminders (the SMTP mailer is ready; a daily Vercel Cron job would send them)
-- Sign in with Google
 - Server-side PDF files for reports
 - Bulk question import from CSV, and more filters in the question bank
 - Automatic payment confirmation from GCash or Maya

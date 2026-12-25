@@ -42,6 +42,14 @@ const bridge = http.createServer(async (req, res) => {
     reply(400, { code: e.code, message: e.message });
   }
 });
+/** Stands in for Google's token endpoint: the test uses the claims themselves as the sign-in code. */
+const google = http.createServer(async (req, res) => {
+  let body = '';
+  for await (const chunk of req) body += chunk;
+  const form = new URLSearchParams(body), ok = form.get('client_secret') === 'google-secret' && form.get('code') !== 'bad';
+  res.writeHead(ok ? 200 : 400, { 'content-type': 'application/json' });
+  res.end(JSON.stringify(ok ? { id_token: `x.${Buffer.from(form.get('code')).toString('base64url')}.x` } : { error: 'invalid_grant' }));
+});
 /** Mail server that hangs up at once: with APP_DEBUG=1 the app then shows the code instead of sending it. */
 const mail = net.createServer(socket => { socket.on('error', () => {}); socket.destroy(); });
 
@@ -55,6 +63,7 @@ before(async () => {
   const env = appEnv = { ...process.env, DB_MODE: 'https', DATABASE_URL: 'postgresql://none:none@127.0.0.1:1/none',
     SUPABASE_URL: `http://127.0.0.1:${await listen(bridge)}`, SUPABASE_SERVICE_KEY: 'test', APP_SECRET: crypto.randomBytes(32).toString('hex'), APP_DEBUG: '1',
     SMTP_HOST: '127.0.0.1', SMTP_PORT: String(await listen(mail)), SMTP_USER: 'test@example.test', SMTP_PASS: 'test', GEMINI_API_KEY: '',
+    GOOGLE_CLIENT_ID: 'google-id', GOOGLE_CLIENT_SECRET: 'google-secret', GOOGLE_TOKEN_URL: `http://127.0.0.1:${await listen(google)}`,
     TMP: temp, TEMP: temp, TMPDIR: temp };
   const log = fs.openSync(path.join(temp, 'php.log'), 'a');
   for (let i = 0; i < 4; i++) {
@@ -78,6 +87,8 @@ after(async () => {
   await Promise.all(servers.map(s => new Promise(done => { s.on('exit', done); s.kill(); })));
   bridge.closeAllConnections();
   bridge.close();
+  google.closeAllConnections();
+  google.close();
   mail.close();
   await db.close();
   fs.rmSync(temp, { recursive: true, force: true, maxRetries: 5 });
@@ -164,6 +175,64 @@ test('sign-up: register, confirm the emailed code, pick a level, sign in again',
   assert.equal((await v.get('/dashboard')).to, '/login');
   expectText(await v.post('/login', { email: 'ana@example.test', password: 'wrong-password' }), /Wrong email or password/);
   assert.equal((await v.post('/login', { email: 'ana@example.test', password: PASSWORD })).to, '/dashboard');
+});
+
+test('Google sign-in: new, existing, unconfirmed, and refused accounts', async () => {
+  const signIn = async (claims, v = new Visitor()) => {
+    const to = new URL((await v.get('/google')).to), ask = Object.fromEntries(to.searchParams);
+    assert.equal(to.origin, 'https://accounts.google.com');
+    assert.deepEqual([ask.client_id, ask.response_type, ask.scope], ['google-id', 'code', 'openid email profile']);
+    assert.match(ask.redirect_uri, /^http:\/\/127\.0\.0\.1:\d+\/google\/callback$/);
+    const code = typeof claims === 'string' ? claims : JSON.stringify({ aud: 'google-id', email_verified: true, name: 'Gia Reyes', ...claims });
+    const r = await v.get('/google/callback?' + new URLSearchParams({ code, state: ask.state }));
+    return Object.assign(v, { to: r.to });
+  };
+  const refused = async (claims, reason) => {
+    const v = await signIn(claims);
+    assert.equal(v.to, '/login');
+    assert.match(v.flash(), reason);
+    assert.ok(!v.cookies.has('revio_session'));
+  };
+  const account = email => one('select * from users where email = $1', [email]);
+  for (const page of ['/', '/login', '/register']) expectText(await new Visitor().get(page), /href="\/google"/);
+  assert.ok(!/href="\/google"/.test((await new Visitor().get('/admin/login')).html), 'not for admins');
+
+  let v = await signIn({ email: 'Gia@gmail.com' });
+  assert.equal(v.to, '/dashboard');
+  assert.equal((await v.get('/dashboard')).to, '/level', 'no emailed code; the level comes next');
+  const gia = await account('gia@gmail.com');
+  assert.ok(gia.email_verified_at && gia.full_name === 'Gia Reyes');
+  await signIn({ email: 'gia@gmail.com' });
+  assert.equal((await sql("select 1 from users where email = 'gia@gmail.com'")).length, 1);
+
+  await member('school@example.test');
+  v = await signIn({ email: 'school@example.test', hd: 'example.test' });
+  expectStatus(await v.get('/dashboard'), 200, 'the same account, opened with Google');
+  assert.equal((await new Visitor().post('/login', { email: 'school@example.test', password: PASSWORD })).to, '/dashboard', 'the password still works');
+
+  const squatter = new Visitor();
+  await squatter.post('/register', { full_name: 'Not Owner', email: 'owner@gmail.com', password: PASSWORD, password_confirm: PASSWORD });
+  v = await signIn({ email: 'owner@gmail.com' });
+  assert.equal((await v.get('/dashboard')).to, '/level');
+  assert.equal((await squatter.get('/dashboard')).to, '/login', 'the session of the person who never confirmed the email ends');
+  expectText(await new Visitor().post('/login', { email: 'owner@gmail.com', password: PASSWORD }), /Wrong email or password/);
+
+  await member('google-admin@gmail.com', { role: 'admin' });
+  await refused({ email: 'google-admin@gmail.com' }, /Administrators sign in/);
+  await member('google-off@gmail.com');
+  await sql("update users set is_active = false where email = 'google-off@gmail.com'");
+  await refused({ email: 'google-off@gmail.com' }, /deactivated/);
+  await refused({ email: 'someone@yahoo.test' }, /cannot confirm who owns/);
+  await refused({ email: 'gia@gmail.com', email_verified: false }, /cannot confirm who owns/);
+  await refused({ email: 'gia@gmail.com', aud: 'another-app' }, /could not confirm/);
+  await refused('bad', /could not confirm/);
+
+  v = new Visitor();
+  await v.get('/google');
+  const claims = JSON.stringify({ aud: 'google-id', email_verified: true, email: 'gia@gmail.com' });
+  assert.equal((await v.get('/google/callback?' + new URLSearchParams({ code: claims, state: 'forged' }))).to, '/login');
+  assert.match(v.flash(), /expired/);
+  assert.ok(!v.cookies.has('revio_session'), 'a sign-in this browser did not start is refused');
 });
 
 test('/ping reaches the database every time, so the free Supabase project stays active', async () => {
