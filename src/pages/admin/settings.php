@@ -89,6 +89,7 @@ if (is_post()) {
 }
 ?>
 <?= heading($ic, $title, $sub) ?>
+<?= cover(['cpu' => 'violet', 'wallet' => 'green'][$ic] ?? 'blue', $ic === 'cpu' ? 'fox-tip' : 'fox-coach', $title, $sub) ?>
 <?php if ($errors): ?><div class="errors" role="alert">Nothing was saved. Please fix the fields marked below.</div><?php endif; ?>
 <form method="post" enctype="multipart/form-data">
   <?= csrf_field() ?>
@@ -104,5 +105,5 @@ if (is_post()) {
     </section>
   <?php endforeach; ?>
   </div>
-  <p style="margin-top:16px"><button class="button"><?= icon('check') ?>Save</button></p>
+  <p style="margin-top:16px"><button class="button button-save"><?= icon('check') ?>Save</button></p>
 </form>

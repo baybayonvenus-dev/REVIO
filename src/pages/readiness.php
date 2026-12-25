@@ -23,12 +23,12 @@ $line = ['Ready' => 'You are ready to take the exam!', 'Almost Ready' => 'Almost
     . '<div><div class="ready-steps">' . $steps . '</div><a class="button button-yellow" href="/mock">' . icon('play', 20) . 'Take a mock exam</a></div></div>') ?>
 
 <div class="criteria-grid">
-  <?php foreach ($criteria as [$ic, $name, $value, $ok, $progress]): ?>
-    <section class="criterion <?= $ok ? 'met' : '' ?>">
-      <div class="criterion-top"><?= tone_tile($ic, $ok ? 'green' : 'blue', 20) ?><span class="criterion-check"><?= icon($ok ? 'check' : 'clock', 16) ?><?= $ok ? 'Met' : 'Not yet' ?></span></div>
+  <?php foreach ($criteria as $i => [$ic, $name, $value, $ok, $progress]): ?>
+    <section class="criterion hue-<?= $ok ? 'green' : ['blue', 'violet', 'red', 'amber'][$i % 4] ?>">
+      <div class="criterion-top"><span class="criterion-icon"><?= icon($ic, 24) ?></span><span class="criterion-check"><?= icon($ok ? 'check' : 'clock', 16) ?><?= $ok ? 'Met' : 'Not yet' ?></span></div>
       <strong><?= e($name) ?></strong>
       <small><?= e($value) ?></small>
-      <div class="bar"><span class="bar-<?= $ok ? 'green' : 'blue' ?>" style="width:<?= max(3, $progress) ?>%"></span></div>
+      <div class="bar"><span style="width:<?= max(3, $progress) ?>%"></span></div>
     </section>
   <?php endforeach; ?>
 </div>

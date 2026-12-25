@@ -191,15 +191,20 @@ $cell = function (string $k, mixed $v) use ($fields): string {
 };
 $multipart = in_array('file', array_column($fields, 'type'), true);
 ?>
-<?= heading($cfg['icon'], $cfg['title'], "$total records", '<a class="button" href="?' . e(http_build_query(array_merge(array_diff_key($_GET, ['edit' => 1]), ['add' => 1]))) . '">' . icon('plus') . 'Add ' . e($cfg['one']) . '</a>') ?>
-<form class="toolbar">
-  <div class="search"><?= icon('search', 18) ?><input name="q" value="<?= e(get('q')) ?>" placeholder="Search" aria-label="Search"></div>
+<?= heading($cfg['icon'], $cfg['title'], "$total records") ?>
+<?php ob_start(); ?>
+<form class="cover-search flow" data-autosubmit>
+  <span class="search"><?= icon('search', 18) ?><input name="q" value="<?= e(get('q')) ?>" placeholder="Search" aria-label="Search"></span>
+  <button class="button button-yellow" aria-label="Search"><?= icon('search', 20) ?><span>Search</span></button>
   <?php foreach ($cfg['filters'] ?? [] as $k): ?>
     <select name="<?= $k ?>" aria-label="<?= e($fields[$k]['label']) ?>"><option value="">All: <?= e($fields[$k]['label']) ?></option>
       <?php foreach ($fields[$k]['options'] as $ov => $ol): ?><option value="<?= e($ov) ?>" <?= get($k) === (string)$ov ? 'selected' : '' ?>><?= e($ol) ?></option><?php endforeach; ?></select>
   <?php endforeach; ?>
-  <button class="button button-secondary">Filter</button>
 </form>
+<?php $filters = ob_get_clean(); ?>
+<?php [$hue, $fox] = ['categories' => ['green', 'fox-tip'], 'topics' => ['violet', 'fox-coach'], 'questions' => ['blue', 'fox-clipboard'], 'materials' => ['violet', 'fox-study'],
+    'announcements' => ['red', 'fox-wave'], 'achievements' => ['amber', 'fox-cheer']][$table] ?? ['blue', 'fox-wave']; ?>
+<?= cover($hue, $fox, $cfg['title'], number_format($total) . ' record' . ($total === 1 ? '' : 's'), $filters . '<a class="button button-glass" href="?' . e(http_build_query(array_merge(array_diff_key($_GET, ['edit' => 1]), ['add' => 1]))) . '">' . icon('plus') . 'Add ' . e($cfg['one']) . '</a>') ?>
 <section class="card">
 <?php if (!$list): ?><?= empty_state($cfg['icon'], 'No records found.') ?>
 <?php else: ?>

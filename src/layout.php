@@ -34,18 +34,19 @@ function portal_nav(string $role): array
 }
 
 /** Pages grouped under one sidebar item, shown as tabs at the top of each page. Key = sidebar path. */
+/** Tabs per section: path => [label, icon, short label for phones, where every tab must fit without scrolling]. */
 function subnav_groups(): array
 {
     return [
-        '/exams' => ['/exams' => ['Practice Tests', 'target'], '/mock' => ['Mock Exam', 'monitor'], '/logic' => ['3D Logic', 'cube'], '/mistakes' => ['Mistakes', 'x-circle'], '/bookmarks' => ['Saved', 'bookmark']],
+        '/exams' => ['/exams' => ['Practice Tests', 'target', 'Practice'], '/mock' => ['Mock Exam', 'monitor', 'Mock'], '/logic' => ['3D Logic', 'cube'], '/mistakes' => ['Mistakes', 'x-circle'], '/bookmarks' => ['Saved', 'bookmark']],
         '/analytics' => ['/analytics' => ['Analytics', 'chart'], '/readiness' => ['Readiness', 'shield'], '/history' => ['History', 'clock'], '/achievements' => ['Badges', 'award']],
-        '/profile' => ['/profile' => ['Profile', 'user']] + (payment_on() ? ['/payment' => ['Payment', 'wallet']] : []) + ['/notifications' => ['Notifications', 'bell'], '/feedback' => ['Feedback', 'flag']],
-        '/admin/users' => ['/admin/users' => ['Users', 'users'], '/admin/map' => ['Map', 'map'], '/admin/attempts' => ['Exam records', 'clock'], '/admin/payments' => ['Payments', 'wallet']],
-        '/admin/reports' => ['/admin/reports' => ['Reports', 'chart'], '/admin/feedback' => ['Feedback', 'flag'], '/admin/audit' => ['Audit logs', 'list']],
+        '/profile' => ['/profile' => ['Profile', 'user']] + (payment_on() ? ['/payment' => ['Payment', 'wallet']] : []) + ['/notifications' => ['Notifications', 'bell', 'Alerts'], '/feedback' => ['Feedback', 'flag']],
+        '/admin/users' => ['/admin/users' => ['Users', 'users'], '/admin/map' => ['Map', 'map'], '/admin/attempts' => ['Exam records', 'clock', 'Records'], '/admin/payments' => ['Payments', 'wallet']],
+        '/admin/reports' => ['/admin/reports' => ['Reports', 'chart'], '/admin/feedback' => ['Feedback', 'flag'], '/admin/audit' => ['Audit logs', 'list', 'Audit']],
         '/admin/questions' => ['/admin/questions' => ['Questions', 'help'], '/admin/categories' => ['Categories', 'layers'], '/admin/topics' => ['Topics', 'tag']],
-        '/admin/materials' => ['/admin/materials' => ['Materials', 'book'], '/admin/announcements' => ['Announcements', 'megaphone'], '/admin/achievements' => ['Badges', 'award'], '/admin/mascot' => ['Mascot', 'smile']],
-        '/admin/exam-settings' => ['/admin/exam-settings' => ['Exam settings', 'sliders'], '/admin/rules' => ['Smart rules', 'cpu']],
-        '/admin/settings' => ['/admin/settings' => ['Settings', 'settings'], '/admin/payment-setup' => ['Payment setup', 'wallet'], '/admin/account' => ['My account', 'user'], '/admin/backup' => ['Backup', 'database']],
+        '/admin/materials' => ['/admin/materials' => ['Materials', 'book'], '/admin/announcements' => ['Announcements', 'megaphone', 'News'], '/admin/achievements' => ['Badges', 'award'], '/admin/mascot' => ['Mascot', 'smile']],
+        '/admin/exam-settings' => ['/admin/exam-settings' => ['Exam settings', 'sliders', 'Exams'], '/admin/rules' => ['Smart rules', 'cpu', 'Rules']],
+        '/admin/settings' => ['/admin/settings' => ['Settings', 'settings'], '/admin/payment-setup' => ['Payment setup', 'wallet', 'Payment'], '/admin/account' => ['My account', 'user', 'Account'], '/admin/backup' => ['Backup', 'database']],
     ];
 }
 
@@ -62,8 +63,10 @@ function subnav(string $path, array $badge = []): string
     if (!$tabs || !isset($tabs[$path])) return '';
     unset($badge[nav_owner($path)]);   // that number is the total for the menu; the tab it belongs to shows it
     $out = '<nav class="subnav" aria-label="Section">';
-    foreach ($tabs as $href => [$label, $ic]) {
-        $out .= '<a href="' . $href . '" class="' . ($href === $path ? 'active' : '') . '">' . icon($ic, 18) . e($label)
+    foreach ($tabs as $href => $tab) {
+        [$label, $ic] = $tab;
+        $out .= '<a href="' . $href . '" class="' . ($href === $path ? 'active" aria-current="page' : '') . '">' . icon($ic, 18)
+            . (isset($tab[2]) ? '<span class="tab-long">' . e($label) . '</span><span class="tab-short">' . e($tab[2]) . '</span>' : '<span>' . e($label) . '</span>')
             . (!empty($badge[$href]) ? '<b class="count">' . $badge[$href] . '</b>' : '') . '</a>';
     }
     return $out . '</nav>';
@@ -275,9 +278,40 @@ function subject_art(string $name): string
 /** Colour button for one exam subject, placed inside a /start practice form. $pct is the mastery, null when not practised yet. */
 function subject_button(int $id, string $name, ?float $pct, string $note): string
 {
-    return '<button class="learn hue-' . cat_style($name)[1] . '" name="category_id" value="' . $id . '">' . subject_art($name)
-        . '<span class="learn-go">' . icon('play', 18) . '</span><strong>' . e($name) . '</strong><small>' . e($note) . '</small>'
-        . '<span class="learn-score"><span class="bar"><span style="width:' . (int)$pct . '%"></span></span><b>' . ($pct === null ? 'New' : round($pct) . '%') . '</b></span></button>';
+    return '<button class="learn hue-' . cat_style($name)[1] . '" name="category_id" value="' . $id . '">' . subject_body($name, $pct, $note, '<span class="learn-go">' . icon('play', 18) . '</span>') . '</button>';
+}
+
+/** The same card without the button, for progress pages: the corner shows the mastery level. */
+function subject_card(string $name, ?float $pct, string $note): string
+{
+    $r = rules();
+    return '<div class="learn hue-' . cat_style($name)[1] . '">' . subject_body($name, $pct, $note, '<span class="learn-band">' . e($pct === null ? 'New' : mastery_label($pct, $r['weak'], $r['strong'])) . '</span>') . '</div>';
+}
+
+function subject_body(string $name, ?float $pct, string $note, string $corner): string
+{
+    return subject_art($name) . $corner . '<strong>' . e($name) . '</strong><small>' . e($note) . '</small>'
+        . '<span class="learn-score"><span class="bar"><span style="width:' . (int)$pct . '%"></span></span><b>' . ($pct === null ? 'New' : round($pct) . '%') . '</b></span>';
+}
+
+/** Award medal with ribbon tails. A locked one is see-through and carries a small lock. */
+function medal(string $icon, bool $got): string
+{
+    return '<span class="medal' . ($got ? ' got' : '') . '"><svg viewBox="0 0 100 116" aria-hidden="true"><path class="medal-tail" d="M30 74 18 112l16-6 9 10 11-32z"/><path class="medal-tail" d="M70 74l12 38-16-6-9 10-11-32z"/>'
+        . '<circle class="medal-edge" cx="50" cy="48" r="39"/><circle class="medal-disc" cx="50" cy="48" r="39"/><circle class="medal-ring" cx="50" cy="48" r="31"/></svg>'
+        . icon($icon, 34) . ($got ? '' : '<i class="medal-lock">' . icon('lock', 15) . '</i>') . '</span>';
+}
+
+/** Up to two letters for the round avatar. */
+function initials(string $name): string
+{
+    return mb_strtoupper(implode('', array_map(fn($w) => mb_substr($w, 0, 1), array_slice(preg_split('/\s+/', trim($name)), 0, 2))));
+}
+
+/** Avatar, name, and a small second line: the first cell of every admin table about a person. */
+function person(string $name, string $sub = ''): string
+{
+    return '<span class="person"><span class="avatar">' . e(initials($name)) . '</span><span><strong>' . e($name) . '</strong>' . ($sub !== '' ? '<span class="cell-sub">' . e($sub) . '</span>' : '') . '</span></span>';
 }
 
 /** Closing sign-up banner shared by the public pages. */
@@ -296,11 +330,6 @@ function photo(string $name, string $fallback = 'hero-student'): string
 function mascot_for(string $context): string
 {
     return ['dashboard' => 'fox-wave', 'low_score' => 'fox-study', 'high_score' => 'fox-cheer', 'streak' => 'fox-coach', 'tip' => 'fox-tip'][$context] ?? 'fox-coach';
-}
-
-function mascot_card(string $message, string $context = 'tip'): string
-{
-    return '<div class="coach">' . mascot_img(mascot_for($context), 112) . '<div class="coach-bubble"><strong>' . icon('sparkle', 18) . ' Revi says</strong><p>' . e($message) . '</p></div></div>';
 }
 
 /** Decorative Philippine sun, stars, and flag waves. */
@@ -430,7 +459,7 @@ function render_layout(string $layout, string $title, string $content): void
         } catch (Throwable) {}
         $owner = nav_owner($path);
         $bell = $isAdmin ? '/admin/feedback' : '/notifications';
-        $initials = strtoupper(implode('', array_map(fn($w) => mb_substr($w, 0, 1), array_slice(preg_split('/\s+/', trim($user['full_name'])), 0, 2))));
+        $initials = initials($user['full_name']);
         $home = $isAdmin ? '/admin' : '/dashboard';
         ?>
 <input type="checkbox" id="nav-toggle" class="nav-toggle sr-only" aria-hidden="true" tabindex="-1">

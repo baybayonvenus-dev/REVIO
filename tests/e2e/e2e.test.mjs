@@ -342,7 +342,7 @@ test('a broken streak shows 0 everywhere, yesterday\'s streak still counts', asy
   const shown = async () => [
     (await v.get('/dashboard')).html.match(/Study streak<\/span><strong>(\d+)/)[1],
     (await v.get('/profile')).html.match(/Streak<\/span><strong>(\d+)/)[1],
-    (await admin.get(`/admin/user?id=${v.id}`)).html.match(/<strong>(\d+)<\/strong><span>Day streak/)[1],
+    (await admin.get(`/admin/user?id=${v.id}`)).html.match(/Day streak<\/span><strong>(\d+)/)[1],
     (await admin.get('/admin/export?type=users')).html.match(/streak@example\.test,.*,(\d+),\d+$/m)[1],
   ];
   const lastActive = days => sql(`update users set streak_days = 7, last_active_date = (now() at time zone 'Asia/Manila')::date - $2::int where id = $1`, [v.id, days]);

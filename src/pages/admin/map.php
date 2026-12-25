@@ -20,10 +20,11 @@ $hidden = (int)val("select count(*) from users where role = 'examinee' and city 
 $usersUrl = fn(array $p) => '/admin/users?' . http_build_query(['province' => $p['province'], 'city' => $p['city']]);
 ?>
 <?= heading('map', 'User map', "$shared examinee" . ($shared === 1 ? '' : 's') . ' in ' . count($pins) . ' cit' . (count($pins) === 1 ? 'y' : 'ies') . " · $hidden not shared") ?>
+<?= cover('green', 'fox-tip', 'Where examinees are', 'Pins show the city each examinee chose, not an address.', stat_row([['users', 'On the map', $shared], ['map', 'Cities', count($pins)], ['lock', 'Not shared', $hidden]])) ?>
 <link rel="stylesheet" href="<?= asset('leaflet/leaflet.css') ?>">
 <section class="card">
   <div id="user-map" role="region" aria-label="Map of examinees per city"></div>
-  <p style="margin-top:12px"><small>Tap a pin to see who is there. Pins show the city each examinee chose, not an exact address. Examinees who did not agree to share are only counted.</small></p>
+  <p style="margin-top:12px"><small>Tap a pin to see who is there. Examinees who did not agree to share are only counted.</small></p>
 </section>
 <section class="card">
   <h2><?= icon('list') ?>Examinees per city</h2>

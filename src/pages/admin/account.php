@@ -24,6 +24,7 @@ $err = fn($k) => $errors[$k] ?? '';
 $logins = rows("select details, created_at from audit_logs where admin_id = ? and action = 'Signed in' order by created_at desc limit 5", [$user['id']]);
 ?>
 <?= heading('user', 'My account', $user['email']) ?>
+<?= cover('blue', 'fox-wave', $user['full_name'], $user['email'], '', '<span class="profile-avatar">' . e(initials($user['full_name'])) . '</span>') ?>
 <div class="grid">
   <div>
     <form method="post" class="card form-card">

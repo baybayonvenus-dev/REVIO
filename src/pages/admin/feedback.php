@@ -21,8 +21,8 @@ $list = rows('select f.*, u.full_name, q.stem from feedback f join users u on u.
 $back = $_SERVER['REQUEST_URI'] ?? '/admin/feedback';
 ?>
 <?= heading('flag', 'Feedback', "$total " . ($status === 'all' ? '' : $status . ' ') . 'reports') ?>
-<div class="toolbar"><?php foreach (['open' => 'Open', 'resolved' => 'Resolved', 'dismissed' => 'Dismissed', 'all' => 'All'] as $k => $n): ?>
-  <a class="button button-small <?= $status === $k ? '' : 'button-secondary' ?>" href="?status=<?= $k ?>"><?= $n ?></a><?php endforeach; ?></div>
+<?= cover('red', 'fox-clipboard', $status === 'open' ? ($total ? "$total to answer" : 'All answered') : "$total report" . ($total === 1 ? '' : 's'), 'Reports and suggestions from examinees.') ?>
+<nav class="chips filter-chips" aria-label="Status"><?php foreach (['open' => 'Open', 'resolved' => 'Resolved', 'dismissed' => 'Dismissed', 'all' => 'All'] as $k => $n): ?><a class="chip <?= $status === $k ? 'on' : '' ?>" href="?status=<?= $k ?>"><?= $n ?></a><?php endforeach; ?></nav>
 <?php if (!$list): ?><div class="card"><?= empty_state('flag', 'No reports here.') ?></div><?php endif; ?>
 <?php foreach ($list as $f): ?>
 <section class="card">

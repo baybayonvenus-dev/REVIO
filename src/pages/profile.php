@@ -26,7 +26,7 @@ $err = fn($k) => $errors[$k] ?? '';
 $v = fn($k) => is_post() && post('form') === 'details' ? post($k) : (string)($user[$k] ?? '');
 $st = row("select (select count(*) from attempts where user_id = :u and submitted_at is not null) as sets,
     (select count(*) from user_achievements where user_id = :u) as badges", ['u' => $user['id']]);
-$initials = strtoupper(implode('', array_map(fn($w) => mb_substr($w, 0, 1), array_slice(preg_split('/\s+/', trim($user['full_name'])), 0, 2))));
+$initials = initials($user['full_name']);
 $daysLeft = $user['exam_date'] ? (int)(new DateTimeImmutable(date('Y-m-d')))->diff(new DateTimeImmutable($user['exam_date']))->format('%r%a') : null;
 ?>
 <?= heading('user', 'My Account', 'Your profile and security') ?>

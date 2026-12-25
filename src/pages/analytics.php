@@ -1,5 +1,5 @@
 <?php
-// Performance analytics: summary, subject rings, score trend chart, strong and focus topics, all topics.
+// Performance analytics: summary, subject cards, score trend chart, strong and focus topics, all topics.
 $title = 'Analytics';
 $uid = (int)$user['id'];
 $r = rules();
@@ -37,26 +37,21 @@ $area = $n > 1 ? 'M' . round($pts[0][0], 1) . ',190 L' . str_replace(' ', ' L', 
 <?= cover('blue', $accuracy >= $r['strong'] ? 'fox-cheer' : 'fox-coach', "$accuracy% accuracy", "$answers answers recorded", stat_row([['check', 'Correct', (int)$s['correct']], ['clipboard', 'Sets done', (int)$s['sets']],
     ['star', 'Best subject', $best['name'] ?? '—'], ['alert', 'Focus on', $worst && $worst !== $best ? $worst['name'] : '—']])) ?>
 
-<div class="grid grid-wide">
-  <section class="card">
-    <div class="card-head"><h2><?= icon('layers') ?>Subjects</h2><small>Last <?= setting_int('mastery_window', 20) ?> answers per topic</small></div>
-    <div class="subject-rings">
-      <?php foreach ($cats as $c): [$ic, $ct] = cat_style($c['name']); $band = mastery_label($c['pct'], $r['weak'], $r['strong']); ?>
-        <div class="subject-ring">
-          <?= ring((int)round($c['pct'] ?? 0), $c['pct'] === null ? 'New' : $band, $tone($c['pct']), 104) ?>
-          <strong><?= e($c['name']) ?></strong>
-          <small><?= (int)$c['answered'] ?> answers</small>
-        </div>
-      <?php endforeach; ?>
-    </div>
-  </section>
-  <section class="card">
-    <div class="card-head"><h2><?= icon('chart') ?>Score trend</h2><small>Last <?= $n ?> sets</small></div>
+<section>
+  <div class="dash-head"><h2>Subjects</h2><small>Last <?= setting_int('mastery_window', 20) ?> answers per topic</small></div>
+  <div class="learns">
+    <?php foreach ($cats as $c): ?><?= subject_card($c['name'], $c['pct'], (int)$c['answered'] . ' answer' . ((int)$c['answered'] === 1 ? '' : 's')) ?><?php endforeach; ?>
+  </div>
+</section>
+
+<div class="grid">
+<section class="card panel-dark hue-navy">
+    <div class="card-head"><h2><?= icon('chart') ?>Score trend</h2><?php if ($n): ?><small>Last <?= $n ?> set<?= $n === 1 ? '' : 's' ?></small><?php endif; ?></div>
     <?php if ($n < 2): ?>
-      <div class="empty" style="padding:8px"><?= mascot_img('fox-study', 90) ?><p>Finish <?= 2 - $n ?> more set<?= $n === 1 ? '' : 's' ?> to see your trend.</p></div>
+      <div class="trend-empty"><?= art('feat-analytics', '', 150) ?><div><h3>See your scores grow</h3><p>Finish <?= 2 - $n ?> more set<?= $n === 1 ? '' : 's' ?> to see your trend.</p><a class="button button-yellow" href="/exams"><?= icon('play', 18) ?>Start practice</a></div></div>
     <?php else: ?>
       <svg class="trend-chart" viewBox="0 0 600 215" role="img" aria-label="Scores of your last <?= $n ?> sets">
-        <defs><linearGradient id="trend-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f5af0" stop-opacity=".35"/><stop offset="1" stop-color="#1f5af0" stop-opacity="0"/></linearGradient></defs>
+        <defs><linearGradient id="trend-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc933" stop-opacity=".4"/><stop offset="1" stop-color="#ffc933" stop-opacity="0"/></linearGradient></defs>
         <?php foreach ([0, 50, 100] as $g): ?><line class="grid-line" x1="46" x2="590" y1="<?= 190 - $g * 1.6 ?>" y2="<?= 190 - $g * 1.6 ?>"/><text class="axis" x="38" y="<?= 195 - $g * 1.6 ?>" text-anchor="end"><?= $g ?></text><?php endforeach; ?>
         <line class="pass-line" x1="46" x2="516" y1="62" y2="62"/><text class="pass-label" x="600" y="68" text-anchor="end">Pass 80%</text>
         <path d="<?= $area ?>" fill="url(#trend-fill)"/>
@@ -67,29 +62,26 @@ $area = $n > 1 ? 'M' . round($pts[0][0], 1) . ',190 L' . str_replace(' ', ' L', 
         <?php endforeach; ?>
       </svg>
     <?php endif; ?>
-  </section>
-</div>
-
-<div class="grid">
-  <section class="card topic-card topic-good">
+</section>
+  <section class="card panel-dark hue-green">
     <h2><?= icon('star') ?>Strongest topics</h2>
-    <?php if (!$strong): ?><p class="muted-line">Answer more questions to find your strengths.</p>
+    <?php if (!$strong): ?><div class="trend-empty"><?= art('feat-badges', '', 110) ?><p>Answer more questions to find your strengths.</p></div>
     <?php else: foreach ($strong as $i => $t): ?>
-      <div class="topic-row"><span class="rank"><?= $i + 1 ?></span><div><strong><?= e($t['name']) ?></strong><small><?= e($t['category']) ?></small></div><b class="tone-<?= $tone($t['pct']) ?>-text"><?= number_format($t['pct'], 0) ?>%</b></div>
+      <div class="topic-row"><span class="rank"><?= $i + 1 ?></span><div><strong><?= e($t['name']) ?></strong><small><?= e($t['category']) ?></small></div><b><?= number_format($t['pct'], 0) ?>%</b></div>
     <?php endforeach; endif; ?>
   </section>
-  <section class="card topic-card topic-bad">
+</div>
+  <section class="card panel-dark hue-red">
     <h2><?= icon('alert') ?>Focus topics</h2>
-    <?php if (!$weak): ?><p class="muted-line">No data yet.</p>
-    <?php else: foreach ($weak as $t): ?>
+    <?php if (!$weak): ?><div class="trend-empty"><?= art('feat-diagnostic', '', 110) ?><p>Your weakest topics will show here, ready to practice.</p></div>
+    <?php else: ?><div class="topic-rows"><?php foreach ($weak as $t): ?>
       <form method="post" action="/start" class="topic-row">
         <?= csrf_field() ?><input type="hidden" name="kind" value="practice"><input type="hidden" name="category_id" value="<?= (int)$t['category_id'] ?>"><input type="hidden" name="topic_id" value="<?= (int)$t['id'] ?>"><input type="hidden" name="count" value="10">
         <?= tone_tile(cat_style($t['category'])[0], 'red', 18) ?><div><strong><?= e($t['name']) ?></strong><small><?= e($t['category']) ?> · <?= number_format($t['pct'], 0) ?>%</small></div>
-        <button class="button button-small"><?= icon('play', 16) ?>Practice</button>
+        <button class="button button-yellow button-small"><?= icon('play', 16) ?>Practice</button>
       </form>
-    <?php endforeach; endif; ?>
+    <?php endforeach; ?></div><?php endif; ?>
   </section>
-</div>
 
 <details class="card all-topics">
   <summary><h2><?= icon('list') ?>All topics <small>(<?= count($topics) ?>)</small></h2><?= icon('chevron', 20) ?></summary>

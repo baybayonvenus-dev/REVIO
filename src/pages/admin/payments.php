@@ -28,9 +28,9 @@ $back = $_SERVER['REQUEST_URI'] ?? '/admin/payments';
 $names = ['pending' => 'Waiting', 'approved' => 'Approved', 'rejected' => 'Rejected', 'all' => 'All'];
 ?>
 <?= heading('wallet', 'Payments', '₱' . number_format($income) . ' approved in total') ?>
+<?= cover('green', 'fox-coach', '₱' . number_format($income), 'Approved in total. Check each reference number before you approve it.') ?>
 <?php if (!payment_on()): ?><section class="card pay-status"><?= tone_tile('wallet', 'blue', 22) ?><div><strong>Payment is off</strong><small>REVIO is free for everyone. Nobody is asked to pay until you turn it on.</small></div><a class="button button-secondary button-small" href="/admin/payment-setup">Payment setup</a></section><?php endif; ?>
-<div class="toolbar"><?php foreach ($names as $k => $n): ?>
-  <a class="button button-small <?= $status === $k ? '' : 'button-secondary' ?>" href="?status=<?= $k ?>"><?= $n ?></a><?php endforeach; ?></div>
+<nav class="chips filter-chips" aria-label="Status"><?php foreach ($names as $k => $n): ?><a class="chip <?= $status === $k ? 'on' : '' ?>" href="?status=<?= $k ?>"><?= $n ?></a><?php endforeach; ?></nav>
 <?php if (!$list): ?><section class="card"><?= empty_state('wallet', $status === 'pending' ? 'No payments are waiting.' : 'No payments here.') ?></section><?php endif; ?>
 <?php foreach ($list as $p): ?>
 <section class="card">

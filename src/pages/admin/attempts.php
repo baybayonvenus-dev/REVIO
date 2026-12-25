@@ -22,20 +22,23 @@ $list = rows("select a.*, u.full_name, u.email from attempts a join users u on u
     order by a.submitted_at desc limit $per offset " . (($page - 1) * $per), $params);
 $back = $_SERVER['REQUEST_URI'] ?? '/admin/attempts';
 ?>
-<?= heading('clock', 'Exam records', "$total completed attempts", '<a class="button button-secondary" href="/admin/export?type=attempts">' . icon('download') . 'Export CSV</a>') ?>
-<form class="toolbar">
-  <div class="search"><?= icon('search', 18) ?><input name="q" value="<?= e(get('q')) ?>" placeholder="Examinee name or email" aria-label="Search"></div>
+<?= heading('clock', 'Exam records', "$total completed attempts") ?>
+<?php ob_start(); ?>
+<form class="cover-search flow" data-autosubmit>
+  <span class="search"><?= icon('search', 18) ?><input name="q" value="<?= e(get('q')) ?>" placeholder="Examinee name or email" aria-label="Search"></span>
+  <button class="button button-yellow" aria-label="Search"><?= icon('search', 20) ?><span>Search</span></button>
   <select name="kind" aria-label="Type"><option value="">All types</option><?php foreach (['diagnostic', 'practice', 'mock', 'adaptive', 'mistakes', 'bookmarks', 'logic', 'charts', 'assumptions'] as $k): ?><option value="<?= $k ?>" <?= get('kind') === $k ? 'selected' : '' ?>><?= e(kind_label($k)) ?></option><?php endforeach; ?></select>
   <select name="level" aria-label="Level"><option value="">All levels</option><?php foreach (LEVELS as $k => $n): ?><option value="<?= $k ?>" <?= get('level') === $k ? 'selected' : '' ?>><?= $n ?></option><?php endforeach; ?></select>
-  <button class="button button-secondary">Filter</button>
 </form>
+<?php $filters = ob_get_clean(); ?>
+<?= cover('blue', 'fox-clock', number_format($total) . ' exam record' . ($total === 1 ? '' : 's'), 'Every set the examinees finished.', $filters . '<div class="actions"><a class="button button-glass" href="/admin/export?type=attempts">' . icon('download') . 'Export CSV</a></div>') ?>
 <section class="card">
 <?php if (!$list): ?><?= empty_state('clock', 'No records found.') ?>
 <?php else: ?>
   <div class="table-wrap"><table class="responsive-table">
     <thead><tr><th>Examinee</th><th>Type</th><th>Date</th><th>Score</th><th></th></tr></thead>
     <tbody><?php foreach ($list as $a): ?>
-      <tr><td data-label="Examinee"><strong><?= e($a['full_name']) ?></strong><span class="cell-sub"><?= e($a['email']) ?></span></td>
+      <tr><td data-label="Examinee"><?= person($a['full_name'], $a['email']) ?></td>
         <td data-label="Type"><?= e(kind_label($a['kind'])) ?><span class="cell-sub"><?= e(LEVELS[$a['level']] ?? '') ?></span></td>
         <td data-label="Date"><?= e(fmt_date($a['submitted_at'], 'M j, Y g:i A')) ?></td>
         <td data-label="Score"><?= (int)$a['score'] ?> / <?= (int)$a['total'] ?> · <?= number_format((float)$a['percent'], 1) ?>%</td>

@@ -16,31 +16,32 @@ $perCat = rows('select c.name, count(q.id) as n from categories c left join topi
     left join questions q on q.topic_id = t.id and q.is_active group by c.id, c.name, c.sort_order order by c.sort_order');
 ?>
 <?= heading('grid', 'Dashboard', (int)$s['open_feedback'] . ' open feedback · ' . (int)$s['questions'] . ' active questions') ?>
-<div class="metrics">
-  <a class="stat stat-blue" href="/admin/users"><span class="stat-icon"><?= icon('users') ?></span><strong><?= (int)$s['examinees'] ?></strong><span>Examinees</span></a>
-  <a class="stat stat-green" href="/admin/users"><span class="stat-icon"><?= icon('zap') ?></span><strong><?= (int)$s['active'] ?></strong><span>Active 7 days</span></a>
-  <a class="stat stat-violet" href="/admin/attempts"><span class="stat-icon"><?= icon('clipboard') ?></span><strong><?= (int)$s['attempts'] ?></strong><span><?= (int)$s['today'] ?> today</span></a>
-  <a class="stat stat-navy" href="/admin/reports"><span class="stat-icon"><?= icon('target') ?></span><strong><?= $s['mock_avg'] === null ? '—' : e($s['mock_avg']) . '%' ?></strong><span>Mock average</span></a>
-</div>
+<?= cover('blue', 'fox-wave', 'Hello, ' . explode(' ', trim($user['full_name']))[0] . '!', (int)$s['open_feedback'] . ' open feedback · ' . number_format((int)$s['questions']) . ' active questions', stat_row([
+    ['users', 'Examinees', (int)$s['examinees'], '/admin/users'], ['zap', 'Active 7 days', (int)$s['active'], '/admin/users'],
+    ['clipboard', (int)$s['today'] . ' today', (int)$s['attempts'] . ' sets', '/admin/attempts'], ['target', 'Mock average', $s['mock_avg'] === null ? '—' : $s['mock_avg'] . '%', '/admin/reports']])) ?>
+<nav class="dash-launch" aria-label="Quick links">
+  <a href="/admin/questions?add=1"><span class="tile-violet"><?= art('qa-practice', '', 64) ?></span><strong>Question</strong><small>Add to the bank</small></a>
+  <a href="/admin/materials?add=1"><span class="tile-blue"><?= art('qa-review', '', 64) ?></span><strong>Lesson</strong><small>Add a material</small></a>
+  <a href="/admin/announcements?add=1"><span class="tile-amber"><?= icon('megaphone', 34) ?></span><strong>News</strong><small>Tell every examinee</small></a>
+  <a href="/admin/feedback"><span class="tile-red"><?= icon('flag', 34) ?></span><strong>Feedback</strong><small><?= (int)$s['open_feedback'] ?> open</small></a>
+</nav>
+<section>
+  <div class="dash-head"><h2>Question bank</h2><a href="/admin/questions">See all</a></div>
+  <div class="cat-pops"><?php foreach ($perCat as $c): ?><a class="cat-pop hue-<?= cat_style($c['name'])[1] ?>" href="/admin/questions"><?= subject_art($c['name']) ?><span><strong><?= e($c['name']) ?></strong><small><?= number_format((int)$c['n']) ?> questions</small></span></a><?php endforeach; ?></div>
+</section>
 <div class="grid">
   <section class="card">
-    <h2><?= icon('clock') ?>Recent exams</h2>
+    <div class="card-head"><h2><?= icon('clock') ?>Recent exams</h2><a href="/admin/attempts">All</a></div>
     <?php if (!$recent): ?><?= empty_state('clipboard', 'No finished exams yet.') ?>
     <?php else: ?><ul class="list"><?php foreach ($recent as $a): ?>
-      <li><div><a href="/result?id=<?= (int)$a['id'] ?>"><strong><?= e($a['full_name']) ?></strong></a><span class="cell-sub"><?= e(kind_label($a['kind'])) ?> · <?= e(fmt_date($a['submitted_at'], 'M j, g:i A')) ?></span></div><?= pill(number_format((float)$a['percent'], 1) . '%', (float)$a['percent'] >= 80 ? 'green' : 'amber') ?></li>
+      <li><span class="avatar"><?= e(initials($a['full_name'])) ?></span><div><a href="/result?id=<?= (int)$a['id'] ?>"><strong><?= e($a['full_name']) ?></strong></a><span class="cell-sub"><?= e(kind_label($a['kind'])) ?> · <?= e(fmt_date($a['submitted_at'], 'M j, g:i A')) ?></span></div><?= pill(number_format((float)$a['percent'], 1) . '%', (float)$a['percent'] >= 80 ? 'green' : 'amber') ?></li>
     <?php endforeach; ?></ul><?php endif; ?>
-    <p style="margin-top:16px"><a href="/admin/attempts">All exam records</a></p>
   </section>
   <section class="card">
-    <h2><?= icon('help') ?>Questions per category</h2>
-    <ul class="list"><?php foreach ($perCat as $c): ?><li><div><strong><?= e($c['name']) ?></strong></div><?= pill((int)$c['n'] . ' questions', (int)$c['n'] ? 'blue' : 'red') ?></li><?php endforeach; ?></ul>
-    <p style="margin-top:16px"><a href="/admin/questions">Question bank</a></p>
+    <div class="card-head"><h2><?= icon('list') ?>Recent activity</h2><a href="/admin/audit">All</a></div>
+    <?php if (!$logs): ?><?= empty_state('list', 'No activity yet.') ?>
+    <?php else: ?><ul class="list"><?php foreach ($logs as $l): ?>
+      <li><div><strong><?= e($l['action']) ?></strong> <span class="cell-sub"><?= e(($l['full_name'] ?? 'System') . ($l['details'] ? ' · ' . $l['details'] : '')) ?></span></div><small><?= e(fmt_date($l['created_at'], 'M j, g:i A')) ?></small></li>
+    <?php endforeach; ?></ul><?php endif; ?>
   </section>
 </div>
-<section class="card">
-  <h2><?= icon('list') ?>Recent activity</h2>
-  <?php if (!$logs): ?><?= empty_state('list', 'No activity yet.') ?>
-  <?php else: ?><ul class="list"><?php foreach ($logs as $l): ?>
-    <li><div><strong><?= e($l['action']) ?></strong> <span class="cell-sub"><?= e(($l['full_name'] ?? 'System') . ($l['details'] ? ' · ' . $l['details'] : '')) ?></span></div><small><?= e(fmt_date($l['created_at'], 'M j, g:i A')) ?></small></li>
-  <?php endforeach; ?></ul><?php endif; ?>
-</section>

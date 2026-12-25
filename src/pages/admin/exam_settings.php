@@ -44,20 +44,21 @@ foreach (rows('select c.for_professional, c.for_subprofessional, count(q.id) as 
 }
 ?>
 <?= heading('sliders', 'Exam settings', 'Items, time limits, and passing scores per level') ?>
+<?= cover('blue', 'fox-clock', 'Exam settings', 'Items, time limits, and passing scores per level.', stat_row(array_map(fn($k) => ['layers', LEVELS[$k], number_format((int)$pool[$k]) . ' questions'], array_keys(LEVELS)))) ?>
 <?php if ($errors): ?><div class="errors"><?= implode('<br>', array_map('e', $errors)) ?></div><?php endif; ?>
 <form method="post">
   <?= csrf_field() ?>
   <div class="grid">
   <?php foreach (LEVELS as $level => $lname): ?>
     <section class="card">
-      <h2><?= icon('layers') ?><?= e($lname) ?> <?= pill($pool[$level] . ' questions in bank', 'blue') ?></h2>
+      <h2><?= icon('layers') ?><?= e($lname) ?></h2>
       <p style="margin-bottom:16px"><small>Covers: <?= e(implode(', ', array_column($coverage[$level], 'name'))) ?>. Change coverage in <a href="/admin/categories">Categories</a>.</small></p>
       <?php foreach ($kinds as $kind => $kname): $c = $cfg[$kind][$level] ?? []; ?>
         <h3 style="margin-bottom:8px"><?= e($kname) ?></h3>
-        <div class="form-grid">
+        <div class="form-grid three">
           <label>Items<input type="number" min="1" max="300" name="cfg[<?= $kind ?>][<?= $level ?>][question_count]" value="<?= e($c['question_count'] ?? 20) ?>" required></label>
-          <label>Time limit (min)<input type="number" min="1" max="600" name="cfg[<?= $kind ?>][<?= $level ?>][time_limit_minutes]" value="<?= e($c['time_limit_minutes'] ?? '') ?>" placeholder="No limit"></label>
-          <label>Passing score (%)<input type="number" min="1" max="100" name="cfg[<?= $kind ?>][<?= $level ?>][passing_score]" value="<?= e($c['passing_score'] ?? 80) ?>" required></label>
+          <label>Minutes<input type="number" min="1" max="600" name="cfg[<?= $kind ?>][<?= $level ?>][time_limit_minutes]" value="<?= e($c['time_limit_minutes'] ?? '') ?>" placeholder="No limit"></label>
+          <label>Pass (%)<input type="number" min="1" max="100" name="cfg[<?= $kind ?>][<?= $level ?>][passing_score]" value="<?= e($c['passing_score'] ?? 80) ?>" required></label>
         </div>
       <?php endforeach; ?>
     </section>
@@ -69,5 +70,5 @@ foreach (rows('select c.for_professional, c.for_subprofessional, count(q.id) as 
     <p><small>Switching tabs, going back, or refreshing uses one warning, and answers stay safe. The next time clears the answers and gives new questions. With 0, the first time already resets the exam.</small></p>
   </section>
   <p style="margin:16px 0"><small>Items are spread evenly across the level's categories. The diagnostic uses questions marked "Use in diagnostic test" first.</small></p>
-  <button class="button"><?= icon('check') ?>Save exam settings</button>
+  <button class="button button-save"><?= icon('check') ?>Save exam settings</button>
 </form>

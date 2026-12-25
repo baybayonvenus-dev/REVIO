@@ -53,31 +53,34 @@ $closeUrl = '/admin/users' . (($qs = http_build_query(array_diff_key($_GET, ['ma
 $paying = payment_on();
 ?>
 <?= heading('users', 'Users', "$total accounts") ?>
-<form class="toolbar">
-  <div class="search"><?= icon('search', 18) ?><input name="q" value="<?= e(get('q')) ?>" placeholder="Name or email" aria-label="Search users"></div>
+<?php ob_start(); ?>
+<form class="cover-search flow" data-autosubmit>
+  <span class="search"><?= icon('search', 18) ?><input name="q" value="<?= e(get('q')) ?>" placeholder="Name or email" aria-label="Search users"></span>
+  <button class="button button-yellow" aria-label="Search"><?= icon('search', 20) ?><span>Search</span></button>
   <select name="role" aria-label="Role"><option value="">All roles</option><option value="examinee" <?= get('role') === 'examinee' ? 'selected' : '' ?>>Examinee</option><option value="admin" <?= get('role') === 'admin' ? 'selected' : '' ?>>Admin</option></select>
   <select name="level" aria-label="Level"><option value="">All levels</option><?php foreach (LEVELS as $k => $n): ?><option value="<?= $k ?>" <?= get('level') === $k ? 'selected' : '' ?>><?= $n ?></option><?php endforeach; ?></select>
   <select name="status" aria-label="Status"><option value="">Any status</option><option value="active" <?= get('status') === 'active' ? 'selected' : '' ?>>Active</option><option value="inactive" <?= get('status') === 'inactive' ? 'selected' : '' ?>>Inactive</option></select>
   <?php foreach (['province', 'city'] as $k) if (get($k) !== ''): ?><input type="hidden" name="<?= $k ?>" value="<?= e(get($k)) ?>"><?php endif; ?>
-  <button class="button button-secondary">Filter</button>
   <?php if (get('city') !== '' || get('province') !== ''): ?><a class="chip" href="/admin/users" aria-label="Clear the place filter"><?= icon('map', 16) ?><?= e(implode(', ', array_filter([get('city'), get('province')]))) ?> ×</a><?php endif; ?>
 </form>
+<?php $filters = ob_get_clean(); ?>
+<?= cover('violet', 'fox-wave', number_format($total) . ' account' . ($total === 1 ? '' : 's'), 'Find an examinee or an admin.', $filters) ?>
 <section class="card">
 <?php if (!$list): ?><?= empty_state('users', 'No users found.') ?>
 <?php else: ?>
   <div class="table-wrap"><table class="responsive-table">
     <thead><tr><th>User</th><th>Level</th><th>Location</th><th>Joined</th><th>Sets</th><th>Status</th><th></th></tr></thead>
     <tbody><?php foreach ($list as $u): $on = truthy($u['is_active']); ?>
-      <tr><td data-label="User"><strong><?= e($u['full_name']) ?></strong><span class="cell-sub"><?= e($u['email']) ?><?= $u['role'] === 'admin' ? ' · Admin' : '' ?></span></td>
+      <tr><td data-label="User"><?= person($u['full_name'], $u['email'] . ($u['role'] === 'admin' ? ' · Admin' : '')) ?></td>
         <td data-label="Level"><?= e(LEVELS[$u['level']] ?? '—') ?></td>
         <td data-label="Location"><?php if ($u['city'] ?? null): ?><span><?= e($u['city']) ?><span class="cell-sub"><?= e($u['province']) ?></span></span><?php else: ?>—<?php endif; ?></td>
         <td data-label="Joined"><?= e(fmt_date($u['created_at'])) ?></td>
         <td data-label="Sets"><?= (int)$u['attempts'] ?></td>
         <td data-label="Status"><?= $on ? pill('Active', 'green') : pill('Inactive', 'red') ?><?= $paying && $u['role'] === 'examinee' ? ' ' . pill(...access_label($u)) : '' ?></td>
         <td data-label=""><div class="actions" style="flex-wrap:nowrap">
-          <?php if ($u['role'] === 'examinee'): ?><a class="button button-secondary button-small" href="/admin/user?id=<?= (int)$u['id'] ?>" aria-label="View progress"><?= icon('chart', 18) ?></a><?php endif; ?>
+          <?php if ($u['role'] === 'examinee'): ?><a class="button button-secondary button-small" href="/admin/user?id=<?= (int)$u['id'] ?>" aria-label="View progress"><?= icon('chart', 18) ?><span class="phone-only">Progress</span></a><?php endif; ?>
           <?php if ((int)$u['id'] !== (int)$user['id']): ?>
-          <a class="button button-secondary button-small" href="?<?= e(http_build_query(array_merge($_GET, ['manage' => $u['id']]))) ?>" aria-label="Change role"><?= icon('shield', 18) ?></a>
+          <a class="button button-secondary button-small" href="?<?= e(http_build_query(array_merge($_GET, ['manage' => $u['id']]))) ?>" aria-label="Change role"><?= icon('shield', 18) ?><span class="phone-only">Role</span></a>
           <form method="post" data-confirm="<?= $on ? 'Deactivate' : 'Activate' ?> <?= e($u['full_name']) ?>?"><?= csrf_field() ?><input type="hidden" name="id" value="<?= (int)$u['id'] ?>"><input type="hidden" name="back" value="<?= e($back) ?>">
             <button class="button button-secondary button-small"><?= $on ? 'Deactivate' : 'Activate' ?></button></form>
           <?php endif; ?>

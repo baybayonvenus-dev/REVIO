@@ -19,11 +19,11 @@ foreach (BACKUP_TABLES as $t) $counts[$t] = (int)val("select count(*) from $t");
 $last = row("select l.created_at, u.full_name from audit_logs l left join users u on u.id = l.admin_id where l.action = 'Downloaded backup' order by l.created_at desc limit 1");
 ?>
 <?= heading('database', 'Backup and recovery', $last ? 'Last backup ' . fmt_date($last['created_at'], 'M j, Y g:i A') . ' by ' . ($last['full_name'] ?? 'unknown') : 'No backup downloaded yet') ?>
+<?= cover('navy', 'fox-coach', 'Backup and recovery', $last ? 'Last backup ' . fmt_date($last['created_at'], 'M j, Y g:i A') : 'No backup downloaded yet', '<form method="post">' . csrf_field() . '<button class="button button-yellow">' . icon('download') . 'Download backup</button></form>') ?>
 <div class="grid">
   <section class="card">
-    <h2><?= icon('download') ?>Download backup</h2>
+    <h2><?= icon('download') ?>What is saved</h2>
     <p style="margin-bottom:16px">Saves every table as one compressed file (.json.gz). The file contains password hashes and personal data: store it somewhere private.</p>
-    <form method="post"><?= csrf_field() ?><button class="button"><?= icon('download') ?>Download backup</button></form>
     <p style="margin-top:16px"><small>Vercel limits a download to 4.5 MB. For a large database, use <code>pg_dump</code> with your Supabase connection string, or Supabase's daily backups on the Pro plan.</small></p>
   </section>
   <section class="card">

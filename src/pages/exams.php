@@ -80,50 +80,44 @@ $launch = fn(string $kind, string $class, string $picture, string $label, string
   <a class="button button-small" href="/exam?id=<?= (int)$open[0]['id'] ?>"><?= icon('play', 16) ?>Continue</a>
 </div>
 <?php endif; ?>
-<div class="grid grid-wide">
-  <div class="stack">
-    <form method="post" action="/start" class="card">
-      <?= csrf_field() ?><input type="hidden" name="kind" value="practice">
-      <div class="card-head"><h2><?= icon('layers') ?>By subject</h2>
-        <select name="count" aria-label="Items" class="mini-select"><option value="10">10 items</option><option value="20" selected>20 items</option><option value="30">30 items</option><option value="50">50 items</option></select></div>
-      <div class="chips" role="radiogroup" aria-label="Difficulty" style="margin-bottom:16px">
-        <?php foreach (['' => ['All', ''], 'easy' => ['Easy', 'dot-green'], 'moderate' => ['Medium', 'dot-amber'], 'difficult' => ['Hard', 'dot-red']] as $v => [$lbl, $dot]): ?>
-          <label class="chip"><input type="radio" name="difficulty" value="<?= $v ?>" <?= $v === '' ? 'checked' : '' ?>><?php if ($dot): ?><i class="<?= $dot ?>"></i><?php endif; ?><?= e($lbl) ?></label>
-        <?php endforeach; ?>
-      </div>
-      <div class="learns">
-      <?php foreach ($cats as $c): ?><?= subject_button((int)$c['id'], $c['name'], $mastery[$c['id']]['pct'] ?? null, (int)($qCount[$c['id']] ?? 0) . ' questions') ?><?php endforeach; ?>
-      </div>
-    </form>
-    <form method="post" action="/start" class="card">
-      <?= csrf_field() ?><input type="hidden" name="kind" value="practice">
-      <div class="card-head"><h2><?= icon('layers') ?>Random mixed practice</h2>
-        <select name="count" aria-label="Mixed practice question count" class="mini-select"><option value="10">10 items</option><option value="20" selected>20 items</option><option value="30">30 items</option><option value="50">50 items</option></select></div>
-      <p style="margin-bottom:16px">A fresh random selection across your exam subjects. Review the answer and explanation after submitting.</p>
-      <button class="button"><?= icon('play') ?>Start random practice</button>
-    </form>
-    <?php if ($recommend): ?>
-    <section class="card focus-card">
-      <h2><?= icon('target') ?>Focus next</h2>
-      <div class="focus-list"><?php foreach ($recommend as $cid => $c): [$ic, $tone] = cat_style($c['name']); ?>
-        <form method="post" action="/start" class="focus-item">
-          <?= csrf_field() ?><input type="hidden" name="kind" value="practice"><input type="hidden" name="category_id" value="<?= (int)$cid ?>"><input type="hidden" name="count" value="20">
-          <?= tone_tile($ic, $tone, 20) ?>
-          <div><strong><?= e($c['name']) ?></strong><?= $c['pct'] === null ? pill('New', 'blue') : pill(number_format($c['pct'], 0) . '%', $c['pct'] < $r['weak'] ? 'red' : 'amber') ?></div>
-          <button class="button button-small" aria-label="Practice <?= e($c['name']) ?>"><?= icon('play', 16) ?>Go</button>
-        </form>
-      <?php endforeach; ?></div>
-    </section>
-    <?php endif; ?>
+<form method="post" action="/start">
+  <?= csrf_field() ?><input type="hidden" name="kind" value="practice">
+  <div class="dash-head"><h2>By subject</h2>
+    <select name="count" aria-label="Items" class="mini-select"><option value="10">10 items</option><option value="20" selected>20 items</option><option value="30">30 items</option><option value="50">50 items</option></select></div>
+  <div class="chips" role="radiogroup" aria-label="Difficulty" style="margin-bottom:16px">
+    <?php foreach (['' => ['All', ''], 'easy' => ['Easy', 'dot-green'], 'moderate' => ['Medium', 'dot-amber'], 'difficult' => ['Hard', 'dot-red']] as $v => [$lbl, $dot]): ?>
+      <label class="chip"><input type="radio" name="difficulty" value="<?= $v ?>" <?= $v === '' ? 'checked' : '' ?>><?php if ($dot): ?><i class="<?= $dot ?>"></i><?php endif; ?><?= e($lbl) ?></label>
+    <?php endforeach; ?>
   </div>
-  <div class="stack">
-    <section class="card">
-      <div class="card-head"><h2><?= icon('chart') ?>Recent</h2><?php if ($recent): ?><a href="/history">All</a><?php endif; ?></div>
-      <?php if (!$recent): ?><div class="empty" style="padding:8px"><?= mascot_img('fox-study', 80) ?><p>No scores yet.</p></div>
-      <?php else: ?><ul class="list"><?php foreach ($recent as $a): [$ic, $tone] = kind_style($a['kind']); ?>
-        <li><?= tone_tile($ic, $tone, 18) ?><div><a href="/result?id=<?= (int)$a['id'] ?>" style="color:var(--navy)"><?= e($a['category'] ?? kind_label($a['kind'])) ?></a><span class="cell-sub"><?= e(fmt_date($a['submitted_at'], 'M j')) ?></span></div><?= pill(number_format((float)$a['percent'], 0) . '%', $scoreTone((float)$a['percent'])) ?></li>
-      <?php endforeach; ?></ul><?php endif; ?>
-    </section>
-    <?= mascot_card('Weak subjects first. Small sets, every day!', 'streak') ?>
+  <div class="learns">
+  <?php foreach ($cats as $c): ?><?= subject_button((int)$c['id'], $c['name'], $mastery[$c['id']]['pct'] ?? null, (int)($qCount[$c['id']] ?? 0) . ' questions') ?><?php endforeach; ?>
   </div>
+</form>
+<form method="post" action="/start" class="library-feature hue-navy">
+  <?= csrf_field() ?><input type="hidden" name="kind" value="practice"><?= art('feat-adaptive', '', 150) ?>
+  <div><h2>Random mixed practice</h2><p>Fresh questions from every subject, with answers explained.</p>
+    <div class="actions"><select name="count" aria-label="Mixed practice question count" class="mini-select"><option value="10">10 items</option><option value="20" selected>20 items</option><option value="30">30 items</option><option value="50">50 items</option></select>
+      <button class="button button-yellow"><?= icon('play') ?>Start<span class="wide-only"> random practice</span></button></div></div>
+</form>
+<div class="<?= $recommend ? 'grid' : '' ?>">
+  <?php if ($recommend): ?>
+  <section class="card focus-card">
+    <h2><?= icon('target') ?>Focus next</h2>
+    <div class="focus-list"><?php foreach ($recommend as $cid => $c): [$ic, $tone] = cat_style($c['name']); ?>
+      <form method="post" action="/start" class="focus-item">
+        <?= csrf_field() ?><input type="hidden" name="kind" value="practice"><input type="hidden" name="category_id" value="<?= (int)$cid ?>"><input type="hidden" name="count" value="20">
+        <?= tone_tile($ic, $tone, 20) ?>
+        <div><strong><?= e($c['name']) ?></strong><?= $c['pct'] === null ? pill('New', 'blue') : pill(number_format($c['pct'], 0) . '%', $c['pct'] < $r['weak'] ? 'red' : 'amber') ?></div>
+        <button class="button button-small" aria-label="Practice <?= e($c['name']) ?>"><?= icon('play', 16) ?>Go</button>
+      </form>
+    <?php endforeach; ?></div>
+  </section>
+  <?php endif; ?>
+  <section class="card">
+    <div class="card-head"><h2><?= icon('chart') ?>Recent</h2><?php if ($recent): ?><a href="/history">All</a><?php endif; ?></div>
+    <?php if (!$recent): ?><div class="empty"><?= mascot_img('fox-study', 110) ?><p>No scores yet. Your finished sets will show here.</p></div>
+    <?php else: ?><ul class="list"><?php foreach ($recent as $a): [$ic, $tone] = kind_style($a['kind']); ?>
+      <li><?= tone_tile($ic, $tone, 18) ?><div><a href="/result?id=<?= (int)$a['id'] ?>" style="color:var(--navy)"><?= e($a['category'] ?? kind_label($a['kind'])) ?></a><span class="cell-sub"><?= e(fmt_date($a['submitted_at'], 'M j')) ?></span></div><?= pill(number_format((float)$a['percent'], 0) . '%', $scoreTone((float)$a['percent'])) ?></li>
+    <?php endforeach; ?></ul><?php endif; ?>
+  </section>
 </div>

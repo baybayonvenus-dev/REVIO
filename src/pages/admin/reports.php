@@ -19,27 +19,24 @@ $levels = rows("select coalesce(level, 'none') as level, count(*) as n from user
 $qs = 'from=' . urlencode($from) . '&to=' . urlencode($to);
 $export = fn(string $type, string $label = 'CSV') => '<a class="button button-secondary button-small" href="/admin/export?type=' . $type . '&' . e($qs) . '">' . icon('download', 18) . $label . '</a>';
 ?>
-<?= heading('chart', 'Reports and analytics', fmt_date($from) . ' – ' . fmt_date($to), '<button class="button button-secondary" type="button" data-print>' . icon('printer') . 'Save as PDF</button>') ?>
-<form class="toolbar">
-  <label style="margin:0">From<input type="date" name="from" value="<?= e($from) ?>"></label>
-  <label style="margin:0">To<input type="date" name="to" value="<?= e($to) ?>"></label>
-  <button class="button button-secondary" style="align-self:flex-end">Apply</button>
-  <span style="flex:1"></span>
-  <?= $export('users', 'Users CSV') ?><?= $export('attempts', 'Attempts CSV') ?>
+<?= heading('chart', 'Reports and analytics', fmt_date($from) . ' – ' . fmt_date($to)) ?>
+<?php ob_start(); ?>
+<?= stat_row([['users', 'New examinees', (int)$summary['new_users']], ['zap', 'Active', (int)$summary['active']], ['clipboard', 'Sets taken', (int)$summary['sets']],
+    ['target', 'Mocks passed', $summary['mock_pass'] === null ? '—' : (int)$summary['mock_pass'] . '%']]) ?>
+<form class="cover-search flow cover-dates">
+  <label>From<input type="date" name="from" value="<?= e($from) ?>"></label>
+  <label>To<input type="date" name="to" value="<?= e($to) ?>"></label>
+  <button class="button button-yellow"><?= icon('check', 20) ?>Apply</button>
 </form>
-<div class="metrics">
-  <div class="stat stat-blue"><span class="stat-icon"><?= icon('users') ?></span><strong><?= (int)$summary['new_users'] ?></strong><span>New examinees</span></div>
-  <div class="stat stat-green"><span class="stat-icon"><?= icon('zap') ?></span><strong><?= (int)$summary['active'] ?></strong><span>Active examinees</span></div>
-  <div class="stat stat-violet"><span class="stat-icon"><?= icon('clipboard') ?></span><strong><?= (int)$summary['sets'] ?></strong><span>Sets taken</span></div>
-  <div class="stat stat-navy"><span class="stat-icon"><?= icon('target') ?></span><strong><?= $summary['mock_pass'] === null ? '—' : (int)$summary['mock_pass'] . '%' ?></strong><span>Mock exams passed</span></div>
-</div>
+<div class="actions"><button class="button button-glass" type="button" data-print><?= icon('printer') ?>PDF</button><?= $export('users', 'Users') ?><?= $export('attempts', 'Attempts') ?></div>
+<?= cover('blue', 'fox-clipboard', 'Reports', fmt_date($from) . ' – ' . fmt_date($to), ob_get_clean()) ?>
 <div class="grid">
   <section class="card">
-    <div class="actions" style="justify-content:space-between;margin-bottom:16px"><h2 style="margin:0"><?= icon('layers') ?>Subject performance</h2><?= $export('categories') ?></div>
+    <div class="card-head"><h2><?= icon('layers') ?>Subject performance</h2><?= $export('categories') ?></div>
     <?php if (!$cats): ?><?= empty_state('chart', 'No answers in this period.') ?><?php else: foreach ($cats as $c): ?><?= bar($c['name'], (float)$c['accuracy'], (int)$c['answers']) ?><?php endforeach; endif; ?>
   </section>
   <section class="card">
-    <div class="actions" style="justify-content:space-between;margin-bottom:16px"><h2 style="margin:0"><?= icon('clipboard') ?>Results by type</h2><?= $export('kinds') ?></div>
+    <div class="card-head"><h2><?= icon('clipboard') ?>Results by type</h2><?= $export('kinds') ?></div>
     <?php if (!$kinds): ?><?= empty_state('clipboard', 'No sets in this period.') ?>
     <?php else: ?><div class="table-wrap"><table class="responsive-table"><thead><tr><th>Type</th><th>Sets</th><th>Average</th><th>≥ 80%</th></tr></thead><tbody>
       <?php foreach ($kinds as $k): $k = array_values($k); ?><tr><td data-label="Type"><?= e(kind_label($k[0])) ?></td><td data-label="Sets"><?= (int)$k[1] ?></td><td data-label="Average"><?= e($k[2]) ?>%</td><td data-label="≥ 80%"><?= (int)$k[3] ?></td></tr><?php endforeach; ?>
@@ -49,7 +46,7 @@ $export = fn(string $type, string $label = 'CSV') => '<a class="button button-se
   </section>
 </div>
 <section class="card">
-  <div class="actions" style="justify-content:space-between;margin-bottom:16px"><h2 style="margin:0"><?= icon('alert') ?>Hardest questions</h2><?= $export('questions') ?></div>
+  <div class="card-head"><h2><?= icon('alert') ?>Hardest questions</h2><?= $export('questions') ?></div>
   <?php if (!$hard): ?><?= empty_state('help', 'Needs at least 3 answers per question in this period.') ?>
   <?php else: ?><div class="table-wrap"><table class="responsive-table"><thead><tr><th>Question</th><th>Topic</th><th>Difficulty</th><th>Answers</th><th>Accuracy</th><th></th></tr></thead><tbody>
     <?php foreach (array_slice($hard, 0, 10) as $h): $h = array_values($h); ?><tr>

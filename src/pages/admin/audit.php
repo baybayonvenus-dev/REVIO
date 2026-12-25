@@ -14,7 +14,11 @@ $list = rows("select l.*, u.full_name from audit_logs l left join users u on u.i
     order by l.created_at desc limit $per offset " . (($page - 1) * $per), $params);
 ?>
 <?= heading('list', 'Audit logs', "$total events") ?>
-<form class="toolbar"><div class="search"><?= icon('search', 18) ?><input name="q" value="<?= e(get('q')) ?>" placeholder="Action, details, or admin" aria-label="Search logs"></div><button class="button button-secondary">Search</button></form>
+<?php ob_start(); ?>
+<form class="cover-search flow" data-autosubmit><span class="search"><?= icon('search', 18) ?><input name="q" value="<?= e(get('q')) ?>" placeholder="Action, details, or admin" aria-label="Search logs"></span>
+  <button class="button button-yellow" aria-label="Search"><?= icon('search', 20) ?><span>Search</span></button></form>
+<?php $filters = ob_get_clean(); ?>
+<?= cover('navy', 'fox-clipboard', number_format($total) . ' event' . ($total === 1 ? '' : 's'), 'What every admin did, newest first.', $filters) ?>
 <section class="card">
 <?php if (!$list): ?><?= empty_state('list', 'No events found.') ?>
 <?php else: ?>
