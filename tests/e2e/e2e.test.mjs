@@ -198,6 +198,7 @@ test('Google sign-in: new, existing, unconfirmed, and refused accounts', async (
   for (const page of ['/login', '/register']) expectText(await new Visitor().get(page), /href="\/google"/);
   assert.ok(!/href="\/google"/.test((await new Visitor().get('/admin/login')).html), 'not for admins');
   assert.ok(!/href="\/google"/.test((await new Visitor().get('/')).html), 'the landing page stays simple');
+  for (const page of ['/', '/features', '/how-it-works', '/about']) expectText(await new Visitor().get(page), new RegExp(`<nav class="tabbar"[^]*href="${page}" class="active"`));   // phone tab bar
 
   let v = await signIn({ email: 'Gia@gmail.com' });
   assert.equal(v.to, '/dashboard');

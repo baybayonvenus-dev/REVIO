@@ -212,6 +212,8 @@ if(chat){
   // First visit this session: Revi says hi next to the button for a few seconds.
   if(!sessionStorage.getItem('revio-chat-seen')){setTimeout(()=>chat.classList.add('tip'),1500);setTimeout(()=>chat.classList.remove('tip'),9000);}
 }
+// Phones: Revi's chat button waits until the visitor scrolls, so it does not cover the first screen's buttons.
+const onScroll=()=>document.body.classList.toggle('scrolled',scrollY>160);addEventListener('scroll',onScroll,{passive:true});onScroll();
 // Home page: sections slide in once, and the mini quiz checks answers in the browser.
 const rise=document.querySelectorAll('.rise');
 if(rise.length&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const io=new IntersectionObserver(all=>all.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('wait');e.target.classList.add('in');io.unobserve(e.target);}}),{rootMargin:'0px 0px -10% 0px'});
