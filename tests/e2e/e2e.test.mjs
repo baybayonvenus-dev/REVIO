@@ -268,6 +268,7 @@ test('practice set: start, submit, score, streak', async () => {
   assert.equal((await v.post(set.url, set.answers)).to, `/result?id=${set.id}`);
   await expectScored(v, set.id);
   expectText(await v.get('/dashboard'), /Study streak<\/span><strong>1 day</);
+  expectText(await v.get('/dashboard'), /name="category_id" value="\d+"/);   // subject cards start a practice set
 });
 
 test('text that contains the SQL word "returning" is saved', async () => {

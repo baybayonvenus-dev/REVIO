@@ -186,7 +186,7 @@ if(chat){
   const render=()=>{log.innerHTML='';log.appendChild(welcome.content.cloneNode(true));hist.forEach(m=>add(m.role==='user'?'user':'bot',m.text,m));log.scrollTop=log.scrollHeight;};
   const grow=()=>{input.style.height='auto';input.style.height=Math.min(input.scrollHeight,120)+'px';};
   const open=on=>{panel.hidden=!on;chat.classList.toggle('open',on);chat.classList.remove('tip');launch.setAttribute('aria-expanded',on);
-    if(on){sessionStorage.setItem('revio-chat-seen','1');log.scrollTop=log.scrollHeight;if(matchMedia('(pointer:fine)').matches)input.focus();}else launch.focus();};
+    if(on){sessionStorage.setItem('revio-chat-seen','1');log.scrollTop=log.scrollHeight;if(matchMedia('(pointer:fine)').matches)input.focus();}else(launch.offsetParent?launch:document.querySelector('.chat-top')||launch).focus();};
   const ask=async text=>{text=text.trim();if(!text||busy)return;busy=true;send.disabled=true;
     const prior=hist.slice(-10).map(m=>({role:m.role,text:m.text}));add('user',text);hist.push({role:'user',text});save();input.value='';grow();
     const wait=add('bot','');wait.classList.add('typing');wait.querySelector('.chat-bubble').innerHTML='<span class="chat-think">Revi is thinking</span><i></i><i></i><i></i>';

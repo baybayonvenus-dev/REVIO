@@ -240,6 +240,16 @@ function subject_cards(): string
     return '<div class="pops pops-5">' . $html . '</div>';
 }
 
+/** Colour button for one exam subject, placed inside a /start practice form. $pct is the mastery, null when not practised yet. */
+function subject_button(int $id, string $name, ?float $pct, string $note): string
+{
+    $tone = cat_style($name)[1];
+    $img = ['amber' => 'verbal', 'red' => 'numerical', 'violet' => 'analytical', 'green' => 'clerical'][$tone] ?? 'general';
+    return '<button class="learn hue-' . $tone . '" name="category_id" value="' . $id . '">' . art("sub-$img", '', 120)
+        . '<span class="learn-go">' . icon('play', 18) . '</span><strong>' . e($name) . '</strong><small>' . e($note) . '</small>'
+        . '<span class="learn-score"><span class="bar"><span style="width:' . (int)$pct . '%"></span></span><b>' . ($pct === null ? 'New' : round($pct) . '%') . '</b></span></button>';
+}
+
 /** Closing sign-up banner shared by the public pages. */
 function cta_band(): string
 {
@@ -425,6 +435,7 @@ function render_layout(string $layout, string $title, string $content): void
     <?php if ($h = $GLOBALS['revio_heading'] ?? null): ?>
     <div class="appbar-title"><span class="heading-icon"><?= icon($h[0], 26) ?></span><div><strong><?= e($h[1]) ?></strong><?= $h[2] !== '' ? '<small>' . e($h[2]) . '</small>' : '' ?></div></div>
     <?php else: ?><span class="appbar-title"></span><?php endif; ?>
+    <?php if (!$isAdmin): ?><button type="button" class="icon-button chat-top" data-chat-open aria-label="Chat with Revi"><?= fox_face(36) ?></button><?php endif; ?>
     <a class="icon-button bell" href="<?= $bell ?>" aria-label="Notifications"><?= icon('bell', 22) ?><?= !empty($badge[$bell]) ? '<b class="dot-badge">' . $badge[$bell] . '</b>' : '' ?></a>
     <a class="icon-button help-link" href="<?= $isAdmin ? '/admin/settings' : '/feedback' ?>" aria-label="Help"><?= icon('help', 22) ?></a>
     <details class="menu">

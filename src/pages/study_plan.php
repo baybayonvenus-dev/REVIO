@@ -16,8 +16,8 @@ $sub = $user['exam_date'] ? 'Exam on ' . fmt_date($user['exam_date']) : 'Next 14
       <?= pill(['study' => 'Study', 'mock' => 'Mock exam', 'exam' => 'Exam day'][$day['type']], ['study' => 'blue', 'mock' => 'violet', 'exam' => 'red'][$day['type']]) ?></h2>
     <?php if ($day['type'] === 'exam'): ?><p>Rest, review your notes lightly, and bring your requirements. Good luck!</p>
     <?php elseif ($day['type'] === 'mock'): ?><p style="margin-bottom:16px">Take a full timed mock exam to check your pace and readiness.</p><a class="button button-secondary button-small" href="/exams">Go to exams</a>
-    <?php else: ?><ul class="list"><?php foreach ($day['topics'] as $t): $band = mastery_label($t['pct'], $r['weak'], $r['strong']); ?>
-      <li><div><strong><?= e($t['name']) ?></strong><span class="cell-sub"><?= e($t['category']) ?> · read, then answer an adaptive set</span></div><?= pill($band, band_tone($band)) ?>
+    <?php else: ?><ul class="list"><?php foreach ($day['topics'] as $t): $band = mastery_label($t['pct'], $r['weak'], $r['strong']); [$ic, $tone] = cat_style($t['category']); ?>
+      <li><?= tone_tile($ic, $tone, 18) ?><div><strong style="color:var(--navy)"><?= e($t['name']) ?></strong><span class="cell-sub plan-sub"><?= e($t['category']) ?> <?= pill($band, band_tone($band)) ?></span></div>
         <?= isset($materialFor[$t['category_id']]) ? '<a class="button button-secondary button-small" href="/materials?category=' . (int)$t['category_id'] . '">Read</a>' : '' ?></li>
     <?php endforeach; ?></ul><?php endif; ?>
   </section>

@@ -41,7 +41,7 @@ $back = '/result?id=' . (int)$attempt['id'] . ($wrongOnly ? '&wrong=1' : '');
 </div>
 <?php if ($user['role'] === 'examinee'): ?><?php $ctx = $pct < $r['weak'] ? 'low_score' : ($pct >= $r['strong'] ? 'high_score' : 'tip'); ?><?= mascot_card(mascot($ctx), $ctx) ?><?php endif; ?>
 <div class="grid">
-  <section class="card">
+  <section class="card score-card hue-<?= $pct >= $pass ? 'green' : 'navy' ?>">
     <h2><?= icon('target') ?>Score</h2>
     <div class="actions" style="gap:16px;margin-bottom:16px"><span class="big-number"><?= number_format($pct, 1) ?>%</span><?= $pct >= $pass ? pill("Passed ($pass%)", 'green') : pill("Below $pass%", 'red') ?></div>
     <div class="facts">

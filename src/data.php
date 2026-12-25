@@ -57,14 +57,14 @@ function readiness_for(array $user, ?array $mocks = null): array
 {
     $mocks = array_map('floatval', $mocks ?? array_column(rows("select percent from attempts where user_id = ? and kind = 'mock'
         and submitted_at is not null order by submitted_at desc limit 10", [$user['id']]), 'percent'));
-    $cats = array_column(category_rollup(topic_mastery((int)$user['id'], (string)$user['level'])), 'pct', 'name');
-    return readiness($mocks, $cats, [
+    $subjects = category_rollup(topic_mastery((int)$user['id'], (string)$user['level']));
+    return readiness($mocks, array_column($subjects, 'pct', 'name'), [
         'ready' => setting_int('ready_mock_avg', 80),
         'almost' => setting_int('almost_mock_avg', 70),
         'min_mocks' => setting_int('min_mocks', 2),
         'max_sd' => setting_int('max_score_sd', 10),
         'min_category' => setting_int('min_category', 70),
-    ]);
+    ]) + ['subjects' => $subjects];
 }
 
 // ---------- Question selection ----------

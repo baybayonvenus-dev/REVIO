@@ -93,15 +93,8 @@ $tileForm = fn(string $kind, string $class, string $ic, string $label, string $s
           <label class="chip"><input type="radio" name="difficulty" value="<?= $v ?>" <?= $v === '' ? 'checked' : '' ?>><?php if ($dot): ?><i class="<?= $dot ?>"></i><?php endif; ?><?= e($lbl) ?></label>
         <?php endforeach; ?>
       </div>
-      <div class="subject-grid">
-      <?php foreach ($cats as $c): [$ic, $tone] = cat_style($c['name']); $m = $mastery[$c['id']]['pct'] ?? null; ?>
-        <button class="subject-card" name="category_id" value="<?= (int)$c['id'] ?>">
-          <?= tone_tile($ic, $tone) ?>
-          <span class="subject-name"><?= e($c['name']) ?></span>
-          <span class="bar"><span class="bar-<?= $m === null ? 'blue' : $scoreTone($m) ?>" style="width:<?= $m === null ? 0 : max(3, (int)$m) ?>%"></span></span>
-          <span class="subject-meta"><b><?= (int)($qCount[$c['id']] ?? 0) ?> questions</b><span><?= icon('play', 16) ?>Start</span></span>
-        </button>
-      <?php endforeach; ?>
+      <div class="learns">
+      <?php foreach ($cats as $c): ?><?= subject_button((int)$c['id'], $c['name'], $mastery[$c['id']]['pct'] ?? null, (int)($qCount[$c['id']] ?? 0) . ' questions') ?><?php endforeach; ?>
       </div>
     </form>
     <form method="post" action="/start" class="card">
