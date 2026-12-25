@@ -429,10 +429,21 @@ function render_layout(string $layout, string $title, string $content): void
     try { $user = current_user(); } catch (Throwable) {}
     $path = rtrim(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/', '/') ?: '/';
     $logo = '<img src="' . asset('img/logo.webp') . '" width="220" height="85" alt="' . e($site) . '">';
+    // Only anonymous entry pages can move between origins. Session cookies stay on their original host.
+    $entry = !$user && http_response_code() === 200
+        && in_array($path, ['/', '/features', '/how-it-works', '/about', '/privacy', '/terms', '/login', '/register', '/forgot'], true);
+    if ($entry && $_SERVER['REQUEST_METHOD'] === 'HEAD' && $_SERVER['HTTP_HOST'] === 'www.reviocse.tech') {
+        header('Access-Control-Allow-Origin: https://revio-brown-nu.vercel.app');
+        header('Access-Control-Expose-Headers: X-Revio-Ready');
+        header('X-Revio-Ready: 1');
+    }
     ?><!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<?php if ($entry && $_SERVER['REQUEST_METHOD'] === 'GET' && $_SERVER['HTTP_HOST'] === 'revio-brown-nu.vercel.app'): ?>
+<script nonce="<?= csp_nonce() ?>"><?php readfile(ROOT . '/assets/prefer-domain.js'); ?></script>
+<?php endif; ?>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?= e($title ? "$title · $site" : $site) ?></title>
 <meta name="description" content="An adaptive web-based Civil Service Examination review and self-assessment platform.">

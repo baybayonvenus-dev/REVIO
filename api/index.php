@@ -86,6 +86,7 @@ header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: same-origin');
 header('X-Frame-Options: DENY');
 header("Content-Security-Policy: default-src 'self'; script-src 'self' 'nonce-" . csp_nonce() . "'; style-src 'self' 'unsafe-inline'; "
+    . "connect-src 'self' https://www.reviocse.tech; "
     . "img-src 'self' data: https:; frame-src 'self' https://drive.google.com; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'");
 
 try {
