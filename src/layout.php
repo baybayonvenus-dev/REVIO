@@ -460,7 +460,7 @@ function render_layout(string $layout, string $title, string $content): void
 <?php else: ?>
 <?= site_nav($path, 'light') ?>
 <main class="public"><?= $content ?></main>
-<footer class="public-foot"><?= flag_waves('flag-waves foot-waves', false, true) ?><div class="foot-inner"><img src="<?= asset('img/logo.webp') ?>" width="160" height="62" alt="REVIO"><p>An Adaptive Web-Based Civil Service Examination Review and Self-Assessment Platform</p><nav class="foot-links"><a href="/">Home</a><a href="/features">Features</a><a href="/how-it-works">How It Works</a><a href="/about">About</a><a href="/login">Login</a><a href="/register">Create Account</a></nav><small>© <?= date('Y') ?> <?= e($site) ?></small></div></footer>
+<footer class="public-foot"><?= flag_waves('flag-waves foot-waves', false, true) ?><div class="foot-inner"><img src="<?= asset('img/logo.webp') ?>" width="160" height="62" alt="REVIO"><p>An Adaptive Web-Based Civil Service Examination Review and Self-Assessment Platform</p><nav class="foot-links"><a href="/">Home</a><a href="/features">Features</a><a href="/how-it-works">How It Works</a><a href="/about">About</a><a href="/login">Login</a><a href="/register">Create Account</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav><small>© <?= date('Y') ?> <?= e($site) ?></small></div></footer>
 <?= chat_widget($user) ?>
 <?php endif; ?>
 <?php if ($flash): ?>

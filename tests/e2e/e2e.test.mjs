@@ -248,7 +248,7 @@ test('/ping reaches the database every time, so the free Supabase project stays 
 test('every page opens for the right people only', async () => {
   const guest = new Visitor(), examinee = await member('pages@example.test'), admin = await member('pages-admin@example.test', { role: 'admin' });
   const pages = [
-    [guest, ['/', '/features', '/how-it-works', '/about', '/login', '/register', '/forgot', '/reset', '/admin/login']],
+    [guest, ['/', '/features', '/how-it-works', '/about', '/privacy', '/terms', '/login', '/register', '/forgot', '/reset', '/admin/login']],
     [examinee, ['/dashboard', '/exams', '/mock', '/materials', '/analytics', '/readiness', '/study-plan', '/history', '/mistakes', '/bookmarks', '/profile', '/achievements', '/feedback', '/notifications', '/location', '/payment']],
     [admin, ['', '/users', '/questions', '/categories', '/topics', '/materials', '/announcements', '/achievements', '/mascot', '/exam-settings', '/rules', '/settings', '/attempts', '/feedback', '/reports', '/audit', '/backup', '/map', '/payments', '/payment-setup', '/account'].map(p => '/admin' + p)],
   ];

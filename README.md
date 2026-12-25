@@ -102,7 +102,9 @@ Email is sent with PHPMailer over SMTP. Set the `SMTP_*` values from `.env.examp
 1. In [Google Cloud Console](https://console.cloud.google.com/auth/clients), create a project and set up **Google Auth Platform** with the audience **External**.
 2. Create a client of type **Web application**. Add `https://YOUR-DOMAIN/google/callback` and `http://localhost:8000/google/callback` as authorized redirect URIs.
 3. Put the client ID and secret in `.env`, and in Vercel's environment variables.
-4. In **Audience**, publish the app. Google asks for a complete **Branding** page first.
+4. In **Branding**, add the home page, `https://YOUR-DOMAIN/privacy`, and `https://YOUR-DOMAIN/terms`. Then publish the app in **Audience**.
+
+The texts are in `src/pages/site/privacy.php` and `terms.php`. Update them when REVIO collects or shares something new.
 
 A Google account opens the REVIO account with the same email, or creates one that needs no emailed code. If that email was registered but never confirmed, the old password stops working, because its owner was never proven. Only Gmail and Google Workspace addresses are accepted, and admins always use `/admin/login`. Someone who signed up with Google can set a password through "Forgot password?". The code is in `src/pages/google.php`.
 
