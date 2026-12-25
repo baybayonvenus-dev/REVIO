@@ -195,8 +195,9 @@ test('Google sign-in: new, existing, unconfirmed, and refused accounts', async (
     assert.ok(!v.cookies.has('revio_session'));
   };
   const account = email => one('select * from users where email = $1', [email]);
-  for (const page of ['/', '/login', '/register']) expectText(await new Visitor().get(page), /href="\/google"/);
+  for (const page of ['/login', '/register']) expectText(await new Visitor().get(page), /href="\/google"/);
   assert.ok(!/href="\/google"/.test((await new Visitor().get('/admin/login')).html), 'not for admins');
+  assert.ok(!/href="\/google"/.test((await new Visitor().get('/')).html), 'the landing page stays simple');
 
   let v = await signIn({ email: 'Gia@gmail.com' });
   assert.equal(v.to, '/dashboard');

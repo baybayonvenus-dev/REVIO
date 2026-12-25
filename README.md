@@ -97,7 +97,7 @@ Email is sent with PHPMailer over SMTP. Set the `SMTP_*` values from `.env.examp
 
 ## Google sign-in
 
-"Continue with Google" is on the landing, sign-in, and registration pages. It appears only when `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` are set.
+"Continue with Google" is on the sign-in and registration pages. It appears only when `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` are set.
 
 1. In [Google Cloud Console](https://console.cloud.google.com/auth/clients), create a project and set up **Google Auth Platform** with the audience **External**.
 2. Create a client of type **Web application**. Add `https://YOUR-DOMAIN/google/callback` and `http://localhost:8000/google/callback` as authorized redirect URIs.

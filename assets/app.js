@@ -212,6 +212,19 @@ if(chat){
   // First visit this session: Revi says hi next to the button for a few seconds.
   if(!sessionStorage.getItem('revio-chat-seen')){setTimeout(()=>chat.classList.add('tip'),1500);setTimeout(()=>chat.classList.remove('tip'),9000);}
 }
+// Home page: sections slide in once, and the mini quiz checks answers in the browser.
+const rise=document.querySelectorAll('.rise');
+if(rise.length&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const io=new IntersectionObserver(all=>all.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('wait');e.target.classList.add('in');io.unobserve(e.target);}}),{rootMargin:'0px 0px -10% 0px'});
+  rise.forEach(el=>{el.classList.add('wait');io.observe(el);});}
+const quiz=document.querySelector('[data-quiz]');
+if(quiz){const cards=[...quiz.querySelectorAll('.quiz-q')],end=quiz.querySelector('.quiz-end'),say=quiz.querySelector('.quiz-say');let score=0;
+  cards.forEach((card,i)=>{const choices=[...card.querySelectorAll('.quiz-choices button')],why=card.querySelector('[data-why]'),next=card.querySelector('.quiz-next');
+    choices.forEach((b,n)=>b.onclick=()=>{const right=+card.dataset.right,ok=n===right;if(ok)score++;else b.classList.add('bad');
+      choices[right].classList.add('good');choices.forEach(c=>c.disabled=true);
+      why.textContent=(ok?'Correct! ':'Not quite. ')+why.dataset.why;say.textContent=ok?'Great job!':'Good try! Now you know.';next.hidden=false;next.focus({preventScroll:true});});
+    next.onclick=()=>{card.hidden=true;const to=cards[i+1]||end;to.hidden=false;
+      if(to===end){end.querySelector('strong').textContent=score+' / '+cards.length;say.textContent='Ready for the real review?';end.querySelector('a').focus({preventScroll:true});}
+      else{say.textContent='Here is the next one!';to.querySelector('button').focus({preventScroll:true});}};});}
 // Phones: the section tabs scroll sideways, so bring the open one into view.
 const tab=document.querySelector('.subnav a.active');if(tab)tab.parentElement.scrollLeft=tab.offsetLeft-(tab.parentElement.clientWidth-tab.offsetWidth)/2;
 })();

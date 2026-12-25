@@ -205,22 +205,13 @@ function art(string $name, string $alt = '', int $size = 120): string
 /** Landing hero artwork: faded student photo, flag ribbon, and Revi under the Philippine sun. Used by the landing and sign-in pages. */
 function hero_art(): string
 {
-    // Philippine-flag sun: 8 rays of 3 beams each, plus 3 stars.
-    $rays = '';
-    for ($i = 0; $i < 8; $i++) {
-        foreach ([-9 => 70, 0 => 84, 9 => 70] as $tilt => $len) $rays .= '<path d="M-4 -40 0 -' . $len . ' 4 -40z" transform="rotate(' . ($i * 45 + $tilt) . ')"/>';
-    }
-    $star = fn($x, $y) => '<path transform="translate(' . $x . ' ' . $y . ') scale(1.3)" d="m0-10 2.4 6.9h7.1l-5.8 4.3 2.2 6.9L0 3.9l-5.9 4.2 2.2-6.9-5.8-4.3h7.1z"/>';
     $ribbon = '';
     foreach ([[150, '#1f5af0', 42], [192, '#ffffff', 30], [228, '#e8394a', 34], [256, '#ffc933', 8]] as [$y, $color, $w]) {
         $ribbon .= '<path d="M0 ' . $y . 'C260 ' . ($y - 110) . ' 520 ' . ($y + 100) . ' 1080 ' . ($y - 60) . '" stroke="' . $color . '" stroke-width="' . $w . '" fill="none" vector-effect="non-scaling-stroke"/>';
     }
     return '<div class="lh-art" aria-hidden="true"><div class="lh-bg" style="background-image:url(' . asset('img/hero-student.webp') . ')"></div>'
-        . '<svg class="lh-corner" viewBox="0 0 320 180"><path d="M-10 78C90 40 200 48 320 118" stroke="#ffc933" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M0 180V118C100 84 210 98 300 160C200 128 100 134 0 180Z" fill="#1f5af0"/></svg>'
         . '<svg class="lh-ribbon" viewBox="0 0 1000 300" preserveAspectRatio="none">' . $ribbon . '</svg>'
-        . '<div class="lh-fox"><svg class="lh-sun" viewBox="-110 -110 220 220"><g fill="#ffc933"><circle r="34"/>' . $rays . '</g><g fill="#ffc933">' . $star(-88, -70) . $star(0, -94) . $star(88, -70) . '</g></svg>'
-        . '<svg class="lh-spark" viewBox="0 0 100 100"><g stroke="#ffc933" stroke-width="10" stroke-linecap="round"><path d="M50 8v26"/><path d="M14 30l18 16"/><path d="M84 26 68 44"/></g></svg>'
-        . '<img src="' . asset('img/fox-coach.webp') . '" width="480" height="480" alt="" fetchpriority="high"></div></div>';
+        . '<div class="lh-fox"><img src="' . asset('img/fox-coach.webp') . '" width="480" height="480" alt="" fetchpriority="high"></div></div>';
 }
 
 /** Closing sign-up banner shared by the public pages. */
