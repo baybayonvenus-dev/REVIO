@@ -214,6 +214,32 @@ function hero_art(): string
         . '<div class="lh-fox"><img src="' . asset('img/fox-coach.webp') . '" width="480" height="480" alt="" fetchpriority="high"></div></div>';
 }
 
+/** Strip of subjects and features that slides across the page. The list is printed twice so the loop has no gap. */
+function marquee(): string
+{
+    $row = '';
+    foreach (['Verbal Ability', 'Numerical Ability', 'Analytical Ability', 'Clerical Ability', 'General Information', '3D Logic', 'Charts and Tables', 'Mock Exams'] as $t) $row .= '<span>' . icon('star', 18) . $t . '</span>';
+    return '<div class="marquee" aria-hidden="true"><div class="marquee-row">' . $row . $row . '</div></div>';
+}
+
+/** One colour card per exam subject, with its topics and exam levels. */
+function subject_cards(): string
+{
+    $html = '';
+    foreach ([
+        ['Verbal Ability', 'sub-verbal', ['Vocabulary', 'Grammar', 'Reading comprehension'], ['Professional', 'Subprofessional']],
+        ['Numerical Ability', 'sub-numerical', ['Basic operations', 'Word problems', 'Number series'], ['Professional', 'Subprofessional']],
+        ['Analytical Ability', 'sub-analytical', ['Logic and analogies', 'Assumptions', 'Charts and data'], ['Professional']],
+        ['Clerical Ability', 'sub-clerical', ['Filing', 'Spelling', 'Office procedures'], ['Subprofessional']],
+        ['General Information', 'sub-general', ['Constitution and RA 6713', 'Human rights', 'Environment'], ['Professional', 'Subprofessional']],
+    ] as [$name, $img, $topics, $levels]) {
+        $html .= '<article class="pop hue-' . cat_style($name)[1] . ' rise">' . art($img, '', 200) . '<h3>' . $name . '</h3><ul class="checks">';
+        foreach ($topics as $t) $html .= '<li>' . icon('check', 18) . $t . '</li>';
+        $html .= '</ul><div class="tags"><span>' . implode('</span><span>', $levels) . '</span></div></article>';
+    }
+    return '<div class="pops pops-5">' . $html . '</div>';
+}
+
 /** Closing sign-up banner shared by the public pages. */
 function cta_band(): string
 {

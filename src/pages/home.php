@@ -10,13 +10,6 @@ $quiz = [
     ['Analytical Ability', 'What number comes next? 3, 6, 12, 24, …', ['30', '36', '42', '48'], 3, 'Each number is double the one before it: 24 × 2 = 48.'],
     ['General Information', 'What is Republic Act No. 6713 about?', ['Conduct of public officials and employees', 'Clean air', 'Data privacy', 'Solid waste'], 0, 'RA 6713 is the Code of Conduct and Ethical Standards for Public Officials and Employees.'],
 ];
-$subjects = [
-    ['Verbal Ability', 'Vocabulary, grammar, and reading comprehension', 1, 1],
-    ['Numerical Ability', 'Basic operations, word problems, and number series', 1, 1],
-    ['Analytical Ability', 'Logic, analogies, assumptions, and data', 1, 0],
-    ['Clerical Ability', 'Filing, spelling, and office procedures', 0, 1],
-    ['General Information', 'Constitution, RA 6713, human rights, and environment', 1, 1],
-];
 $faq = [
     'Is REVIO free?' => 'Creating an account is free. ' . (payment_on() ? 'Current price: ' . price_note() : 'All reviews and exams are free right now.'),
     'Are these the actual exam questions?' => 'No. They are practice questions that follow the subject areas of the Civil Service Examination.',
@@ -44,49 +37,44 @@ $faq = [
   </div>
 </section>
 
-<div class="marquee" aria-hidden="true"><div class="marquee-row"><?php for ($i = 0; $i < 2; $i++) foreach (['Verbal Ability', 'Numerical Ability', 'Analytical Ability', 'Clerical Ability', 'General Information', '3D Logic', 'Charts and Tables', 'Mock Exams'] as $t): ?><span><?= icon('star', 18) ?><?= e($t) ?></span><?php endforeach; ?></div></div>
+<?= marquee() ?>
 
 <div class="container home">
   <section class="landing-section rise" id="try">
     <div class="section-head"><span class="eyebrow">Try it now</span><h2>Can you answer these?</h2><p>Four quick questions. No account needed.</p></div>
-    <div class="quiz" data-quiz>
-      <div class="quiz-card">
-        <?php foreach ($quiz as $i => [$subject, $question, $choices, $right, $why]): ?>
-        <div class="quiz-q" data-right="<?= $right ?>"<?= $i ? ' hidden' : '' ?>>
-          <div class="quiz-top"><?= pill($subject, cat_style($subject)[1]) ?><span><?= $i + 1 ?> of <?= count($quiz) ?></span></div>
-          <h3><?= e($question) ?></h3>
-          <div class="quiz-choices"><?php foreach ($choices as $n => $c): ?><button type="button"><b><?= 'ABCD'[$n] ?></b><span><?= e($c) ?></span></button><?php endforeach; ?></div>
-          <div class="quiz-foot" role="status"><p data-why="<?= e($why) ?>">Pick one answer.</p><button type="button" class="button quiz-next" hidden><?= $i + 1 < count($quiz) ? 'Next question' : 'See my score' ?><?= icon('arrow-right', 18) ?></button></div>
-        </div>
-        <?php endforeach; ?>
-        <div class="quiz-end" hidden><strong></strong><h3>Nice warm-up!</h3><p>The free diagnostic test checks every subject and shows what to study first.</p><a class="button button-lg" href="/register"><?= icon('play', 22) ?>Start my diagnostic</a></div>
+    <div class="quiz hue-navy" data-quiz>
+      <?php foreach ($quiz as $i => [$subject, $question, $choices, $right, $why]): ?>
+      <div class="quiz-q" data-right="<?= $right ?>"<?= $i ? ' hidden' : '' ?>>
+        <div class="quiz-top"><span class="eyebrow"><?= e($subject) ?></span><div class="quiz-steps" aria-hidden="true"><?php foreach ($quiz as $n => $q): ?><i<?= $n <= $i ? ' class="on"' : '' ?>></i><?php endforeach; ?></div><strong><?= $i + 1 ?> of <?= count($quiz) ?></strong></div>
+        <h3><?= e($question) ?></h3>
+        <div class="quiz-choices"><?php foreach ($choices as $n => $c): ?><button type="button" class="hue-<?= ['red', 'amber', 'violet', 'green'][$n] ?>"><b><?= 'ABCD'[$n] ?></b><span><?= e($c) ?></span></button><?php endforeach; ?></div>
+        <div class="quiz-foot" role="status"><p data-why="<?= e($why) ?>">Pick one answer.</p><button type="button" class="button button-yellow button-lg quiz-next" hidden><?= $i + 1 < count($quiz) ? 'Next question' : 'See my score' ?><?= icon('arrow-right', 20) ?></button></div>
       </div>
-      <div class="quiz-fox"><p class="quiz-say" aria-hidden="true">Pick an answer. I'll check it!</p><?= mascot_img('fox-study', 280) ?></div>
+      <?php endforeach; ?>
+      <div class="quiz-end" hidden><strong></strong><h3>Nice warm-up!</h3><p>The free diagnostic test checks every subject and shows what to study first.</p><a class="button button-yellow button-lg" href="/register"><?= icon('play', 22) ?>Start my diagnostic</a></div>
     </div>
   </section>
 
   <section class="landing-section">
     <div class="section-head rise"><span class="eyebrow">Why REVIO</span><h2>A reviewer that learns with you</h2><p>REVIO studies your answers and builds the review around you.</p></div>
     <div class="bento">
-      <article class="box box-wide rise"><div><h3>Practice that adapts</h3><p>More questions from your weak topics. Missed ones come back.</p></div>
-        <div class="box-bars" role="img" aria-label="Sample progress by subject"><?php foreach ([['Verbal', 84, 'green'], ['Numerical', 48, 'red'], ['Analytical', 66, 'amber'], ['General Info', 76, 'blue']] as [$t, $p, $tone]): ?><div><span><?= $t ?></span><i><b class="bar-<?= $tone ?>" style="width:<?= $p ?>%"></b></i></div><?php endforeach; ?><small>Sample progress</small></div></article>
-      <article class="box box-center rise"><?= ring(82, 'Ready', 'green', 128) ?><h3>Know when you're ready</h3><p>One score from your mock exams and mastery.</p></article>
+      <article class="box box-wide hue-blue adapt rise">
+        <div><h3>Practice that adapts</h3><ul class="checks"><li><?= icon('check', 18) ?>Weak topics come first</li><li><?= icon('check', 18) ?>Missed questions come back</li><li><?= icon('check', 18) ?>Harder as you improve</li></ul><div class="tags"><span>Sample progress</span></div></div>
+        <div class="adapt-chart" role="img" aria-label="Sample progress by subject: Verbal 84%, Numerical 48%, Analytical 66%, General Information 76%"><?php foreach ([['Verbal', 84, '#35d684'], ['Numerical', 48, '#ff7b88'], ['Analytical', 66, '#ffc933'], ['General', 76, '#ffffff']] as [$t, $p, $color]): ?><div><i><b style="height:<?= $p ?>%;background:<?= $color ?>"><em><?= $p ?>%</em></b></i><span><?= $t ?></span></div><?php endforeach; ?></div>
+      </article>
+      <article class="box box-center box-mint rise"><?= ring(82, 'Sample', 'green', 150) ?><h3>Know when you're ready</h3><p>One score from your mock exams and mastery.</p></article>
       <article class="box box-navy box-center rise"><div class="cube" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><h3>3D logic</h3><p>Cubes, nets, and paper folding.</p></article>
       <article class="box box-yellow box-center rise"><?= art('feat-mock', '', 120) ?><h3>Timed mock exams</h3><p>Real time limits and an 80% passing mark.</p></article>
       <article class="box box-wide rise"><div><h3>A plan for every day</h3><p>Fourteen days of focus topics that count down to your exam.</p></div>
         <div class="box-days" role="img" aria-label="Sample week in a study plan"><?php foreach (['Mon' => 'book', 'Tue' => 'calculator', 'Wed' => 'cube', 'Thu' => 'briefcase', 'Fri' => 'book', 'Sat' => 'clock', 'Sun' => 'award'] as $d => $ic): ?><span><small><?= $d ?></small><?= icon($ic, 22) ?></span><?php endforeach; ?></div></article>
-      <article class="box box-center rise"><?= art('feat-badges', '', 120) ?><h3>Streaks and badges</h3><p>Small wins that keep you going.</p></article>
+      <article class="box box-center hue-violet rise"><?= art('feat-badges', '', 120) ?><h3>Streaks and badges</h3><p>Small wins that keep you going.</p></article>
     </div>
     <div class="actions rise" style="justify-content:center;margin-top:24px"><a class="button button-outline" href="/features"><?= icon('grid', 18) ?>See all features</a></div>
   </section>
 
   <section class="landing-section">
     <div class="section-head rise"><span class="eyebrow">Exam coverage</span><h2>Every subject, both levels</h2></div>
-    <div class="areas">
-      <?php foreach ($subjects as [$name, $text, $pro, $sub]): [$ic, $tone] = cat_style($name); ?>
-      <article class="area rise"><?= tone_tile($ic, $tone, 26) ?><div><h3><?= e($name) ?></h3><p><?= e($text) ?></p><div class="area-levels"><?= $pro ? pill('Professional', 'blue') : '' ?><?= $sub ? pill('Subprofessional', 'green') : '' ?></div></div></article>
-      <?php endforeach; ?>
-    </div>
+    <?= subject_cards() ?>
   </section>
 
   <section class="band">

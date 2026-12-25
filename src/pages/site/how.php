@@ -19,37 +19,39 @@ $faq = [
     <p class="lead-lg">REVIO learns from every answer you give and turns it into a clear plan: what to study, what to practice, and when you are ready.</p>
     <div class="actions"><a class="button button-lg" href="/register"><?= icon('user-plus', 22) ?>Create Account</a><a class="button button-outline button-lg" href="/features"><?= icon('grid', 22) ?>See features</a></div>
   </div>
-  <div class="hero-img"><img src="<?= photo('how-hero', 'login-student') ?>" width="1200" height="800" alt="Students reviewing together" fetchpriority="high"><?= flag_waves('flag-waves', false) ?><?= mascot_img('fox-coach', 180) ?></div>
+  <div class="hero-img"><img src="<?= photo('how-hero', 'login-student') ?>" width="1200" height="800" alt="Students reviewing together" fetchpriority="high"><?= mascot_img('fox-coach', 180) ?></div>
 </section>
+
+<?= marquee() ?>
 
 <div class="container">
   <section class="landing-section">
     <div class="section-head"><span class="eyebrow">Your journey</span><h2>Four simple steps</h2></div>
-    <div class="steps-line">
-      <div class="step-card"><span class="step-num">1</span><?= mascot_img('fox-clipboard', 110) ?><h3>Create your account</h3><p>Sign up and enter the 6-digit code we email you. Then pick Professional or Subprofessional.</p></div>
-      <div class="step-card"><span class="step-num">2</span><?= art('feat-diagnostic', 'Diagnostic test', 110) ?><h3>Take the diagnostic</h3><p>Answer a short test across all subjects. REVIO maps your strong and weak topics.</p></div>
-      <div class="step-card"><span class="step-num">3</span><?= art('feat-adaptive', 'Adaptive practice', 110) ?><h3>Practice every day</h3><p>Follow your study plan, read lessons, and answer adaptive sets made for you.</p></div>
-      <div class="step-card"><span class="step-num">4</span><?= art('feat-readiness', 'Exam readiness', 110) ?><h3>Check your readiness</h3><p>Take timed mock exams. When your readiness score says ready, book your exam.</p></div>
+    <div class="pops pops-4">
+      <article class="pop pop-step hue-blue rise"><b aria-hidden="true">1</b><?= mascot_img('fox-clipboard', 200) ?><h3>Create your account</h3><p>Sign up with Google or your email, then pick Professional or Subprofessional.</p></article>
+      <article class="pop pop-step hue-violet rise"><b aria-hidden="true">2</b><?= art('feat-diagnostic', '', 200) ?><h3>Take the diagnostic</h3><p>Answer a short test across all subjects. REVIO maps your strong and weak topics.</p></article>
+      <article class="pop pop-step hue-green rise"><b aria-hidden="true">3</b><?= art('feat-adaptive', '', 200) ?><h3>Practice every day</h3><p>Follow your study plan, read lessons, and answer adaptive sets made for you.</p></article>
+      <article class="pop pop-step hue-red rise"><b aria-hidden="true">4</b><?= art('feat-readiness', '', 200) ?><h3>Check your readiness</h3><p>Take timed mock exams. When your readiness score says ready, book your exam.</p></article>
     </div>
   </section>
 
   <section class="landing-section">
     <div class="section-head"><span class="eyebrow">Inside REVIO</span><h2>How REVIO reads your progress</h2><p>Every topic gets a mastery level from your latest answers. Practice moves you up.</p></div>
     <div class="band-cards">
-      <div class="band-card band-red"><h3>Weak</h3><strong>Below 60%</strong><p>These topics get most of your adaptive questions, starting with easier items.</p></div>
-      <div class="band-card band-amber"><h3>Developing</h3><strong>60% to 79%</strong><p>Moderate questions build your accuracy toward the passing mark.</p></div>
-      <div class="band-card band-green"><h3>Strong</h3><strong>80% and up</strong><p>Harder questions keep you sharp, and the topic appears less often.</p></div>
+      <div class="band-card hue-red rise"><h3>Weak</h3><strong>Below 60%</strong><p>These topics get most of your adaptive questions, starting with easier items.</p></div>
+      <div class="band-card hue-amber rise"><h3>Developing</h3><strong>60% to 79%</strong><p>Moderate questions build your accuracy toward the passing mark.</p></div>
+      <div class="band-card hue-green rise"><h3>Strong</h3><strong>80% and up</strong><p>Harder questions keep you sharp, and the topic appears less often.</p></div>
     </div>
-    <div class="split" style="padding-top:32px">
-      <div class="split-art" style="--c:#12a15e"><?= mascot_img('fox-cheer', 270) ?></div>
+    <div class="panel panel-full hue-navy rise">
+      <div class="panel-art"><?= mascot_img('fox-cheer', 340) ?></div>
       <div>
         <span class="eyebrow">Readiness</span>
         <h2>You are ready when you meet all four</h2>
-        <ul class="checks">
-          <li><?= icon('check', 18) ?>At least 2 mock exams taken</li>
-          <li><?= icon('check', 18) ?>An average of 80% or more on your last 3 mock exams</li>
-          <li><?= icon('check', 18) ?>Steady scores: they vary by 10 points or less</li>
-          <li><?= icon('check', 18) ?>Every subject at 70% mastery or higher</li>
+        <ul class="goals">
+          <li><strong>2+</strong>mock exams taken</li>
+          <li><strong>80%</strong>average or more on your last 3 mock exams</li>
+          <li><strong>10</strong>points or less between your scores</li>
+          <li><strong>70%</strong>mastery or higher in every subject</li>
         </ul>
       </div>
     </div>
