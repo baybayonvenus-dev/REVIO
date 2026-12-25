@@ -7,8 +7,8 @@ const BACKUP_TABLES = ['users', 'payments', 'categories', 'topics', 'questions',
     'attempts', 'answers', 'bookmarks', 'feedback', 'announcements', 'achievements', 'user_achievements',
     'mascot_messages', 'audit_logs'];
 
-// The 3D logic test. Its category belongs to no exam level, so its questions stay out of mock exams, mastery, and readiness.
-const LOGIC_CATEGORY = '3D Logic';
+// The abstract reasoning test. Its category belongs to no exam level, so its questions stay out of mock exams, mastery, and readiness.
+const LOGIC_CATEGORY = 'Abstract Reasoning';
 const LOGIC_ITEMS = 100;
 // Special exams: attempt kind => the category (logic) or topic (the others) its questions come from.
 const SPECIAL = ['logic' => LOGIC_CATEGORY, 'charts' => 'Data Interpretation', 'assumptions' => 'Assumptions and Conclusions'];
@@ -138,16 +138,19 @@ function special_filter(string $kind, string $level): string
     };
 }
 
-/** Special exam: random questions, spread evenly over the question types; ones this examinee has not answered recently come first. */
+/** Special exam: random questions, spread evenly over the question types and difficulties; ones this examinee has not answered recently come first. The abstract reasoning test runs from easy to difficult. */
 function pick_special(string $kind, string $level, int $n, int $topicId = 0, string $difficulty = ''): array
 {
-    $ids = array_map('intval', array_column(rows('select id from (
-            select q.id, row_number() over (partition by q.topic_id order by q.id = any(:seen::bigint[]), random()) as turn
+    $picked = rows('select id, difficulty from (
+            select id, difficulty, row_number() over (partition by topic_id order by seen, k, random()) as turn from (
+            select q.id, q.topic_id, q.difficulty, q.id = any(:seen::bigint[]) as seen,
+                row_number() over (partition by q.topic_id, q.difficulty order by q.id = any(:seen::bigint[]), random()) as k
             from questions q join topics t on t.id = q.topic_id join categories c on c.id = t.category_id
             where q.is_active and ' . special_filter($kind, $level) . " and :topic::bigint in (0, t.id) and :diff::text in ('', q.difficulty)
-        ) x order by turn, random() limit :lim", ['seen' => pg_array(recent_question_ids()), 'name' => SPECIAL[$kind], 'topic' => $topicId, 'diff' => $difficulty, 'lim' => $n]), 'id'));
-    shuffle($ids);
-    return $ids;
+        ) y) x order by turn, random() limit :lim", ['seen' => pg_array(recent_question_ids()), 'name' => SPECIAL[$kind], 'topic' => $topicId, 'diff' => $difficulty, 'lim' => $n]);
+    shuffle($picked);
+    if ($kind === 'logic') usort($picked, fn($a, $b) => array_search($a['difficulty'], ['easy', 'moderate', 'difficult']) <=> array_search($b['difficulty'], ['easy', 'moderate', 'difficult']));
+    return array_map('intval', array_column($picked, 'id'));
 }
 
 /**

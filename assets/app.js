@@ -126,8 +126,19 @@ if(exam){
 // Reviewer reader: tapping a choice checks it and opens the explanation; the switch shows every answer.
 document.addEventListener('click',e=>{const b=e.target.closest('.rq-choice');if(!b)return;const w=b.closest('.rq').querySelector('.why');if(w.open)return;
   b.closest('.rq').querySelectorAll('[data-picked]').forEach(x=>delete x.dataset.picked);b.dataset.picked='';w.open=true;});
+const reader=document.querySelector('.reader');
+if(reader){const count=(el,q)=>el.querySelectorAll(q).length,total=count(reader,'.rq');
+  const score=()=>{const done=count(reader,'[data-picked]'),right=count(reader,'[data-picked][data-correct]');
+    document.getElementById('reader-score').textContent=done?done+'/'+total+' · '+right+' correct':'Tap a choice to check your answer';
+    reader.querySelector('.reader-bar .bar span').style.width=100*done/total+'%';
+    reader.querySelectorAll('.reader-group').forEach(g=>{g.querySelector('.reader-done').textContent=count(g,'[data-picked]')+' of '+count(g,'.rq')+' done';});};
+  reader.addEventListener('click',e=>{if(e.target.closest('.rq-choice'))setTimeout(score);});}
 const reveal=document.getElementById('reveal-all');
 if(reveal)reveal.addEventListener('change',()=>document.querySelectorAll('.rq .why').forEach(d=>d.open=reveal.checked));
+// Abstract Reasoning page: the cards and the Start button show how many items the picked size and difficulty give.
+const setup=document.querySelector('.logic-setup');
+if(setup){const f=setup.closest('form'),show=()=>f.querySelectorAll('[data-have]').forEach(b=>{b.textContent=Math.min(f.elements.count.value,JSON.parse(b.dataset.have)[f.elements.difficulty.value||'all']||0)+' items';});
+  f.addEventListener('change',show);window.addEventListener('pageshow',show);show();}
 // Print button.
 document.querySelectorAll('[data-print]').forEach(b=>b.addEventListener('click',()=>window.print()));
 // Revi chatbot. History stays in sessionStorage per account, so it survives page changes until the tab closes.

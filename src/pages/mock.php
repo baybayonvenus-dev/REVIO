@@ -26,8 +26,8 @@ $startForm = '<form method="post" action="/start" data-confirm="Start now? The t
     . '<input type="hidden" name="kind" value="mock"><button class="button button-yellow button-lg">' . icon('play', 22) . 'Start Mock Exam</button></form>';
 ?>
 <?= heading('monitor', 'Mock Examination', 'A full, timed practice exam.') ?>
-<?= cover('blue', 'fox-clock', 'Ready for your mock exam?', 'A full, timed practice exam.', '<div class="cover-chips"><span>' . icon('grid', 16) . (int)$cfg['question_count'] . ' items</span><span>' . icon('clock', 16) . ($mins ? intdiv($mins, 60) . 'h ' . ($mins % 60) . 'm' : 'No limit')
-    . '</span><span>' . icon('target', 16) . 'Pass ' . (int)$cfg['passing_score'] . '%</span><span>' . icon('user', 16) . e(LEVELS[$user['level']]) . '</span></div><div class="actions">' . $startForm
+<?= cover('blue', 'fox-clock', 'Ready for your mock exam?', LEVELS[$user['level']] . ' level. A full, timed practice exam.', '<div class="cover-chips"><span>' . icon('grid', 16) . (int)$cfg['question_count'] . ' items</span><span>' . icon('clock', 16) . ($mins ? intdiv($mins, 60) . 'h ' . ($mins % 60) . 'm' : 'No limit')
+    . '</span><span>' . icon('target', 16) . 'Pass ' . (int)$cfg['passing_score'] . '%</span></div><div class="actions">' . $startForm
     . ($open ? '<a class="button button-glass button-lg" href="/exam?id=' . (int)$open['id'] . '">' . icon('play', 22) . 'Resume</a>' : '') . '</div>') ?>
 <div class="grid grid-3">
   <section class="card">

@@ -25,7 +25,7 @@ if (is_post()) {
 <div class="wizard-backdrop">
   <form method="post" class="wizard wizard-narrow" role="dialog" aria-modal="true" aria-labelledby="wizard-title">
     <?= csrf_field() ?>
-    <div class="wizard-head">
+    <div class="wizard-head hue-navy">
       <?= mascot_img('fox-wave', 120, 'wizard-fox', true) ?>
       <div class="wizard-bubble">
         <h2 id="wizard-title">Where are you reviewing from?</h2>
@@ -42,7 +42,7 @@ if (is_post()) {
       <option value="">Choose your city</option>
       <?php foreach (array_keys($places[$province] ?? []) as $c): ?><option <?= $c === $city ? 'selected' : '' ?>><?= e($c) ?></option><?php endforeach; ?>
     </select></label>
-    <div class="privacy-note"><?= tone_tile('shield', 'green', 20) ?><p>REVIO admins will see your name and city on a map, so they know where examinees review. Other examinees cannot see it. You can change or remove it any time in My Account.</p></div>
+    <div class="privacy-note"><?= tone_tile('shield', 'green', 20) ?><p>REVIO admins will see your name and city on a map. Other examinees cannot. Change or remove it any time in My Account.</p></div>
     <label class="check"><input type="checkbox" name="agree" value="1" <?= post('agree') === '1' ? 'checked' : '' ?> required><span>I agree to share my province and city with the REVIO admins.</span></label>
     <div class="wizard-actions">
       <button class="button button-secondary button-lg" name="action" value="skip" formnovalidate><?= $user['city'] ? 'Remove my location' : "Don't share" ?></button>

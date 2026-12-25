@@ -2,7 +2,7 @@
 
 An Adaptive Web-Based Civil Service Examination Review and Self-Assessment Platform.
 
-- **Examinee portal:** diagnostic test, review materials, category practice, timed mock exams, adaptive sets, 3D logic tests, a chart exam, an assumptions and conclusions exam, analytics, study plan, readiness score, bookmarks, mistake review, badges, and the Revi mascot.
+- **Examinee portal:** diagnostic test, review materials, category practice, timed mock exams, adaptive sets, abstract reasoning tests, a chart exam, an assumptions and conclusions exam, analytics, study plan, readiness score, bookmarks, mistake review, badges, and the Revi mascot.
 - **Admin portal:** users and admin roles, a map of examinees per city, payments (off by default), categories, topics, question bank, materials, exam settings, smart rules, records, feedback, reports (CSV and PDF), achievements, mascot messages, audit logs, settings, and backup.
 
 The full feature map is in [docs/PLAN.md](docs/PLAN.md).
@@ -142,7 +142,7 @@ Code: `src/chat.php` (retrieval, prompt, Gemini call), `src/pages/chat.php` (the
 ```bash
 php tests/engine_test.php      # adaptive allocation, mastery, readiness, study plan, streak, badges
 php tests/sql_bind_test.php    # HTTPS mode and date checks
-php tests/logic_bank_test.php  # solves every 3D question again
+php tests/logic_bank_test.php  # solves every abstract reasoning question again
 php tests/chart_bank_test.php  # works out every chart answer again
 cd tests/e2e
 npm install                    # first time only; needs Node.js 20.11+
@@ -202,15 +202,15 @@ Practice & Exams > **Special exams** has three cards. Each exam draws random que
 
 | Exam | Questions | Level | Counts in mocks and readiness |
 | --- | --- | --- | --- |
-| 3D Logic Test | 605 | Both | No |
+| Abstract Reasoning Test | 3,000 | Both | No |
 | Chart Exam (bar, line and pie charts, tables) | 240 | Professional | Yes, as Data Interpretation |
 | Assumptions and Conclusions | 100 | Professional | Yes, as Analytical Ability |
 
-The **3D Logic** tab starts a test of 20, 50 or 100 items, for all 12 types or for one: cube counting, mental rotation, odd one out, cube nets, dice, views, pattern series, 3 × 3 matrices, missing piece, painted block, paper folding, and cut the solid. After a test, solids made of cubes can be turned by dragging them or with the arrow keys (`assets/turn.js`), and a cut solid is shown open. During a test they stay still.
+The **Abstract Reasoning** tab starts a test of 20, 50 or 100 items, for all 10 types or for one: figure series, moving shapes, shape groups, set A and set B, odd one out, 3 × 3 matrix patterns, figure analogy, turns and mirrors, figure overlay, and pattern completion. Every type has 20 easy, 20 moderate and 20 difficult questions. A test starts with easy items and ends with difficult ones: easy items change one thing, moderate items two, and difficult items three, or their rule itself changes.
 
-The 3D test is extra practice. The published CSC exam scope that we found does not list picture puzzles, so the "3D Logic" category belongs to no exam level. Its questions stay out of mock exams, mastery, and readiness.
+This test is extra practice. Review sites say the CSC lists "symbolic logic or abstract reasoning" for the Professional level, but we did not find that in a CSC document, so the "Abstract Reasoning" category belongs to no exam level. Its questions stay out of mock exams, mastery, and readiness. To include them, turn a level on in Question Bank > Categories.
 
-`scripts/bank/logic3d.py` and `charts.py` make the questions and compute the answers; the texts in `assumptions.py` were written for REVIO. `src/figures.php` draws the pictures as SVG from the JSON in `questions.figure`, so there are no image files.
+`scripts/bank/abstract.py` and `charts.py` make the questions and compute the answers; the texts in `assumptions.py` were written for REVIO. `src/figures.php` draws the pictures as SVG from the JSON in `questions.figure`, so there are no image files.
 
 ```powershell
 python scripts/build-question-bank.py logic charts assumptions   # only after editing these files

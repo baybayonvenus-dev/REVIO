@@ -53,11 +53,11 @@ $back = '/result?id=' . (int)$attempt['id'] . ($wrongOnly ? '&wrong=1' : '');
   <article class="question">
     <div class="question-meta"><?= pill('No. ' . ($i + 1), 'blue') ?><?= pill($q['category'] . ' · ' . $q['topic'], 'gray') ?><?= truthy($ans['is_correct']) ? pill('Correct', 'green') : pill($ans['chosen'] ? 'Wrong' : 'No answer', 'red') ?></div>
     <p class="question-stem"><?= e($q['stem']) ?></p>
-    <?= question_figure($q, true) ?>
+    <?= question_figure($q) ?>
     <div class="choices">
     <?php foreach (CHOICES as $c):
         $cls = $c === $q['correct_choice'] ? 'choice-correct' : ($c === $ans['chosen'] ? 'choice-wrong' : ''); ?>
-      <div class="choice <?= $cls ?>"><span><b><?= $c ?>.</b> <?= choice_html($q, $c, true) ?></span></div>
+      <div class="choice <?= $cls ?>"><span><b><?= $c ?>.</b> <?= choice_html($q, $c) ?></span></div>
     <?php endforeach; ?>
     </div>
     <?php if ($q['explanation']): ?><div class="explanation"><strong>Explanation:</strong> <?= e($q['explanation']) ?></div><?php endif; ?>
@@ -71,4 +71,3 @@ $back = '/result?id=' . (int)$attempt['id'] . ($wrongOnly ? '&wrong=1' : '');
   </article>
   <?php endforeach; ?>
 </section>
-<script src="<?= asset('turn.js') ?>" defer></script>

@@ -104,7 +104,7 @@ function import_question_bank(string $only = '*', int $batch = 250): int
         $category = $items[0]['category'];
         if ($category === LOGIC_CATEGORY) {
             q("insert into categories (name, description, for_professional, for_subprofessional, sort_order)
-                values (?, 'Picture puzzles for the 3D logic test. Not part of the exam subjects.', false, false, 6) on conflict (name) do nothing", [LOGIC_CATEGORY]);
+                values (?, 'Pattern puzzles for the abstract reasoning test. Not part of the mock exams.', false, false, 6) on conflict (name) do nothing", [LOGIC_CATEGORY]);
         }
         if (in_array(basename($file, '.json'), ['logic', 'assumptions'], true)) {   // topics that seed.sql does not have
             foreach (array_unique(array_column($items, 'topic')) as $topic) {

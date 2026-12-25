@@ -133,6 +133,30 @@ def near(answer, rng, extra=(), step=None, positive=True, integer=None):
     return good
 
 
+def add(b, topic, difficulty, stem, answer, wrong, explain, q=None):
+    """wrong: exactly three. Text answers become choices; picture answers (dict) become figures A to D. {L} in the explanation is the answer letter."""
+    picture = isinstance(answer, dict)
+    options = [answer, *wrong]
+    if len(options) != 4 or len({json.dumps(o) for o in options}) != 4:
+        return False
+    slot = b._slot()
+    choices = list(wrong)
+    choices.insert(slot, answer)
+    figure = {} if q is None else {'q': q}
+    if picture:
+        figure.update(zip('ABCD', choices))
+        choices = [f'Figure {c}' for c in 'ABCD']
+    figure = json.dumps(figure, separators=(',', ':'))
+    if stem + figure in b.keys:
+        b._slots.append(slot)
+        return False
+    b.keys.add(stem + figure)
+    b.items.append(dict(category=b.category, topic=topic, difficulty=difficulty, stem=stem, choices=dict(zip('ABCD', map(str, choices))),
+                        correct_choice='ABCD'[slot], explanation=explain.replace('{L}', 'ABCD'[slot]),
+                        in_diagnostic=False, figure=figure))
+    return True
+
+
 def write(bank, name):
     path = ROOT / 'data/bank' / f'{name}.json'
     path.parent.mkdir(parents=True, exist_ok=True)

@@ -38,7 +38,7 @@ function portal_nav(string $role): array
 function subnav_groups(): array
 {
     return [
-        '/exams' => ['/exams' => ['Practice Tests', 'target', 'Practice'], '/mock' => ['Mock Exam', 'monitor', 'Mock'], '/logic' => ['3D Logic', 'cube'], '/mistakes' => ['Mistakes', 'x-circle'], '/bookmarks' => ['Saved', 'bookmark']],
+        '/exams' => ['/exams' => ['Practice Tests', 'target', 'Practice'], '/mock' => ['Mock Exam', 'monitor', 'Mock'], '/logic' => ['Abstract Reasoning', 'grid', 'Abstract'], '/mistakes' => ['Mistakes', 'x-circle'], '/bookmarks' => ['Saved', 'bookmark']],
         '/analytics' => ['/analytics' => ['Analytics', 'chart'], '/readiness' => ['Readiness', 'shield'], '/history' => ['History', 'clock'], '/achievements' => ['Badges', 'award']],
         '/profile' => ['/profile' => ['Profile', 'user']] + (payment_on() ? ['/payment' => ['Payment', 'wallet']] : []) + ['/notifications' => ['Notifications', 'bell', 'Alerts'], '/feedback' => ['Feedback', 'flag']],
         '/admin/users' => ['/admin/users' => ['Users', 'users'], '/admin/map' => ['Map', 'map'], '/admin/attempts' => ['Exam records', 'clock', 'Records'], '/admin/payments' => ['Payments', 'wallet']],
@@ -104,6 +104,31 @@ function pill(string $text, string $tone = 'gray'): string
     return '<span class="status status-' . $tone . '">' . e($text) . '</span>';
 }
 
+const DIFFICULTIES = ['easy' => ['Easy', 'green'], 'moderate' => ['Medium', 'amber'], 'difficult' => ['Hard', 'red']];
+
+/** All, Easy, Medium, Hard. The picked chip decides which by_difficulty() part of the same form shows (app.css). */
+function difficulty_chips(): string
+{
+    $html = '';
+    foreach (['' => ['All', '']] + DIFFICULTIES as $value => [$label, $tone]) {
+        $html .= '<label class="chip"><input type="radio" name="difficulty" value="' . $value . '"' . ($value === '' ? ' checked' : '') . '>' . ($tone ? '<i class="dot-' . $tone . '"></i>' : '') . $label . '</label>';
+    }
+    return '<div class="chips" role="radiogroup" aria-label="Difficulty">' . $html . '</div>';
+}
+
+/** One HTML part for each difficulty; the key 'all' shows while no difficulty is picked. */
+function by_difficulty(array $parts): string
+{
+    return implode('', array_map(fn($k, $html) => "<span class=\"by-diff by-$k\">$html</span>", array_keys($parts), $parts));
+}
+
+/** "60 questions" for every difficulty, from [difficulty => count]. */
+function difficulty_counts(array $n): array
+{
+    $n = ['all' => array_sum($n)] + array_merge(array_fill_keys(array_keys(DIFFICULTIES), 0), $n);
+    return array_map(fn($count) => $count . ' questions', $n);
+}
+
 function band_tone(string $label): string
 {
     return ['Weak' => 'red', 'Developing' => 'amber', 'Strong' => 'green', 'Ready' => 'green', 'Almost Ready' => 'amber', 'Not Ready' => 'red'][$label] ?? 'gray';
@@ -161,12 +186,12 @@ function ago(?string $ts): string
 
 function kind_label(string $kind): string
 {
-    return ['diagnostic' => 'Diagnostic test', 'practice' => 'Practice test', 'mock' => 'Mock examination', 'adaptive' => 'Adaptive set', 'mistakes' => 'Mistake review', 'bookmarks' => 'Saved questions', 'logic' => '3D logic test', 'charts' => 'Chart exam', 'assumptions' => 'Assumptions exam'][$kind] ?? ucfirst($kind);
+    return ['diagnostic' => 'Diagnostic test', 'practice' => 'Practice test', 'mock' => 'Mock examination', 'adaptive' => 'Adaptive set', 'mistakes' => 'Mistake review', 'bookmarks' => 'Saved questions', 'logic' => 'Abstract reasoning test', 'charts' => 'Chart exam', 'assumptions' => 'Assumptions exam'][$kind] ?? ucfirst($kind);
 }
 
 function kind_style(string $kind): array
 {
-    return ['diagnostic' => ['target', 'violet'], 'practice' => ['clipboard', 'red'], 'mock' => ['clock', 'amber'], 'adaptive' => ['zap', 'orange'], 'mistakes' => ['x-circle', 'red'], 'bookmarks' => ['bookmark', 'blue'], 'logic' => ['cube', 'violet'], 'charts' => ['chart', 'blue'], 'assumptions' => ['help', 'green']][$kind] ?? ['clipboard', 'blue'];
+    return ['diagnostic' => ['target', 'violet'], 'practice' => ['clipboard', 'red'], 'mock' => ['clock', 'amber'], 'adaptive' => ['zap', 'orange'], 'mistakes' => ['x-circle', 'red'], 'bookmarks' => ['bookmark', 'blue'], 'logic' => ['grid', 'violet'], 'charts' => ['chart', 'blue'], 'assumptions' => ['help', 'green']][$kind] ?? ['clipboard', 'blue'];
 }
 
 /** Icon and color for a subject category, by name. */
@@ -179,7 +204,7 @@ function cat_style(string $name): array
         str_contains($n, 'numer') => ['calculator', 'red'],
         str_contains($n, 'analyt') => ['cube', 'violet'],
         str_contains($n, 'cleric') => ['users', 'green'],
-        str_contains($n, 'logic') => ['cube', 'violet'],
+        str_contains($n, 'abstract') => ['grid', 'violet'],
         default => ['layers', 'blue'],
     };
 }
@@ -222,7 +247,7 @@ function hero_art(): string
 function marquee(): string
 {
     $row = '';
-    foreach (['Verbal Ability', 'Numerical Ability', 'Analytical Ability', 'Clerical Ability', 'General Information', '3D Logic', 'Charts and Tables', 'Mock Exams'] as $t) $row .= '<span>' . icon('star', 18) . $t . '</span>';
+    foreach (['Verbal Ability', 'Numerical Ability', 'Analytical Ability', 'Clerical Ability', 'General Information', 'Abstract Reasoning', 'Charts and Tables', 'Mock Exams'] as $t) $row .= '<span>' . icon('star', 18) . $t . '</span>';
     return '<div class="marquee" aria-hidden="true"><div class="marquee-row">' . $row . $row . '</div></div>';
 }
 
@@ -276,7 +301,7 @@ function subject_art(string $name): string
 }
 
 /** Colour button for one exam subject, placed inside a /start practice form. $pct is the mastery, null when not practised yet. */
-function subject_button(int $id, string $name, ?float $pct, string $note): string
+function subject_button(int $id, string $name, ?float $pct, string|array $note): string
 {
     return '<button class="learn hue-' . cat_style($name)[1] . '" name="category_id" value="' . $id . '">' . subject_body($name, $pct, $note, '<span class="learn-go">' . icon('play', 18) . '</span>') . '</button>';
 }
@@ -288,9 +313,9 @@ function subject_card(string $name, ?float $pct, string $note): string
     return '<div class="learn hue-' . cat_style($name)[1] . '">' . subject_body($name, $pct, $note, '<span class="learn-band">' . e($pct === null ? 'New' : mastery_label($pct, $r['weak'], $r['strong'])) . '</span>') . '</div>';
 }
 
-function subject_body(string $name, ?float $pct, string $note, string $corner): string
+function subject_body(string $name, ?float $pct, string|array $note, string $corner): string
 {
-    return subject_art($name) . $corner . '<strong>' . e($name) . '</strong><small>' . e($note) . '</small>'
+    return subject_art($name) . $corner . '<strong>' . e($name) . '</strong><small>' . (is_array($note) ? by_difficulty(array_map('e', $note)) : e($note)) . '</small>'
         . '<span class="learn-score"><span class="bar"><span style="width:' . (int)$pct . '%"></span></span><b>' . ($pct === null ? 'New' : round($pct) . '%') . '</b></span>';
 }
 

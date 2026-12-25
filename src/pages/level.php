@@ -17,15 +17,15 @@ if (is_post()) {
 $covers = [];
 foreach (array_keys(LEVELS) as $lv) $covers[$lv] = array_column(level_categories($lv), 'name');
 $info = [
-    'professional' => ['briefcase', 'blue', 'For first- and second-level government positions, such as administrative, technical, and professional jobs.'],
-    'subprofessional' => ['clipboard', 'green', 'For first-level government positions, such as clerical, trades, and custodial jobs.'],
+    'professional' => ['briefcase', 'blue', 'For first- and second-level government jobs, such as administrative and technical work.'],
+    'subprofessional' => ['clipboard', 'green', 'For first-level government jobs, such as clerical, trades, and custodial work.'],
 ];
 $first = explode(' ', trim($user['full_name']))[0];
 ?>
 <div class="wizard-backdrop">
   <form method="post" class="wizard" id="level-wizard" role="dialog" aria-modal="true" aria-labelledby="wizard-title">
     <?= csrf_field() ?>
-    <div class="wizard-head">
+    <div class="wizard-head hue-navy">
       <?= mascot_img('fox-wave', 120, 'wizard-fox', true) ?>
       <div class="wizard-bubble">
         <span class="wizard-steps"><b class="on" data-dot="1">1</b><i></i><b data-dot="2">2</b></span>
@@ -38,13 +38,13 @@ $first = explode(' ', trim($user['full_name']))[0];
     <section class="wizard-step" data-step="1">
       <div class="level-cards">
         <?php foreach (LEVELS as $lv => $name): [$ic, $tone, $desc] = $info[$lv]; ?>
-          <label class="level-card">
+          <label class="level-card hue-<?= $tone ?>">
             <input type="radio" name="level" value="<?= $lv ?>" required <?= $user['level'] === $lv ? 'checked' : '' ?>>
             <span class="level-check"><?= icon('check', 18) ?></span>
-            <?= tone_tile($ic, $tone, 26) ?>
+            <span class="level-icon"><?= icon($ic, 26) ?></span>
             <strong><?= e($name) ?></strong>
             <small><?= e($desc) ?></small>
-            <span class="level-subjects"><?php foreach ($covers[$lv] as $c): ?><em><?= e($c) ?></em><?php endforeach; ?></span>
+            <span class="level-subjects"><?php foreach ($covers[$lv] as $c): ?><em><?= e(strtok($c, ' ')) ?></em><?php endforeach; ?></span>
           </label>
         <?php endforeach; ?>
       </div>
@@ -52,8 +52,8 @@ $first = explode(' ', trim($user['full_name']))[0];
     </section>
 
     <section class="wizard-step" data-step="2">
-      <div class="wizard-date">
-        <?= tone_tile('calendar', 'amber', 26) ?>
+      <div class="wizard-date hue-amber">
+        <span class="level-icon"><?= icon('calendar', 26) ?></span>
         <div>
           <strong>When is your exam?</strong>
           <small>Optional. With a date, your study plan counts down to exam day.</small>

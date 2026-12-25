@@ -49,6 +49,7 @@ $title = kind_label($attempt['kind']);
 $layout = 'focus';
 $questions = attempt_questions($attempt);
 $subjects = array_values(array_unique(array_column($questions, 'category')));
+$levels = in_array($attempt['kind'], ['practice', ...array_keys(SPECIAL)], true) ? array_unique(array_column($questions, 'difficulty')) : [];   // the exams keep it hidden
 $remaining = $deadline ? max(0, $deadline - time()) : -1;
 $ticks = '';
 for ($i = 0; $i < 12; $i++) $ticks .= '<line x1="60" y1="12" x2="60" y2="' . ($i % 3 ? 17 : 21) . '" transform="rotate(' . ($i * 30) . ' 60 60)"/>';
@@ -101,6 +102,7 @@ $clock = fn(string $size) => '<div class="clock clock-' . $size . '" data-clock 
       <span><?= icon('grid', 18) ?><?= count($questions) ?> items</span>
       <span><?= icon('layers', 18) ?><?= count($subjects) ?> subject<?= count($subjects) === 1 ? '' : 's' ?></span>
       <span><?= icon('user', 18) ?><?= e(LEVELS[$attempt['level']] ?? '') ?></span>
+      <?php if ($levels): ?><span><?= icon('chart', 18) ?><?= count($levels) === 1 ? DIFFICULTIES[reset($levels)][0] : 'Mixed difficulty' ?></span><?php endif; ?>
     </div>
     <ul class="rule-list intro-rules">
       <li><?= tone_tile('lock', 'violet', 18) ?><span>Stay on this page. <?= $warnings ? "You get $warnings warning" . ($warnings === 1 ? '' : 's') . ' for switching tabs or going back, then the exam resets' : 'Switching tabs or going back resets the exam' ?></span></li>
@@ -161,7 +163,7 @@ $clock = fn(string $size) => '<div class="clock clock-' . $size . '" data-clock 
       <?php foreach ($questions as $i => $q): [$ic, $tone] = cat_style($q['category']); ?>
       <fieldset class="question" id="q-<?= $i + 1 ?>">
         <legend class="sr-only">Question <?= $i + 1 ?></legend>
-        <div class="question-meta"><span class="qnum"><?= $i + 1 ?></span><?= pill(isset(SPECIAL[$attempt['kind']]) ? $q['topic'] : $q['category'], $tone === 'orange' ? 'amber' : $tone) ?></div>
+        <div class="question-meta"><span class="qnum"><?= $i + 1 ?></span><?= pill(isset(SPECIAL[$attempt['kind']]) ? $q['topic'] : $q['category'], $tone === 'orange' ? 'amber' : $tone) ?><?= $levels ? pill(...DIFFICULTIES[$q['difficulty']]) : '' ?></div>
         <p class="question-stem"><?= e($q['stem']) ?></p>
         <?= question_figure($q) ?>
         <div class="choices">

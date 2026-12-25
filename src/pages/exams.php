@@ -9,8 +9,8 @@ $specialCounts = implode(' union all ', array_map(fn($k) => "select '$k' as kind
     where q.is_active and " . str_replace(':name', ":$k", special_filter($k, $user['level'])), array_keys(SPECIAL)));
 // One round trip for the lists on this page (fast on slow networks and in HTTPS mode).
 $d = row("select
-    (select coalesce(json_object_agg(category_id, n), '{}') from (select t.category_id, count(*) as n from questions q
-        join topics t on t.id = q.topic_id where q.is_active group by t.category_id) qc) as q_count,
+    (select coalesce(json_object_agg(category_id, by_difficulty), '{}') from (select category_id, json_object_agg(difficulty, n) as by_difficulty from (select t.category_id, q.difficulty, count(*) as n
+        from questions q join topics t on t.id = q.topic_id where q.is_active group by t.category_id, q.difficulty) qd group by category_id) qc) as q_count,
     (select count(*) from (select distinct on (a.question_id) a.is_correct from answers a join questions q on q.id = a.question_id
         where a.user_id = :u and q.is_active order by a.question_id, a.answered_at desc, a.id desc) w where not w.is_correct) as wrong,
     exists(select 1 from attempts where user_id = :u and kind = 'diagnostic' and submitted_at is not null) as has_diag,
@@ -26,8 +26,9 @@ $qCount = jsonv($d['q_count']);
 $special = array_filter(jsonv($d['special']));   // only exams that have questions for this level
 $art = fn(string $svg) => '<svg class="figure" viewBox="0 0 96 96" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">' . $svg . '</svg>';
 $cards = [
-    'logic' => ['3D Logic Test', 'Turn, fold, cut and count solids. 12 kinds of picture puzzles.', 'Extra practice. It does not change your exam readiness.',
-        figure_svg(figure_draw(['t' => 'cubes', 'k' => 'b', 'c' => [[0, 0, 0], [1, 0, 0], [2, 0, 0], [0, 1, 0], [0, 0, 1], [0, 0, 2], [1, 0, 1, 'o'], [2, 1, 0, 'w']]]), 'Solid made of cubes')],
+    'logic' => ['Abstract Reasoning Test', 'Find the rule behind the shapes. 10 kinds of patterns, from easy to hard.', 'Extra practice. It does not change your exam readiness.',
+        $art('<rect x="7" y="7" width="38" height="38" rx="8" fill="#8db0ff" stroke="#16307d" stroke-width="2.5"/><rect x="51" y="7" width="38" height="38" rx="8" fill="#ffe0d1" stroke="#a8431a" stroke-width="2.5"/><rect x="7" y="51" width="38" height="38" rx="8" fill="#c9f0df" stroke="#0c6b48" stroke-width="2.5"/>'
+            . '<rect x="51" y="51" width="38" height="38" rx="8" fill="#fff" stroke="#2a5fe0" stroke-width="3" stroke-dasharray="6 6"/><path d="m26 15 11 20H15z" fill="#2a5fe0"/><circle cx="70" cy="26" r="11" fill="#eb6834"/><path d="M16 60h20v20H16z" fill="#1baf7a"/><text x="70" y="79" text-anchor="middle" font-size="26" font-weight="900" fill="#2a5fe0">?</text>')],
     'charts' => ['Chart Exam', 'Read bar, line and pie charts and tables.', 'Counts as Analytical Ability.',
         $art('<path d="M12 84h74" stroke="#8a97b8" stroke-width="3"/><path d="M18 82V58q0-4 4-4h6q4 0 4 4v24zM40 82V38q0-4 4-4h6q4 0 4 4v44zM62 82V48q0-4 4-4h6q4 0 4 4v34z" fill="#2a5fe0"/><path d="M25 38 47 18 69 28 86 12" fill="none" stroke="#eb6834" stroke-width="4"/><g fill="#eb6834" stroke="#fff" stroke-width="2"><circle cx="25" cy="38" r="5.5"/><circle cx="47" cy="18" r="5.5"/><circle cx="69" cy="28" r="5.5"/></g>')],
     'assumptions' => ['Assumptions and Conclusions', 'Find what an argument needs, what weakens it, and what must be true.', 'Counts as Analytical Ability.',
@@ -84,13 +85,9 @@ $launch = fn(string $kind, string $class, string $picture, string $label, string
   <?= csrf_field() ?><input type="hidden" name="kind" value="practice">
   <div class="dash-head"><h2>By subject</h2>
     <select name="count" aria-label="Items" class="mini-select"><option value="10">10 items</option><option value="20" selected>20 items</option><option value="30">30 items</option><option value="50">50 items</option></select></div>
-  <div class="chips" role="radiogroup" aria-label="Difficulty" style="margin-bottom:16px">
-    <?php foreach (['' => ['All', ''], 'easy' => ['Easy', 'dot-green'], 'moderate' => ['Medium', 'dot-amber'], 'difficult' => ['Hard', 'dot-red']] as $v => [$lbl, $dot]): ?>
-      <label class="chip"><input type="radio" name="difficulty" value="<?= $v ?>" <?= $v === '' ? 'checked' : '' ?>><?php if ($dot): ?><i class="<?= $dot ?>"></i><?php endif; ?><?= e($lbl) ?></label>
-    <?php endforeach; ?>
-  </div>
+  <?= difficulty_chips() ?>
   <div class="learns">
-  <?php foreach ($cats as $c): ?><?= subject_button((int)$c['id'], $c['name'], $mastery[$c['id']]['pct'] ?? null, (int)($qCount[$c['id']] ?? 0) . ' questions') ?><?php endforeach; ?>
+  <?php foreach ($cats as $c): ?><?= subject_button((int)$c['id'], $c['name'], $mastery[$c['id']]['pct'] ?? null, difficulty_counts($qCount[$c['id']] ?? [])) ?><?php endforeach; ?>
   </div>
 </form>
 <form method="post" action="/start" class="library-feature hue-navy">

@@ -1,6 +1,6 @@
 <?php
 // Usage: php scripts/import-bank.php [file]   (set DB_MODE=https on networks that block database ports)
-// Example: php scripts/import-bank.php logic   adds only the 3D logic questions.
+// Example: php scripts/import-bank.php logic   adds only the abstract reasoning questions.
 // Imports data/bank/*.json, built by: python scripts/build-question-bank.py. Safe to re-run.
 declare(strict_types=1);
 if (PHP_SAPI !== 'cli') exit("Command line only.\n");

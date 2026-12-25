@@ -5,7 +5,7 @@ tests/chart_bank_test.php works every answer out again from the chart data and t
 """
 from fractions import Fraction as F
 
-from logic3d import add
+from common import add
 
 TOPIC = 'Data Interpretation'
 MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']

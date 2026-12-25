@@ -15,7 +15,7 @@ switch ($kind) {
     case 'assumptions':
         $count = in_array((int)post('count'), [20, 50, 100], true) ? (int)post('count') : ($kind === 'logic' ? LOGIC_ITEMS : 20);
         $ids = pick_special($kind, $level, $count, (int)post('topic_id'), post('difficulty'));
-        // Only the full 3D test reopens. Short tests are practice, so each one is new.
+        // Only the full abstract reasoning test reopens. Short tests are practice, so each one is new.
         $full = $kind === 'logic' && $count === LOGIC_ITEMS && !(int)post('topic_id') && post('difficulty') === '';
         break;
     case 'adaptive':
@@ -41,7 +41,7 @@ switch ($kind) {
     default:
         redirect('/exams');
 }
-// Diagnostic, mock and the full 3D test: reopen an unfinished one of this level instead of piling up new copies.
+// Diagnostic, mock and the full abstract reasoning test: reopen an unfinished one of this level instead of piling up new copies.
 if (in_array($kind, ['diagnostic', 'mock'], true) || !empty($full)) {
     $openId = val("select id from attempts where user_id = ? and kind = ? and level = ? and submitted_at is null and cardinality(question_ids) >= ? order by started_at desc limit 1",
         [$user['id'], $kind, $level, empty($full) ? 1 : min(LOGIC_ITEMS, count($ids))]);

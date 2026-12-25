@@ -35,17 +35,21 @@ if ($bank) {
     $slug = array_key_exists(get('s'), $bank) ? get('s') : array_key_first($bank);
     $questions = $bank[$slug];
     $topics = array_count_values(array_column($questions, 'topic'));
+    $groups = [];
+    foreach ($questions as $i => $q) $groups[$q['topic']][$start[$slug] + $i] = $q;
+    $hue = fn(int $t) => 'hue-' . ['blue', 'violet', 'green', 'red', 'navy', 'amber'][$t % 6];
     [$subjectIcon] = cat_style($questions[0]['category']);
+    [$lead, $about] = preg_split('/(?<=\.)\s+/', (string)$summary, 2) + ['', ''];   // first sentence on the cover, the rest under the questions
 }
 ?>
 <?php if ($bank): ?>
 <?= heading('book', $m['title'], $questions[0]['category'] . ' · ' . count($questions) . ' questions') ?>
 <?php ob_start(); ?>
   <div class="cover-chips">
-    <span><?= icon($subjectIcon, 16) ?><?= e($questions[0]['category']) ?></span>
+    <?php if (count($bank) > 1): ?><span><?= icon($subjectIcon, 16) ?><?= e($questions[0]['category']) ?></span><?php endif; ?>
     <span><?= icon('list', 16) ?><?= count($questions) ?> questions</span>
     <span><?= icon('layers', 16) ?><?= count($topics) ?> topics</span>
-    <span><?= icon('check', 16) ?>Answers explained</span>
+    <span class="wide-only"><?= icon('check', 16) ?>Answers explained</span>
   </div>
   <div class="actions">
     <form method="post" action="/start">
@@ -55,27 +59,25 @@ if ($bank) {
     </form>
     <a class="button button-glass" href="<?= e($m['file_url']) ?>" download><?= icon('download') ?>Save PDF</a>
   </div>
-<?= cover('violet', 'fox-study', $m['title'], (string)$summary, ob_get_clean(), $back) ?>
+<?= cover('violet', 'fox-study', preg_replace('/^REVIO | - \d+ Questions.*/', '', $m['title']), $lead, ob_get_clean(), $back) ?>
 <?php if (count($bank) > 1): ?>
 <nav class="chips filter-chips" aria-label="Subjects">
   <?php foreach ($bank as $s => $qs): ?><a class="chip <?= $s === $slug ? 'on' : '' ?>" href="/material?id=<?= (int)$m['id'] ?>&amp;s=<?= $s ?>"<?= $s === $slug ? ' aria-current="page"' : '' ?>><?= e($qs[0]['category']) ?> <b><?= count($qs) ?></b></a><?php endforeach; ?>
 </nav>
 <?php endif; ?>
 <div class="reader">
+  <nav class="reader-topics" aria-label="Topics">
+    <?php $i = 0; foreach ($topics as $topic => $count): ?><a class="<?= $hue($i) ?>" href="#t-<?= $i++ ?>"><span><?= e($topic) ?></span><b><?= $count ?></b></a><?php endforeach; ?>
+  </nav>
   <div class="reader-bar">
-    <nav class="reader-topics" aria-label="Topics">
-      <?php $i = 0; foreach ($topics as $topic => $count): ?><a href="#t-<?= $i++ ?>"><?= e($topic) ?> <b><?= $count ?></b></a><?php endforeach; ?>
-    </nav>
     <label class="reader-switch"><input type="checkbox" id="reveal-all"><span>Show answers</span></label>
+    <div class="reader-progress"><span class="bar"><span style="width:0"></span></span><strong id="reader-score" role="status">Tap a choice to check your answer</strong></div>
   </div>
-  <p class="reader-tip"><?= icon('sparkle', 16) ?>Tap a choice to check your answer.</p>
-  <div class="reader-list">
-  <?php $last = null; $t = 0; foreach ($questions as $i => $q):
-      $no = $start[$slug] + $i;
-      $correct = $q['correct_choice'];
-      if ($q['topic'] !== $last): $last = $q['topic']; ?>
-    <h3 class="reader-topic" id="t-<?= $t++ ?>"><?= icon('bookmark', 18) ?><?= e($q['topic']) ?><small><?= $topics[$q['topic']] ?> questions</small></h3>
-  <?php endif; ?>
+  <?php $t = 0; foreach ($groups as $topic => $list): ?>
+  <section class="reader-group" id="t-<?= $t ?>">
+    <h3 class="reader-topic <?= $hue($t++) ?>"><span class="reader-mark"><?= icon($subjectIcon, 26) ?></span><span><?= e($topic) ?><small><?= count($list) ?> questions</small></span><b class="reader-done">0 of <?= count($list) ?> done</b></h3>
+    <div class="reader-list">
+  <?php foreach ($list as $no => $q): $correct = $q['correct_choice']; ?>
     <article class="rq" id="q-<?= $no ?>">
       <div class="rq-top"><span class="qnum"><?= $no ?></span><?= pill(ucfirst($q['difficulty']), ['easy' => 'green', 'moderate' => 'amber', 'difficult' => 'red'][$q['difficulty']] ?? 'gray') ?></div>
       <p class="question-stem"><?= e($q['stem']) ?></p>
@@ -86,8 +88,11 @@ if ($bank) {
 <?= e($q['explanation']) ?></p></details>
     </article>
   <?php endforeach; ?>
-  </div>
+    </div>
+  </section>
+  <?php endforeach; ?>
   <a class="button button-secondary reader-top" href="#t-0"><?= icon('back', 18) ?>Back to first topic</a>
+  <?php if ($about !== ''): ?><p class="reader-about"><?= e($about) ?></p><?php endif; ?>
 </div>
 <?php elseif (!$m['file_url']):
     $blocks = lesson_blocks((string)$m['body']);

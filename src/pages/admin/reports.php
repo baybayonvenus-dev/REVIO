@@ -21,7 +21,7 @@ $export = fn(string $type, string $label = 'CSV') => '<a class="button button-se
 ?>
 <?= heading('chart', 'Reports and analytics', fmt_date($from) . ' – ' . fmt_date($to)) ?>
 <?php ob_start(); ?>
-<?= stat_row([['users', 'New examinees', (int)$summary['new_users']], ['zap', 'Active', (int)$summary['active']], ['clipboard', 'Sets taken', (int)$summary['sets']],
+<?= stat_row([['users', 'New users', (int)$summary['new_users']], ['zap', 'Active', (int)$summary['active']], ['clipboard', 'Sets taken', (int)$summary['sets']],
     ['target', 'Mocks passed', $summary['mock_pass'] === null ? '—' : (int)$summary['mock_pass'] . '%']]) ?>
 <form class="cover-search flow cover-dates">
   <label>From<input type="date" name="from" value="<?= e($from) ?>"></label>
