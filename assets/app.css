@@ -532,11 +532,11 @@ fieldset.question{min-width:0;margin-left:0;margin-right:0}
 .page-hero{min-height:0;padding:16px 16px 8px}
 .page-hero .hero-img{padding:0 0 16px 12px}
 .page-hero .hero-img>img:first-child{height:auto;aspect-ratio:3/2;border-radius:24px 24px 24px 90px}}
-/* Landing hero v4: text on a clean background; the photo fades in from the right on wide screens and gets its own frame below the text on small ones */
+/* Landing hero v4: the photo fills the whole section on wide screens, with the text on its soft left side; small screens get the photo in its own frame below the text */
 .lh{position:relative;display:flex;flex-direction:column;min-height:min(calc(100vh - 91px),900px);padding:0 var(--gut);overflow:hidden;background:#f6f9ff}
 .lh-main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,5vh,64px) 0}
 .lh-copy,.lh-actions,.lh-facts{position:relative;z-index:4;max-width:48%}
-.lh-copy h1{display:grid;white-space:nowrap;font-size:clamp(38px,min(4.7vw,10.5vh),100px);font-weight:900;font-style:italic;line-height:1.04;letter-spacing:-.02em}
+.lh-copy h1{display:grid;white-space:nowrap;font-size:clamp(38px,min(5.2vw,12vh),112px);font-weight:900;font-style:italic;line-height:1.04;letter-spacing:-.02em}
 .lh-copy .t-navy{color:#0f2a7a}.lh-copy .t-red{color:#e3202f}
 .lh-copy .swoosh{display:block;margin:8px 0 16px;width:clamp(180px,16vw,280px)}
 .lh-copy p{max-width:34em;margin-bottom:clamp(20px,3.4vh,32px);color:var(--navy);font-size:clamp(17px,min(1.35vw,2.8vh),25px);font-weight:600;line-height:1.5}
@@ -544,9 +544,10 @@ fieldset.question{min-width:0;margin-left:0;margin-right:0}
 .lh-facts{display:flex;flex-wrap:wrap;gap:8px 20px;margin:clamp(16px,2.6vh,24px) 0 0;padding:0;list-style:none;color:var(--navy);font-size:15px;font-weight:700}
 .lh-facts li{display:inline-flex;align-items:center;gap:6px}.lh-facts .icon{color:#16a34a}
 .lh-art{position:absolute;inset:0;z-index:1;pointer-events:none}
-.lh-bg{position:absolute;top:0;right:0;bottom:0;width:58%;background:right center/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 40%);mask-image:linear-gradient(90deg,transparent 0,#000 40%)}
-.lh-ribbon{position:absolute;left:57%;bottom:clamp(80px,12vh,120px);width:43%;height:clamp(150px,24vh,240px)}
-.lh-fox{position:absolute;left:52%;bottom:clamp(70px,10vh,100px);width:min(24vw,46vh,460px);aspect-ratio:1}
+.lh-bg{position:absolute;inset:0;background:right 22%/cover no-repeat}
+.lh .lh-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(226,237,255,.72),rgba(226,237,255,.5) 32%,rgba(226,237,255,0) 52%)}
+.lh-ribbon{position:absolute;left:50%;bottom:clamp(80px,12vh,120px);width:50%;height:clamp(150px,24vh,240px)}
+.lh-fox{position:absolute;left:46%;bottom:clamp(70px,10vh,100px);width:min(24vw,46vh,460px);aspect-ratio:1}
 .lh-fox>img{display:block;width:100%;height:auto;filter:drop-shadow(0 20px 26px rgba(13,31,92,.28))}
 .lh-cards{margin:0 0 clamp(16px,3vh,28px)}
 .lh-cards .feature-card{min-height:0;padding:clamp(12px,1.8vh,18px) 20px;gap:14px}
@@ -562,13 +563,13 @@ fieldset.question{min-width:0;margin-left:0;margin-right:0}
 .lh-copy p{margin:0 auto 20px;font-size:17px}
 .lh-actions,.lh-facts{justify-content:center}
 .lh .lh-art{position:relative;inset:auto;order:9;height:clamp(230px,50vw,400px);margin-top:28px;overflow:hidden;border-radius:24px}
-.lh .lh-bg{width:100%;background-position:70% 25%;-webkit-mask-image:none;mask-image:none}
+.lh .lh-bg{background-position:70% 25%}.lh .lh-bg::after{display:none}
 .lh .lh-ribbon{left:0;bottom:-24px;width:100%;height:110px}
 .lh .lh-fox{left:4%;bottom:-6px;width:min(46%,280px)}
 .lh-cards.feature-cards{grid-template-columns:repeat(3,minmax(0,1fr));margin:16px 0 0}
 .lh-cards .feature-card{flex-direction:column;padding:16px 12px;text-align:center}
 .lh-cards .feature-card h3::after{margin:8px auto 0}.lh-cards .feature-go{display:none}
-.auth .lh-bg{width:100%;background-position:68% center;-webkit-mask-image:none;mask-image:none}
+.auth .lh-bg{background-position:68% center}
 .auth .lh-ribbon{left:0;bottom:26px;width:100%;height:120px}
 .auth .lh-fox{left:4%;bottom:10px;width:min(54%,260px)}}
 @media (max-width:560px){
