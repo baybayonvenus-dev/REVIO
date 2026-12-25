@@ -187,10 +187,11 @@ test('Google sign-in: new, existing, unconfirmed, and refused accounts', async (
     const r = await v.get('/google/callback?' + new URLSearchParams({ code, state: ask.state }));
     return Object.assign(v, { to: r.to });
   };
-  const refused = async (claims, reason) => {
+  const refused = async (claims, reason, page = '/login') => {
     const v = await signIn(claims);
-    assert.equal(v.to, '/login');
+    assert.equal(v.to, page);
     assert.match(v.flash(), reason);
+    expectText(await v.get(page), new RegExp(`<div class="errors" role="alert">[^<]*${reason.source}`));   // stays on the page, not only a toast
     assert.ok(!v.cookies.has('revio_session'));
   };
   const account = email => one('select * from users where email = $1', [email]);
@@ -218,7 +219,7 @@ test('Google sign-in: new, existing, unconfirmed, and refused accounts', async (
   expectText(await new Visitor().post('/login', { email: 'owner@gmail.com', password: PASSWORD }), /Wrong email or password/);
 
   await member('google-admin@gmail.com', { role: 'admin' });
-  await refused({ email: 'google-admin@gmail.com' }, /Administrators sign in/);
+  await refused({ email: 'google-admin@gmail.com' }, /already an administrator account/, '/admin/login');
   await member('google-off@gmail.com');
   await sql("update users set is_active = false where email = 'google-off@gmail.com'");
   await refused({ email: 'google-off@gmail.com' }, /deactivated/);

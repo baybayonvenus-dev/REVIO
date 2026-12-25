@@ -29,6 +29,7 @@ $err = fn($k) => $errors[$k] ?? '';
 <?php if (!$open): ?>
   <div class="errors">Registration is closed right now. Please check back later.</div>
 <?php else: ?>
+<?= google_first() ?>
 <form method="post" novalidate data-busy="Sending your code…">
   <?= csrf_field() ?>
   <?= field('text', 'full_name', 'Full Name', 'user', post('full_name'), 'autocomplete="name" required', $err('full_name')) ?>
@@ -38,6 +39,5 @@ $err = fn($k) => $errors[$k] ?? '';
   <button class="button" style="margin-top:4px"><?= icon('user-plus') ?>Create Account</button>
 </form>
 <?php endif; ?>
-<div class="or">or</div>
-<?php if ($open) echo google_button(); ?>
-<a class="button button-outline" style="width:100%" href="/login"><?= icon('log-in') ?>I already have an account</a>
+<p class="auth-switch">Already have an account? <a href="/login">Log in</a></p>
+<?= $open ? legal_note() : '' ?>

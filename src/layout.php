@@ -319,6 +319,9 @@ function field(string $type, string $name, string $label, string $ic, string $va
 
 /** "Continue with Google" is offered only when the Google keys are set (see README). */
 function google_on(): bool { return env('GOOGLE_CLIENT_ID') !== '' && env('GOOGLE_CLIENT_SECRET') !== ''; }
+/** Google first, then the email form. Empty when Google is off, so the page is only the form. */
+function google_first(): string { return google_on() ? google_button() . '<div class="or">or use email</div>' : ''; }
+function legal_note(): string { return '<p class="legal-note">By continuing, you agree to the <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>.</p>'; }
 function google_button(string $class = ''): string
 {
     if (!google_on()) return '';
@@ -454,6 +457,7 @@ function render_layout(string $layout, string $title, string $content): void
   <?= hero_art() ?>
   <div class="auth-card">
     <a class="auth-logo" href="/"><?= $logo ?></a>
+    <?php if ($flash && $flash[0] === 'error'): ?><div class="errors" role="alert"><?= e($flash[1]) ?></div><?php $flash = null; endif;   // stays on screen: a toast is easy to miss here ?>
     <?= $content ?>
   </div>
 </main>

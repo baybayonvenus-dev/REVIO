@@ -1,7 +1,7 @@
 <?php
 // Google sign-in for examinees. /google sends the visitor to Google; Google sends them back to /google/callback.
 if (!google_on()) redirect('/login');
-$fail = function (string $message): never { flash($message, 'error'); redirect('/login'); };
+$fail = function (string $message, string $to = '/login'): never { flash($message, 'error'); redirect($to); };
 $callback = (is_https() ? 'https' : 'http') . '://' . ($_SERVER['HTTP_HOST'] ?? 'localhost') . '/google/callback';
 if ($path === '/google') {
     $state = bin2hex(random_bytes(16));
@@ -47,7 +47,7 @@ if (!$u) {
         [mb_strlen($name) < 2 ? strstr($email, '@', true) : $name, $email, $noPassword()]);
     $u = row('select * from users where email = ?', [$email]);
 }
-if ($u['role'] === 'admin') $fail('Administrators sign in at /admin/login.');
+if ($u['role'] === 'admin') $fail("$email is already an administrator account. Sign in here with its password. For an examinee account, use a different Google account.", '/admin/login');
 if (!truthy($u['is_active'])) $fail('This account is deactivated. Contact the administrator.');
 if (!$u['email_verified_at']) {
     // Whoever registered this address never proved it is theirs: their password and sessions must stop working.

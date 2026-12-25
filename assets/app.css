@@ -332,7 +332,9 @@ fieldset.question{min-width:0;margin-left:0;margin-right:0}
 .brand-text{color:var(--primary)}.brand-text b{color:#f7a21b;font-weight:900}
 .auth-card form .button{width:100%}
 .auth-card form .button+.button,.auth-card form+.button,.auth-card .or+.button{margin-top:12px}
-.auth-card .button-google{width:100%}.auth-card .button-google+.button{margin-top:12px}
+.auth-card .button-google{width:100%;min-height:48px}
+.auth-switch{margin-top:20px;text-align:center;font-weight:600}.auth-switch a{font-weight:800}
+.legal-note{margin-top:12px;color:var(--muted);text-align:center;font-size:13px}.legal-note a{color:inherit;text-decoration:underline}
 .field{margin-bottom:12px}
 .field-box{position:relative;display:block}
 .field-box>.icon{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--muted)}
@@ -542,6 +544,7 @@ fieldset.question{min-width:0;margin-left:0;margin-right:0}
 .lh-copy .swoosh{margin:min(1vh,8px) 0 min(2vh,16px) 18%;width:clamp(180px,16vw,280px)}
 .lh-copy p{max-width:540px;margin-bottom:clamp(16px,3vh,28px);color:var(--navy);font-size:clamp(16px,min(1.2vw,2.3vh),21px);font-weight:600}
 .lh-actions{display:flex;flex-wrap:wrap;gap:12px}
+.lh-more{display:inline-flex;align-items:center;gap:6px;flex-basis:100%;min-height:44px;color:var(--primary);font-weight:800}.lh-more:hover{text-decoration:underline}
 .lh-art{position:absolute;inset:0;z-index:1;pointer-events:none}
 .lh-bg{position:absolute;top:0;right:0;bottom:0;width:58%;background:right center/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 40%);mask-image:linear-gradient(90deg,transparent 0,#000 40%)}
 .lh-ribbon{position:absolute;left:57%;right:0;bottom:clamp(80px,12vh,120px);width:auto;height:clamp(150px,24vh,240px)}
@@ -564,6 +567,7 @@ fieldset.question{min-width:0;margin-left:0;margin-right:0}
 .lh-copy .swoosh{margin:8px auto 14px;width:210px}
 .lh-copy p{margin:0 auto 20px;font-size:17px}
 .lh-actions{justify-content:center;gap:10px}
+.lh-more{display:none}
 .lh-actions .button{min-height:50px;padding:0 18px;font-size:15px}
 .lh-bg{width:100%;background-position:68% center;-webkit-mask-image:none;mask-image:none}
 .lh-art::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(246,249,255,.97) 0%,rgba(246,249,255,.9) 38%,rgba(246,249,255,.35) 62%,rgba(246,249,255,0) 80%)}

@@ -40,8 +40,9 @@ if (is_post()) {
 ?>
 <?php if ($isAdmin): ?><div class="actions" style="justify-content:center;margin-bottom:8px"><span class="status status-violet">Administrator</span></div><?php endif; ?>
 <h1>Welcome Back to <span class="brand-text">REV<b>IO</b></span></h1>
-<p class="lead"><?= $isAdmin ? 'Manage REVIO content, users, and reports.' : 'Continue your Civil Service exam preparation with structured lessons, practice tests, and more.' ?></p>
+<p class="lead"><?= $isAdmin ? 'Manage REVIO content, users, and reports.' : 'Log in to continue your review.' ?></p>
 <?php if ($error): ?><div class="errors" role="alert"><?= e($error) ?></div><?php endif; ?>
+<?= $isAdmin ? '' : google_first() ?>
 <form method="post" novalidate>
   <?= csrf_field() ?>
   <?= field('email', 'email', 'Email Address', 'mail', post('email'), 'autocomplete="username" required') ?>
@@ -50,9 +51,8 @@ if (is_post()) {
   <button class="button"><?= icon('log-in') ?>Login</button>
 </form>
 <?php if (!$isAdmin): ?>
-  <div class="or">or</div>
-  <?= google_button() ?>
-  <a class="button button-outline" style="width:100%" href="/register"><?= icon('user-plus') ?>Create Account</a>
+  <p class="auth-switch">New to REVIO? <a href="/register">Create an account</a></p>
+  <?= legal_note() ?>
 <?php else: ?>
   <div class="auth-links"><a href="/login"><?= icon('back', 18) ?>Examinee sign in</a></div>
 <?php endif; ?>
