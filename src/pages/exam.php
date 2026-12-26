@@ -40,7 +40,7 @@ if (is_post()) {
     $badges = after_activity($user);
     $late = $deadline && time() > $deadline + 120;   // 2-minute grace for slow networks
     $msg = 'Submitted and scored.' . ($late ? ' Submitted after the time limit.' : '');
-    if ($badges) $msg .= ' New badge: ' . implode(', ', $badges) . '!';
+    if ($badges) $msg .= ' New badge' . (count($badges) > 1 ? 's' : '') . ': ' . implode(', ', array_slice($badges, 0, 3)) . (count($badges) > 3 ? ' and ' . (count($badges) - 3) . ' more' : '') . '!';
     flash($msg);
     redirect('/result?id=' . $attempt['id']);
 }

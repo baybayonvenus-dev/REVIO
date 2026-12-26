@@ -124,7 +124,56 @@ insert into achievements (name, description, icon, rule, threshold) values
   ('On Fire',                 'Study 3 days in a row.',                    'flame',     'streak',     3),
   ('Week Warrior',            'Study 7 days in a row.',                    'flame',     'streak',     7),
   ('Passing Mark',            'Score 80% or higher on a mock exam.',      'award',     'mock_score', 80),
-  ('Subject Master',          'Reach 80% mastery in any category.',       'star',      'mastery',    80)
+  ('Subject Master',          'Reach 80% mastery in any category.',       'star',      'mastery',    80),
+  ('Study Machine',           'Complete 50 exams or practice sets.',      'cpu',       'attempts',   50),
+  ('Two-Week Titan',          'Study 14 days in a row.',                   'shield',    'streak',     14),
+  ('Monthly Marvel',          'Study 30 days in a row.',                   'crown',     'streak',     30),
+  ('Mock Rookie',             'Finish your first mock exam.',              'clock',     'mocks',      1),
+  ('Mock Veteran',            'Finish 5 mock exams.',                      'swords',    'mocks',      5),
+  ('Topnotcher',              'Score 90% or higher on a mock exam.',      'crown',     'mock_score', 90),
+  ('Century Club',            'Get 100 different questions right.',        'check',     'correct',    100),
+  ('Brain Builder',           'Get 500 different questions right.',        'layers',    'correct',    500),
+  ('Thousand Club',           'Get 1,000 different questions right.',      'sparkle',   'correct',    1000),
+  ('Perfect Set',             'Get every question right in a set of 10 or more.', 'target', 'perfect',  1),
+  ('Perfect Five',            'Finish 5 perfect sets of 10 or more questions.', 'star', 'perfect',      5),
+  ('Comeback Kid',            'Fix 10 mistakes: get a missed question right later.', 'zap', 'fixed',    10),
+  ('Mistake Crusher',         'Fix 50 mistakes: get a missed question right later.', 'swords', 'fixed', 50)
+on conflict (name) do nothing;
+
+-- Four levels for each subject and special exam. An examinee only sees the subjects of their own level.
+insert into achievements (name, description, icon, rule, subject, threshold) values
+  ('Abstract Scout', 'Get 10 different abstract reasoning questions right.', 'eye', 'correct', 'Abstract Reasoning', 10),
+  ('Abstract Warrior', 'Get 50 different abstract reasoning questions right.', 'swords', 'correct', 'Abstract Reasoning', 50),
+  ('Abstract Master', 'Get 80% right in your last 100 abstract reasoning answers.', 'star', 'mastery', 'Abstract Reasoning', 80),
+  ('Abstract Legend', 'Get 90% right in your last 100 abstract reasoning answers.', 'crown', 'mastery', 'Abstract Reasoning', 90),
+  ('Verbal Scout', 'Get 10 different verbal questions right.', 'eye', 'correct', 'Verbal Ability', 10),
+  ('Verbal Warrior', 'Get 50 different verbal questions right.', 'swords', 'correct', 'Verbal Ability', 50),
+  ('Verbal Master', 'Get 80% right in your last 100 verbal answers.', 'star', 'mastery', 'Verbal Ability', 80),
+  ('Verbal Legend', 'Get 90% right in your last 100 verbal answers.', 'crown', 'mastery', 'Verbal Ability', 90),
+  ('Number Scout', 'Get 10 different numerical questions right.', 'eye', 'correct', 'Numerical Ability', 10),
+  ('Number Warrior', 'Get 50 different numerical questions right.', 'swords', 'correct', 'Numerical Ability', 50),
+  ('Number Master', 'Get 80% right in your last 100 numerical answers.', 'star', 'mastery', 'Numerical Ability', 80),
+  ('Number Legend', 'Get 90% right in your last 100 numerical answers.', 'crown', 'mastery', 'Numerical Ability', 90),
+  ('Analytical Scout', 'Get 10 different analytical questions right.', 'eye', 'correct', 'Analytical Ability', 10),
+  ('Analytical Warrior', 'Get 50 different analytical questions right.', 'swords', 'correct', 'Analytical Ability', 50),
+  ('Analytical Master', 'Get 80% right in your last 100 analytical answers.', 'star', 'mastery', 'Analytical Ability', 80),
+  ('Analytical Legend', 'Get 90% right in your last 100 analytical answers.', 'crown', 'mastery', 'Analytical Ability', 90),
+  ('Clerical Scout', 'Get 10 different clerical questions right.', 'eye', 'correct', 'Clerical Ability', 10),
+  ('Clerical Warrior', 'Get 50 different clerical questions right.', 'swords', 'correct', 'Clerical Ability', 50),
+  ('Clerical Master', 'Get 80% right in your last 100 clerical answers.', 'star', 'mastery', 'Clerical Ability', 80),
+  ('Clerical Legend', 'Get 90% right in your last 100 clerical answers.', 'crown', 'mastery', 'Clerical Ability', 90),
+  ('Civics Scout', 'Get 10 different general information questions right.', 'eye', 'correct', 'General Information', 10),
+  ('Civics Warrior', 'Get 50 different general information questions right.', 'swords', 'correct', 'General Information', 50),
+  ('Civics Master', 'Get 80% right in your last 100 general information answers.', 'star', 'mastery', 'General Information', 80),
+  ('Civics Legend', 'Get 90% right in your last 100 general information answers.', 'crown', 'mastery', 'General Information', 90),
+  ('Chart Scout', 'Get 10 different chart and data questions right.', 'eye', 'correct', 'Data Interpretation', 10),
+  ('Chart Warrior', 'Get 50 different chart and data questions right.', 'swords', 'correct', 'Data Interpretation', 50),
+  ('Chart Master', 'Get 80% right in your last 100 chart and data answers.', 'star', 'mastery', 'Data Interpretation', 80),
+  ('Chart Legend', 'Get 90% right in your last 100 chart and data answers.', 'crown', 'mastery', 'Data Interpretation', 90),
+  ('Argument Scout', 'Get 10 different assumptions and conclusions questions right.', 'eye', 'correct', 'Assumptions and Conclusions', 10),
+  ('Argument Warrior', 'Get 50 different assumptions and conclusions questions right.', 'swords', 'correct', 'Assumptions and Conclusions', 50),
+  ('Argument Master', 'Get 80% right in your last 100 assumptions and conclusions answers.', 'star', 'mastery', 'Assumptions and Conclusions', 80),
+  ('Argument Legend', 'Get 90% right in your last 100 assumptions and conclusions answers.', 'crown', 'mastery', 'Assumptions and Conclusions', 90)
 on conflict (name) do nothing;
 
 insert into mascot_messages (context, message)

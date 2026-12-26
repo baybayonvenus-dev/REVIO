@@ -144,9 +144,38 @@ function current_streak(?string $last, string $today, int $streak): int
     return $last !== null && $last >= $yesterday ? $streak : 0;
 }
 
-/** Achievements whose rule is met. $stats keys: attempts, streak, best_mock, best_category, diagnostic. */
+/**
+ * How far an examinee is with one badge: done, share (0 to 1, for the bar), text ("12 / 50 right answers"), hint ("38 more to go").
+ * $stats: a number for each rule, and subjects = [name => [different questions right, answers, % right in the last 100, is a category]].
+ */
+function badge_progress(array $badge, array $stats): array
+{
+    $goal = max(1, (int)$badge['threshold']);
+    $subject = $badge['subject'] ?? null;
+    if ($badge['rule'] === 'mastery') {
+        $need = $subject ? 100 : 10;   // answers before the percent counts; "any category" asks for fewer
+        $best = ['done' => false, 'share' => 0.0, 'text' => "0 / $need answers", 'hint' => "$need more to go"];
+        foreach ($stats['subjects'] ?? [] as $name => [, $n, $pct, $isCategory]) {
+            if ($subject ? $name !== $subject : !$isCategory) continue;
+            $share = min(1, $n / $need, $pct / $goal);
+            if ($share < $best['share'] || $n < 1) continue;
+            $best = ['done' => $share >= 1, 'share' => $share] + ($n < $need
+                ? ['text' => "$n / $need answers", 'hint' => floor($pct) . '% right so far']
+                : ['text' => floor($pct) . "% / $goal%", 'hint' => ceil($goal - $pct) . '% more to go']);
+        }
+        return $best;
+    }
+    $now = (float)($badge['rule'] === 'correct' && $subject ? $stats['subjects'][$subject][0] ?? 0 : $stats[$badge['rule']] ?? 0);
+    $unit = ['attempts' => ' sets', 'streak' => ' days', 'mocks' => ' mock exams', 'correct' => ' right answers', 'perfect' => ' perfect sets', 'fixed' => ' mistakes fixed'][$badge['rule']] ?? '';
+    $percent = $badge['rule'] === 'mock_score' ? '%' : '';
+    // floor: 79.6% must not read as "80% / 80%" while the badge is still locked.
+    return ['done' => $now >= $goal, 'share' => min(1, $now / $goal),
+        'text' => $badge['rule'] === 'diagnostic' ? 'Not taken yet' : number_format(floor(min($now, $goal))) . $percent . ' / ' . number_format($goal) . $percent . $unit,
+        'hint' => number_format(max(0, ceil($goal - $now))) . $percent . ' more to go'];
+}
+
+/** Achievements whose rule is met. $stats: see badge_progress(). */
 function earned_achievements(array $achievements, array $stats): array
 {
-    $statFor = ['attempts' => 'attempts', 'streak' => 'streak', 'mock_score' => 'best_mock', 'mastery' => 'best_category', 'diagnostic' => 'diagnostic'];
-    return array_values(array_filter($achievements, fn($a) => ($stats[$statFor[$a['rule']] ?? ''] ?? 0) >= (int)$a['threshold']));
+    return array_values(array_filter($achievements, fn($a) => badge_progress($a, $stats)['done']));
 }

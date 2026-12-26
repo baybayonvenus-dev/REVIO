@@ -237,29 +237,41 @@ function submit_attempt(array $attempt, array $choices): void
         from s where attempts.id = :id and s.total > 0", ['picked' => json_encode((object)$picked), 'id' => $attempt['id']]);
 }
 
-/** After any finished attempt: update the streak and award new badges in one statement, then save new badges. */
+/** SQL for the numbers behind every badge, as one JSON value for the examinee :u. The streak is added in PHP. See badge_progress(). */
+const BADGE_STATS = "((select json_build_object('attempts', count(*), 'mocks', count(*) filter (where kind = 'mock'), 'diagnostic', count(*) filter (where kind = 'diagnostic'),
+        'mock_score', coalesce(max(percent) filter (where kind = 'mock'), 0), 'perfect', count(*) filter (where percent = 100 and total >= 10))
+        from attempts where user_id = :u and submitted_at is not null)::jsonb
+    || (select jsonb_build_object('correct', count(*) filter (where ever), 'fixed', count(*) filter (where latest and missed)) from (
+        select bool_or(is_correct) as ever, bool_or(not is_correct) as missed, (array_agg(is_correct order by answered_at desc, id desc))[1] as latest
+        from answers where user_id = :u group by question_id) seen)
+    || (select jsonb_build_object('subjects', coalesce(jsonb_object_agg(name, jsonb_build_array(ok, n, pct, is_category)), '{}')) from (
+        select name, is_category, count(distinct question_id) filter (where is_correct) as ok, count(*) as n, avg(is_correct::int) filter (where k <= 100) * 100 as pct from (
+            select v.name, v.is_category, a.question_id, a.is_correct, row_number() over (partition by v.name order by a.answered_at desc, a.id desc) as k
+            from answers a join questions q on q.id = a.question_id join topics t on t.id = q.topic_id join categories c on c.id = t.category_id
+            cross join lateral (values (c.name, true), (t.name, false)) v(name, is_category) where a.user_id = :u) newest
+        group by name, is_category) subjects))";
+
+/** Saves the open badges an examinee now qualifies for and returns them. */
+function award_badges(int $userId, array $open, array $stats): array
+{
+    $new = earned_achievements($open, $stats);
+    if ($new) {
+        q('insert into user_achievements (user_id, achievement_id) values ' . implode(',', array_fill(0, count($new), '(?, ?)')) . ' on conflict do nothing',
+            array_merge(...array_map(fn($a) => [$userId, $a['id']], $new)));
+    }
+    return $new;
+}
+
+/** After any finished attempt: update the streak and read the badge numbers in one statement, then save new badges. */
 function after_activity(array $user): array
 {
     $today = date('Y-m-d');
     $streak = next_streak($user['last_active_date'], $today, (int)$user['streak_days']);
-    // A category counts for the mastery badge after 10 answers in it.
-    $d = row("update users set streak_days = :s, last_active_date = :today where id = :u returning
-        (select count(*) from attempts where user_id = :u and submitted_at is not null) as attempts,
-        (select coalesce(max(percent), 0) from attempts where user_id = :u and kind = 'mock' and submitted_at is not null) as best_mock,
-        (select count(*) from attempts where user_id = :u and kind = 'diagnostic' and submitted_at is not null) as diagnostic,
-        (select coalesce(max(acc), 0) from (select avg(a.is_correct::int) * 100 as acc from answers a join questions q on q.id = a.question_id
-            join topics t on t.id = q.topic_id where a.user_id = :u group by t.category_id having count(*) >= 10) c) as best_category,
-        (select coalesce(json_agg(x), '[]') from (select id, name, rule, threshold from achievements a where a.is_active and not exists (
-            select 1 from user_achievements ua where ua.achievement_id = a.id and ua.user_id = :u)) x) as open",
+    $d = row('update users set streak_days = :s, last_active_date = :today where id = :u returning ' . BADGE_STATS . " as stats,
+        (select coalesce(json_agg(a order by a.id), '[]') from achievements a where a.is_active and not exists (
+            select 1 from user_achievements ua where ua.achievement_id = a.id and ua.user_id = :u)) as open",
         ['s' => $streak, 'today' => $today, 'u' => $user['id']]);
-    $stats = ['attempts' => (float)$d['attempts'], 'best_mock' => (float)$d['best_mock'], 'diagnostic' => (float)$d['diagnostic'],
-        'best_category' => (float)$d['best_category'], 'streak' => $streak];
-    $new = earned_achievements(jsonv($d['open']), $stats);
-    if ($new) {
-        q('insert into user_achievements (user_id, achievement_id) values ' . implode(',', array_fill(0, count($new), '(?, ?)')) . ' on conflict do nothing',
-            array_merge(...array_map(fn($a) => [$user['id'], $a['id']], $new)));
-    }
-    return array_column($new, 'name');
+    return array_column(award_badges((int)$user['id'], jsonv($d['open']), jsonv($d['stats']) + ['streak' => $streak]), 'name');
 }
 
 /** New questions for a reset exam (same kind, size, and practice choices); falls back to the same questions in a new order. */

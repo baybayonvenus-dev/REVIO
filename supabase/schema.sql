@@ -178,10 +178,15 @@ create table if not exists achievements (
   name        text not null unique,
   description text not null,
   icon        text not null default 'award',
-  rule        text not null check (rule in ('attempts', 'streak', 'mock_score', 'mastery', 'diagnostic')),
+  rule        text not null check (rule in ('attempts', 'streak', 'mock_score', 'mastery', 'diagnostic', 'correct', 'mocks', 'perfect', 'fixed')),
   threshold   int not null default 1,
   is_active   boolean not null default true
 );
+-- Name of the category or topic a "correct" or "mastery" badge counts; null = all of them.
+-- shortcut: a name, not a key, so renaming a category hides its badges until an admin picks the new name in Admin > Badges.
+alter table achievements add column if not exists subject text;
+alter table achievements drop constraint if exists achievements_rule_check;   -- older databases do not know the newer rules yet
+alter table achievements add constraint achievements_rule_check check (rule in ('attempts', 'streak', 'mock_score', 'mastery', 'diagnostic', 'correct', 'mocks', 'perfect', 'fixed'));
 
 create table if not exists user_achievements (
   user_id        bigint not null references users on delete cascade,

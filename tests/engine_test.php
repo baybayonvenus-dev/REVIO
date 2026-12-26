@@ -78,8 +78,25 @@ $badges = [
     ['id' => 2, 'rule' => 'streak', 'threshold' => 7],
     ['id' => 3, 'rule' => 'mock_score', 'threshold' => 80],
 ];
-$got = earned_achievements($badges, ['attempts' => 3, 'streak' => 2, 'best_mock' => 81.5, 'best_category' => 0, 'diagnostic' => 1]);
+$got = earned_achievements($badges, ['attempts' => 3, 'streak' => 2, 'mock_score' => 81.5, 'diagnostic' => 1]);
 check(array_column($got, 'id') === [1, 3], 'attempts and mock badges earned, streak not yet');
+$badge = fn(string $rule, int $goal, ?string $subject = null) => ['id' => 1, 'rule' => $rule, 'threshold' => $goal, 'subject' => $subject];
+$stats = ['correct' => 60, 'mock_score' => 79.6, 'subjects' => ['Verbal Ability' => [8, 9, 88.9, true], 'Abstract Reasoning' => [42, 60, 85.5, true],
+    'Numerical Ability' => [90, 120, 79.6, true], 'Word Problems' => [40, 40, 100, false]]];
+$p = badge_progress($badge('correct', 50, 'Abstract Reasoning'), $stats);
+check(!$p['done'] && $p['share'] === 0.84 && $p['text'] === '42 / 50 right answers' && $p['hint'] === '8 more to go', 'subject badge counts only its own subject');
+check(badge_progress($badge('correct', 50), $stats)['done'], 'badge without a subject counts every subject');
+check(badge_progress($badge('correct', 10, 'Clerical Ability'), $stats)['text'] === '0 / 10 right answers', 'subject not practised yet: 0');
+$p = badge_progress($badge('mock_score', 80), $stats);
+check(!$p['done'] && $p['text'] === '79% / 80%' && $p['hint'] === '1% more to go', 'progress never rounds up to the goal');
+$p = badge_progress($badge('mastery', 80, 'Abstract Reasoning'), $stats);
+check(!$p['done'] && $p['text'] === '60 / 100 answers' && $p['hint'] === '85% right so far', 'subject mastery needs 100 answers');
+$p = badge_progress($badge('mastery', 80, 'Numerical Ability'), $stats);
+check(!$p['done'] && $p['text'] === '79% / 80%', 'subject mastery needs the full percent');
+check(badge_progress($badge('mastery', 80, 'Numerical Ability'), ['subjects' => ['Numerical Ability' => [90, 100, 80, true]]])['done'], 'subject mastery earned at exactly 100 answers and 80%');
+check(badge_progress($badge('mastery', 80), $stats)['done'], 'mastery in any category needs 10 answers');
+check(!badge_progress($badge('mastery', 80), ['subjects' => ['Verbal Ability' => [9, 9, 100, true], 'Word Problems' => [40, 40, 100, false]]])['done'], '9 answers or a single topic is not a mastered category');
+check(!badge_progress($badge('unknown', 1), $stats)['done'], 'unknown rule is never earned');
 
 echo $failed ? "\n$failed check(s) failed\n" : "\nAll checks passed\n";
 exit($failed ? 1 : 0);

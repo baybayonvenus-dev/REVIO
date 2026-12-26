@@ -271,6 +271,45 @@ test('practice set: start, submit, score, streak', async () => {
   expectText(await v.get('/dashboard'), /name="category_id" value="\d+"/);   // subject cards start a practice set
 });
 
+test('badges: earned after a set, progress is shown, late badges reach old work, subjects follow the level', async () => {
+  const v = await member('badges@example.test'), admin = await member('badges-admin@example.test', { role: 'admin' });
+  const owned = async () => (await sql('select a.name from user_achievements ua join achievements a on a.id = ua.achievement_id where ua.user_id = $1 order by a.name', [v.id])).map(r => r.name);
+  const step = async name => (await v.get('/achievements')).html.match(new RegExp(`<div class="step-info">\\s*<strong>${name}</strong>[\\s\\S]*?</div>\\s*(?=<label|</div>)`))?.[0] ?? '';
+  let r = await v.get('/achievements');
+  expectText(r, /Earn your first badge!/);
+  expectText(r, /Start here/);
+  assert.ok(!r.html.includes('Clerical Scout'), 'no Clerical badges at the Professional level');
+
+  const set = await startPractice(v, { category_id: String((await one("select id from categories where name = 'Verbal Ability'")).id) });
+  await v.post(set.url, set.answers);
+  assert.match(v.flash(), /New badge: First Step!/);
+  assert.deepEqual(await owned(), ['First Step']);
+  assert.match(await step('First Step'), /Earned/);
+  assert.match(await step('Verbal Scout'), /width:70%[\s\S]*7 \/ 10 right answers[\s\S]*3 more to go/);
+  assert.match(await step('Verbal Master'), /10 \/ 100 answers[\s\S]*70% right so far/);
+  expectText(await v.get('/achievements'), /Almost there/);
+
+  // Answer the wrong and blank ones right in a second set: 3 mistakes fixed, 10 different questions right, one perfect set.
+  const again = await one(`insert into attempts (user_id, kind, level, question_ids, time_limit_minutes) select user_id, 'practice', level, question_ids, 20 from attempts where id = $1 returning id`, [set.id]);
+  await v.post(`/exam?id=${again.id}`, Object.fromEntries((await served(again.id)).map(q => [`q[${q.id}]`, q.correct_choice])));
+  assert.deepEqual(await owned(), ['First Step', 'Perfect Set', 'Subject Master', 'Verbal Scout']);
+  assert.match(await step('Verbal Warrior'), /10 \/ 50 right answers/);   // 17 right answers, but only 10 different questions
+  assert.match(await step('Comeback Kid'), /3 \/ 10 mistakes fixed/);
+
+  // A badge the admin adds later is given as soon as the page opens, once.
+  const late = { action: 'save', name: 'Verbal Sprout', icon: 'swords', description: 'Get 5 verbal questions right.', rule: 'correct', subject: 'Verbal Ability', threshold: '5', is_active: '1' };
+  expectStatus(await admin.post('/admin/achievements', late), 303, 'new badge');
+  expectText(await v.get('/achievements'), /New: Verbal Sprout!/);
+  assert.ok(!(await v.get('/achievements')).html.includes('New: '), 'announced one time');
+  assert.ok((await owned()).includes('Verbal Sprout'));
+  await sql("delete from achievements where name = 'Verbal Sprout'");
+
+  await sql("update users set level = 'subprofessional' where id = $1", [v.id]);
+  r = await v.get('/achievements');
+  expectText(r, /Clerical Scout/);
+  assert.ok(!r.html.includes('Analytical Scout') && !r.html.includes('Chart Scout'), 'no Analytical badges at the Subprofessional level');
+});
+
 test('text that contains the SQL word "returning" is saved', async () => {
   const v = await member('returning@example.test'), admin = await member('returning-admin@example.test', { role: 'admin' });
   expectStatus(await v.post('/feedback', { reason: 'Suggestion', message: 'I keep returning to this page' }), 303, 'feedback');

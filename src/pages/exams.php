@@ -56,7 +56,7 @@ $launch = fn(string $kind, string $class, string $picture, string $label, string
   <?= $wrong ? $launch('mistakes', 'tile-red', icon('x-circle', 34), 'Mistakes', "$wrong to retry") : '<a href="/mistakes"><span class="tile-red">' . icon('x-circle', 34) . '</span><strong>Mistakes</strong><small>None yet</small></a>' ?>
 </nav>
 <?php if ($special): ?>
-<section>
+<section id="special">
   <h2 class="section-title"><?= icon('star') ?>Special exams</h2>
   <div class="special-grid">
   <?php foreach ($special as $kind => $n): [$name, $text, $note, $art] = $cards[$kind]; ?>
@@ -81,7 +81,7 @@ $launch = fn(string $kind, string $class, string $picture, string $label, string
   <a class="button button-small" href="/exam?id=<?= (int)$open[0]['id'] ?>"><?= icon('play', 16) ?>Continue</a>
 </div>
 <?php endif; ?>
-<form method="post" action="/start">
+<form method="post" action="/start" id="subjects">
   <?= csrf_field() ?><input type="hidden" name="kind" value="practice">
   <div class="dash-head"><h2>By subject</h2>
     <select name="count" aria-label="Items" class="mini-select"><option value="10">10 items</option><option value="20" selected>20 items</option><option value="30">30 items</option><option value="50">50 items</option></select></div>
