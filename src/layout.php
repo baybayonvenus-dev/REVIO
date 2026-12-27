@@ -473,6 +473,7 @@ function render_layout(string $layout, string $title, string $content): void
 <title><?= e($title ? "$title · $site" : $site) ?></title>
 <meta name="description" content="An adaptive web-based Civil Service Examination review and self-assessment platform.">
 <meta name="theme-color" content="#1f5af0">
+<meta name="appbuildersph-verification" content="5vfyh7dqshlklw451gnwi5mtrmfxkxla">
 <link rel="icon" type="image/png" href="<?= asset('img/favicon.png') ?>">
 <link rel="apple-touch-icon" href="<?= asset('img/apple-touch-icon.png') ?>">
 <link rel="preload" href="<?= asset('fonts/nunito-latin-wght-normal.woff2') ?>" as="font" type="font/woff2" crossorigin>
